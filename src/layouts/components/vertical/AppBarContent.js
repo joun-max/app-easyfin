@@ -20,12 +20,13 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
-import { switchUser } from '@/services/api/private';
+import { logoutImpersonate, switchUser, validateToken } from '@/services/api/private';
 import { useRouter } from 'next/router';
 import ShortCuts from '@/@core/layouts/components/shared-components/ShortCuts';
 import Page from '@/views/pages/activity/Page';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { authChannel } from '@/utils/authChannel';
+import { useTranslation } from 'react-i18next';
 
 const AppBarContent = (props) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -33,6 +34,7 @@ const AppBarContent = (props) => {
   const [searchBaropen, setSearchBarOpen] = useState(false);
   const [activityEl, setActivityEl] = useState(false);
   const poperRef = useRef(null);
+  const { i18n } = useTranslation();
   const router = useRouter();
   // ** Props
   const { hidden, settings, saveSettings, toggleNavVisibility } = props;
@@ -67,38 +69,59 @@ const AppBarContent = (props) => {
     setLoading(true);
 
     try {
-      let ownerData = JSON.parse(localStorage.getItem('userParentData'));
-      let ownerToken = JSON.parse(localStorage.getItem('userParentToken'));
-      let res = await switchUser(ownerData.roleId, ownerData.id);
-      if (res && res.success) {
-        localStorage.removeItem('userParentData');
-        localStorage.removeItem('userParentToken');
-        localStorage.setItem('userData', JSON.stringify(res.data.user));
+      let logoutImper = await logoutImpersonate();
+      if (logoutImper && logoutImper.success) {
+        let validate = await validateToken();
+        if (validate && validate.success) {
+          const validatedUser = validate.data.user;
 
-        localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
-        setImpersonated(false);
-        setUser({
-          ...res.data.user,
-          accessToken: res.data.accessToken,
-          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
-        });
-        // TAB SWITCH CONTROLL
-        authChannel.postMessage({
-          type: 'AUTH_CHANGED'
-        });
-        router.push('/dashboard');
-        setTimeout(() => {
-          router.reload();
-        }, 1500);
+          const finalUser = {
+            ...validatedUser,
+            role: validatedUser?.roleData?.role || 'PARTNER'
+          };
+
+          if (validatedUser?.roleData?.preferedLanguage) {
+            i18n.changeLanguage(validatedUser.roleData.preferedLanguage.toLowerCase());
+          }
+
+          setUser(finalUser);
+          localStorage.setItem('userData', JSON.stringify(finalUser));
+
+          setImpersonated(false);
+          router.push('/dashboard');
+        }
       } else {
-        setLoading(false);
-        toast.error('Failed to switch account');
+        toast.error('Failed to switch back to main account');
       }
+
+      // let res = await switchUser(ownerData.roleId, ownerData.id);
+      // if (res && res.success) {
+      //   localStorage.setItem('userData', JSON.stringify(res.data.user));
+
+      //   setImpersonated(false);
+      //   setUser({
+      //     ...res.data.user,
+      //     role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+      //   });
+      //   // TAB SWITCH CONTROLL
+      //   authChannel.postMessage({
+      //     type: 'AUTH_CHANGED'
+      //   });
+      //   router.push('/dashboard');
+      //   setTimeout(() => {
+      //     router.reload();
+      //   }, 1500);
+      // } else {
+      //   setLoading(false);
+      //   toast.error('Failed to switch account');
+      // }
     } catch (error) {
       console.log(error);
       setLoading(false);
 
       toast.error('Failed to switch account');
+    } finally {
+      setLoading(false);
     }
   };
   const toggleDrawer = (open) => (event) => {

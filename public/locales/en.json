@@ -36,6 +36,8 @@
   "CLEARANCE": "Clearnace",
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
+  "JOURNEY": "Journey",
+  "ACTIVITYM": "Activity",
   "IMPORT": "Import",
   "BULK_IMPORT": "Bulk import",
   "SORT_ORDER": "Sort order",
@@ -65,6 +67,7 @@
     "SELECT_MANAGEMNT": "Select management partner"
   },
   "REASSIGN_ADVISOR": "Reassign Advisor",
+  "COMMUNICATION_EMAIL": "Communication EMail",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",
@@ -140,6 +143,7 @@
     "WORKFLOW": "Workflow",
     "RECOMMENDED_EASYFIN": "Recommend Easyfin to others",
     "PREFERENCES": "Preferences",
+    "RAISE_TICKET": "Raise a Ticket",
     "REPORTS_MENU": {
       "PRODUCTIVITY": "Productivity",
       "COMMISSION": "Commission",
@@ -270,7 +274,9 @@
     "S_NO": "S.No.",
     "SESSION_UPDATED": "Session updated",
     "UPDATE_MESSAGE": "Your account was updated in another browser tab. Please reload this page to continue with the latest session.",
-    "RELOAD": "Reload"
+    "RELOAD": "Reload",
+    "PREVIEW": "Preview",
+    "DOWNLOAD": "Download"
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",
@@ -280,7 +286,9 @@
     "UNTERSCHRIEBENER_VERTRAG": "Signed Contract",
     "TEILZAHLUNG_PROVISION": "Partial Commission Payment",
     "ERFOLGREICHER_ABSCHLUSS": "Successful Completion",
-    "ANTRAG_ERFOLGLOS": "Application Unsuccessful"
+    "ANTRAG_ERFOLGLOS": "Application Unsuccessful",
+    "IMPORT_MESSAGE_1": "This case has no applicant data. Please check the case in europace and try again.",
+    "IMPORT_MESSAGE_2": "To import the case, the first applicant must have a name and email address."
   },
   "INVITES": {
     "EDIT": "Edit",
@@ -361,6 +369,9 @@
   },
   "APPLICANT_FORM": {
     "INVALID_ID_PAGE": "The requested application could not be found",
+    "PERMISSION_ERROR": "You do not have permission to view this application",
+    "INVALID_LEAD_PAGE": "The requested application could not be found",
+    "PERMISSION_LEAD_ERROR": "You do not have permission to view this application",
     "INVALID_ID_PARTNER": "The requested partner could not be found",
     "BASIC_INFORMATION": "Basic information",
     "SALUTATION": "Salutation",
@@ -950,7 +961,9 @@
     "UPDATED_LOAN_APPLICATION": "updated loan application",
     "DELETE_LOAN_APPLICATION": "deleted loan application",
     "CREATED_LOAN_APPLICATION": "created loan application",
+    "CREATED_EC_APPLICATION": "created EasyCredit application",
     "IMPORTED_EP2": "imported loan application from europace2",
+    "IMPORTED_EP2_FAILED": "failed to import loan application from europace2",
     "ARCHIVE_APPLICATION": "archived loan application",
     "STATUS_CHANGE": "changed loan application status of",
     "FROM": "from",
@@ -1005,7 +1018,10 @@
     "ZIP_DOWNLOAD_SUCCESS": " ZIP file download for case documents completed successfully",
     "DOCUMENT_DOWNLOAD_STARTED": " initiated the download of the Elterngeldbescheid document from the Antragsteller category",
     "DOCUMENT_DOWNLOAD_SUCCESS": " successfully downloaded the Elterngeldbescheid document from the Antragsteller category",
-    "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category"
+    "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category",
+    "UPLOAD_FAILED": " failed to upload a document",
+    "LEADE_GENERATED": "Lead generated of type",
+    "VIA_LEAD": " via lead"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {
@@ -1093,7 +1109,21 @@
     "APPLICANT_NOTE_DESCRIPTION": "You can select an existing customer or create a new customer to add them as an applicant",
     "SELECT_CUSTOMER": "Select Customer",
     "OR": "Or",
-    "CREATE_NEW_CUSTOMER": "Create New Customer"
+    "CREATE_NEW_CUSTOMER": "Create New Customer",
+    "IMPORT_DOCUMENT": "Import documents",
+    "IMPORT_EXPORT_LIST": "Import/Export list",
+    "DOCUMENT_ERROR": "Failed to load documents",
+    "NO_DOC_FOUND": "No documents found.",
+    "MOVE_DOCUMENT": "Move document",
+    "CASE_IMPORT":"Import cases",
+    "DOCUMENTS": {
+      "DOCUMENT_NAME": "Document name",
+      "TYPE": "Type",
+      "SIZE": "Size",
+      "CREATED": "Created",
+      "ACTIONS": "Action",
+      "SELECTED": "Selected"
+    }
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Self-disclosure",
@@ -1488,6 +1518,17 @@
     "CUSTOMER_TYPE": "Customer type",
     "PRIVATE_CUSTOMER": "Residential customer",
     "BUSINSS_CUSTOMER": "Business customer",
+    "CUSTOMER_NOT_FOUND": "The requested customer not be found",
+    "NOTES": {
+      "WARNING": "Warning",
+      "INFO": "Info",
+      "OTHER": "Other",
+      "NOTES": "Notes",
+      "NOTE": "Note",
+      "ADD_NOTE": "Add note",
+      "TYPE": "Type",
+      "NO_NOTE": "No notes available"
+    },
     "OVERVIEW": {
       "TITLE": "Overview",
       "CONTACT_DATA": "Contact data",
@@ -1621,6 +1662,12 @@
     }
   },
   "LEADS": {
+    "LEAD_ID": "Lead Id",
+    "CUSTOMER_NAME": "Customer name",
+    "TYPE": "Type",
+    "PARTNER": "Partner",
+    "CREATED": "Created",
+    "ACTIONS": "Actions",
     "HAUSKAUF_DETAILS": {
       "TITLE": "House purchase",
       "SOURCE": "Source",
@@ -1740,5 +1787,194 @@
     },
     "BACK_TO_CASE": "Back to case",
     "NO_DOCUMENTS": "No Documents"
+  },
+  "TICKET": {
+    "VIEW": "View",
+    "STATUS_CHANGE": "Status Change",
+    "CLOSE_TICKET": "Close Ticket",
+    "TICKETID": "Ticket ID",
+    "TITLE": "Title",
+    "CATEGORY": "Category",
+    "PRIORITY": "Priority",
+    "STATUS": "Status",
+    "CREATEDAT": "Created",
+    "UPDATED": "Updated",
+    "ACTION": "Action",
+    "REQUESTER": "Requester",
+    "TICKET_INFORMATION": "Ticket Information",
+    "INTERNAL_NOTES": "Internal Notes",
+    "NO_ATTACHMENTS_AVAILABLE": "No attachments available",
+    "ATTACHMENTS": "Attachments",
+    "DESCRIPTION": "Description",
+    "UPDATE_STATUS": "Update Status",
+    "NO_TICKET_FOUND": "No ticket found",
+    "ADD_NEW_TICKET": "Add New Ticket",
+    "CLICK_TO_UPLOAD": "Click to upload",
+    "OR_DRAG": " or drag files here",
+    "UPLOADING": "Uploading",
+    "UPLOADED": "Uploaded",
+    "FAILED": "Failed",
+    "ADD_TICKET": "Add Ticket",
+    "TITLE_PALCEHOLDER": "Short summary of the issue/feature",
+    "DISCREPTION_PALCEHOLDER": "Describe your issue or feature request. Include any relevant details, steps to reproduce (if applicable), expected behavior, error messages, or additional context",
+    "ADD_MORE": "Add more",
+    "COMMENT": "Comment"
+  },
+  "SESSION": {
+    "DEVICE": "Device",
+    "LOCATION": "Location",
+    "CREATED": "Created",
+    "UPDATED": "Updated",
+    "EXIT": "Exit"
+  },
+  "ONBOARDINF_STEP": {
+    "BASIC": "Basic info",
+    "AGENTINFO": "Broker Information",
+    "TAXINFO": "Tax information",
+    "LEGALDOC": "Document",
+    "PROVISION": "Provision",
+    "COMPANY": "Company"
+  },
+  "PARTNER_JOURNEY": {
+    "PARTNER_INVITED": {
+      "LABEL": "Partner Invited",
+      "DESCRIPTION": "Partner invitation was created."
+    },
+    "INVITATION_OPENED": {
+      "LABEL": "Invitation Opened",
+      "DESCRIPTION": "Partner opened the invitation."
+    },
+    "INVITATION_RESENT": {
+      "LABEL": "Invitation Resent",
+      "DESCRIPTION": "Partner invitation was resent."
+    },
+    "INVITATION_ACCEPTED": {
+      "LABEL": "Invitation Accepted",
+      "DESCRIPTION": "Partner accepted the invitation."
+    },
+    "EMAIL_VERIFIED": {
+      "LABEL": "Email Verified",
+      "DESCRIPTION": "Partner verified their email address."
+    },
+    "ACCOUNT_CREATED": {
+      "LABEL": "Account Created",
+      "DESCRIPTION": "Partner account was created."
+    },
+    "LOGGED_IN": {
+      "LABEL": "Logged In",
+      "DESCRIPTION": "Partner logged into the application."
+    },
+    "ONBOARDING_DASHBOARD": {
+      "LABEL": "Onboarding Dashboard",
+      "DESCRIPTION": "Partner reached the onboarding dashboard."
+    },
+    "ONBOARDING_STARTED": {
+      "LABEL": "Onboarding Started",
+      "DESCRIPTION": "Partner started the onboarding process."
+    },
+    "ONBOARDING_STEP_COMPLETED": {
+      "LABEL": "Onboarding Step Completed",
+      "DESCRIPTION": "Partner completed an onboarding step."
+    },
+    "PARTNER_ONBOARDING": {
+      "LABEL": "Partner Onboarding",
+      "DESCRIPTION": "Partner is progressing through onboarding."
+    },
+    "PARTNER_ONBOARDING_PENDING_SUBMISSION": {
+      "LABEL": "Onboarding Pending Submission",
+      "DESCRIPTION": "Partner has completed onboarding and is ready to submit."
+    },
+    "ONBOARDING_COMPLETED": {
+      "LABEL": "Onboarding Completed",
+      "DESCRIPTION": "Partner completed the onboarding process."
+    },
+    "SUBMITTED_FOR_APPROVAL": {
+      "LABEL": "Submitted for Approval",
+      "DESCRIPTION": "Partner was submitted for approval."
+    },
+    "PARTNER_APPROVED": {
+      "LABEL": "Partner Approved",
+      "DESCRIPTION": "Partner was approved."
+    },
+    "PARTNER_REJECTED": {
+      "LABEL": "Partner Rejected",
+      "DESCRIPTION": "Partner was rejected."
+    },
+    "PARTNER_ACTIVATED": {
+      "LABEL": "Partner Activated",
+      "DESCRIPTION": "Partner account was activated."
+    },
+    "PARTNER_SUSPENDED": {
+      "LABEL": "Partner Suspended",
+      "DESCRIPTION": "Partner account was suspended."
+    },
+    "PARTNER_DEACTIVATED": {
+      "LABEL": "Partner Deactivated",
+      "DESCRIPTION": "Partner account was deactivated."
+    },
+    "LANDED_ON_APP_DASHBOARD": {
+      "LABEL": "Application Dashboard",
+      "DESCRIPTION": "Partner reached the application dashboard."
+    },
+    "WIDGET_GENERATED": {
+      "LABEL": "Widget Generated",
+      "DESCRIPTION": "A widget was generated for the partner."
+    },
+    "EUROPACE_INTEGRATION": {
+      "LABEL": "EUROPACE Integration",
+      "DESCRIPTION": "The EUROPACE integration was set up."
+    },
+    "PROCHECK24_INTEGRATION": {
+      "LABEL": "ProCheck24 Integration",
+      "DESCRIPTION": "The ProCheck24 integration was set up."
+    },
+    "LEAD_GENERATED": {
+      "LABEL": "Lead Generated",
+      "DESCRIPTION": "A new lead was generated."
+    },
+    "PROFILE_UPDATE": {
+      "LABEL": "Profile Updated",
+      "DESCRIPTION": "The partner profile was updated."
+    },
+    "EASYBAUFI_CREATED": {
+      "LABEL": "easyBaufi Created",
+      "DESCRIPTION": "An easyBaufi process was created."
+    },
+    "EASYCREDIT_CREATED": {
+      "LABEL": "easyCredit Created",
+      "DESCRIPTION": "An easyCredit process was created."
+    },
+    "EP2_DOCUMENT_IMPORT": {
+      "LABEL": "EP2 Document Imported",
+      "DESCRIPTION": "A document was imported from EP2."
+    },
+    "EP2_DOCUMENT_EXPORT": {
+      "LABEL": "EP2 Document Exported",
+      "DESCRIPTION": "A document was exported to EP2."
+    },
+    "CASE_IMPORT": {
+      "LABEL": "Case Imported",
+      "DESCRIPTION": "A case was imported."
+    },
+    "CASE_EXPORT": {
+      "LABEL": "Case Exported",
+      "DESCRIPTION": "A case was exported."
+    },
+    "QUICK_ONBOARDING_PROFILE_BASIC": {
+      "LABEL": "Basic Profile Completed",
+      "DESCRIPTION": "The basic profile information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_MAKLER": {
+      "LABEL": "Broker Profile Completed",
+      "DESCRIPTION": "The broker information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_TAX": {
+      "LABEL": "Tax Profile Completed",
+      "DESCRIPTION": "The tax information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_DOCUMENT": {
+      "LABEL": "Documents Uploaded",
+      "DESCRIPTION": "The required documents were uploaded during quick onboarding."
+    }
   }
 }

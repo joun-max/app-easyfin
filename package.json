@@ -1,6 +1,6 @@
 {
   "name": "easyfin-app",
-  "version": "1.0.44",
+  "version": "1.0.63",
   "private": true,
   "scripts": {
     "dev": "next dev -p 4000",
@@ -113,6 +113,7 @@
     "swiper": "^11.2.10",
     "swr": "^2.3.3",
     "treeify": "^1.1.0",
+    "ua-parser-js": "^2.0.10",
     "validate-steuerid": "^1.0.4",
     "yup": "0.32.11"
   },

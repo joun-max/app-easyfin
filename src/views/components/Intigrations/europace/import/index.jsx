@@ -46,6 +46,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
 import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums';
+import CloseBtn from '@/views/components/atom/CloseBtn';
 
 function EuropaseImport({
   close,
@@ -192,55 +193,18 @@ function EuropaseImport({
 
   return (
     <>
-      <Stack direction={'row'} justifyContent="space-between" mb={8}>
-        <Box>
-          <Typography as="h4" variant="h6">
-            Europace import{' '}
-            {next && formik.values.caseId && (
-              <Link
-                href={`https://www.europace2.de/vorgang/oeffne/${formik.values.caseId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-                <Typography as="span" fontWeight={600} ml={3} mr={1}>
-                  {formik.values.caseId}
-                </Typography>
-                <Icon icon="tabler:external-link" width={22} />
-              </Link>
-            )}
-          </Typography>
-        </Box>
-        <Box>
-          <IconButton onClick={close} size="small">
-            <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-              <path
-                fill="currentColor"
-                d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
-              <path
-                fill="currentColor"
-                d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
-            </svg>
-          </IconButton>
-        </Box>
-      </Stack>
-      <Box>
-        {loading && (
-          <Stack
-            direction={'column'}
-            alignItems={'center'}
-            justifyContent={'center'}
-            height={'310px'}>
-            <CircularProgress />
-          </Stack>
-        )}
-        {!loading && integrations && !!integrations.length && !next && (
-          <form onSubmit={formik.handleSubmit}>
-            <Box mb={5}>
+
+      <Box height={'100%'} sx={{ display: 'flex', flexDirection: 'column' }}>
+        {integrations && !!integrations.length && !next && (
+          <form
+            onSubmit={formik.handleSubmit}
+            style={{ display: 'flex', flexDirection: 'column', gap: "12px", height: '100%' }}>
+            <Box>
               <Typography as="label" variant="label1" mb={1} className="required">
                 Accounts
               </Typography>
               <FormControl
-                variant="standard"
+                // variant="standard"
                 fullWidth
                 error={formik.touched.account && Boolean(formik.errors.account)}>
                 <CsSelect
@@ -271,7 +235,8 @@ function EuropaseImport({
               </Typography>
               <FormControl fullWidth>
                 <TextField
-                  variant="standard"
+                  // variant="standard"
+                  size="small"
                   fullWidth
                   type="text"
                   value={formik.values.caseId}
@@ -321,21 +286,13 @@ function EuropaseImport({
                 </Grid>
               </Grid>
             </Box>
-            <Box mt={4}>
-              <Stack direction="row" alignItems={'center'} gap={3}>
-                <Box>
-                  <Button variant="outlined" size="small" onClick={backToSelection}>
-                    <Translations text="BACK_TO_SELECTION" />
-                  </Button>
-                </Box>
-                <Box ml="auto">
-                  <Button variant="outlined" size="small" onClick={close}>
-                    <Translations text="COMMON.CANCEL" />
-                  </Button>
-                </Box>
+            <Box mt={'auto'}>
+              <Stack direction="row" justifyContent="space-between" gap={3}>
+                <Button variant="outlined" onClick={close}>
+                  <Translations text="COMMON.CANCEL" />
+                </Button>
                 <Button
                   variant="contained"
-                  size="small"
                   // onClick={importData}
                   onClick={getCaseData}
                   disabled={!formik.values.account || !formik.values.caseId || loading}>
@@ -438,9 +395,34 @@ const ImportPreview = ({
     }
   }, []);
 
+  if (
+    !newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person?.firstName ||
+    !newData?.households?.['0']?.applicants?.firstApplicant?.contactInfo?.email
+  ) {
+    return (
+      <>
+        <Stack direction="row" justifyContent="center" alignItems="center" mt={5}>
+          <Typography as="p" variant="h6" color="error">
+            This case has no applicant data. Please check the case in europace and try again.
+            <br /> To import the case, the first applicant must have a name and email address.
+          </Typography>
+        </Stack>
+        <Stack direction="row" justifyContent="space-between" gap={3} mt={'auto'}>
+          <Button
+            variant="outlined"
+            color="error"
+            onClick={() => {
+              setNext(false);
+              setLoading(false);
+            }}>
+            <Translations text="COMMON.CANCEL" />
+          </Button>
+        </Stack>
+      </>
+    );
+  }
   return (
     <>
-      {console.log(relation)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -453,7 +435,13 @@ const ImportPreview = ({
               border="1px solid #c7c4c4"
               borderRadius={1}
               p={1.9}
-              sx={{ display: 'flex', flex: 1, flexDirection: 'row', gap: 1, alignItems: 'center' }}>
+              sx={{
+                display: 'flex',
+                flex: 1,
+                flexDirection: 'row',
+                gap: 1,
+                alignItems: 'center'
+              }}>
               <Box>
                 <Icon icon="lets-icons:user-fill" width={22} />
               </Box>
@@ -743,10 +731,9 @@ const ImportPreview = ({
             </>
           )}
       </Grid>
-      <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+      <Stack direction="row" justifyContent="space-between" gap={3} mt={'auto'}>
         <Button
           variant="outlined"
-          size="small"
           color="error"
           onClick={() => {
             setNext(false);
@@ -756,7 +743,6 @@ const ImportPreview = ({
         </Button>
         <Button
           variant="contained"
-          size="small"
           onClick={importSave}
           // onClick={getCaseData}
           disabled={loading || Object.values(errors).length > 0}>
@@ -806,7 +792,6 @@ const ImportEasyCreditPreview = ({
 
   return (
     <>
-      {console.log('newData', newData)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -1026,10 +1011,10 @@ const ImportEasyCreditPreview = ({
             </Grid>
           )}
       </Grid>
-      <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+      <Stack direction="row" justifyContent="space-between" gap={3} mt={"auto"}>
         <Button
           variant="outlined"
-          size="small"
+          
           color="error"
           onClick={() => {
             setNext(false);
@@ -1040,7 +1025,7 @@ const ImportEasyCreditPreview = ({
         {console.log('DIABLED', loading, errors)}
         <Button
           variant="contained"
-          size="small"
+          
           onClick={importSave}
           // onClick={getCaseData}
           disabled={loading || Object.values(errors).length > 0}>

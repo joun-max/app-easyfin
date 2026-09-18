@@ -37,6 +37,9 @@ import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import BulkImport from '@/views/components/Intigrations/europace/BulkImport';
 import ImportSelection from '@/views/components/Intigrations/ImportSelection';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import CloseBtn from '@/views/components/atom/CloseBtn';
+import ImportCase from '../../easybaufi/ImportCase';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -46,7 +49,7 @@ const style1 = {
   bgcolor: 'background.paper',
   boxShadow: 24,
   borderRadius: 1,
-  p: 5,
+  p: 5
   // minHeight: '522px'
 };
 
@@ -243,8 +246,28 @@ const LoanListHeader = (props) => {
         </Box>
         <Box ml="auto">
           <Stack direction="row" alignItems="center" gap={3}>
-            <Box ml="auto">
-              {Object.keys(filters).length > 0 && (
+            <Button variant="outlined" onClick={() => props.setReload((prev) => !prev)}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                viewBox="0 0 24 24"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h24v24H0z" fill="none" />
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2">
+                  <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747" />
+                  <path d="M20 4v5h-5" />
+                </g>
+              </svg>
+              <Translations text="COMMON.REFRESH" />
+            </Button>
+            {Object.keys(filters).length > 0 && (
+              <Box>
                 <Stack direction="row" alignItems="center" gap={3}>
                   <ShowFilters
                     show={
@@ -325,38 +348,86 @@ const LoanListHeader = (props) => {
                     </>
                   )}
                 </Stack>
-              )}
-            </Box>
+              </Box>
+            )}
             <Box>
               <Button variant="outlined" onClick={openFilterSideBar}>
-                <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 36 36"
+                  style={{ marginRight: '8px' }}>
+                  <path d="M0 0h36v36H0z" fill="none" />
+                  <path
+                    fill="currentColor"
+                    d="M33 4H3a1 1 0 0 0-1 1v1.67a1.8 1.8 0 0 0 .53 1.27L14 19.58v10.2l2 .76V19a1 1 0 0 0-.29-.71L4 6.59V6h28v.61L20.33 18.29A1 1 0 0 0 20 19v13.21l2 .79V19.5L33.47 8A1.8 1.8 0 0 0 34 6.7V5a1 1 0 0 0-1-1"
+                    class="clr-i-outline clr-i-outline-path-1"
+                  />
+                  <path fill="none" d="M0 0h36v36H0z" />
+                </svg>
                 Filters{' '}
                 {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
               </Button>
             </Box>
             <Box>
               <Button variant="outlined" onClick={handleImportOpen}>
-                <Icon icon="solar:import-linear" style={{ marginRight: '8px' }} />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  style={{ marginRight: '8px' }}>
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2">
+                    <path d="M12 3v12m-4-4l4 4l4-4" />
+                    <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" />
+                  </g>
+                </svg>
                 Import
               </Button>
             </Box>
           </Stack>
         </Box>
       </Stack>
-      <Modal
+      {/* <Modal
         open={importOpen}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description">
         <Box sx={style1}>
           <ImportSelection close={handleImportClose} reload={true} setReload={props.setReload} />
-          {/* <EuropaseImport
+           <EuropaseImport
             close={handleImportClose}
             integrations={intigrationAccounts}
             reload={true}
             setReload={props.setReload}
-          /> */}
+          /> 
         </Box>
-      </Modal>
+      </Modal> */}
+
+      <MuiDrawer open={importOpen} onClose={() => setImportOpen(false)}>
+        <Stack direction={'row'} justifyContent="space-between" mb={8}>
+          <Box>
+            <Typography as="h4" variant="h6">
+              <Translations text="EASYBAUFI.CASE_IMPORT" />
+            </Typography>
+          </Box>
+          <Box>
+            <CloseBtn close={handleImportClose} />
+          </Box>
+        </Stack>
+        <ImportCase
+          close={handleImportClose}
+          integrations={intigrationAccounts}
+          reload={true}
+          setReload={props.setReload}
+        />
+      </MuiDrawer>
 
       <Drawer
         anchor="right"

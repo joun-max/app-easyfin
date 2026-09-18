@@ -31,6 +31,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 import { AclSubjectEnum } from '@/configs/acl';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { authChannel } from '@/utils/authChannel';
 
 function Index({ role }) {
   const { user, setUser, setImpersonated } = useAuth();
@@ -46,6 +47,7 @@ function Index({ role }) {
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
   const [reload, setReload] = useState(false);
+  const [appError, setAppError] = useState({});
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -107,6 +109,17 @@ function Index({ role }) {
         setProfileNotFound(false);
         setLoading(false);
       } else {
+        if (res && !res.success && res?.error?.code) {
+          if (res?.error?.code === 'NOT_FOUND' || res?.error?.code === 'USER_ROLE_NOT_FOUND') {
+            setAppError({ message: 'NOT_FOUND' });
+          }
+          if (res?.error?.code === 'INVALID_ID') {
+            setAppError({ message: 'INVALID_ID' });
+          }
+          if (res?.error?.code === 'PERMISSION_DENIED') {
+            setAppError({ message: 'PERMISSION_DENIED' });
+          }
+        }
         if (
           res &&
           !res.success &&
@@ -121,6 +134,8 @@ function Index({ role }) {
     } catch (error) {
       toast.error('Somthing went wrong!');
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -133,26 +148,24 @@ function Index({ role }) {
     try {
       let res = await switchUser(roleId, userId);
       if (res && res.success) {
-        let ownerData = localStorage.getItem('userData');
-        let ownerToken = localStorage.getItem('accessToken');
-        localStorage.setItem('userParentData', ownerData);
-        localStorage.setItem('userParentToken', ownerToken);
         localStorage.setItem('userData', JSON.stringify(res.data.user));
+        localStorage.removeItem('LoanListFilters');
 
-        localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
         setImpersonated(true);
         setUser({
           ...res.data.user,
-          accessToken: res.data.accessToken,
-          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+          role: res.data.user?.roleData?.role || 'CUSTOMER'
         });
-
-        window.location.replace('/');
+        authChannel.postMessage({
+          type: 'AUTH_CHANGED'
+        });
+        router.push('/dashboard');
       } else {
         setBLoading(false);
         toast.error('Failed to switch account');
       }
     } catch (error) {
+      console.log('CATCH_ERROR', error);
       setBLoading(false);
 
       toast.error('Failed to switch account');
@@ -179,6 +192,46 @@ function Index({ role }) {
       setBLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <CircularProgress />
+      </Stack>
+    );
+  }
+
+  if (!loading && appError?.message) {
+    return (
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NotFound} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6" mb={2}>
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {appError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
+    );
+  }
+
   // return <RequestAcceptDetails id={id} />;
   if (!ProfileNotFound) {
     return (
@@ -371,19 +424,22 @@ function Index({ role }) {
     );
   } else {
     return (
-      <Stack
-        direction="column"
-        sx={{ height: '80vh' }}
-        justifyContent={'center'}
-        alignItems="center"
-        gap={4}>
-        <Box>
-          <Image src={NotFound} alt="no-record" width="200" height="200" />
-        </Box>
-        <Typography variant="h6">
-          <Translations text="APPLICANT_FORM.INVALID_ID_PARTNER" />
-        </Typography>
-      </Stack>
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NotFound} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6">
+            <Translations text="APPLICANT_FORM.INVALID_ID_PARTNER" />
+          </Typography>
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
     );
   }
 }

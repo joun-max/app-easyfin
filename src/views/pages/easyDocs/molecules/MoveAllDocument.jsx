@@ -89,7 +89,6 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
   };
 
   const createNmoveSlotDocument = async () => {
-    // debugger;
     try {
       setLoading(true);
 

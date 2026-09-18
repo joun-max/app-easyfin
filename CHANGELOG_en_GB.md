@@ -13,6 +13,175 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.64\] - 2026-09-15
+
+### Changed
+
+- Activity link reload issue fix. transaltion bug fix
+
+---
+
+## \[1.0.63\] - 2026-09-09
+
+### Changed
+
+- Customer Notes UI added on customer layout
+
+---
+
+## \[1.0.62\] - 2026-09-09
+
+### Changed
+
+- Partner journey UI created on partner details page
+
+---
+
+## \[1.0.61\] - 2026-09-08
+
+### Changed
+
+- Header menu on navigation to profile overlay stayed active which stalled the paged-fix
+- Partner journey UI created on invite list menu
+
+---
+
+## \[1.0.60\] - 2026-09-03
+
+### Changed
+
+- Ep2 document fetched from europace and move to customer
+
+---
+
+## \[1.0.59\] - 2026-08-26
+
+### Changed
+
+- Offer ui data structure change
+
+---
+
+## \[1.0.58\] - 2026-08-14
+
+### Changed
+
+- Customer UI data improvement
+- Activity logs modules added.
+
+---
+
+## \[1.0.57\] - 2026-08-12
+
+### Changed
+
+- Lead activty added.
+- import modal ui shif to side bar.
+- lead table translations and date format correction
+
+---
+
+## \[1.0.56\] - 2026-08-06
+
+### Changed
+
+- Permission ui for partner to check access.
+- Permission ui added on customer pages
+
+---
+
+## \[1.0.55\] - 2026-08-04
+
+### Changed
+
+- Refresh button added on all list components to re-fetch api.
+- import withot any required data restricted.
+- easydocs zip download disabled if not documnet avialble
+- ***
+
+### Changed
+
+- Activity section on partner profile added.
+- Tooltipadded on created at
+- search restriction upto 3 characters.
+
+---
+
+## \[1.0.54\] - 2026-07-31
+
+### Changed
+
+- Ticket UI page desgin update
+
+---
+
+## \[1.0.53\] - 2026-07-30
+
+### Changed
+
+- User session ui created on user profile
+- Ticket comment section added on details page
+
+---
+
+## \[1.0.52\] - 2026-07-28
+
+### Changed
+
+- Token validation on verify screen extra params send
+
+---
+
+## \[1.0.51\] - 2026-07-27
+
+### Changed
+
+- Axios interseptor jwt token code change
+- Integration teleson removed
+
+---
+
+## \[1.0.50\] - 2026-07-24
+
+### Changed
+
+- Profile secondary email option been given to add.
+
+---
+
+## \[1.0.49\] - 2026-07-23
+
+### Changed
+
+- Ticket delete api added
+- Ticket tranaslation updated
+
+---
+
+## \[1.0.48\] - 2026-07-22
+
+### Changed
+
+- Ticketing system added
+
+---
+
+## \[1.0.47\] - 2026-07-21
+
+### Changed
+
+- Axios setting update
+
+---
+
+## \[1.0.46\] - 2026-07-11
+
+### Changed
+
+- Ep2 document upload fron easydocs api and UI stiched.
+
+---
+
 ## \[1.0.45\] - 2026-07-10
 
 ### Changed

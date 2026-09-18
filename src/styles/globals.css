@@ -245,5 +245,7 @@ label.required::after {
 .form-label.required::after {
   content: ' *';
   color: #f00;
-  bottom: 0;
+  bottom: 0;}
+.activeLink {
+  color: #1a83cb !important;
 }

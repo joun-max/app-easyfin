@@ -43,7 +43,7 @@ function BasicForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding }) {
       .required(errorTransaltion.required)
       .typeError(errorTransaltion.required),
     email: yup.string().email(),
-    fax: yup.number().required(errorTransaltion.required).typeError(errorTransaltion.required),
+    fax: yup.number().typeError(errorTransaltion.required),
     street: yup.string().required(errorTransaltion.required),
     building: yup.string().required(errorTransaltion.required),
     city: yup.string().required(errorTransaltion.required),

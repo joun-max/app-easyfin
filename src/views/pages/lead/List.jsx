@@ -24,8 +24,10 @@ import Translations from '@/layouts/components/Translations';
 import { leadEnum } from '@/utils/LoanAppEnums';
 import LocalServices from '@/services/LocalServices';
 import { useRouter } from 'next/router';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
 
-const columns = ['lead ID', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
+const columns = ['LEAD_ID', 'TYPE', 'CUSTOMER_NAME', 'PARTNER', 'CREATED', 'ACTIONS'];
 
 const SkeletonRow = ({ columnCount }) => (
   <TableRow>
@@ -78,7 +80,7 @@ const List = ({ filters, reload, setReload }) => {
     return () => {
       debouncedGetLeads.cancel();
     };
-  }, [q, page, memoizedFilters, limit, route.query]);
+  }, [q, page, memoizedFilters, limit, route.query, reload]);
 
   useEffect(() => {
     setPage(0);
@@ -98,13 +100,18 @@ const List = ({ filters, reload, setReload }) => {
   //   setPage(0);
   // };
   const handleChangeRowsPerPage = (event) => {
-    // setCachedPages({});
-    setRowsPerPage(parseInt(event.target.value));
+    const limit = parseInt(event.target.value, 10);
+
+    setRowsPerPage(limit);
     setPage(0);
 
-    let path = route.pathname;
-    let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit
+      }
+    });
   };
 
   return (
@@ -114,7 +121,9 @@ const List = ({ filters, reload, setReload }) => {
           <TableHead>
             <TableRow>
               {columns.map((col, i) => (
-                <TableCell key={i}>{col}</TableCell>
+                <TableCell key={i}>
+                  <Translations text={`LEADS.${col}`} />
+                </TableCell>
               ))}
             </TableRow>
           </TableHead>
@@ -213,11 +222,18 @@ const List = ({ filters, reload, setReload }) => {
                     </TableCell> */}
 
                     <TableCell>
-                      <Tooltip title={moment(row?.createdAt).format('LLLL')}>
+                      <CustomeToolTip
+                        title={
+                          <DateTimelineTooltip
+                            createdAt={row?.createdAt}
+                            updatedAt={row?.updatedAt}
+                          />
+                        }
+                        placement="top">
                         <Typography as="p" variant="label2">
                           {dateFormat(row.createdAt)}
                         </Typography>
-                      </Tooltip>
+                      </CustomeToolTip>
                     </TableCell>
 
                     <TableCell>

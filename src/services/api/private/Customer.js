@@ -6,8 +6,8 @@ import { useRouter } from 'next/router';
 export const createNewCustomer = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -20,8 +20,8 @@ export const createNewCustomer = (data) => {
 export const createCustomer = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -34,8 +34,8 @@ export const createCustomer = (data) => {
 export const CustomerOverview = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -48,8 +48,8 @@ export const CustomerOverview = (id) => {
 export const CustomerDetails = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -62,8 +62,8 @@ export const CustomerDetails = (id) => {
 export const updateDetailsApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -77,8 +77,8 @@ export const updateDetailsApi = (id, data) => {
 export const saveCustomerDocument = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -91,8 +91,8 @@ export const saveCustomerDocument = (id, data) => {
 export const getCustomerDocument = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -105,8 +105,8 @@ export const getCustomerDocument = (id, data) => {
 export const deleteCustomerDocument = (id, documentId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -120,8 +120,8 @@ export const deleteCustomerDocument = (id, documentId) => {
 export const CustomerGetAddresses = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -135,8 +135,8 @@ export const CustomerGetAddresses = (id) => {
 export const AddAddress = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -150,8 +150,8 @@ export const AddAddress = (id, data) => {
 export const EditAddress = (id, addressId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -164,8 +164,8 @@ export const EditAddress = (id, addressId, data) => {
 export const DeleteAddress = (id, addressId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -181,8 +181,8 @@ export const DeleteAddress = (id, addressId) => {
 export const CustomerGetContacts = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -196,8 +196,8 @@ export const CustomerGetContacts = (id) => {
 export const AddContacts = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -211,8 +211,8 @@ export const AddContacts = (id, data) => {
 export const EditContacts = (id, contactId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -226,8 +226,8 @@ export const EditContacts = (id, contactId, data) => {
 export const DeleteContact = (id, contactId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -241,8 +241,8 @@ export const DeleteContact = (id, contactId) => {
 export const AddProject = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -256,8 +256,8 @@ export const AddProject = (id, data) => {
 export const RemoveProject = (id, projectid) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -270,8 +270,8 @@ export const RemoveProject = (id, projectid) => {
 export const ListProjects = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -285,8 +285,8 @@ export const ListProjects = (id, data) => {
 export const CustomerProfileApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -298,8 +298,8 @@ export const CustomerProfileApi = (data) => {
 export const CustomerRelationshipApi = (profileId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -311,8 +311,8 @@ export const CustomerRelationshipApi = (profileId, data) => {
 export const RemoveRelationship = (id, relationId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -325,8 +325,8 @@ export const RemoveRelationship = (id, relationId) => {
 export const loanApplications = (id, relationId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -339,8 +339,8 @@ export const loanApplications = (id, relationId) => {
 export const updateOverviewApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -360,8 +360,8 @@ export const updateOverviewApi = (id, data) => {
 export const deletesoft = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -372,8 +372,8 @@ export const deletesoft = (id) => {
 export const deleteHard = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -385,12 +385,48 @@ export const deleteHard = (id) => {
 export const getRelatedCustomer = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
     .get(`${configs.api}/customers/${id}/relatedCustomers`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const createNoteApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/customers/${id}/note`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const getNotesApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/customers/${id}/note`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const deleteNoteApi = (id, noteId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/customers/${id}/note/${noteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

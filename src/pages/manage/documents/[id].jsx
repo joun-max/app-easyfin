@@ -144,7 +144,8 @@ const DocumentManagement = () => {
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -157,7 +158,7 @@ const DocumentManagement = () => {
         if (upload && upload?.status === 200) {
           let res = await uploadFileToCaseId(id, {
             name: formData.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: formData.size,
             fileType: formData?.type
           });

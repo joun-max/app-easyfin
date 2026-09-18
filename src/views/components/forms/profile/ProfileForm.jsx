@@ -72,7 +72,7 @@ function ProfileForm({
       .required(errorTransaltion.required)
       .typeError(errorTransaltion.required),
     email: yup.string().email(),
-    fax: yup.number().required(errorTransaltion.required).typeError(errorTransaltion.required),
+    fax: yup.number().typeError(errorTransaltion.required),
     street: yup.string().required(errorTransaltion.required),
     building: yup.string().required(errorTransaltion.required),
     city: yup.string().required(errorTransaltion.required),
@@ -94,6 +94,7 @@ function ProfileForm({
       lastName: '',
       dob: '',
       phoneNumber: '',
+      secondaryEmail: '',
       fax: '',
       building: '',
       street: '',
@@ -113,6 +114,7 @@ function ProfileForm({
     setValue('dob', profileData?.dob);
     setValue('phoneNumber', profileData?.phoneNumber);
     setValue('email', profileData?.email);
+    setValue('secondaryEmail', profileData?.secondaryEmail);
     setValue('fax', profileData?.fax);
     setValue('building', profileData?.address?.building);
     setValue('street', profileData?.address?.street);
@@ -134,6 +136,7 @@ function ProfileForm({
         phoneNumber: data.phoneNumber,
         dob: data.dob,
         fax: data.fax,
+        secondaryEmail: data?.secondaryEmail,
         address: {
           building: data.building,
           street: data.street,
@@ -222,7 +225,7 @@ function ProfileForm({
         if (upload && upload?.status === 200) {
           let res = await updateProfilePicture(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });
@@ -599,7 +602,7 @@ function ProfileForm({
               </FormGroup>
               <FormError errors={errors} name="lastName" />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={4}>
               <FormGroup fullWidth>
                 <CsFormLabel className="required">Geburtsdatum</CsFormLabel>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -622,7 +625,7 @@ function ProfileForm({
               </FormGroup>
               <FormError errors={errors} name="dob" />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={4}>
               <FormGroup>
                 <CsFormLabel className="required">Mobilnummer</CsFormLabel>
                 <Controller
@@ -642,11 +645,7 @@ function ProfileForm({
               </FormGroup>
               <FormError errors={errors} name="phoneNumber" />
             </Grid>
-          </Grid>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Grid container spacing={4}>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={4}>
               <FormGroup>
                 <CsFormLabel className="required">Fax</CsFormLabel>
                 <Controller
@@ -666,6 +665,10 @@ function ProfileForm({
               </FormGroup>
               <FormError errors={errors} name="fax" />
             </Grid>
+          </Grid>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <FormGroup>
                 <CsFormLabel className="required">E-Mail</CsFormLabel>
@@ -673,7 +676,34 @@ function ProfileForm({
                   name="email"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField disabled={disabled} type="email" value={value} fullWidth />
+                    <CsTextField
+                      disabled
+                      type="email"
+                      value={value}
+                      fullWidth
+                      sx={{ cursor: 'not-allowed' }}
+                    />
+                  )}
+                />
+              </FormGroup>
+              <FormError errors={errors} name="email" />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormGroup>
+                <CsFormLabel>
+                  <Translations text="COMMUNICATION_EMAIL" />
+                </CsFormLabel>
+                <Controller
+                  name="secondaryEmail"
+                  control={control}
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <CsTextField
+                      type="email"
+                      value={value}
+                      fullWidth
+                      onChange={onChange}
+                      onBlur={onBlur}
+                    />
                   )}
                 />
               </FormGroup>

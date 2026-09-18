@@ -334,7 +334,9 @@ const EasyBaufi = ({ back }) => {
                     placeholder={t('EASY_DOCS.PLACEHOLDER')}
                     fullWidth
                     value={searchTerm || ''}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => {
+                      setSearchTerm(e.target.value.trim());
+                    }}
                     helperText={
                       searchTerm && searchTerm.length > 0 && searchTerm.length < 3
                         ? 'Type at least 3 characters'
@@ -342,7 +344,7 @@ const EasyBaufi = ({ back }) => {
                     }
                   />
                 </Box>
-               
+
                 <Box
                   sx={{ height: '100%', overflow: 'auto', padding: '10px', marginBottom: '1rem' }}>
                   <InfiniteScroll

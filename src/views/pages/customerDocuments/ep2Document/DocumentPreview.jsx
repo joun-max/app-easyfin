@@ -165,7 +165,8 @@ const DocumentPreview = ({
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -181,7 +182,7 @@ const DocumentPreview = ({
             activeCustomerSlotItem?.documentSlot?.id,
             {
               name: formData.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: formData.size,
               fileType: formData?.type
             }
@@ -219,7 +220,8 @@ const DocumentPreview = ({
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -232,7 +234,7 @@ const DocumentPreview = ({
         if (upload && upload?.status === 200) {
           let res = await uploadFileToCaseId(id, {
             name: formData.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: formData.size,
             fileType: formData?.type
           });

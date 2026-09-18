@@ -21,6 +21,7 @@ import e from 'cors';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import AlertDialog from '@/views/components/AlertDialog';
+import Image from 'next/image';
 
 function Adressen(props) {
   const [sideDrawer, setSideDrawer] = useState(false);
@@ -31,6 +32,7 @@ function Adressen(props) {
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [addressToDelete, setAddressToDelete] = useState(null);
   const [mainAddress, setMainAddress] = useState({});
+  const [customerNotFound, setCustomerNotFound] = useState(false);
 
   const openDeleteAlert = (contact) => {
     setAddressToDelete(contact);
@@ -67,6 +69,9 @@ function Adressen(props) {
         setMainAddress(mainAdd);
         setAddresses(res.data.addresses);
       } else {
+        if (profile.status === 409) {
+          setCustomerNotFound(true);
+        }
         setLoading(false);
 
         toast.error('Failed to fetch addresses');
@@ -99,6 +104,25 @@ function Adressen(props) {
       toast.error(error);
     }
   };
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
+
   return (
     <>
       <CustomerLayout id={props.id}>

@@ -4,6 +4,7 @@ import CustomerLayout from '@/views/layouts/CustomerLayout';
 import { Icon } from '@iconify/react';
 import Dcard from '@/views/components/Cards/Dcard';
 import Translations from '@/layouts/components/Translations';
+import NoRecord from '@/images/NoRecord.jpg';
 
 import {
   Stack,
@@ -30,6 +31,7 @@ import Website from './Website';
 import Link from 'next/link';
 import AlertDialog from '@/views/components/AlertDialog';
 import { formatPhoneNumber } from '@/utils/hepler';
+import Image from 'next/image';
 
 function Kontaktdaten(props) {
   const [showAdd, setShowAdd] = useState(false);
@@ -42,6 +44,7 @@ function Kontaktdaten(props) {
   const customer = useSelector((state) => state.customer.customer);
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [contactToDelete, setContactToDelete] = useState(null);
+  const [customerNotFound, setCustomerNotFound] = useState(false);
 
   const openDeleteAlert = (contact) => {
     setContactToDelete(contact);
@@ -58,6 +61,10 @@ function Kontaktdaten(props) {
       if (profile && profile.success) {
         // dispatch(setSingleCustomer(profile.data.profile));
         setContacts(profile.data.contacts);
+      } else {
+        if (profile.status === 409) {
+          setCustomerNotFound(true);
+        }
       }
     } catch (error) {
       toast.error(error);
@@ -214,6 +221,24 @@ function Kontaktdaten(props) {
       console.log(error);
     }
   };
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <CustomerLayout id={props.id}>

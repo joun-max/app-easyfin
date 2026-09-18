@@ -28,6 +28,7 @@ import {
   Snackbar
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
+import { logoutApi } from '@/services/api/auth';
 
 // ** Defaults
 const defaultProvider = {
@@ -80,6 +81,7 @@ const AuthProvider = ({ children }) => {
     immobileCost: 0,
     personalContribution: 0
   });
+  const [caseDocTabReload, setCaseDocTabReload] = useState(false);
   // ** Hooks
   const router = useRouter();
   const path = router.pathname;
@@ -94,12 +96,12 @@ const AuthProvider = ({ children }) => {
       }
     };
 
-    return () => authChannel.close();
+    // return () => authChannel?.close?.();
   }, []);
   useEffect(() => {
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
-        localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+        // localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
       }
     };
@@ -110,21 +112,14 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       try {
-        const rawToken = localStorage.getItem('accessToken');
+        const token = LocalServices.getCookie('_easyfin24AuthId');
 
-        if (!rawToken) {
+        if (!token) {
           if (isMounted) {
             setUser(null);
             setLoading(false);
           }
           return;
-        }
-
-        let token;
-        try {
-          token = JSON.parse(rawToken);
-        } catch {
-          token = rawToken;
         }
 
         const res = await validateToken(token);
@@ -157,7 +152,8 @@ const AuthProvider = ({ children }) => {
           setUser(null);
           localStorage.clear();
         }
-      } catch {
+      } catch (err) {
+        console.log(err);
         if (isMounted) {
           setUser(null);
           localStorage.clear();
@@ -805,7 +801,7 @@ const AuthProvider = ({ children }) => {
             role: res?.data?.user?.roleData?.roleName || 'CUSTOMER'
           })
         );
-        localStorage.setItem('accessToken', response.data.accessToken);
+        // localStorage.setItem('accessToken', response.data.accessToken);
 
         router.push('/partner');
       })
@@ -814,16 +810,29 @@ const AuthProvider = ({ children }) => {
       });
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      let res = await logoutApi();
+      if (res && res.success) {
+        toast.success('Logged out successfully', {
+          position: 'bottom-left'
+        });
+      }
+    } catch (error) {
+      console.error('LOGOUT', error);
+    }finally{
+      document.cookie = '_easyfin24AuthId=;expires=Thu, 01 jan 1990 00:00:00 GMT;path=/;';
+    }
     setUser(null);
     window.localStorage.removeItem('userData');
-    window.localStorage.removeItem('accessToken');
+    // window.localStorage.removeItem('accessToken');
     window.localStorage.removeItem('applicationData');
     window.localStorage.removeItem('userParentData');
     window.localStorage.removeItem('userParentToken');
     window.localStorage.removeItem('LoanListFilters');
     setImpersonated(false);
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
+
     router.push('/signin');
   };
 
@@ -883,7 +892,9 @@ const AuthProvider = ({ children }) => {
     provisionState,
     setProvisionState,
     recentActivity,
-    setRecentActivity
+    setRecentActivity,
+    setCaseDocTabReload,
+    caseDocTabReload
   };
 
   return (

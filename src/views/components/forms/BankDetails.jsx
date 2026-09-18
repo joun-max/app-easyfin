@@ -48,6 +48,9 @@ function BankDetails({ submitForms, setSubmitForms }) {
 
   const getValidationIban = async () => {
     try {
+      if (!formik.values.iban) {
+        return;
+      }
       const res = await openIbanApi(formik.values.iban);
 
       if (!res?.valid) {

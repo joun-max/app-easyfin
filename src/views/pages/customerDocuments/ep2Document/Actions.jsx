@@ -429,7 +429,6 @@ const ActionInformation = ({ activeDocumetSlot }) => {
     updateSlotDocument(data);
   };
   const bankNoteHandle = () => {
-    // debugger;
     let data = {
       externalNote: noteActionValue?.bankNote
     };
@@ -653,7 +652,8 @@ const Attachment = ({ activeDocumetSlot }) => {
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -666,7 +666,7 @@ const Attachment = ({ activeDocumetSlot }) => {
         if (upload && upload?.status === 200) {
           let res = await uploadActionFile(activeDocumetSlot?.documentSlot?.id, {
             name: formData.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: formData.size,
             fileType: formData?.type
           });
@@ -901,7 +901,6 @@ const MoveAllDocument = ({
   };
 
   const createNmoveSlotDocument = async () => {
-    // debugger;
     try {
       setLoading(true);
 
@@ -1342,7 +1341,6 @@ const MoveSingleDocument = ({
   };
 
   const createNmoveSlotDocument = async () => {
-    // debugger;
     try {
       setLoading(true);
 

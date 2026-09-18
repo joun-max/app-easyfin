@@ -14,4 +14,14 @@ export default class LocalServices {
   static setService(name, data) {
     return window.localStorage.setItem(STORAGEENUM[name], JSON.stringify(data));
   }
+  static removeService(name) {
+    return window.localStorage.removeItem(STORAGEENUM[name]);
+  }
+  static getCookie = (name) => {
+    const cookies = document.cookie.split('; ');
+
+    const cookie = cookies.find((row) => row.startsWith(`${name}=`));
+
+    return cookie ? decodeURIComponent(cookie.split('=')[1]) : null;
+  };
 }

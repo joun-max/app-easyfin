@@ -38,6 +38,7 @@ import {
   deleteLoanApp,
   exportToEuropaceApi,
   fetchOffers,
+  getCaseDocumentEP2Api,
   savedOffer,
   saveLoanApplicationApi,
   saveOffer,
@@ -81,6 +82,9 @@ import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTe
 import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
 import Image from 'next/image';
 import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
+import CaseDocuments from '@/views/pages/easybaufi/documents';
+import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
+import ImportDocumentWithTab from '@/views/pages/easybaufi/ImportWithTab';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -105,6 +109,8 @@ function LoanApplication({ id }) {
   const handleEventLogModalOpen = () => setEventLogModal(true);
   const handleEventLogModalClose = () => setEventLogModal(false);
   const [reload, setReload] = useState(false);
+  const [documents, setDocuments] = useState([]);
+  const [docLoading, setDocLoading] = useState(true);
   const {
     applicantData,
     setApplicantData,
@@ -113,7 +119,9 @@ function LoanApplication({ id }) {
     importData,
     setImportData,
     submitForms,
-    setSubmitForms
+    setSubmitForms,
+    setCaseDocTabReload,
+    caseDocTabReload
   } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
@@ -133,7 +141,8 @@ function LoanApplication({ id }) {
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
   const [notes, setNotes] = useState(null);
-  const [appError, setAppError] = useState(false);
+  const [appError, setAppError] = useState({});
+  const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -211,7 +220,6 @@ function LoanApplication({ id }) {
     }
   };
   const getSavedOffers = async () => {
-    // debugger;
     // setOfferLoading(true);
     try {
       let offers = await savedOffer(id);
@@ -251,6 +259,7 @@ function LoanApplication({ id }) {
   const getApplicationData = () => {
     try {
       setLoading(true);
+      setApplicantData({});
       showLoanApplicationApi(id)
         .then((res) => {
           if (res && res.success) {
@@ -261,11 +270,19 @@ function LoanApplication({ id }) {
             setisOfferSaved(res?.data?.isOfferSaved ?? false);
             setChildren(res.data.application);
           } else {
-            console.log('FAILED TO FETCH APPLICATION DATA', res);
             if (res && !res.success && res?.data?.error?.code) {
               if (res?.data?.error?.code === 'INVALID_ID') {
-                setAppError(true);
+                setAppError({ message: 'INVALID_ID' });
               }
+              if (res?.data?.error?.code === 'NOT_FOUND') {
+                setAppError({ message: 'NOT_FOUND' });
+              }
+              if (res?.data?.error?.code === 'PERMISSION_DENIED') {
+                setAppError({ message: 'PERMISSION_DENIED' });
+              }
+            }
+            if (res?.error?.code === 'NOT_FOUND') {
+              setAppError(true);
             }
 
             toast.error('Somthing went wrong', {
@@ -281,7 +298,9 @@ function LoanApplication({ id }) {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setTimeout(() => {
+        setLoading(false);
+      }, 500);
     }
   };
 
@@ -488,11 +507,7 @@ function LoanApplication({ id }) {
 
   useEffect(() => {
     if (submitForms) {
-      let perConf = JSON.parse(localStorage.getItem('applicationData'));
-      // var changesData = diff(applicantData, perConf);
-      // var changesData = diff(perConf, applicantData);
       var changesData = applicantData;
-      // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
@@ -519,7 +534,7 @@ function LoanApplication({ id }) {
                 })
                 .catch((err) => toast.error('Failed to export'));
             }
-            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setSaving(false);
             setSubmitForms(false);
             if (goToTab !== undefined) {
@@ -597,6 +612,27 @@ function LoanApplication({ id }) {
     }
   };
 
+  const getDocuments = async (id) => {
+    setDocLoading(true);
+    try {
+      const res = await getCaseDocumentEP2Api(id);
+
+      if (res?.success) {
+        setDocuments(res?.data?.data?.documents || []);
+      } else {
+        setError(true);
+      }
+    } catch (error) {
+      console.log('ERROR', error);
+    } finally {
+      setDocLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getDocuments(id);
+  }, [caseDocTabReload]);
+
   if (loading) {
     return (
       <Stack
@@ -609,7 +645,7 @@ function LoanApplication({ id }) {
     );
   }
 
-  if (!loading && appError) {
+  if (!loading && appError?.message) {
     return (
       <Stack
         direction="column"
@@ -620,9 +656,16 @@ function LoanApplication({ id }) {
         <Box>
           <Image src={NoRecord} alt="no-record" width="200" height="200" />
         </Box>
-        <Typography variant="h6">
-          <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
-        </Typography>
+        <Box>
+          <Typography variant="h6">
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {appError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Box>
       </Stack>
     );
   }
@@ -688,6 +731,34 @@ function LoanApplication({ id }) {
                         }
                       }}
                     />
+                    {documents && Array.isArray(documents) && documents.length > 0 && (
+                      <Tab
+                        label={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.TITLE" />}
+                        icon={
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1em"
+                            height="1em"
+                            viewBox="0 0 32 32">
+                            <path d="M0 0h32v32H0z" fill="none" />
+                            <path
+                              fill="currentColor"
+                              d="m25.7 9.3l-7-7c-.2-.2-.4-.3-.7-.3H8c-1.1 0-2 .9-2 2v24c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V10c0-.3-.1-.5-.3-.7M18 4.4l5.6 5.6H18zM24 28H8V4h8v6c0 1.1.9 2 2 2h6z"
+                            />
+                            <path fill="currentColor" d="M10 22h12v2H10zm0-6h12v2H10z" />
+                          </svg>
+                        }
+                        iconPosition="start"
+                        {...a11yProps(3)}
+                        sx={{
+                          padding: {
+                            xs: '0.375rem .325rem',
+                            sm: '0.375rem .625rem',
+                            md: "'0.375rem 1.25rem'"
+                          }
+                        }}
+                      />
+                    )}
                   </Tabs>
                 </ErrorBoundary>
               </Box>
@@ -1162,15 +1233,20 @@ function LoanApplication({ id }) {
                     </Box>
                   </Box>
                 </CustomTabPanel>
-
+                <CustomTabPanel value={tabValue} index={3}>
+                  <CaseDocuments />
+                </CustomTabPanel>
                 <ErrorBoundary>
-                  <FixedFooter
-                    cancel={cancel}
-                    save={handleSave}
-                    saving={saving}
-                    caseId={caseid}
-                    integration={integrationid}
-                  />
+                  {tabValue < 3 && (
+                    <FixedFooter
+                      cancel={cancel}
+                      save={handleSave}
+                      saving={saving}
+                      caseId={caseid}
+                      integration={integrationid}
+                    />
+                  )}
+
                   <Stack
                     direction={'row'}
                     alignItems={'center'}
@@ -1299,9 +1375,32 @@ function LoanApplication({ id }) {
             <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
 
             <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
+
+            <Box>
+              <Button
+                fullWidth
+                variant="contained"
+                sx={{ padding: '0.6rem' }}
+                onClick={() => setOpenDocumentFetch(true)}>
+                <Translations text="EASYBAUFI.IMPORT_DOCUMENT" />
+              </Button>
+            </Box>
           </Box>
         </Grid>
       </Grid>
+
+      <MuiDrawer open={openDocumentFetch}>
+        {/* <ImportDocument
+          close={() => setOpenDocumentFetch(false)}
+          applicationId={id}
+          reload={setReload}
+        /> */}
+        <ImportDocumentWithTab
+          close={() => setOpenDocumentFetch(false)}
+          applicationId={id}
+          
+        />
+      </MuiDrawer>
 
       <MuiModal
         open={offerModal}

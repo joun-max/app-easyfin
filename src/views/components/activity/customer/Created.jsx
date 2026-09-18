@@ -1,5 +1,6 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Tooltip, Typography } from '@mui/material';
+import {  Tooltip, Typography } from '@mui/material';
+import Link from 'next/link';
 import React from 'react';
 
 const Created = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
@@ -7,7 +8,7 @@ const Created = ({ partnerLink, customerLink, name, createdAt, metaData, toolTip
     <>
       <Typography as="p" variant="body2">
         {partnerLink ? (
-          <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+          <Link className="activeLink" href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
             {name}
           </Link>
         ) : (
@@ -20,11 +21,19 @@ const Created = ({ partnerLink, customerLink, name, createdAt, metaData, toolTip
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
           <Translations text="ACTIVITY.NEW_CUSTOMER" />{' '}
-          <Link href={customerLink}>
+          <Link className="activeLink" href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>
             )}
-          </Link>
+          </Link>{' '}
+          {metaData?.leadId ? (
+            <>
+              <Translations text="ACTIVITY.VIA_LEAD" />{' '}
+              <Link className="activeLink" href={`/leads/${metaData?._id}`}>#{metaData?.leadId}</Link>
+            </>
+          ) : (
+            ''
+          )}
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

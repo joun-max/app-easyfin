@@ -42,6 +42,7 @@ import MoveDocumentToCustomer from './MoveDocumentToCustomer';
 import Image from 'next/image';
 import { companyUserEnum } from '@/utils/LoanAppEnums';
 import { useTranslation } from 'react-i18next';
+import { useRouter } from 'next/router';
 
 const style = {
   position: 'absolute',
@@ -101,6 +102,7 @@ const CustomerDoc = ({
   setCustomerDocumentList
 }) => {
   const { user } = useAuth();
+  const route = useRouter();
   const containerRef = React.useRef(null);
   const [editSlot, setEditSlot] = useState(null);
   const [editSlotValue, setEditSlotValue] = useState(name);
@@ -249,11 +251,12 @@ const CustomerDoc = ({
       let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
       let contentType = formData?.type;
       let type = 'BANK_DOCUMENT';
-
+      console.log('route.query.id', route.query.id);
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: route.query.id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -266,7 +269,7 @@ const CustomerDoc = ({
         if (upload && upload?.status === 200) {
           let res = await uploadSlotDocumentApi(data?.caseId, data?.id, {
             name: formData.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: formData.size,
             fileType: formData?.type
           });
@@ -302,7 +305,8 @@ const CustomerDoc = ({
       status === 'APPROVED'
     ) {
       setCurrentStatus(status);
-      updateSlotDocument({ status });
+
+      updateSlotDocument({ fileName: active?.documentSlot?.fileName || name, status });
     } else {
       if (
         data?.documentPages &&
@@ -350,7 +354,7 @@ const CustomerDoc = ({
         //   }
         // }
         // if (sentData?.status === 'REJECTED') {
-        //   debugger;
+        //
         //   dispatch(incrementRejectedDocCount(1));
         //   if (data.status === 'APPROVED') {
         //     dispatch(decrementApprovedDocCount(1));

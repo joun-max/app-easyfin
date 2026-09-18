@@ -179,7 +179,6 @@ const Documents = ({
   };
 
   const saveProfile = async (values) => {
-    // debugger;
     try {
       if (!validateDocuments()) return;
       let sentData = {
@@ -261,7 +260,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadCreditScore(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -342,7 +341,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadPoliceCertificate(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -422,7 +421,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadTradeRegisterDoc(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -503,7 +502,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadPhotoIdDoc(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -580,7 +579,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadInsuranceDoc(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -660,7 +659,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadProof34iDoc(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });
@@ -741,7 +740,7 @@ const Documents = ({
           if (upload && upload?.status === 200) {
             let res = await uploadBusinessRegistrationDoc(profileId, {
               name: file.name,
-              path: key,
+              path: resUrl?.data?.key,
               fileSize: file.size,
               fileType: file?.type
             });

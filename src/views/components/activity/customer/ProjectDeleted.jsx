@@ -1,5 +1,6 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Tooltip, Typography } from '@mui/material';
+import { Tooltip, Typography } from '@mui/material';
+import Link from 'next/link';
 import React from 'react';
 
 const ProjectDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
@@ -7,7 +8,10 @@ const ProjectDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, 
     <>
       <Typography as="p" variant="body2">
         {partnerLink ? (
-          <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+          <Link
+            className="activeLink"
+            href={partnerLink}
+            style={{ marginRight: '8px', textDecoration: 'underline' }}>
             {name}
           </Link>
         ) : (
@@ -20,7 +24,7 @@ const ProjectDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, 
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
           <Translations text="ACTIVITY.PROJECT_DELETED" />{' '}
-          <Link href={customerLink}>
+          <Link className="activeLink" href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>
             )}

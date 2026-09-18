@@ -31,9 +31,6 @@ function Intigrations({ loading, integrations }) {
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <FincompareIntigrations />
       </Grid>
-      <Grid item xs={12} sm={6} md={6} lg={4}>
-        <TelesonIntigrations />
-      </Grid>
     </Grid>
   );
 }

@@ -78,6 +78,8 @@ import { financinfNeedEnumName, LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 import CreateEasyCredit from '@/views/components/forms/CreateEasyCredit';
 import FilterHeader from './FilterHeader';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -173,12 +175,19 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value));
+    const newLimit = parseInt(event.target.value, 10);
+
+    setRowsPerPage(newLimit);
     setPage(0);
     setCachedPages({});
-    let path = route.pathname;
-    let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit: newLimit
+      }
+    });
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -708,11 +717,22 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                           {!row?.createdAt ? (
                             '-'
                           ) : (
-                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+                            <CustomeToolTip
+                              title={
+                                <DateTimelineTooltip
+                                  createdAt={row?.createdAt}
+                                  updatedAt={row?.updatedAt}
+                                />
+                              }
+                              placement="top">
+                              {/* <Tooltip
+                                title={moment(row?.createdAt).format('LLLL')}
+                                placement="top"> */}
                               <Typography as="p" variant="label2">
                                 {dateFormat(row?.createdAt)}{' '}
                               </Typography>
-                            </Tooltip>
+                              {/* </Tooltip> */}
+                            </CustomeToolTip>
                           )}
                         </TableCell>
                         <TableCell
@@ -1252,10 +1272,6 @@ const TableSkeleton = ({ rows = 15 }) => {
 
           <TableCell sx={{ padding: '8px 12px' }}>
             <Skeleton animation="wave" variant="text" width={130} height={24} />
-          </TableCell>
-
-          <TableCell sx={{ padding: '8px 12px' }}>
-            <Skeleton animation="wave" variant="text" width={90} height={24} />
           </TableCell>
 
           <TableCell sx={{ padding: '8px 12px' }}>

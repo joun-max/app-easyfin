@@ -39,6 +39,7 @@ import { toast } from 'react-toastify';
 import { statsDashboard } from '@/services/api/private';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import { navigatorCheck } from '@/utils/hepler';
+import { useAuth } from '@/hooks/useAuth';
 
 const MaklerDashboard = ({ role }) => {
   const [collaped, setCollaped] = useState({
@@ -85,30 +86,30 @@ const MaklerDashboard = ({ role }) => {
     }
   ];
   const [stats, setStats] = useState(statsHorizontal);
+  const {user} = useAuth()
 
   const getStats = async () => {
     try {
-      let res = await statsDashboard();
-      if (res && res.success) {
+      
         let statsResult = statsHorizontal.map((item) => {
           if (item?.type === 'CUSTOMER') {
-            item.stats = res?.data?.customer;
+            item.stats = user?.roleData?.stats?.customer;
           }
           if (item?.type === 'PARTNER') {
-            item.stats = res?.data?.partner;
+            item.stats = user?.roleData?.stats?.partner;
           }
           if (item?.type === 'LOAN_APPLICATION') {
-            item.stats = res?.data?.loanAplication;
+            item.stats = user?.roleData?.stats?.easyBaufi;
           }
           if (item?.type === 'EASY_CREDIT') {
-            item.stats = res?.data?.easyCredit;
+            item.stats = user?.roleData?.stats?.easyCredit;
           }
 
           return item;
         });
 
         setStats(statsResult);
-      }
+      
     } catch (error) {
       console.log(error);
     } finally {

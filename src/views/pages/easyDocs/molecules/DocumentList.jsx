@@ -29,7 +29,9 @@ import {
   setDocumentListLoading,
   setFetchLoading,
   decrementTotalDocCount,
-  setDocumentList
+  setDocumentList,
+  setEasyDocsError,
+  setEasyDocLoading
 } from '@/redux/slices/documentSlice';
 import DocumentRow from './DocumentRow';
 import DropableGroup from './DropableGroup';
@@ -111,14 +113,27 @@ export default function DocumentList({
         setCustomerDocumentList(response?.data?.data?.documentList || []);
         dispatch(setDocumentList(response?.data?.data?.documentList || []));
       } else {
+        if (response && response.error) {
+          if (response.error?.message === 'INVALID_ID') {
+            dispatch(setEasyDocsError({ message: 'INVALID_ID' }));
+          }
+          if (response.error?.message === 'NOT_FOUND') {
+            dispatch(setEasyDocsError({ message: 'NOT_FOUND' }));
+          }
+          if (response.error?.message === 'PERMISSION_DENIED') {
+            dispatch(setEasyDocsError({ message: 'PERMISSION_DENIED' }));
+          }
+        }
         if (response?.error?.message !== 'ALREADY_PROCESSING') {
           toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
         }
       }
     } catch (error) {
+      console.log('CATCH ERROR', error);
       toast.error(error?.message || error);
     } finally {
       dispatch(setDocumentListLoading(false));
+      dispatch(setEasyDocLoading(false));
       dispatch(setFetchLoading(false));
     }
   };

@@ -30,6 +30,7 @@ import Translations from '@/layouts/components/Translations';
 import Link from 'next/link';
 import configs from '@/configs/config';
 import ParticipantViewModal from './ParticipantViewModal';
+import Ep2UploadModal from './Ep2UploadModal';
 
 function OutletHeader({
   offerLoading,
@@ -45,12 +46,19 @@ function OutletHeader({
   const router = useRouter();
   const { id } = router.query;
   const customerDetails = useSelector((state) => state.document.customerDetails);
+  const documentList = useSelector((state) => state.document.documentList);
   const [downloadLoader, setDownloadLoader] = useState(false);
   const dispatch = useDispatch();
   const rolesModal = useSelector((state) => state.document.rolesModal);
   const [customerViewModal, setCustomerViewModal] = useState(false);
-
+  const [ep2UploadModal, setEp2UploadModal] = useState(false);
   const downMD = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const hasDocumentPages = documentList.some((item) =>
+    item.documentSlots?.some(
+      (slot) => Array.isArray(slot.documentPages) && slot.documentPages.length > 0
+    )
+  );
 
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;
@@ -62,14 +70,14 @@ function OutletHeader({
   const handleClose = () => {
     setAnchorEl(null);
   };
-
+  
   const style = {
     position: 'absolute',
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
     width: '50vw',
-    minHeight: '50vh',
+    minHeight: '60vh',
     maxHeight: '85vh',
     overflow: 'hidden',
     overflowY: 'auto',
@@ -91,6 +99,13 @@ function OutletHeader({
       toast.error(error);
     } finally {
     }
+  };
+
+  const handleEp2UploadModal = () => {
+    setEp2UploadModal(true);
+  };
+  const handleEp2UploadModalClose = () => {
+    setEp2UploadModal(false);
   };
 
   const downloadDocuments = async (e) => {
@@ -314,7 +329,25 @@ function OutletHeader({
                 </svg>
                 Beteiligte
               </button>
-              <button className="zip_btn" onClick={downloadDocuments}>
+              {activeOffer && (
+                <button className="zip_btn" onClick={handleEp2UploadModal}>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#2196F3"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <polyline points="16 16 12 12 8 16" />
+                    <line x1="12" y1="12" x2="12" y2="21" />
+                    <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3" />
+                  </svg>
+                  EP2
+                </button>
+              )}
+              <button className="zip_btn" onClick={downloadDocuments} disabled={!hasDocumentPages}>
                 {downloadLoader ? (
                   <CircularProgress size={14} />
                 ) : (
@@ -470,6 +503,18 @@ function OutletHeader({
           <ParticipantViewModal
             close={() => setCustomerViewModal(false)}
             activeOffer={activeOffer}
+          />
+        </Box>
+      </Modal>
+
+      {/* EP2 Upload */}
+      <Modal open={ep2UploadModal} onClose={handleEp2UploadModalClose}>
+        <Box sx={style}>
+          <Ep2UploadModal
+            close={handleEp2UploadModalClose}
+            id={id}
+            activeOffer={activeOffer}
+            activeOfferDetails={activeOfferDetails}
           />
         </Box>
       </Modal>

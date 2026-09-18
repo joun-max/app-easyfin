@@ -42,6 +42,7 @@ import {
   proCheck24AccountDelete,
   ProhypAccountAdd,
   proHypAccountDelete,
+  ProhypAccountUpdate,
   ProhypIntigrationLists
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
@@ -103,7 +104,7 @@ const Prohyp = () => {
   const formik = useFormik({
     initialValues: activeIntegration
       ? { name: '' }
-      : { name: '', clientId: '', clientSecret: '', apiKey: '' },
+      : { name: '', clientId: '', clientSecret: '', apiKey: '', environment: 'dev' },
     validationSchema: activeIntegration ? schem2a : schema,
     onSubmit: (values) => {
       if (activeIntegration) {
@@ -157,7 +158,8 @@ const Prohyp = () => {
       name: value?.name,
       clientId: value?.clientId,
       clientSecret: value?.clientSecret,
-      apiKey: value?.apiKey
+      apiKey: value?.apiKey,
+      environment: value?.environment
     })
       .then((res) => {
         if (res && res.success) {
@@ -167,8 +169,7 @@ const Prohyp = () => {
           setIntigrationAccounts((prev) => [
             ...prev,
             {
-              name: res.data?.name,
-              _id: res.data?._id
+              ...res.data
             }
           ]);
           formik.resetForm();
@@ -385,6 +386,17 @@ const Prohyp = () => {
                                 <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
                                   {item?.name}
                                 </Typography>
+                                <Box ml="auto">
+                                  <Chip
+                                    size="small"
+                                    label={
+                                      item?.environment === 'dev' ? 'Development' : 'produktiv'
+                                    }
+                                    color={
+                                      item?.environment === 'produktiv' ? 'primary' : 'default'
+                                    }
+                                  />
+                                </Box>
                                 <IconButton size="small" onClick={() => editHandler(item)}>
                                   <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -402,6 +414,29 @@ const Prohyp = () => {
                                     </g>
                                   </svg>
                                 </IconButton>
+                              </Box>
+                              <Box mt={2} mb={2}>
+                                <Typography as="p" variant="subtitle2" color="text.secondary">
+                                  Client-ID: {item?.clientId}
+                                </Typography>
+
+                                {item?.companyId && (
+                                  <Typography as="p" variant="subtitle2" color="text.secondary">
+                                    Firmen-Nr. laut eHyp: {item?.companyId}
+                                  </Typography>
+                                )}
+                              </Box>
+                              <Box mt={2}>
+                                <PortalRow
+                                  access={item}
+                                  onSaved={() => setReload((prev) => !prev)}
+                                />
+                              </Box>
+                              <Box mt={2}>
+                                <AdvisorRow
+                                  access={item}
+                                  onSaved={() => setReload((prev) => !prev)}
+                                />
                               </Box>
                             </Stack>
                           </Grid>
@@ -498,6 +533,20 @@ const Prohyp = () => {
               <Box mt={3}>
                 <FormControl size="small" fullWidth>
                   <Typography as="p" className="form-label required">
+                    Environment
+                  </Typography>
+                  <Select name="environment" value={formik.values.environment}>
+                    <MenuItem value="dev">Developmet</MenuItem>
+                    <MenuItem value="prod">Production</MenuItem>
+                  </Select>
+                  <FormHelperText error>
+                    {formik.touched.apiKey && formik.errors.apiKey}
+                  </FormHelperText>
+                </FormControl>
+              </Box>
+              <Box mt={3}>
+                <FormControl size="small" fullWidth>
+                  <Typography as="p" className="form-label required">
                     Api key
                   </Typography>
                   <TextField
@@ -587,3 +636,188 @@ const Prohyp = () => {
 };
 
 export default Prohyp;
+
+const PortalRow = ({ access, onSaved }) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [value, setValue] = useState(access?.portalUrl || '');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const save = async () => {
+    setIsSaving(true);
+
+    const response = await ProhypAccountUpdate(access?._id, { portalUrl: value.trim() });
+
+    setIsSaving(false);
+
+    if (response?.success) {
+      setIsEditing(false);
+
+      toast.success('Portal address saved', {
+        position: 'bottom-left'
+      });
+
+      onSaved?.();
+    } else {
+      toast.error(response?.error || 'Saving failed', {
+        position: 'bottom-left'
+      });
+    }
+  };
+
+  if (!isEditing) {
+    return (
+      <Stack direction="row" alignItems="center" gap={1}>
+        <Typography
+          as="p"
+          variant="subtitle2"
+          color={access?.portalUrl ? 'text.secondary' : 'warning.main'}
+          sx={{
+            wordBreak: 'break-all'
+          }}>
+          {access?.portalUrl
+            ? `eHyp Home: ${access.portalUrl}`
+            : 'eHyp Home address is missing — the dashboard shortcut will remain unavailable.'}
+        </Typography>
+
+        <Button
+          size="small"
+          onClick={() => setIsEditing(true)}
+          sx={{
+            textTransform: 'none'
+          }}>
+          {access?.portalUrl ? 'Edit' : 'Add'}
+        </Button>
+      </Stack>
+    );
+  }
+
+  return (
+    <Stack direction="row" alignItems="flex-start" gap={2}>
+      <TextField
+        size="small"
+        fullWidth
+        autoFocus
+        placeholder="https://kredithaus24.ehyp.de/pipeline"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        helperText="Your eHyp Home pipeline — not www.ehyp.de."
+      />
+
+      <Button
+        size="small"
+        variant="contained"
+        onClick={save}
+        disabled={isSaving}
+        sx={{
+          textTransform: 'none',
+          mt: 0.5
+        }}>
+        {isSaving ? '…' : 'OK'}
+      </Button>
+
+      <Button
+        size="small"
+        onClick={() => {
+          setIsEditing(false);
+          setValue(access?.portalUrl || '');
+        }}
+        sx={{
+          textTransform: 'none',
+          mt: 0.5
+        }}>
+        Cancel
+      </Button>
+    </Stack>
+  );
+};
+
+const AdvisorRow = ({ access, onSaved }) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [value, setValue] = useState(access?.advisorId || '');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const save = async () => {
+    setIsSaving(true);
+
+    const response = await ProhypAccountUpdate(access?._id, { advisorId: value.trim() });
+
+    setIsSaving(false);
+
+    if (response?.success) {
+      setIsEditing(false);
+
+      toast.success('Advisor identifier saved', {
+        position: 'bottom-left'
+      });
+
+      onSaved?.();
+    } else {
+      toast.error(response?.error || 'Saving failed', {
+        position: 'bottom-left'
+      });
+    }
+  };
+
+  if (!isEditing) {
+    return (
+      <Stack direction="row" alignItems="center" gap={1}>
+        <Typography
+          as="p"
+          variant="subtitle2"
+          color={access?.advisorId ? 'text.secondary' : 'warning.main'}>
+          {access?.advisorId
+            ? `Default advisor: ${access.advisorId}`
+            : 'Advisor identifier is missing — exports will be assigned company-wide instead of to your pipeline.'}
+        </Typography>
+
+        <Button
+          size="small"
+          onClick={() => setIsEditing(true)}
+          sx={{
+            textTransform: 'none'
+          }}>
+          {access?.advisorId ? 'Edit' : 'Add'}
+        </Button>
+      </Stack>
+    );
+  }
+
+  return (
+    <Stack direction="row" alignItems="flex-start" gap={2}>
+      <TextField
+        size="small"
+        fullWidth
+        autoFocus
+        placeholder="SRTPJCJM3D"
+        value={value}
+        onChange={(event) => setValue(event.target.value.toUpperCase().trim())}
+        helperText='eHyp-salesUserId: "SR" plus 8 characters. It is used as advisorId during export.'
+      />
+
+      <Button
+        size="small"
+        variant="contained"
+        onClick={save}
+        disabled={isSaving}
+        sx={{
+          textTransform: 'none',
+          mt: 0.5
+        }}>
+        {isSaving ? '…' : 'OK'}
+      </Button>
+
+      <Button
+        size="small"
+        onClick={() => {
+          setIsEditing(false);
+          setValue(access?.advisorId || '');
+        }}
+        sx={{
+          textTransform: 'none',
+          mt: 0.5
+        }}>
+        Cancel
+      </Button>
+    </Stack>
+  );
+};

@@ -6,11 +6,20 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  Button
+  Button,
+  CircularProgress
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 
-const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined, action }) => {
+const DialogAlert = ({
+  title,
+  subtitle,
+  open,
+  close,
+  primaryBtnText = undefined,
+  action,
+  loading = false
+}) => {
   return (
     <Dialog
       open={open}
@@ -30,8 +39,9 @@ const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined,
           <Translations text="COMMON.CANCEL" />
         </Button>
         {action && (
-          <Button onClick={action} autoFocus variant="contained" size="small">
-            {primaryBtnText ?? 'Continue'}
+          <Button onClick={action} autoFocus variant="contained" size="small" disabled={loading}>
+            {primaryBtnText ?? 'Continue'}{' '}
+            {loading && <CircularProgress size={15} sx={{ color: '#fff' }} />}
           </Button>
         )}
       </DialogActions>

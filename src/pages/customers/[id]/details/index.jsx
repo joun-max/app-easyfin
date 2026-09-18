@@ -16,9 +16,10 @@ import {
   CircularProgress,
   FormControl,
   Select,
-  FormLabel
+  FormLabel,
+  Stack
 } from '@mui/material';
-
+import NoRecord from '@/images/NoRecord.jpg';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import Translations from '@/layouts/components/Translations';
@@ -33,13 +34,17 @@ function index(props) {
   const [loading, setLoading] = useState(true);
   const [apiError, setApiError] = useState(false);
   const [customerDetails, setCustomerDetails] = useState(null);
+  const [customerNotFound, setCustomerNotFound] = useState(false);
+
   const getCustomerDetails = async () => {
     try {
       let res = await CustomerDetails(customerId);
       if (res && res.success) {
-        console.log('res?.data?.profile', res?.data?.profile);
         setCustomerDetails(res?.data?.profile);
       } else {
+        if (res.status === 409 || res.status === 404 || res.status === 400) {
+          setCustomerNotFound(true);
+        }
         setApiError(true);
       }
     } catch (error) {
@@ -70,6 +75,24 @@ function index(props) {
   useEffect(() => {
     getCustomerDetails();
   }, []);
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <>
@@ -329,6 +352,23 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                   </option>
                   <option value="VERHEIRATET">
                     <Translations text="CUSTOMERS.DETAILS.MARRIED" />
+                  </option>
+
+                  <option value="GESCHIEDEN">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_DIVORCED" />
+                  </option>
+                  <option value="VERWITWET">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_WIDOWED" />
+                  </option>
+                  <option value="GETRENNT_LEBEND">
+                    {' '}
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_SEPARATED" />
+                  </option>
+                  <option value="EHEAEHNLICHE_LEBENSGEMEINSCHAFT">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_PARTNERSHIP" />
+                  </option>
+                  <option value="EINGETRAGENE_LEBENSPARTNERSCHAFT">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_REGISTERED_PARTNERSHIP" />
                   </option>
                 </Select>
               </Grid>
