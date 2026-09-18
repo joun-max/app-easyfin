@@ -18,7 +18,7 @@ import { useRouter } from 'next/router';
 import NoRecord from '@/images/NoRecord.jpg';
 import Translations from '@/layouts/components/Translations';
 
-const Page = ({ titleSection = true, more = true, company = false, partnerId }) => {
+const Page = ({ titleSection = true, more = true, company = false, partnerId, close }) => {
   const router = useRouter();
   const { partner } = router?.query || partnerId;
   const { setRecentActivity, recentActivity } = useAuth();
@@ -226,6 +226,7 @@ const Page = ({ titleSection = true, more = true, company = false, partnerId }) 
                               marginTop: '0 !important'
                             }}>
                             <ActivityTemplate
+                              close={close}
                               loggedInUser={LocalServices.getServices('user')?.roleId}
                               eventType={activity?.eventType}
                               modelType={activity?.module}
@@ -342,6 +343,7 @@ const Page = ({ titleSection = true, more = true, company = false, partnerId }) 
                           <TimelineContent
                             sx={{ padding: '0 16px 6px !important', marginTop: '0 !important' }}>
                             <ActivityTemplate
+                              close={close}
                               loggedInUser={LocalServices.getServices('user')?.roleId}
                               eventType={activity?.eventType}
                               modelType={activity?.module}
@@ -466,6 +468,7 @@ const Page = ({ titleSection = true, more = true, company = false, partnerId }) 
                                     marginTop: '0 !important'
                                   }}>
                                   <ActivityTemplate
+                                    close={close}
                                     loggedInUser={LocalServices.getServices('user')?.roleId}
                                     eventType={activity?.eventType}
                                     modelType={activity?.module}

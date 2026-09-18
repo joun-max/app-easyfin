@@ -1,12 +1,16 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Tooltip, Typography } from '@mui/material';
+import {  Tooltip, Typography } from '@mui/material';
+import Link from 'next/link';
 import React from 'react';
 
 const FailedCP24 = ({ partnerLink, name, integrationName, createdAt, toolTipDate }) => {
   return (
     <>
       <Typography as="p" variant="body2">
-        <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+        <Link
+          className="activeLink"
+          href={partnerLink}
+          style={{ marginRight: '8px', textDecoration: 'underline' }}>
           {name}
         </Link>
         <Typography

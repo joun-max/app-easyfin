@@ -18,6 +18,7 @@ this file.
 ### Changed
 
 - Impersonation switch back issue fox for tippgiver account
+- Activty Link and drawer close issue fix
 
 ---
 

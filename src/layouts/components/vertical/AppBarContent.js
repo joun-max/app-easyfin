@@ -27,6 +27,8 @@ import Page from '@/views/pages/activity/Page';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { authChannel } from '@/utils/authChannel';
 import { useTranslation } from 'react-i18next';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import { usePathname } from 'next/navigation';
 
 const AppBarContent = (props) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -36,6 +38,7 @@ const AppBarContent = (props) => {
   const poperRef = useRef(null);
   const { i18n } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
   // ** Props
   const { hidden, settings, saveSettings, toggleNavVisibility } = props;
   const hiddenDmd = useMediaQuery((theme) => theme.breakpoints.down('md'));
@@ -43,6 +46,11 @@ const AppBarContent = (props) => {
   const handleClick = (event) => {
     setActivityEl(true);
   };
+
+  // Close drawer after route changes
+  useEffect(() => {
+    setActivityEl(false);
+  }, [pathname]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -248,7 +256,7 @@ const AppBarContent = (props) => {
           <UserDropdown settings={settings} toggleFullscreen={toggleFullscreen} />
         </Box>
       </Box>
-      <Drawer
+      <MuiDrawer
         anchor="right"
         open={activityEl}
         onClose={() => setActivityEl(false)}
@@ -293,7 +301,7 @@ const AppBarContent = (props) => {
               </Stack>
             )}
         </ErrorBoundary>
-      </Drawer>
+      </MuiDrawer>
       <SwipeableDrawer
         anchor={'top'}
         open={searchBaropen}
