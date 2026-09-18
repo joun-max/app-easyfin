@@ -150,7 +150,7 @@ function Index({ role }) {
       if (res && res.success) {
         localStorage.setItem('userData', JSON.stringify(res.data.user));
         localStorage.removeItem('LoanListFilters');
-
+        localStorage.setItem('impersonated', JSON.stringify(true));
         setImpersonated(true);
         setUser({
           ...res.data.user,

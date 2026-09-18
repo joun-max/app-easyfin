@@ -163,7 +163,7 @@ const AuthProvider = ({ children }) => {
       }
     };
 
-    setImpersonated(!!localStorage.getItem('userParentData'));
+    setImpersonated(!!localStorage.getItem('impersonated'));
     initAuth();
 
     return () => {
@@ -830,6 +830,7 @@ const AuthProvider = ({ children }) => {
     window.localStorage.removeItem('userParentData');
     window.localStorage.removeItem('userParentToken');
     window.localStorage.removeItem('LoanListFilters');
+    window.localStorage.removeItem('impersonated');
     setImpersonated(false);
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
 

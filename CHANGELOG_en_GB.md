@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.65\] - 2026-09-18
+
+### Changed
+
+- Impersonation switch back issue fox for tippgiver account
+
+---
+
 ## \[1.0.64\] - 2026-09-15
 
 ### Changed
