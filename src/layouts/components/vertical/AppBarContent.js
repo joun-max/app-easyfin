@@ -86,7 +86,7 @@ const AppBarContent = (props) => {
 
           setUser(finalUser);
           localStorage.setItem('userData', JSON.stringify(finalUser));
-
+          localStorage.removeItem('impersonated');
           setImpersonated(false);
           router.push('/dashboard');
         }

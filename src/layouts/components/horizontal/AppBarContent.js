@@ -1,6 +1,6 @@
 // ** MUI Imports
 import { useAuth } from '@/hooks/useAuth';
-import { switchUser } from '@/services/api/private';
+import { logoutImpersonate, switchUser, validateToken } from '@/services/api/private';
 import Page from '@/views/pages/activity/Page';
 import { Button, Drawer, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -14,6 +14,8 @@ import UserDropdown from 'src/@core/layouts/components/shared-components/UserDro
 import Translations from '../Translations';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const AppBarContent = (props) => {
   // ** Props
@@ -21,6 +23,7 @@ const AppBarContent = (props) => {
 
   const [activityEl, setActivityEl] = useState(false);
   const router = useRouter();
+  const { i18n } = useTranslation();
   const { impersonated, setLoading, setImpersonated, setUser, recentActivity } = useAuth();
 
   const handleClick = (event) => {
@@ -33,40 +36,79 @@ const AppBarContent = (props) => {
 
     setSearchBarOpen(open);
   };
+
   const switchBack = async () => {
     setLoading(true);
 
     try {
-      let ownerData = JSON.parse(localStorage.getItem('userParentData'));
-      let ownerToken = JSON.parse(localStorage.getItem('userParentToken'));
-      let res = await switchUser(ownerData.roleId, ownerData.id);
-      if (res && res.success) {
-        localStorage.removeItem('userParentData');
-        localStorage.removeItem('userParentToken');
-        localStorage.setItem('userData', JSON.stringify(res.data.user));
+      let logoutImper = await logoutImpersonate();
+      if (logoutImper && logoutImper.success) {
+        let validate = await validateToken();
+        if (validate && validate.success) {
+          const validatedUser = validate.data.user;
 
-        localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
-        setImpersonated(false);
-        setUser({
-          ...res.data.user,
-          accessToken: res.data.accessToken,
-          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
-        });
-        router.push('/dashboard');
-        setTimeout(() => {
-          router.reload();
-        }, 1500);
+          const finalUser = {
+            ...validatedUser,
+            role: validatedUser?.roleData?.role || 'PARTNER'
+          };
+
+          if (validatedUser?.roleData?.preferedLanguage) {
+            i18n.changeLanguage(validatedUser.roleData.preferedLanguage.toLowerCase());
+          }
+
+          setUser(finalUser);
+          localStorage.setItem('userData', JSON.stringify(finalUser));
+          localStorage.removeItem('impersonated');
+          setImpersonated(false);
+          router.push('/dashboard');
+        }
       } else {
-        setLoading(false);
-        toast.error('Failed to switch account');
+        toast.error('Failed to switch back to main account');
       }
     } catch (error) {
       console.log(error);
       setLoading(false);
 
       toast.error('Failed to switch account');
+    } finally {
+      setLoading(false);
     }
   };
+
+  // const switchBack = async () => {
+  //   setLoading(true);
+
+  //   try {
+  //     let ownerData = JSON.parse(localStorage.getItem('userParentData'));
+  //     let ownerToken = JSON.parse(localStorage.getItem('userParentToken'));
+  //     let res = await switchUser(ownerData.roleId, ownerData.id);
+  //     if (res && res.success) {
+  //       localStorage.removeItem('userParentData');
+  //       localStorage.removeItem('userParentToken');
+  //       localStorage.setItem('userData', JSON.stringify(res.data.user));
+
+  //       localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
+  //       setImpersonated(false);
+  //       setUser({
+  //         ...res.data.user,
+  //         accessToken: res.data.accessToken,
+  //         role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+  //       });
+  //       router.push('/dashboard');
+  //       setTimeout(() => {
+  //         router.reload();
+  //       }, 1500);
+  //     } else {
+  //       setLoading(false);
+  //       toast.error('Failed to switch account');
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //     setLoading(false);
+
+  //     toast.error('Failed to switch account');
+  //   }
+  // };
 
   return (
     <Box sx={{ display: 'flex', alignItems: 'center' }}>
