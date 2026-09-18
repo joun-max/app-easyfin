@@ -1,12 +1,16 @@
-import { Link, Tooltip, Typography } from '@mui/material';
+import {  Tooltip, Typography } from '@mui/material';
 import React from 'react';
 import Translations from '@/layouts/components/Translations';
+import Link from 'next/link';
 
 const FailedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDate }) => {
   return (
     <>
       <Typography as="p" variant="body2">
-        <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+        <Link
+          className="activeLink"
+          href={partnerLink}
+          style={{ marginRight: '8px', textDecoration: 'underline' }}>
           {name}
         </Link>
         <Typography
