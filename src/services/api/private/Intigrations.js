@@ -379,6 +379,19 @@ export const ProhypAccountSummaryList = (id) => {
       return err;
     });
 };
+export const ProhypSummaryCaseData = (id, summaryId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${id}/prohyp/summary/${summaryId}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const PC24SilentSignin = (id) => {
   const options = {
     headers: {

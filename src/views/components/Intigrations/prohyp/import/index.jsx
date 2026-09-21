@@ -43,6 +43,7 @@ import {
   ImportFromProhypApi,
   ProhypAccountSummaryList,
   ProhypIntigrationLists,
+  ProhypSummaryCaseData,
   saveImportDataApi
 } from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
@@ -89,6 +90,7 @@ function ProhypImport({
     onSubmit: (values) => {
       console.log('submit', values);
       //   exportToEuropace(values);
+      fetchCaseData(values?.caseId);
     }
   });
 
@@ -226,10 +228,11 @@ function ProhypImport({
     }
   };
 
-  const fetchCaseData = (id) => {
+  const fetchCaseData = async (id) => {
     try {
       setLoadingCaseData(true);
-      
+      let res = await ProhypSummaryCaseData(formik.values.account, id);
+      console.log(res);
     } catch (error) {
     } finally {
       setLoadingCaseData(false);
@@ -310,7 +313,7 @@ function ProhypImport({
                     variant="contained"
                     size="small"
                     // onClick={importData}
-                    onClick={getCaseData}
+                    type="submit"
                     disabled={!formik.values.account || !formik.values.caseId || loading}>
                     Suchen
                     {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
