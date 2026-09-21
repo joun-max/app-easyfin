@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.66\] - 2026-09-21
+
+### Changed
+
+- Lead Raw data new package added to better visualization
+
+---
 ## \[1.0.65\] - 2026-09-18
 
 ### Changed
