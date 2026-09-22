@@ -77,6 +77,8 @@ import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 import { CustomeToolTip } from '@/@core/components/styledComponents';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import ExportToProhyp from '@/views/components/Intigrations/prohyp/export/ExportToProhyp';
 
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -92,6 +94,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
+  const [prohypExportSideBar, setProhypExportSideBar] = useState(false);
   const [filters, setFilters] = useState({});
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
@@ -354,6 +357,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
 
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
+    setProhypExportSideBar((prev) => !prev);
     setActiveRow(null);
   };
 
@@ -963,6 +967,21 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     />{' '}
                                     Export to europace
                                   </MenuItem>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      setProhypExportSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      width="22px"
+                                      height="22px"
+                                      icon="carbon:document-export"
+                                      style={{ marginRight: '8px' }}
+                                    />{' '}
+                                    Export to Prohyp
+                                  </MenuItem>
                                   <Link
                                     href={`/easybaufi/${row.id}/export/list`}
                                     style={{ display: 'block' }}>
@@ -1303,6 +1322,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
         }}>
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
+
+      <MuiDrawer open={prohypExportSideBar} onClose={closeExportSideBAr}>
+        <ExportToProhyp application={activeRow} close={closeExportSideBAr} />
+      </MuiDrawer>
 
       {/* Reassign agent */}
       <Drawer

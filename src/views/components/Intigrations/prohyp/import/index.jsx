@@ -20,7 +20,8 @@ import {
   IconButton,
   InputAdornment,
   Backdrop,
-  Select
+  Select,
+  Alert
 } from '@mui/material';
 import {
   CsAutoComplete,
@@ -42,6 +43,7 @@ import {
   ImportFromEuropaceApi,
   ImportFromProhypApi,
   ProhypAccountSummaryList,
+  ProhypIntentCaseData,
   ProhypIntigrationLists,
   ProhypSummaryCaseData,
   saveImportDataApi
@@ -50,6 +52,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
 import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums';
+import { saveImportDataProhyp } from '@/services/api/private';
 
 function ProhypImport({
   close,
@@ -68,6 +71,7 @@ function ProhypImport({
   const [loadingSummaryList, setLoadingSummaryList] = useState(false);
   const [loadingCaseData, setLoadingCaseData] = useState(false);
   const [caseData, setCaseData] = useState(null);
+  const [exportImportId, setExportImportId] = useState(null);
   const router = useRouter();
   const [relation, setRelation] = useState({
     imFirst: 'HUSBAND',
@@ -88,7 +92,6 @@ function ProhypImport({
     initialValues: initialState,
     validationSchema: schema,
     onSubmit: (values) => {
-      console.log('submit', values);
       //   exportToEuropace(values);
       fetchCaseData(values?.caseId);
     }
@@ -140,36 +143,6 @@ function ProhypImport({
     }
   }, [formik.values.account]);
 
-  const getCaseData = async () => {
-    if (Object.keys(formik.errors).length > 0) return false;
-    setLoading(true);
-    let sendData = {
-      integrationId: formik.values.account,
-      caseId: formik.values.caseId,
-      service: formik.values.service
-    };
-    console.log('SENTDATA', sendData);
-    let data = await ImportFromProhypApi(sendData);
-
-    if (data && data.success) {
-      setLoading(false);
-      setNext(true);
-      // toast.success(
-      //   'Successfully fetched data from europace. Click on import to create loan application'
-      // );
-      console.log('data', data.data.mapData);
-      setEuropaceData(data.data.mapData);
-      setImportId(data.data.importId);
-    } else {
-      setLoading(false);
-      toast.error('Failed to fetched data from europace.');
-    }
-    try {
-    } catch (error) {
-      setLoading(false);
-    }
-  };
-
   const importData = async () => {
     try {
       setSaveLoading(true);
@@ -212,6 +185,19 @@ function ProhypImport({
     }
   };
 
+  function personName(p) {
+    const teile = [p?.firstName, p?.lastName].filter(Boolean);
+
+    return teile.length ? teile.join(' ') : 'ohne Namen';
+  }
+
+  function dateFormat(value) {
+    if (!value) return '';
+    const d = new Date(value);
+
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('de-DE');
+  }
+
   const getSummaryList = async (id) => {
     try {
       setLoadingSummaryList(true);
@@ -231,11 +217,40 @@ function ProhypImport({
   const fetchCaseData = async (id) => {
     try {
       setLoadingCaseData(true);
-      let res = await ProhypSummaryCaseData(formik.values.account, id);
-      console.log(res);
+
+      const [precessData, intentData] = await Promise.all([
+        ProhypSummaryCaseData(formik.values.account, id),
+        ProhypIntentCaseData(formik.values.account, id)
+      ]);
+
+      if (intentData && intentData.success) {
+        setCaseData(intentData?.data?.data);
+        setExportImportId(intentData?.data?.exportImportId);
+      }
     } catch (error) {
+      console.error(error);
     } finally {
       setLoadingCaseData(false);
+    }
+  };
+
+  const saveToEasyFin = async () => {
+    if (!exportImportId) {
+      toast.error('Export Import id is missing');
+      return false;
+    }
+    try {
+      let res = await saveImportDataProhyp(exportImportId);
+      if (res && res.success) {
+        setCaseData(null);
+        setExportImportId(null);
+        close();
+        setReload((prev) => !prev);
+      }else{
+        toast.error("Failed to save import ")
+      }
+    } catch (error) {
+      toast.error(error?.message || `Catch error: ${JSON.stringify(error)}`);
     }
   };
 
@@ -372,15 +387,19 @@ function ProhypImport({
                   )}
                 </Box>
               ) : null}
+
               {caseData ? (
                 <Box>
                   <Stack direction="row" alignItems="center" gap={2} sx={{ mb: 3 }}>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                      Vorgang {nummer}
+                      Vorgang {caseData?.mortgageIntentId}
                     </Typography>
                     <Button
                       size="small"
-                      onClick={() => setVorgang(null)}
+                      onClick={() => {
+                        setCaseData(null);
+                        setExportImportId(null);
+                      }}
                       sx={{ textTransform: 'none', ml: 'auto' }}>
                       Zurück zur Liste
                     </Button>
@@ -389,15 +408,19 @@ function ProhypImport({
                   <Stack spacing={3} sx={{ mb: 4 }}>
                     <Box>
                       <Typography variant="caption" color="text.secondary">
-                        Personen ({personen.length})
+                        Personen ({caseData?.persons && Object.keys(caseData?.persons).length})
                       </Typography>
-                      {personen.map((p, i) => (
-                        <Typography key={p?.externalPersonId || i} variant="body2">
-                          {personName(p)}
-                          {p?.birthDate ? ` · geb. ${alsTag(p.birthDate)}` : ''}
+                      {Object.keys(caseData?.persons).map((p, i) => (
+                        <Typography
+                          key={caseData?.persons?.[p]?.externalPersonId || i}
+                          variant="body2">
+                          {personName(caseData?.persons?.[p])}
+                          {caseData?.persons?.[p]?.birthDate
+                            ? ` · geb. ${dateFormat(caseData?.persons?.[p]?.birthDate)}`
+                            : ''}
                         </Typography>
                       ))}
-                      {personen.length === 0 ? (
+                      {Object.keys(caseData?.persons).length === 0 ? (
                         <Typography variant="body2" color="text.secondary">
                           keine
                         </Typography>
@@ -406,25 +429,28 @@ function ProhypImport({
 
                     <Box>
                       <Typography variant="caption" color="text.secondary">
-                        Kinder ({kinder.length})
+                        Kinder ({caseData?.children && Object.keys(caseData?.children).length})
                       </Typography>
-                      {kinder.map((k, i) => (
+                      {Object.keys(caseData?.children).map((k, i) => (
                         <Typography key={i} variant="body2">
-                          {personName(k)}
-                          {k?.birthDate ? ` · geb. ${alsTag(k.birthDate)}` : ''}
+                          {personName(caseData?.children[k])}
+                          {caseData?.children?.[k]?.birthDate
+                            ? ` · geb. ${dateFormat(caseData?.children?.[k].birthDate)}`
+                            : ''}
                         </Typography>
                       ))}
                     </Box>
 
                     <Box>
                       <Typography variant="caption" color="text.secondary">
-                        Objekte ({objekte.length})
+                        Objekte ({caseData?.estates && Object.keys(caseData?.estates).length})
                       </Typography>
-                      {objekte.map((o, i) => (
+                      {Object.keys(caseData?.estates).map((o, i) => (
                         <Typography key={i} variant="body2">
-                          {o?.estateRole || 'Objekt'}
-                          {o?.address?.postalCode || o?.address?.city
-                            ? ` · ${o.address.postalCode || ''} ${o.address.city || ''}`.trim()
+                          {caseData?.estates?.[o]?.estateRole || 'Objekt'}
+                          {caseData?.estates?.[o]?.address?.postalCode ||
+                          caseData?.estates?.[o]?.address?.city
+                            ? ` · ${caseData?.estates?.[o]?.address.postalCode || ''} ${caseData?.estates?.[o]?.address.city || ''}`.trim()
                             : ''}
                         </Typography>
                       ))}
@@ -434,14 +460,16 @@ function ProhypImport({
                   <Stack direction="row" justifyContent="flex-end" gap={3}>
                     <Button
                       variant="contained"
-                      onClick={uebernehmen}
-                      disabled={uebernimmt || personen.length === 0}
-                      startIcon={uebernimmt ? <CircularProgress size={16} color="inherit" /> : null}
+                      onClick={saveToEasyFin}
+                      disabled={saveLoading || Object.keys(caseData?.persons).length === 0}
+                      startIcon={
+                        saveLoading ? <CircularProgress size={16} color="inherit" /> : null
+                      }
                       sx={{ textTransform: 'none' }}>
-                      {uebernimmt ? 'Übernimmt…' : 'Als EasyBaufi-Fall übernehmen'}
+                      {saveLoading ? 'Übernimmt…' : 'Als EasyBaufi-Fall übernehmen'}
                     </Button>
                   </Stack>
-                  {personen.length === 0 ? (
+                  {caseData?.persons && Object.keys(caseData?.persons).length === 0 ? (
                     <Alert severity="warning" sx={{ mt: 3, fontSize: 12.5 }}>
                       Ohne Personen entsteht keine sinnvolle Akte — dieser Vorgang ist bei eHyp
                       leer.
@@ -547,7 +575,6 @@ const ImportPreview = ({
 
   return (
     <>
-      {console.log(relation)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -913,7 +940,6 @@ const ImportEasyCreditPreview = ({
 
   return (
     <>
-      {console.log('newData', newData)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -1144,7 +1170,7 @@ const ImportEasyCreditPreview = ({
           }}>
           <Translations text="COMMON.CANCEL" />
         </Button>
-        {console.log('DIABLED', loading, errors)}
+
         <Button
           variant="contained"
           size="small"

@@ -578,6 +578,44 @@ export const saveEasyCreditLoanApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * save import prohyp loan application
+ *
+ */
+
+export const saveImportDataProhyp = (exportImportId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/save-prohyp/${exportImportId}`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * save export prohyp loan application
+ *
+ */
+
+export const exportDataProhypApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/${id}/export-prohyp`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *

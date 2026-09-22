@@ -535,7 +535,10 @@ const Prohyp = () => {
                   <Typography as="p" className="form-label required">
                     Environment
                   </Typography>
-                  <Select name="environment" value={formik.values.environment}>
+                  <Select
+                    name="environment"
+                    value={formik.values.environment}
+                    onChange={formik.handleChange}>
                     <MenuItem value="dev">Developmet</MenuItem>
                     <MenuItem value="prod">Production</MenuItem>
                   </Select>
