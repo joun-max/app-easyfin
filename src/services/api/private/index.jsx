@@ -626,6 +626,24 @@ export const loanApplicationShortApi = (page, q, filters, limit = 25) => {
 /*
  *
  *
+ * Duplicate easybaufi Loan aplication
+ *
+ */
+export const duplicateCaseApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/${id}/duplicate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * easyCredit Loan aplication list
  *
  */
@@ -1672,7 +1690,7 @@ export const moveCaseDocsToCustomerApi = (loanAppId, data) => {
   };
 
   const url = `${configs.api}/loan-applications/${loanAppId}/case-document/move`;
-  console.log(url);
+  
   return api
     .post(url, data, options)
     .then((res) => res.data)

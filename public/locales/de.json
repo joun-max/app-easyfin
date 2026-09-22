@@ -1111,6 +1111,9 @@
     "DOCUMENT_ERROR": "Dokumente konnten nicht geladen werden",
     "NO_DOC_FOUND": "Es wurden keine Dokumente gefunden.",
     "MOVE_DOCUMENT": "Dokument verschieben",
+    "DUPLICATE_ENTRY":"Doppelte Eintragung",
+    "SUCCESSFULLY_DUPLICATED":"Der Fall wurde erfolgreich dupliziert",
+    "OPEN_NEW_CASE":"Neuen Fall eröffnen",
     "DOCUMENTS": {
       "DOCUMENT_NAME": "Dokumentname",
       "TYPE": "Typ",

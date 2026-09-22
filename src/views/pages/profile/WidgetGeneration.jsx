@@ -64,6 +64,7 @@ function WidgetGeneration() {
   const [saveLoading, setSaveLoading] = useState({});
   const [statusLoading, setStatusLoading] = useState({});
   const [script, setScript] = useState({});
+  const [reload, setReload] = useState(false);
   const [sourceCodeFor, setSourceCodeFor] = useState('html');
   const route = useRouter();
   const { id } = route?.query;
@@ -78,6 +79,7 @@ function WidgetGeneration() {
       if (res && res?.success) {
         let k = item.name;
         setScript((prev) => ({ ...prev, [k]: res?.data }));
+        setReload((prev) => !prev);
       } else {
         toast.error('Failed to generate widget');
       }
@@ -98,6 +100,7 @@ function WidgetGeneration() {
       if (res && res?.success) {
         let k = item.name;
         setScript((prev) => ({ ...prev, [k]: res?.data }));
+        setReload((prev) => !prev);
       } else {
         toast.error('Failed to generate widget');
       }
@@ -141,7 +144,7 @@ function WidgetGeneration() {
 
   useEffect(() => {
     fetchWidgets();
-  }, []);
+  }, [reload]);
   const handleCopy = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
