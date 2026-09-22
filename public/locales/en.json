@@ -1112,6 +1112,9 @@
     "DOCUMENT_ERROR": "Failed to load documents",
     "NO_DOC_FOUND": "No documents found.",
     "MOVE_DOCUMENT": "Move document",
+    "DUPLICATE_ENTRY": "Duplicate the case",
+    "SUCCESSFULLY_DUPLICATED": "Successfully duplicated the case",
+    "OPEN_NEW_CASE": "Open new case",
     "DOCUMENTS": {
       "DOCUMENT_NAME": "Document name",
       "TYPE": "Type",

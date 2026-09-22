@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.67\] - 2026-09-22
+
+### Changed
+
+- Loan application duplicate funtion add
+- widget generation issue fix
+
+---
 ## \[1.0.66\] - 2026-09-21
 
 ### Changed

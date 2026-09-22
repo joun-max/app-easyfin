@@ -80,6 +80,8 @@ import CreateEasyCredit from '@/views/components/forms/CreateEasyCredit';
 import FilterHeader from './FilterHeader';
 import { CustomeToolTip } from '@/@core/components/styledComponents';
 import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import DuplicateCase from '../easybaufi/DuplicateCase';
 
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -111,7 +113,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const tableRef = useRef(null);
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
-
+  const [duplicateSideBar, setDuplicateSideBar] = useState(false);
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
       navigator.clipboard.writeText(row?.email);
@@ -279,6 +281,10 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
     setActiveRow(null);
   };
 
+  const handleDuplicateSideBarClose = (v) => {
+    setActiveRow(null);
+    setDuplicateSideBar(false);
+  };
   const debouncedGetApplications = useMemo(() => debounce(getApplications, 300), [getApplications]);
   const memoizedFilters = useMemo(() => easyCreditfilters, [easyCreditfilters]);
 
@@ -773,6 +779,33 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                     sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
                                       setActiveRow(row);
+                                      setDuplicateSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="22px"
+                                      height="22px"
+                                      viewBox="0 0 24 24"
+                                      style={{ marginRight: '8px' }}>
+                                      <path d="M0 0h24v24H0z" fill="none" />
+                                      <g
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2">
+                                        <path d="M8 4v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.242a2 2 0 0 0-.602-1.43L16.083 2.57A2 2 0 0 0 14.685 2H10a2 2 0 0 0-2 2" />
+                                        <path d="M16 18v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2" />
+                                      </g>
+                                    </svg>
+
+                                    <Translations text="EASYBAUFI.DUPLICATE_ENTRY" />
+                                  </MenuItem>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
                                       setExportSideBar(true);
                                       handleActionClose(row.id, e);
                                     }}>
@@ -981,7 +1014,17 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         <KanbanBoard q={q} filters={easyCreditfilters} rowsPerPage={rowsPerPage} />
       )}
 
+      <MuiDrawer open={duplicateSideBar} onClose={handleDuplicateSideBarClose}>
+        <DuplicateCase
+          application={activeRow}
+          close={handleDuplicateSideBarClose}
+          reload={setReload}
+          serviceType="EASYCREDIT"
+        />
+      </MuiDrawer>
+
       {/* New application  */}
+
       <Drawer
         anchor="right"
         open={sideDrawer}
