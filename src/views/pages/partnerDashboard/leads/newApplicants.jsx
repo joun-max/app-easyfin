@@ -79,6 +79,7 @@ import DateTimelineTooltip from '@/views/components/molecules/DateTimelineToolti
 import { CustomeToolTip } from '@/@core/components/styledComponents';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import DuplicateCase from '../../easybaufi/DuplicateCase';
+import BaufiToCredit from '../../easybaufi/BaufiToCredit';
 
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -98,6 +99,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [duplicateSideBar, setDuplicateSideBar] = useState(false);
+  const [moveToEasyCreditSideBar, setMoveToEasyCreditSideBar] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('caseId');
@@ -159,6 +161,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const handleDuplicateSideBarClose = (v) => {
     setActiveRow(null);
     setDuplicateSideBar(false);
+  };
+  const handleMoveToEasyCreditSideBarClose = (v) => {
+    setActiveRow(null);
+    setMoveToEasyCreditSideBar(false);
   };
 
   const handleRequestSort = (event, property) => {
@@ -959,6 +965,28 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
                                       setActiveRow(row);
+                                      setMoveToEasyCreditSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="22px"
+                                      height="22px"
+                                      viewBox="0 0 24 24"
+                                      style={{ marginRight: '8px' }}>
+                                      <path d="M0 0h24v24H0z" fill="none" />
+                                      <path
+                                        fill="currentColor"
+                                        d="M19.924 10.383a1 1 0 0 0-.217-1.09l-5-5l-1.414 1.414L16.586 9H4v2h15a1 1 0 0 0 .924-.617M4.076 13.617a1 1 0 0 0 .217 1.09l5 5l1.414-1.414L7.414 15H20v-2H5a1 1 0 0 0-.924.617"
+                                      />
+                                    </svg>
+
+                                    <Translations text="EXPORT_TO_EASYCREDIT" />
+                                  </MenuItem>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
                                       setDuplicateSideBar(true);
                                       handleActionClose(row.id, e);
                                     }}>
@@ -1344,6 +1372,9 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
           reload={setReload}
           serviceType="EASYBAUFI"
         />
+      </MuiDrawer>
+      <MuiDrawer open={moveToEasyCreditSideBar} onClose={handleMoveToEasyCreditSideBarClose}>
+        <BaufiToCredit application={activeRow} close={handleMoveToEasyCreditSideBarClose} />
       </MuiDrawer>
 
       {/* Reassign agent */}
