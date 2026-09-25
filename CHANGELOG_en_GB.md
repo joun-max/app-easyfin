@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.68\] - 2026-09-25
+
+### Changed
+
+- Loan application copay from easycredit to easybaufi and vise-vera
+
+---
 ## \[1.0.67\] - 2026-09-22
 
 ### Changed
