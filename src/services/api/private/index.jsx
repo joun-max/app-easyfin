@@ -1685,12 +1685,42 @@ export const moveCaseDocsToCustomerApi = (loanAppId, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
   const url = `${configs.api}/loan-applications/${loanAppId}/case-document/move`;
   
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const exportEasyBaufiToEasyCreditApi = (loanAppId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/loan-applications/${loanAppId}/export/baufi-credit`;
+  
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const exportEasyCreditToEasyBaufiApi = (loanAppId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/loan-applications/${loanAppId}/export/credit-baufi`;
+
   return api
     .post(url, data, options)
     .then((res) => res.data)
