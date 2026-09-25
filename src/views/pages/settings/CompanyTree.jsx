@@ -3,9 +3,12 @@ import HorizontalMindMapFlow from './HorizontalMindMapFlow';
 import { companyTreeApi } from '@/services/api/private';
 import { Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { ReactFlowProvider } from '@xyflow/react';
+import MuiTreeMapFlow from './MuiTreeMapFow';
+import { useAuth } from '@/hooks/useAuth';
 function CompanyTree() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
   const getTreeData = async () => {
     try {
       let res = await companyTreeApi();
@@ -40,9 +43,10 @@ function CompanyTree() {
         </Stack>
       ) : (
         <Box position={'relative'}>
-          <ReactFlowProvider>
+          <MuiTreeMapFlow tree={data} loggedId={user?.roleId} />
+          {/* <ReactFlowProvider>
             <HorizontalMindMapFlow data={data} />
-          </ReactFlowProvider>
+          </ReactFlowProvider> */}
         </Box>
       )}
     </>

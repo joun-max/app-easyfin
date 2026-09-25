@@ -159,7 +159,7 @@ const menu = () => {
       active: true,
       icon: 'companyTree',
       subject: AclSubjectEnum.SETTINGS,
-      action: (user) => user?.role === UserRoleEnum.OWNER
+      // action: (user) => user?.role === UserRoleEnum.OWNER
     }
   ].filter(Boolean);
 };

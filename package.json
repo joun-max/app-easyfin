@@ -34,6 +34,7 @@
     "@mui/material": "^5.13.4",
     "@mui/x-data-grid": "5.17.18",
     "@mui/x-date-pickers": "^6.11.0",
+    "@mui/x-tree-view": "7.29.0",
     "@popperjs/core": "^2.11.7",
     "@reduxjs/toolkit": "^2.2.8",
     "@tiptap/extension-link": "^2.14.0",

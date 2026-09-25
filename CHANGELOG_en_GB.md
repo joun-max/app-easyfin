@@ -18,6 +18,7 @@ this file.
 ### Changed
 
 - Loan application copay from easycredit to easybaufi and vise-vera
+- Tree view changed
 
 ---
 ## \[1.0.67\] - 2026-09-22
