@@ -357,6 +357,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
 
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
+  
+    setActiveRow(null);
+  };
+  const closeProhypExportSideBAr = () => {
     setProhypExportSideBar((prev) => !prev);
     setActiveRow(null);
   };
@@ -1323,8 +1327,8 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
 
-      <MuiDrawer open={prohypExportSideBar} onClose={closeExportSideBAr}>
-        <ExportToProhyp application={activeRow} close={closeExportSideBAr} />
+      <MuiDrawer open={prohypExportSideBar} onClose={closeProhypExportSideBAr}>
+        <ExportToProhyp application={activeRow} close={closeProhypExportSideBAr} />
       </MuiDrawer>
 
       {/* Reassign agent */}

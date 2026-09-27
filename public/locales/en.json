@@ -1123,7 +1123,21 @@
       "CREATED": "Created",
       "ACTIONS": "Action",
       "SELECTED": "Selected"
-    }
+    },
+    "EXPORT_TO_PROHYP": "Export to Prohyp",
+    "TEST_CASE_CREATED": "Test case created.",
+    "EHYp_CASE_NUMBER": "eHyp case number",
+    "EASYFIN_REFERENCE": "Reference from EasyFin",
+    "PRO_CASE": "Pro case",
+    "SUBMITTED_DATA": "Submitted data",
+    "ASSIGNMENT": "Assignment",
+    "PERSON": "Person(s)",
+    "PROPERTY": "Property(ies)",
+    "COMPANY": "COMPANY",
+    "EXPORT_WARNING": "The case was created, but eHyp rejected the submitted data:",
+    "EXPORT_ERROR_DETAILS": "eHyp /mortgage-intent-data/v1/mortgage-intent-data: HTTP 422.",
+    "EXPORT_WARNING_RETRY": "Please DO NOT export again – this would create a second case.",
+    "EXPORT_WARNING_FOLLOW_UP": "The data can be added manually in eHyp."
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Self-disclosure",

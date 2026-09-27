@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
 import {
   Stack,
   Box,
@@ -11,26 +12,27 @@ import {
   Select,
   Switch,
   TextField,
-  Typography,
   CircularProgress,
-  FormLabel
+  FormLabel,
+  Typography
 } from '@mui/material';
 
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { ProhypIntigrationLists, exportToProhyp } from '@/services/api/private/Intigrations';
 import { toast } from 'react-toastify';
 import { exportDataProhypApi } from '@/services/api/private';
+import Translations from '@/layouts/components/Translations';
 
 function ExportToProhyp({ application, close, seriveType = 'BAUFI_SMART' }) {
   return (
     <Stack direction="column" height="100vh" gap={3}>
       {/* Header */}
       <Box>
-        <ModalHeader title="Export zu Prohyp" close={close} />
+        <ModalHeader title={<Translations text="EASYBAUFI.EXPORT_TO_PROHYP" />} close={close} />
       </Box>
 
       {/* Form */}
-      <Box height={"100%"}>
+      <Box height={'100%'}>
         <ProhypExportForm application={application} seriveType={seriveType} onCancel={close} />
       </Box>
     </Stack>
@@ -46,6 +48,7 @@ const ProhypExportForm = ({ application, seriveType, onCancel }) => {
   const [integrations, setIntegrations] = useState([]);
   const [loadingIntegrations, setLoadingIntegrations] = useState(true);
   const [exportLoading, setExportLoading] = useState(false);
+  const [exportRes, setExportedRes] = useState(null);
 
   // Selected integration ID
   const [access, setAccess] = useState('');
@@ -119,16 +122,13 @@ const ProhypExportForm = ({ application, seriveType, onCancel }) => {
         serviceType: seriveType
       };
 
-      console.log('Prohyp export payload:', payload);
-
-      const res = await exportDataProhypApi(application?._id,payload);
+      const res = await exportDataProhypApi(application?._id, payload);
 
       if (res?.success) {
+        setExportedRes(res?.data);
         toast.success(
           isTestApplication ? 'Testvorgang successfully created' : 'Vorgang successfully created'
         );
-
-        onCancel?.();
       } else {
         toast.error(res?.message || 'Failed to create Prohyp Vorgang');
       }
@@ -145,6 +145,18 @@ const ProhypExportForm = ({ application, seriveType, onCancel }) => {
    * Get selected integration
    */
   const selectedIntegration = integrations.find((item) => item._id === access);
+
+  if (exportRes && !exportLoading) {
+    return (
+      <ProhypExportResult
+        caseNumber={exportRes?.mortgageIntentId}
+        easyFinReference={exportRes?.caseId}
+        persons={exportRes?.persons}
+        assignment={exportRes?.location}
+        isTestApplication={isTestApplication}
+      />
+    );
+  }
 
   return (
     <Box
@@ -319,6 +331,126 @@ const ProhypExportForm = ({ application, seriveType, onCancel }) => {
           Abbrechen
         </Button>
       </Stack>
+    </Box>
+  );
+};
+
+const ProhypExportResult = ({
+  caseNumber = '101184431',
+  easyFinReference = '102397',
+  persons = 1,
+  properties = 1,
+  assignment = 'COMPANY',
+  isTestApplication
+}) => {
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        maxWidth: 500
+      }}>
+      {/* Success / Test case message */}
+      {isTestApplication && (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            backgroundColor: '#fff0df',
+            borderRadius: 1,
+            px: 1.5,
+            py: 1.25,
+            mb: 1.5
+          }}>
+          <Box
+            sx={{
+              width: 28,
+              height: 28,
+              border: '1px solid #ff8a24',
+              borderRadius: 0.75,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
+            }}>
+            <WarningAmberOutlinedIcon
+              sx={{
+                fontSize: 19,
+                color: '#ff8a24'
+              }}
+            />
+          </Box>
+
+          <Typography
+            sx={{
+              fontSize: 15,
+              fontWeight: 600,
+              color: '#ff8a24'
+            }}>
+            <Translations text="EASYBAUFI.TEST_CASE_CREATED" />
+          </Typography>
+        </Box>
+      )}
+
+      {/* Result details */}
+      <Stack
+        spacing={0.25}
+        sx={{
+          mb: 1.5
+        }}>
+        <ResultRow label={<Translations text="EASYBAUFI.EHYp_CASE_NUMBER" />} value={caseNumber} />
+
+        <ResultRow
+          label={<Translations text="EASYBAUFI.EASYFIN_REFERENCE" />}
+          value={easyFinReference}
+        />
+
+        <ResultRow
+          label={<Translations text="EASYBAUFI.SUBMITTED_DATA" />}
+          value={
+            `${persons} ` +
+            `${persons === 1 ? 'Person' : 'Personen'}, ` 
+          }
+        />
+
+        <ResultRow label={<Translations text="EASYBAUFI.ASSIGNMENT" />} value={assignment} />
+      </Stack>
+
+  
+    </Box>
+  );
+};
+
+const ResultRow = ({ label, value }) => {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 2
+      }}>
+      <Typography
+        component="div"
+        sx={{
+          fontSize: 16,
+          fontWeight: 600,
+          color: '#888',
+          lineHeight: 1.3
+        }}>
+        {label}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: 16,
+          fontWeight: 600,
+          color: '#333',
+          textAlign: 'right',
+          lineHeight: 1.3
+        }}>
+        {value}
+      </Typography>
     </Box>
   );
 };

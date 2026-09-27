@@ -58,7 +58,7 @@
   "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
   "DISMISS": "Entlassen",
   "ONBOARDING_PENDING": "Onboarding ausstehend",
-  "BACK_TO_SELECTION":"Zurück zur Auswahl",
+  "BACK_TO_SELECTION": "Zurück zur Auswahl",
   "CLEARANCE_P": {
     "SHARED_WITH": "Geteilt mit",
     "PERMISSION_FOR": "Erlaubnis für",
@@ -1122,7 +1122,21 @@
       "CREATED": "Erstellen",
       "ACTIONS": "Aktion",
       "SELECTED": "Ausgewählt"
-    }
+    },
+    "EXPORT_TO_PROHYP": "Export zu Prohyp",
+    "TEST_CASE_CREATED": "Testvorgang angelegt.",
+    "EHYp_CASE_NUMBER": "eHyp-Vorgangsnummer",
+    "EASYFIN_REFERENCE": "Referenz aus EasyFin",
+    "PRO_CASE": "Pro-Fall",
+    "SUBMITTED_DATA": "Übergebene Fachdaten",
+    "ASSIGNMENT": "Verortung",
+    "PERSON": "Person(en)",
+    "PROPERTY": "Objekt(e)",
+    "COMPANY": "COMPANY",
+    "EXPORT_WARNING": "Der Vorgang wurde angelegt, die Fachdaten hat eHyp aber abgelehnt:",
+    "EXPORT_ERROR_DETAILS": "eHyp /mortgage-intent-data/v1/mortgage-intent-data: HTTP 422.",
+    "EXPORT_WARNING_RETRY": "Bitte NICHT erneut exportieren – sonst entsteht ein zweiter Vorgang.",
+    "EXPORT_WARNING_FOLLOW_UP": "Die Daten lassen sich in eHyp nachtragen."
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Selbstauskunft",
@@ -1524,9 +1538,9 @@
       "OTHER": "Sonstiges",
       "NOTES": "Notizen",
       "NOTE": "Notiz",
-      "ADD_NOTE":"Notiz hinzufügen",
-      "TYPE":"Typ",
-      "NO_NOTE":"Keine Notizen vorhanden"
+      "ADD_NOTE": "Notiz hinzufügen",
+      "TYPE": "Typ",
+      "NO_NOTE": "Keine Notizen vorhanden"
     },
     "OVERVIEW": {
       "TITLE": "Übersicht",
