@@ -226,8 +226,11 @@ function ProhypImport({
       if (intentData && intentData.success) {
         setCaseData(intentData?.data?.data);
         setExportImportId(intentData?.data?.exportImportId);
+      } else {
+        setCaseData({ mortgageIntentId: id, error: true });
       }
     } catch (error) {
+      setCaseData({ mortgageIntentId: id, error: true });
       console.error(error);
     } finally {
       setLoadingCaseData(false);
@@ -246,8 +249,8 @@ function ProhypImport({
         setExportImportId(null);
         close();
         setReload((prev) => !prev);
-      }else{
-        toast.error("Failed to save import ")
+      } else {
+        toast.error('Failed to save import ');
       }
     } catch (error) {
       toast.error(error?.message || `Catch error: ${JSON.stringify(error)}`);
@@ -337,6 +340,7 @@ function ProhypImport({
               </Box>
             </form>
             <>
+              {console.log('CASE DATA', caseData)}
               {!caseData ? (
                 <Box>
                   <Typography variant="body2" sx={{ fontWeight: 600, mb: 2 }}>
@@ -388,8 +392,8 @@ function ProhypImport({
                 </Box>
               ) : null}
 
-              {caseData ? (
-                <Box>
+              {caseData && !caseData?.error ? (
+                <Box mt={3}>
                   <Stack direction="row" alignItems="center" gap={2} sx={{ mb: 3 }}>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       Vorgang {caseData?.mortgageIntentId}
@@ -475,6 +479,57 @@ function ProhypImport({
                       leer.
                     </Alert>
                   ) : null}
+                </Box>
+              ) : caseData?.error ? (
+                <Box mt={3}>
+                  <Stack direction="row" alignItems="center" gap={2} sx={{ mb: 3 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      Vorgang {caseData?.mortgageIntentId}
+                    </Typography>
+                    <Button
+                      size="small"
+                      onClick={() => {
+                        setCaseData(null);
+                        setExportImportId(null);
+                      }}
+                      sx={{ textTransform: 'none', ml: 'auto' }}>
+                      Zurück zur Liste
+                    </Button>
+                  </Stack>
+
+                  <Stack spacing={3} sx={{ mb: 4 }}>
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Personen (0)
+                      </Typography>
+                    </Box>
+
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Kinder (0)
+                      </Typography>
+                    </Box>
+
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Objekte (0)
+                      </Typography>
+                    </Box>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="flex-end" gap={3}>
+                    <Button
+                      variant="contained"
+
+                      disabled={true}
+                      sx={{ textTransform: 'none' }}>
+                      Als EasyBaufi-Fall übernehmen
+                    </Button>
+                  </Stack>
+
+                  <Alert severity="warning" sx={{ mt: 3, fontSize: 12.5 }}>
+                    Ohne Personen entsteht keine sinnvolle Akte — dieser Vorgang ist bei eHyp leer.
+                  </Alert>
                 </Box>
               ) : null}
             </>

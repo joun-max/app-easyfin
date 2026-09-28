@@ -152,8 +152,10 @@ const ProhypExportForm = ({ application, seriveType, onCancel }) => {
         caseNumber={exportRes?.mortgageIntentId}
         easyFinReference={exportRes?.caseId}
         persons={exportRes?.persons}
+        properties={exportRes?.estates}
         assignment={exportRes?.location}
         isTestApplication={isTestApplication}
+        close={onCancel}
       />
     );
   }
@@ -341,7 +343,8 @@ const ProhypExportResult = ({
   persons = 1,
   properties = 1,
   assignment = 'COMPANY',
-  isTestApplication
+  isTestApplication,
+  close
 }) => {
   return (
     <Box
@@ -351,45 +354,90 @@ const ProhypExportResult = ({
       }}>
       {/* Success / Test case message */}
       {isTestApplication && (
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1.25,
-            backgroundColor: '#fff0df',
-            borderRadius: 1,
-            px: 1.5,
-            py: 1.25,
-            mb: 1.5
-          }}>
+        <>
           <Box
             sx={{
-              width: 28,
-              height: 28,
-              border: '1px solid #ff8a24',
-              borderRadius: 0.75,
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0
+              gap: 1.25,
+              backgroundColor: '#fff0df',
+              borderRadius: 1,
+              px: 1.5,
+              py: 1.25,
+              mb: 1.5
             }}>
-            <WarningAmberOutlinedIcon
+            <Box
               sx={{
-                fontSize: 19,
-                color: '#ff8a24'
-              }}
-            />
-          </Box>
+                width: 28,
+                height: 28,
+                border: '1px solid #ff8a24',
+                borderRadius: 0.75,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+              <WarningAmberOutlinedIcon
+                sx={{
+                  fontSize: 19,
+                  color: '#ff8a24'
+                }}
+              />
+            </Box>
 
-          <Typography
+            <Typography
+              sx={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: '#ff8a24'
+              }}>
+              <Translations text="EASYBAUFI.TEST_CASE_CREATED" />
+            </Typography>
+          </Box>
+        </>
+      )}
+      {!isTestApplication && (
+        <>
+          <Box
             sx={{
-              fontSize: 15,
-              fontWeight: 600,
-              color: '#ff8a24'
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.25,
+              backgroundColor: 'rgba(40, 199, 111, 0.16)',
+              borderRadius: 1,
+              px: 1.5,
+              py: 1.25,
+              mb: 1.5
             }}>
-            <Translations text="EASYBAUFI.TEST_CASE_CREATED" />
-          </Typography>
-        </Box>
+            <Box
+              sx={{
+                width: 28,
+                height: 28,
+                border: '1px solid rgba(40, 199, 111, 0.16)',
+                borderRadius: 0.75,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+              <WarningAmberOutlinedIcon
+                sx={{
+                  fontSize: 19,
+                  color: 'rgb(40, 199, 111)'
+                }}
+              />
+            </Box>
+
+            <Typography
+              sx={{
+                fontSize: 15,
+                fontWeight: 600,
+                color: 'rgb(40, 199, 111)'
+              }}>
+              <Translations text="EASYBAUFI.ACTUAL_CASE_CREATED" />
+            </Typography>
+          </Box>
+        </>
       )}
 
       {/* Result details */}
@@ -409,14 +457,20 @@ const ProhypExportResult = ({
           label={<Translations text="EASYBAUFI.SUBMITTED_DATA" />}
           value={
             `${persons} ` +
-            `${persons === 1 ? 'Person' : 'Personen'}, ` 
+            `${persons === 1 ? 'Person' : 'Personen'}, ` +
+            `${properties} ` +
+            `${properties === 1 ? 'Objekt' : 'Objekte'}`
           }
         />
 
         <ResultRow label={<Translations text="EASYBAUFI.ASSIGNMENT" />} value={assignment} />
       </Stack>
 
-  
+      <Stack direction={'row'} alignItems={'flex-end'}>
+        <Button variant="contained" sx={{ marginTop: '16px' }} onClick={close}>
+          <Translations text="EASYBAUFI.CLOSE" />
+        </Button>
+      </Stack>
     </Box>
   );
 };

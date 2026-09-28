@@ -1125,6 +1125,7 @@
     },
     "EXPORT_TO_PROHYP": "Export zu Prohyp",
     "TEST_CASE_CREATED": "Testvorgang angelegt.",
+    "ACTUAL_CASE_CREATED": "Echter Vorgang angelegt.",
     "EHYp_CASE_NUMBER": "eHyp-Vorgangsnummer",
     "EASYFIN_REFERENCE": "Referenz aus EasyFin",
     "PRO_CASE": "Pro-Fall",
@@ -1136,7 +1137,8 @@
     "EXPORT_WARNING": "Der Vorgang wurde angelegt, die Fachdaten hat eHyp aber abgelehnt:",
     "EXPORT_ERROR_DETAILS": "eHyp /mortgage-intent-data/v1/mortgage-intent-data: HTTP 422.",
     "EXPORT_WARNING_RETRY": "Bitte NICHT erneut exportieren – sonst entsteht ein zweiter Vorgang.",
-    "EXPORT_WARNING_FOLLOW_UP": "Die Daten lassen sich in eHyp nachtragen."
+    "EXPORT_WARNING_FOLLOW_UP": "Die Daten lassen sich in eHyp nachtragen.",
+    "CLOSE":"Schließen"
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Selbstauskunft",

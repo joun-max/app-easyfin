@@ -1115,7 +1115,7 @@
     "DOCUMENT_ERROR": "Failed to load documents",
     "NO_DOC_FOUND": "No documents found.",
     "MOVE_DOCUMENT": "Move document",
-    "CASE_IMPORT":"Import cases",
+    "CASE_IMPORT": "Import cases",
     "DOCUMENTS": {
       "DOCUMENT_NAME": "Document name",
       "TYPE": "Type",
@@ -1126,6 +1126,7 @@
     },
     "EXPORT_TO_PROHYP": "Export to Prohyp",
     "TEST_CASE_CREATED": "Test case created.",
+    "ACTUAL_CASE_CREATED": "Actual transaction created.",
     "EHYp_CASE_NUMBER": "eHyp case number",
     "EASYFIN_REFERENCE": "Reference from EasyFin",
     "PRO_CASE": "Pro case",
@@ -1137,7 +1138,8 @@
     "EXPORT_WARNING": "The case was created, but eHyp rejected the submitted data:",
     "EXPORT_ERROR_DETAILS": "eHyp /mortgage-intent-data/v1/mortgage-intent-data: HTTP 422.",
     "EXPORT_WARNING_RETRY": "Please DO NOT export again – this would create a second case.",
-    "EXPORT_WARNING_FOLLOW_UP": "The data can be added manually in eHyp."
+    "EXPORT_WARNING_FOLLOW_UP": "The data can be added manually in eHyp.",
+    "CLOSE": "Close"
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Self-disclosure",
