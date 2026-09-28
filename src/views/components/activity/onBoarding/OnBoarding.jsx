@@ -1,5 +1,6 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Tooltip, Typography } from '@mui/material';
+import {  Tooltip, Typography } from '@mui/material';
+import Link from 'next/link';
 import React from 'react';
 
 const OnBoarding = ({ partnerLink, name, createdAt, metaData, toolTipDate }) => {
@@ -7,7 +8,10 @@ const OnBoarding = ({ partnerLink, name, createdAt, metaData, toolTipDate }) => 
     <>
       <Typography as="p" variant="body2">
         {partnerLink ? (
-          <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+          <Link
+            className="activeLink"
+            href={partnerLink}
+            style={{ marginRight: '8px', textDecoration: 'underline' }}>
             {name}
           </Link>
         ) : (

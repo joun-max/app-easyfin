@@ -23,6 +23,8 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import JsonView from 'react18-json-view';
+import 'react18-json-view/src/style.css';
 
 const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -449,7 +451,8 @@ const RAWComponent = ({ rawData }) => {
   return (
     <Card>
       <CardContent sx={{ height: '60vh', overflow: 'auto' }}>
-        <pre
+        <JsonView src={rawData} />
+        {/* <pre
           style={{
             margin: 0
           }}>
@@ -461,7 +464,7 @@ const RAWComponent = ({ rawData }) => {
             }}>
             {JSON.stringify(rawData, null, 2)}
           </Box>
-        </pre>
+        </pre> */}
       </CardContent>
     </Card>
   );

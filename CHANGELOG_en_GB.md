@@ -13,11 +13,35 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.68\] - 2026-09-25
+
+### Changed
+
+- Loan application copay from easycredit to easybaufi and vise-vera
+- Tree view changed
+
+---
+## \[1.0.67\] - 2026-09-22
+
+### Changed
+
+- Loan application duplicate funtion add
+- widget generation issue fix
+
+---
+## \[1.0.66\] - 2026-09-21
+
+### Changed
+
+- Lead Raw data new package added to better visualization
+
+---
 ## \[1.0.65\] - 2026-09-18
 
 ### Changed
 
 - Impersonation switch back issue fox for tippgiver account
+- Activty Link and drawer close issue fix
 
 ---
 

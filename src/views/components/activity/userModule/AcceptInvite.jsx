@@ -1,5 +1,5 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Tooltip, Typography } from '@mui/material';
+import { Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
 const AcceptInvite = ({ partnerLink, name, createdAt, invitedBy, toolTipDate }) => {

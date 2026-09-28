@@ -115,9 +115,9 @@ export default function SettingsSlug() {
     case 'company-tree':
       if (!user) return null;
 
-      if (user.role !== UserRoleEnum.OWNER) {
-        return <div>Unauthorized</div>;
-      }
+      // if (user.role !== UserRoleEnum.OWNER) {
+      //   return <div>Unauthorized</div>;
+      // }
 
       return <CompanyTree />;
 
