@@ -37,7 +37,11 @@ import Image from 'next/image';
 import Imp1 from '@/images/Ahmad.png';
 import Imp2 from '@/images/mast2.png';
 import Imp3 from '@/images/mat4.png';
-import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
+import {
+  EurospaceIntigrationLists,
+  ImportFromEuropaceApi,
+  saveImportDataApi
+} from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
@@ -46,12 +50,13 @@ import CloseBtn from '@/views/components/atom/CloseBtn';
 
 function EuropaseImport({
   close,
-  integrations,
   reload = false,
   setReload = undefined,
-  service = 'BAUFI_SMART'
+  service = 'BAUFI_SMART',
+  backToSelection
 }) {
   const [loading, setLoading] = useState(false);
+  const [integrations, setIntegrations] = useState([]);
   const [saveLoading, setSaveLoading] = useState(false);
   const [next, setNext] = useState();
   const [importId, setImportId] = useState(null);
@@ -90,6 +95,29 @@ function EuropaseImport({
     });
     return value;
   }, [formik.values.account]);
+
+  const getEuropaceAccountList = () => {
+    setLoading(true);
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            setIntegrations(res.data?.integrations);
+          } else {
+            toast.error('Failed to get integration accounts');
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading(false);
+        });
+    }, 500);
+  };
+
+  useEffect(() => {
+    getEuropaceAccountList();
+  }, []);
 
   const getCaseData = async () => {
     if (Object.keys(formik.errors).length > 0) return false;
@@ -165,38 +193,7 @@ function EuropaseImport({
 
   return (
     <>
-      <Stack direction={'row'} justifyContent="space-between" mb={8}>
-        <Box>
-          <Typography as="h4" variant="h6">
-            Europace import{' '}
-            {next && formik.values.caseId && (
-              <Link
-                href={`https://www.europace2.de/vorgang/oeffne/${formik.values.caseId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-                <Typography as="span" fontWeight={600} ml={3} mr={1}>
-                  {formik.values.caseId}
-                </Typography>
-                <Icon icon="tabler:external-link" width={22} />
-              </Link>
-            )}
-          </Typography>
-        </Box>
-        <Box>
-          <CloseBtn close={close} />
-          {/* <IconButton onClick={close}>
-            <svg xmlns="http://www.w3.org/2000/svg" width={32} height={32} viewBox="0 0 24 24">
-              <path
-                fill="currentColor"
-                d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
-              <path
-                fill="currentColor"
-                d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
-            </svg>
-          </IconButton> */}
-        </Box>
-      </Stack>
+
       <Box height={'100%'} sx={{ display: 'flex', flexDirection: 'column' }}>
         {integrations && !!integrations.length && !next && (
           <form
@@ -231,38 +228,7 @@ function EuropaseImport({
                 </FormHelperText>
               </FormControl>
             </Box>
-            {/* <Box mb={5}>
-              <Typography as="label" variant="label1" mb={1}>
-                Plattform
-              </Typography>
-              <FormControl>
-                <RadioGroup
-                  row
-                  aria-labelledby="demo-row-radio-buttons-group-label"
-                  name="service"
-                  onChange={formik.handleChange}
-                  defaultValue={'BAUFI_SMART'}>
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="BAUFI_SMART"
-                    control={<Radio />}
-                    label="Baufismart"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="KREDIT_SMART"
-                    control={<Radio />}
-                    label="Kreditsmart"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="all"
-                    control={<Radio />}
-                    label="All"
-                  />
-                </RadioGroup>
-              </FormControl>
-            </Box> */}
+
             <Box>
               <Typography as="label" variant="label1" mb={1}>
                 Europace vorgangsnummer
@@ -337,7 +303,7 @@ function EuropaseImport({
             </Box>
           </form>
         )}{' '}
-        {integrations && integrations.length === 0 && !next && (
+        {!loading && integrations && integrations.length === 0 && !next && (
           <>
             <Box mb={5}>
               <Typography as="p" mb={5}>
@@ -380,9 +346,6 @@ function EuropaseImport({
             setOtherRelation={setOtherRelation}
           />
         )}
-        <Backdrop open={loading} sx={{ zIndex: 9999 }}>
-          <CircularProgress />
-        </Backdrop>
       </Box>
     </>
   );

@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 export const EurospaceIntigrationLists = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -17,10 +17,24 @@ export const EurospaceIntigrationLists = () => {
       return err;
     });
 };
-export const EurospaceIntigrationDetails = (id) => {
+export const ProhypIntigrationLists = () => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/prohyp/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const EurospaceIntigrationDetails = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -35,7 +49,7 @@ export const EurospaceIntigrationDetails = (id) => {
 export const EurospaceAccountAdd = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -50,7 +64,7 @@ export const EurospaceAccountAdd = (data) => {
 export const EurospaceAccountEnvMode = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -65,7 +79,7 @@ export const EurospaceAccountEnvMode = (id, data) => {
 export const EurospaceAccountCallBack = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -80,7 +94,7 @@ export const EurospaceAccountCallBack = (data) => {
 export const EurospaceAccountDelete = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -94,7 +108,7 @@ export const EurospaceAccountDelete = (id) => {
 export const proCheck24AccountDelete = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -105,11 +119,25 @@ export const proCheck24AccountDelete = (id) => {
       return err;
     });
 };
+export const proHypAccountDelete = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/integrations/${id}/prohyp/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const EurospaceExportCheck = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -124,7 +152,7 @@ export const EurospaceExportCheck = (id, data) => {
 export const replaceExportToEuropaceApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -137,7 +165,7 @@ export const replaceExportToEuropaceApi = (id, data) => {
 export const ImportFromEuropaceApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -152,10 +180,26 @@ export const ImportFromEuropaceApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
-export const saveImportDataApi = (id, relation, service) => {
+export const ImportFromProhypApi = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  let url = '';
+
+  url = `${configs.api}/loan-applications/:id/import-prohyp`;
+
+  return api
+    .post(url, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const saveImportDataApi = (id, relation, service) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -176,7 +220,7 @@ export const saveImportDataApi = (id, relation, service) => {
 export const getDiffrenceLoanAppApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -189,7 +233,7 @@ export const getDiffrenceLoanAppApi = (id, data) => {
 export const ExportLists = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -202,7 +246,7 @@ export const ExportLists = (id) => {
 export const ExportImportPools = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -214,7 +258,7 @@ export const ExportImportPools = (id) => {
 export const getEp2EventLogApi = (integrationId, caseId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -226,7 +270,7 @@ export const getEp2EventLogApi = (integrationId, caseId) => {
 export const getEp2PartnerDetailsApi = (integrationId, partnerId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -239,7 +283,7 @@ export const getEp2PartnerDetailsApi = (integrationId, partnerId) => {
 export const EuropaceLogin = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -252,7 +296,7 @@ export const EuropaceLogin = (id) => {
 export const BlauDirektExport = (integrationId, customerId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -269,7 +313,7 @@ export const BlauDirektExport = (integrationId, customerId) => {
 export const PC24IntigrationLists = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -284,7 +328,7 @@ export const PC24IntigrationLists = () => {
 export const PC24AccountAdd = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -295,10 +339,76 @@ export const PC24AccountAdd = (data) => {
       return err;
     });
 };
+export const ProhypAccountAdd = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/prohyp/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypAccountUpdate = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .patch(`${configs.api}/integrations/${id}/prohyp`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypAccountSummaryList = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${id}/prohyp/summary/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypSummaryCaseData = (id, summaryId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${id}/prohyp/summary/${summaryId}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypIntentCaseData = (id, intentId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${id}/prohyp/intent-data/${intentId}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const PC24SilentSignin = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -312,7 +422,7 @@ export const PC24SilentSignin = (id) => {
 export const PC24ImportCustomer = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -326,7 +436,7 @@ export const PC24ImportCustomer = (id, data) => {
 export const BDImportCustomer = (integrationId, customerId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -341,7 +451,7 @@ export const BDImportCustomer = (integrationId, customerId) => {
 export const BdSearchCustomer = (integrationId, text) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -360,7 +470,7 @@ export const BdSearchCustomer = (integrationId, text) => {
 export const validatePr24Key = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -376,7 +486,7 @@ export const validatePr24Key = (data) => {
 export const editIntegations = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -391,7 +501,7 @@ export const editIntegations = (id, data) => {
 export const massImportApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -405,7 +515,7 @@ export const massImportApi = (id, data) => {
 export const blaudirektAccountAdd = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -419,7 +529,7 @@ export const blaudirektAccountAdd = (data) => {
 export const ValidateblaudirektJSON = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -433,7 +543,7 @@ export const ValidateblaudirektJSON = (data) => {
 export const blauDirektAccountList = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -447,7 +557,7 @@ export const blauDirektAccountList = (data) => {
 export const removeIntegrationApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };

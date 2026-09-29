@@ -25,6 +25,8 @@ import CreatedViaBlauDirekt from '@/views/components/activity/customer/CreatedVi
 import CreatedViaPC24 from '@/views/components/activity/customer/CreatedViaPC24';
 import CustomerDeleted from '@/views/components/activity/customer/CustomerDeleted';
 import OverEdited from '@/views/components/activity/customer/OverviewEdited';
+import CreatedProHyp from '@/views/components/activity/integration/CreatedProHyp';
+import FailedProHyp from '@/views/components/activity/integration/FailedProHyp';
 import Link from 'next/link';
 
 const ActivityTemplate = ({
@@ -1108,6 +1110,38 @@ const ActivityTemplate = ({
           </Typography>
           <FailedCP24
             partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_ADDED_PROHYP) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <CreatedProHyp
+            partnerLink={`/partner/${userRoleId}/details`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_FAILED_PROHYP) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <FailedProHyp
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}

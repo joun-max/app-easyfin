@@ -11,7 +11,8 @@ import CompanyTree from '@/views/pages/settings/CompanyTree';
 import Europace from './europace';
 import {
   EurospaceIntigrationLists,
-  PC24IntigrationLists
+  PC24IntigrationLists,
+  ProhypIntigrationLists
 } from '@/services/api/private/Intigrations';
 import React from 'react';
 
@@ -34,6 +35,7 @@ export default function SettingsSlug() {
   React.useEffect(() => {
     getEuropaceAccountList();
     getPC24AccountList();
+    getProHypAccountList();
   }, []);
 
   const getEuropaceAccountList = () => {
@@ -52,7 +54,23 @@ export default function SettingsSlug() {
         setLoadingI((prev) => ({ ...prev, europace: false }));
       });
   };
-  console.log('USER ROLE:', user);
+  const getProHypAccountList = () => {
+    ProhypIntigrationLists()
+      .then((res) => {
+        if (res?.success) {
+          let list = res.data?.integrations;
+          setIntegration((prev) => ({
+            ...prev,
+            prohyp: list?.length || 0
+          }));
+        }
+        setLoadingI((prev) => ({ ...prev, prohyp: false }));
+      })
+      .catch(() => {
+        setLoadingI((prev) => ({ ...prev, prohyp: false }));
+      });
+  };
+
   const getPC24AccountList = () => {
     PC24IntigrationLists()
       .then((res) => {
@@ -97,9 +115,9 @@ export default function SettingsSlug() {
     case 'company-tree':
       if (!user) return null;
 
-      if (user.role !== UserRoleEnum.OWNER) {
-        return <div>Unauthorized</div>;
-      }
+      // if (user.role !== UserRoleEnum.OWNER) {
+      //   return <div>Unauthorized</div>;
+      // }
 
       return <CompanyTree />;
 

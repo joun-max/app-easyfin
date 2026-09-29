@@ -51,7 +51,7 @@ const UserDropdown = (props) => {
 
   // ** States
   const [anchorEl, setAnchorEl] = useState(null);
-const [pendingRoute, setPendingRoute] = useState(null);
+  const [pendingRoute, setPendingRoute] = useState(null);
   // ** Hooks
   const router = useRouter();
   const { logout } = useAuth();
@@ -63,23 +63,23 @@ const [pendingRoute, setPendingRoute] = useState(null);
     setAnchorEl(event.currentTarget);
   };
 
-const handleDropdownClose = (url) => {
-  if (url) {
-    setPendingRoute(url);
-  }
+  const handleDropdownClose = (url) => {
+    if (url) {
+      setPendingRoute(url);
+    }
 
-  setAnchorEl(null);
-};
+    setAnchorEl(null);
+  };
 
-const handleMenuExited = () => {
-  if (!pendingRoute) return;
+  const handleMenuExited = () => {
+    if (!pendingRoute) return;
 
-  const route = pendingRoute;
+    const route = pendingRoute;
 
-  setPendingRoute(null);
+    setPendingRoute(null);
 
-  router.push(route);
-};
+    router.push(route);
+  };
 
   const styles = {
     px: 4,
@@ -203,7 +203,8 @@ const handleMenuExited = () => {
               sx={{ display: 'flex', ml: 2.5, alignItems: 'flex-start', flexDirection: 'column' }}>
               <Typography sx={{ fontWeight: 500 }}>{user?.name}</Typography>
               <Typography variant="body2" textTransform={'capitalize'}>
-                {accountType(user)}
+                {accountType(user)}{' '}
+                {user?.roleData?.profileId ? `(${user?.roleData?.profileId})` : ''}
               </Typography>
             </Box>
           </Box>

@@ -251,7 +251,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
   };
 
   useEffect(() => {
-    if (application.email) {
+    if (application?.email) {
       formik.setFieldValue('applicant', application);
     }
     getEuropaceAccounts();
