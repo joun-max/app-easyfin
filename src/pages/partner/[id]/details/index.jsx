@@ -119,6 +119,9 @@ function Index({ role }) {
           if (res?.error?.code === 'PERMISSION_DENIED') {
             setAppError({ message: 'PERMISSION_DENIED' });
           }
+          if (res?.error?.code === 'PERMISSION_ERROR') {
+            setAppError({ message: 'PERMISSION_DENIED' });
+          }
         }
         if (
           res &&
