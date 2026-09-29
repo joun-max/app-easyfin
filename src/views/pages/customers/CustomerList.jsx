@@ -1223,21 +1223,34 @@ const CustomerList = () => {
                           {!row?.profileId?.data?.mediator ? (
                             '-'
                           ) : (
-                            <Link
-                              style={{ color: theme?.palette?.primary?.main }}
-                              href={
-                                user.roleId === row?.profileId?.data?.mediator
-                                  ? `/profile`
-                                  : `/partner/${row?.profileId?.data?.mediator}/details`
-                              }>
-                              <Typography
-                                as="p"
-                                variant="label3"
-                                color={'inherit'}
-                                width={'fit-content'}>
-                                {row?.mediatorFirstName || ''} {row?.mediatorLastName || ''}
-                              </Typography>
-                            </Link>
+                            <>
+                              {user?.role === 'OWNER' ||
+                              user.roleId === row?.profileId?.data?.mediator ? (
+                                <Link
+                                  style={{ color: theme?.palette?.primary?.main }}
+                                  href={
+                                    user.roleId === row?.profileId?.data?.mediator
+                                      ? `/profile`
+                                      : `/partner/${row?.profileId?.data?.mediator}/details`
+                                  }>
+                                  <Typography
+                                    as="p"
+                                    variant="label3"
+                                    color={'inherit'}
+                                    width={'fit-content'}>
+                                    {row?.mediatorFirstName || ''} {row?.mediatorLastName || ''}
+                                  </Typography>
+                                </Link>
+                              ) : (
+                                <Typography
+                                  as="p"
+                                  variant="label3"
+                                  color={'inherit'}
+                                  width={'fit-content'}>
+                                  {row?.mediatorFirstName || ''} {row?.mediatorLastName || ''}
+                                </Typography>
+                              )}
+                            </>
                           )}
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
