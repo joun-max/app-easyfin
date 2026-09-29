@@ -1,9 +1,9 @@
 import { AclSubjectEnum } from '@/configs/acl';
-import List from '@/views/pages/dashboard/partner/request/List';
+import RequestList from '@/views/pages/dashboard/partner/request/RequestList';
 import React from 'react';
 
 function Requested() {
-  return <List />;
+  return <RequestList />;
 }
 
 Requested.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_REQUEST };

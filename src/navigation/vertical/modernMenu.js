@@ -18,7 +18,7 @@ const menu = () => {
     },
     {
       label: 'MENU.LOAN_APPLICATION',
-      subTitle: 'Baufinanzierung',
+      subTitle: 'MENU.LOAN_APP_SUB',
       path: '/easybaufi',
       active: true,
       icon: 'easyBaufi',
@@ -27,7 +27,7 @@ const menu = () => {
     },
     {
       label: 'MENU.PERSONAL_LOAN',
-      subTitle: 'Konsumkredit',
+      subTitle: 'MENU.PERSONAL_LOAN_SUB',
       path: '/easykredit',
       active: true,
       icon: 'easyKredit',
@@ -41,7 +41,7 @@ const menu = () => {
 
     {
       label: 'EasyDocs',
-      subTitle: 'Dokumente',
+      subTitle: 'MENU.EASY_DOCS_SUB',
       path: '/easydocs',
       active: true,
       icon: 'easydocs',
@@ -51,33 +51,33 @@ const menu = () => {
     {
       sectionTitle: 'Beziehungen'
     },
-    {
-      label: 'MENU.INVITES',
-      subTitle: '',
-      path: '/partner/invites',
-      active: true,
-      icon: 'customer',
-      subject: AclSubjectEnum.PARTNER_INVITE
-    },
+    // {
+    //   label: 'MENU.INVITES',
+    //   subTitle: '',
+    //   path: '/partner/invites',
+    //   active: true,
+    //   icon: 'customer',
+    //   subject: AclSubjectEnum.PARTNER_INVITE
+    // },
     {
       label: 'MENU.PARTNER',
-      subTitle: '',
+      subTitle: 'MENU.PARTNER_SUB',
       path: '/partner/list',
       active: true,
       icon: 'partner',
       subject: AclSubjectEnum.PARTNER_LIST
     },
-    {
-      label: 'MENU.REQUEST_LIST',
-      subTitle: '',
-      path: '/partner/request',
-      active: true,
-      icon: 'customer',
-      subject: AclSubjectEnum.PARTNER_LIST
-    },
+    // {
+    //   label: 'MENU.REQUEST_LIST',
+    //   subTitle: '',
+    //   path: '/partner/request',
+    //   active: true,
+    //   icon: 'customer',
+    //   subject: AclSubjectEnum.PARTNER_LIST
+    // },
     {
       label: 'MENU.CUSTOMERS',
-      subTitle: 'EasyVers · Versicherungen & Vermögen',
+      subTitle: 'MENU.CUSTOMERS_SUB',
       path: '/customers',
       active: true,
       icon: 'customer',
@@ -158,7 +158,7 @@ const menu = () => {
       path: '/settings/company-tree',
       active: true,
       icon: 'companyTree',
-      subject: AclSubjectEnum.SETTINGS,
+      subject: AclSubjectEnum.SETTINGS
       // action: (user) => user?.role === UserRoleEnum.OWNER
     }
   ].filter(Boolean);
