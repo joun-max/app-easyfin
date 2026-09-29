@@ -43,7 +43,7 @@ function CompanyTree() {
         </Stack>
       ) : (
         <Box position={'relative'}>
-          <MuiTreeMapFlow tree={data} loggedId={user?.roleId} />
+          <MuiTreeMapFlow tree={data} loggedId={user?.roleId} loggerUser={user?.role} />
           {/* <ReactFlowProvider>
             <HorizontalMindMapFlow data={data} />
           </ReactFlowProvider> */}

@@ -31,15 +31,8 @@ import * as yup from 'yup';
 import { Icon } from '@iconify/react';
 import {
   editIntegations,
-  EuropaceLogin,
-  EurospaceAccountAdd,
-  EurospaceAccountDelete,
   EurospaceAccountEnvMode,
-  EurospaceIntigrationLists,
-  PC24AccountAdd,
-  PC24IntigrationLists,
   PC24SilentSignin,
-  proCheck24AccountDelete,
   ProhypAccountAdd,
   proHypAccountDelete,
   ProhypAccountUpdate,

@@ -1,12 +1,31 @@
 'use client';
 
 import React from 'react';
-import { Box, Avatar, Typography, Paper, Chip } from '@mui/material';
+import { Box, Avatar, Typography, Paper, Chip, styled } from '@mui/material';
 import AddBoxIcon from '@mui/icons-material/AddBox';
 import IndeterminateCheckBoxIcon from '@mui/icons-material/IndeterminateCheckBox';
-import { SimpleTreeView, TreeItem } from '@mui/x-tree-view';
+import { SimpleTreeView, TreeItem, treeItemClasses } from '@mui/x-tree-view';
+import Link from 'next/link';
 
-const MuiTreeMapFlow = ({ tree = [], loggedId }) => {
+
+const CustomTreeItem = styled(TreeItem)(({ theme }) => ({
+  [`& .${treeItemClasses.content}`]: {
+    padding: theme.spacing(0.5, 1),
+    margin: theme.spacing(0.2, 0)
+  },
+  [`& .${treeItemClasses.iconContainer}`]: {
+    '& .close': {
+      opacity: 0.3
+    }
+  },
+  [`& .${treeItemClasses.groupTransition}`]: {
+    marginLeft: 15,
+    paddingLeft: 18,
+    borderLeft: `1px dashed #ccc`
+  }
+}));
+
+const MuiTreeMapFlow = ({ tree = [], loggedId, loggerUser }) => {
   /**
    * Render a single node recursively
    */
@@ -20,8 +39,10 @@ const MuiTreeMapFlow = ({ tree = [], loggedId }) => {
 
     const isLoggedInUser = nodeId === loggedId?.toString();
 
+    
+
     return (
-      <TreeItem
+      <CustomTreeItem
         key={nodeId}
         itemId={nodeId}
         label={
@@ -56,9 +77,45 @@ const MuiTreeMapFlow = ({ tree = [], loggedId }) => {
               {user?.firstName?.charAt(0)?.toUpperCase() || '?'}
             </Avatar>
             <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="body1" fontWeight={600} fontSize={'16px'} noWrap>
-                {user?.firstName || ''} {user?.lastName || ''}
-              </Typography>
+              {loggerUser === 'OWNER' ? (
+                <Link
+                  href={isLoggedInUser ? '/profile' : `/partner/${nodeId}/details`}
+                  style={{ display: 'flex', flexDirection: 'row', gap: '3px' }}>
+                  <Typography
+                    variant="body1"
+                    fontWeight={600}
+                    fontSize={'16px'}
+                    noWrap
+                    color={'primary'}>
+                    {user?.firstName || ''} {user?.lastName || ''}
+                  </Typography>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 50 50"
+                    style={{ color: '#1A83CB' }}>
+                    <path d="M0 0h50v50H0z" fill="none" />
+                    <path
+                      fill="currentColor"
+                      d="m38.288 10.297l1.414 1.415l-14.99 14.99l-1.414-1.414z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M40 20h-2v-8h-8v-2h10zm-5 18H15c-1.7 0-3-1.3-3-3V15c0-1.7 1.3-3 3-3h11v2H15c-.6 0-1 .4-1 1v20c0 .6.4 1 1 1h20c.6 0 1-.4 1-1V24h2v11c0 1.7-1.3 3-3 3"
+                    />
+                  </svg>
+                </Link>
+              ) : (
+                <Typography
+                  variant="body1"
+                  fontWeight={600}
+                  fontSize={'16px'}
+                  noWrap
+                  color={'primary'}>
+                  {user?.firstName || ''} {user?.lastName || ''}
+                </Typography>
+              )}
 
               <Typography variant="body2" color="text.secondary" noWrap mb={1} fontSize={'14px'}>
                 {user?.email || '-'}
@@ -80,7 +137,7 @@ const MuiTreeMapFlow = ({ tree = [], loggedId }) => {
           </Paper>
         }>
         {node?.children?.map((child) => renderNode(child))}
-      </TreeItem>
+      </CustomTreeItem>
     );
   };
 
