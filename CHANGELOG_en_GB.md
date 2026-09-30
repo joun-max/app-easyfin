@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.69\] - 2026-09-30
+
+### Changed
+
+- Companies page not working as it was looking into accessToken not into cookies - fixed
+
+---
 ## \[1.0.68\] - 2026-09-25
 
 ### Changed

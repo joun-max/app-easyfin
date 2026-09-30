@@ -53,14 +53,16 @@ function Companies() {
   };
 
   useEffect(() => {
-    preApis();
+    // preApis();
   }, []);
 
   const preApis = async () => {
+    debugger;
     let token;
     setLoading(true);
-    token = JSON.parse(localStorage.getItem('accessToken'));
-    if (localStorage.getItem('accessToken')) {
+    // token = JSON.parse(localStorage.getItem('accessToken'));
+    token = LocalServices.getCookie('_easyfin24AuthId');
+    if (token) {
       let rolesList = await rolesApi({ token });
       let inviteLists = await invitesApi({ token });
       let onbordingList = await partnerOnboardingList({ token });
@@ -80,32 +82,6 @@ function Companies() {
       setLoading(false);
     }
   };
-  const sendMessageToChild = (item) => {
-    // Send a message to the child iframe
-    const message = {
-      userData: localStorage.getItem('userData'),
-      accessToken: localStorage.getItem('accessToken')
-    };
-    
-    // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
-    refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
-    window.location.href = `${configs.publicURL}/partner/onboarding/${item.profileId}/intro`;
-  };
-
-  // const switchAccounthandler = async (roleid) => {
-  //   setLoading(true);
-  //   try {
-  //     let res = await switchAccount(roleid);
-  //     if (res && res.success) {
-  //       route.push('/dashboard');
-  //     } else {
-  //       route.push('/');
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //     route.push('/');
-  //   }
-  // };
 
   return (
     <>

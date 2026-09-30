@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import NoReord from '@/images/NoRecord.jpg';
 import Image from 'next/image';
+import LocalServices from '@/services/LocalServices';
 
 const Invites = () => {
   const { logout } = useAuth();
@@ -17,7 +18,7 @@ const Invites = () => {
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(false);
   const getInvites = async () => {
-    let token = JSON.parse(localStorage.getItem('accessToken'));
+    let token =  LocalServices.getCookie('_easyfin24AuthId');
     if (token) {
       try {
         let res = await invitesApi();

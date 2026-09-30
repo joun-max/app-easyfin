@@ -19,6 +19,7 @@ import { StyledBox } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import NoReord from '@/images/NoRecord.jpg';
 import Image from 'next/image';
+import LocalServices from '@/services/LocalServices';
 
 const Pools = () => {
   const { logout, user } = useAuth();
@@ -30,7 +31,7 @@ const Pools = () => {
 
   const getOnboardings = async () => {
     try {
-      let token = JSON.parse(localStorage.getItem('accessToken'));
+      let token =  LocalServices.getCookie('_easyfin24AuthId');
       if (token) {
         let res = await rolesApi();
         if (res && res.success) {
