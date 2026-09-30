@@ -10,6 +10,7 @@ import Qualification from './Qualification';
 import SteuerInformation from './SteuerInformation';
 import Translations from '@/layouts/components/Translations';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import ProOverview from './ProDetails/ProOverview';
 
 const PersonalInfo = ({ user, role, loading }) => {
   const getRole = () => {
@@ -289,6 +290,7 @@ const PersonalInfo = ({ user, role, loading }) => {
 
       {user?.['@type'] === 'MAKLER' && (
         <ErrorBoundary>
+          <ProOverview />
           <Qualification user={user} loading={loading} />
           <SteuerInformation user={user} loading={loading} />
         </ErrorBoundary>

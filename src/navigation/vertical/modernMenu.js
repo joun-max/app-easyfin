@@ -62,7 +62,7 @@ const menu = () => {
     {
       label: 'MENU.PARTNER',
       subTitle: 'MENU.PARTNER_SUB',
-      path: '/partner/list',
+      path: '/partner/manage',
       active: true,
       icon: 'partner',
       subject: AclSubjectEnum.PARTNER_LIST
