@@ -29,7 +29,7 @@ const FormSection = ({ title, description, children }) => {
             color: '#555',
             lineHeight: 1.1,
             mt: 0.2,
-            mb: 1
+            mb: 4
           }}>
           {description}
         </Typography>

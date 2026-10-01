@@ -203,7 +203,7 @@ function ProfileForm({
     }
     try {
       setLoading(true);
-      setProfileUploading(true);
+     
 
       let key = `media/avatars/${Date.now().toString()}`;
       let contentType = file?.type;
@@ -284,7 +284,7 @@ function ProfileForm({
       // Log error details for debugging
       console.error('Error details:', err);
     } finally {
-      setProfileUploading(false);
+      
       setLoading(false);
     }
     e.target.value = '';

@@ -14,7 +14,8 @@ import {
   RadioGroup,
   FormControlLabel,
   CircularProgress,
-  Stack
+  Stack,
+  FormLabel
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
@@ -44,6 +45,7 @@ const SteuerInformation = ({
         if (!value) return false;
         return isSteuerIdValid(value);
       }),
+    accountHolderName: yup.string(),
     iban: yup
       .string()
       .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
@@ -56,6 +58,9 @@ const SteuerInformation = ({
   const formik = useFormik({
     initialValues: {
       taxId: '',
+      taxIdentificationNo: '',
+      ustId: '',
+      accountHolderName: '',
       iban: '',
       company_form: '',
       referred_from: '',
@@ -70,6 +75,9 @@ const SteuerInformation = ({
   useEffect(() => {
     formik.setFieldValue('taxId', profileData?.taxId);
     formik.setFieldValue('iban', profileData?.iban);
+    formik.setFieldValue('ustId', profileData?.ustId);
+    formik.setFieldValue('taxIdentificationNo', profileData?.taxIdentificationNo);
+    formik.setFieldValue('accountHolderName', profileData?.accountHolderName);
     formik.setFieldValue('company_form', profileData?.company_form);
     formik.setFieldValue('referred_from', profileData?.referred_from);
     formik.setFieldValue('holding_over_10p', profileData?.holding_over_10p);
@@ -82,6 +90,9 @@ const SteuerInformation = ({
         steuerInfo: {
           taxId: values?.taxId,
           iban: values?.iban,
+          taxIdentificationNo: values?.taxIdentificationNo,
+          ustId: values?.ustId,
+          accountHolderName: values?.accountHolderName,
           company_form: values?.company_form,
           referred_from: values?.referred_from,
           holding_over_10p: values?.holding_over_10p
@@ -119,10 +130,10 @@ const SteuerInformation = ({
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={12} md={6}>
-          <Typography as="label" display="block">
+        <Grid item xs={12} sm={12} md={4}>
+          <FormLabel className="form-label">
             <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.TAX_ID" />
-          </Typography>
+          </FormLabel>
           <FormControl fullWidth>
             <CsTextField
               disabled={disabled}
@@ -132,6 +143,81 @@ const SteuerInformation = ({
               onChange={formik.handleChange}
               error={formik.touched.taxId && Boolean(formik.errors.taxId)}
               helperText={formik.touched.taxId && formik.errors.taxId}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={4}>
+          <FormLabel className="form-label">
+            <Translations text="PARTNER.TAX_IDENTIFICATION_NUMBER" />
+          </FormLabel>
+          <FormControl fullWidth>
+            <CsTextField
+              disabled={disabled}
+              size="small"
+              name="taxIdentificationNo"
+              value={formik.values.taxIdentificationNo}
+              onChange={formik.handleChange}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={4}>
+          <FormLabel className="form-label">
+            <Translations text="PARTNER.VAT_ID" />
+          </FormLabel>
+          <FormControl fullWidth>
+            <CsTextField
+              disabled={disabled}
+              size="small"
+              name="ustId"
+              value={formik.values.ustId}
+              onChange={formik.handleChange}
+            />
+          </FormControl>
+        </Grid>
+
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            IBAN
+          </Typography>
+          <FormControl fullWidth>
+            <CsTextField
+              disabled={disabled}
+              size="small"
+              name="iban"
+              value={formik.values.iban}
+              onChange={formik.handleChange}
+              error={formik.touched.iban && Boolean(formik.errors.iban)}
+              helperText={formik.touched.iban && formik.errors.iban}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            <Translations text="PARTNER.ACCOUNT_HOLDER" />
+          </Typography>
+          <FormControl fullWidth>
+            <CsTextField
+              disabled={disabled}
+              size="small"
+              name="accountHolderName"
+              value={formik.values.accountHolderName}
+              onChange={formik.handleChange}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.RECOMMENDED_BY" />
+          </Typography>
+          <FormControl fullWidth>
+            <CsTextField
+              disabled={disabled}
+              size="small"
+              name="referred_from"
+              value={formik.values.referred_from}
+              onChange={formik.handleChange}
+              error={formik.touched.referred_from && Boolean(formik.errors.referred_from)}
+              helperText={formik.touched.referred_from && formik.errors.referred_from}
             />
           </FormControl>
         </Grid>
@@ -174,38 +260,6 @@ const SteuerInformation = ({
                 <Translations text="COMPANY_FORM_OPTIONS.OPTION9" />
               </MenuItem>
             </Select>
-          </FormControl>
-        </Grid>
-        <Grid item xs={12} sm={12} md={6}>
-          <Typography as="label" display="block">
-            IBAN
-          </Typography>
-          <FormControl fullWidth>
-            <CsTextField
-              disabled={disabled}
-              size="small"
-              name="iban"
-              value={formik.values.iban}
-              onChange={formik.handleChange}
-              error={formik.touched.iban && Boolean(formik.errors.iban)}
-              helperText={formik.touched.iban && formik.errors.iban}
-            />
-          </FormControl>
-        </Grid>
-        <Grid item xs={12} sm={12} md={6}>
-          <Typography as="label" display="block">
-            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.RECOMMENDED_BY" />
-          </Typography>
-          <FormControl fullWidth>
-            <CsTextField
-              disabled={disabled}
-              size="small"
-              name="referred_from"
-              value={formik.values.referred_from}
-              onChange={formik.handleChange}
-              error={formik.touched.referred_from && Boolean(formik.errors.referred_from)}
-              helperText={formik.touched.referred_from && formik.errors.referred_from}
-            />
           </FormControl>
         </Grid>
         <Grid item xs={12}>

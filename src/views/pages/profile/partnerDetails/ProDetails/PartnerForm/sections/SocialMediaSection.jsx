@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, FormControl, FormLabel } from '@mui/material';
 
 import FormSection from '../components/FormSection';
 import FormTextField from '../components/FormTextField';
@@ -18,9 +18,7 @@ const SocialMediaSection = () => {
   ];
 
   return (
-    <FormSection
-      title={<Translations text="PARTNER.SOCIAL_MEDIA" />}
-      description={<Translations text="PARTNER.SOCIAL_MEDIA_DESCRIPTION" />}>
+    <FormSection description={<Translations text="PARTNER.SOCIAL_MEDIA_DESCRIPTION" />}>
       <Box
         sx={{
           display: 'grid',
@@ -29,15 +27,20 @@ const SocialMediaSection = () => {
             sm: '1fr 1fr',
             md: '1fr 1fr 1fr'
           },
-          gap: 1.25
+          gap: 4
         }}>
         {fields.map(([name, label]) => (
-          <FormTextField
-            key={name}
-            name={`socialMedia.${name}`}
-            label={<Translations text={`PARTNER.SOCIAL_${label}`} />}
-            placeholder={`https://www.${name}.com/...`}
-          />
+          <FormControl>
+            <FormLabel className="form-label">
+              <Translations text={`PARTNER.SOCIAL_${label}`} />
+            </FormLabel>
+            <FormTextField
+              key={name}
+              name={`socialMedia.${name}`}
+
+              placeholder={`https://www.${name}.com/...`}
+            />
+          </FormControl>
         ))}
       </Box>
     </FormSection>
