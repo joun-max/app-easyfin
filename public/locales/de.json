@@ -969,7 +969,6 @@
     "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren",
-  
     "UG": "UG (haftungsbeschränkt)",
     "BROKER": "Untervermittler (Broker)",
     "ACTIVE": "Aktiv",
@@ -1035,7 +1034,24 @@
     "SOCIAL_TIKTOK": "TikTok",
     "SOCIAL_YOUTUBE": "YouTube",
     "SOCIAL_TWITTER": "X (Twitter)",
-    "SOCIAL_SNAPCHAT": "Snapchat"
+    "SOCIAL_SNAPCHAT": "Snapchat",
+    "PERMISSIONS_AND_LICENSES": "Erlaubnisse & Berufszulassungen",
+    "PERMISSIONS_DESCRIPTION": "§ 34 GewO Sammel- und Aufsichtszulassungen (StB, WP, RA, Energieberater ...) nach Bereichen. Jede Art nur einmal. Pflichtstunden, Zyklus und Mindestdeckungen stehen im Katalog und sind nicht überschreibbar.",
+    "ADD_PERMISSION": "Erlaubnis erfassen",
+    "ADD_PERMISSION_TITLE": "Erlaubnis erfassen",
+    "PERMISSION_TYPE": "Erlaubnisart (Katalog)",
+    "REGISTRATION_NUMBER": "Registrierungs-/ Zulassungsnummer",
+    "SUPERVISORY_AUTHORITY": "Aufsichtsbehörde",
+    "ISSUED_SINCE": "Erteilt am (seit)",
+    "SCOPE_RESTRICTION": "Umfang / Einschränkung",
+    "PERMISSIONS": {
+      "CATALOG": {
+        "STEUERBERATER": "Steuerberater",
+        "WIRTSCHAFTSPRUEFER": "Wirtschaftsprüfer",
+        "RECHTSANWALT": "Rechtsanwalt",
+        "ENERGIEBERATER": "Energieberater"
+      }
+    }
   },
   "ACTIVITY": {
     "RECENT_ACTIVITY": " Letzte Aktivitäten",

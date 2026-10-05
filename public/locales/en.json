@@ -1032,7 +1032,24 @@
     "SOCIAL_TIKTOK": "TikTok",
     "SOCIAL_YOUTUBE": "YouTube",
     "SOCIAL_TWITTER": "X (Twitter)",
-    "SOCIAL_SNAPCHAT": "Snapchat"
+    "SOCIAL_SNAPCHAT": "Snapchat",
+    "PERMISSIONS_AND_LICENSES": "Permits & Professional Licenses",
+    "PERMISSIONS_DESCRIPTION": "§ 34 GewO collection and supervisory licenses (tax advisors, auditors, lawyers, energy consultants, etc.) by area. Each type can only be added once. Mandatory hours, cycle and minimum coverage are defined in the catalog and cannot be overridden.",
+    "ADD_PERMISSION": "Add permit",
+    "ADD_PERMISSION_TITLE": "Add permit",
+    "PERMISSION_TYPE": "Permit type (catalog)",
+    "REGISTRATION_NUMBER": "Registration / license number",
+    "SUPERVISORY_AUTHORITY": "Supervisory authority",
+    "ISSUED_SINCE": "Issued on (since)",
+    "SCOPE_RESTRICTION": "Scope / Restriction",
+    "PERMISSIONS": {
+      "CATALOG": {
+        "STEUERBERATER": "Tax advisor",
+        "WIRTSCHAFTSPRUEFER": "Auditor",
+        "RECHTSANWALT": "Lawyer",
+        "ENERGIEBERATER": "Energy consultant"
+      }
+    }
   },
   "ACTIVITY": {
     "RECENT_ACTIVITY": "Recent Activity",
