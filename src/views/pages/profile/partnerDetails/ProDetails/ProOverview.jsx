@@ -8,16 +8,16 @@ import SocialMediaSection from './SocialMediaSection';
 import Translations from '@/layouts/components/Translations';
 import PartnerForm from './PartnerForm/PartnerForm';
 
-function ProOverview() {
+function ProOverview({user,loading}) {
   const [editMode, setEditMode] = useState(false);
 
   const handleEdit = (v) => setEditMode(v);
 
   return (
     <Box my={4}>
-      <ComplitionOverview />
+      {/* <ComplitionOverview /> */}
       <Box my={5}>
-        {!editMode && (
+        {/* {!editMode && (
           <Stack direction={'row'} alignItems={'flex-end'}>
             <Button variant="contained" onClick={() => handleEdit(true)} sx={{ ml: 'auto' }}>
               <svg
@@ -40,14 +40,14 @@ function ProOverview() {
               <Translations text="INVITES.EDIT" />
             </Button>
           </Stack>
-        )}
+        )} */}
 
         {!editMode && (
           <>
-            <PersonalDataSection />
-            <TaxBankSection />
+            {/* <PersonalDataSection />
+            <TaxBankSection /> */}
             <DigitalSignatureSection />
-            <SocialMediaSection />
+            <SocialMediaSection user={user} loading={loading} />
           </>
         )}
 

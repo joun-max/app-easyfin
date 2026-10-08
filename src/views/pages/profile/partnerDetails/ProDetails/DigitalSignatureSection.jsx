@@ -53,7 +53,7 @@ const DigitalSignatureSection = () => {
           </Typography>
         </Box>
 
-        <Button
+        {/* <Button
           variant="contained"
           startIcon={<DrawIcon />}
           sx={{
@@ -64,7 +64,7 @@ const DigitalSignatureSection = () => {
             px: 2
           }}>
           <Translations text="PARTNER.UPLOAD_SIGNATURE" />
-        </Button>
+        </Button> */}
       </Box>
     </PartnerSection>
   );

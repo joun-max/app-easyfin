@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
 import AddIcon from '@mui/icons-material/Add';
+import SecurityIcon from '@mui/icons-material/Security';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 
 import {
   Typography,
@@ -12,16 +15,20 @@ import {
   FormHelperText,
   MenuItem,
   CircularProgress,
-  Stack
+  Stack,
+  Chip,
+  IconButton
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
-import { saveBasicInfo } from '@/services/api/private/profile';
+import { deletePartnerPermit, saveBasicInfo } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import PermitForm from './PermitForm';
+import { ERLAUBNIS_KATALOG } from '@/utils/erlaubnisKatalog';
+import DialogAlert from '@/views/components/DialogAlert';
 
 function Qualification({
   profileData,
@@ -42,7 +49,12 @@ function Qualification({
     authority34C: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     address34C: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
   });
-
+  const [permits, setPermits] = useState(profileData?.permits || []);
+  const [editPermit, setEditPermit] = useState(null);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
   const formik = useFormik({
     initialValues: {
       licenceNo34F: '',
@@ -72,6 +84,7 @@ function Qualification({
     formik.setFieldValue('vatId', profileData?.vatId);
     formik.setFieldValue('authority34f', profileData?.addRegAuth34f);
     formik.setFieldValue('authority34i', profileData?.addRegAuth34i);
+    setPermits(profileData?.permits || []);
   }, [profileData]);
 
   const saveProfile = async (values) => {
@@ -121,6 +134,42 @@ function Qualification({
     } catch (error) {}
   };
 
+  const hanldeEditPrmit = (permit) => {
+    setEditPermit(permit);
+    setOpenAddPermits(true);
+  };
+  const openDeleteConfirmation = (permit) => {
+    setEditPermit(permit);
+    handleOpenDeleteConfirmation(true);
+  };
+  const handlePermitDelete = async (permit) => {
+    try {
+      const profileId = profileData?._id || user?._id;
+
+      const response = await deletePartnerPermit(user.roleId, permit._id);
+
+      if (response?.code === 200 || response?.code === 204 || response?.success === true) {
+        setPermits((prevPermits) =>
+          prevPermits.filter((p) => String(p._id) !== String(permit._id))
+        );
+        handleOpenDeleteConfirmation(false);
+        return;
+      }
+
+      console.error('Failed to delete permit:', response?.message || response);
+    } catch (error) {
+      console.error('Error deleting permit:', error);
+    }
+  };
+
+  const getPermitLabel = (permit) => {
+    const category = ERLAUBNIS_KATALOG[permit.permitKey];
+
+    return {
+      short: category?.kurz || permit.permitKey,
+      label: category?.label || ''
+    };
+  };
   return (
     <>
       <Box mb={4}>
@@ -172,6 +221,38 @@ function Qualification({
           </Box>
         </Box>
       </Box>
+      {permits?.length > 0 && (
+        <Box mb={4}>
+          {permits.map((permit) => {
+            const category = getPermitLabel(permit);
+
+            return (
+              <PermitRow
+                key={permit._id}
+                permit={{
+                  ...permit,
+                  ...category,
+                  continuingEducation: permit.continuingEducationScope,
+
+                  professionalQualification: permit.professionalQualificationRequired
+                    ? 'Sachkunde'
+                    : '',
+
+                  insurance: permit.professionalIndemnityInsuranceRequired
+                    ? `${Number(permit.professionalIndemnityMinPerClaim || 0).toLocaleString(
+                        'de-DE'
+                      )} € / ${Number(permit.professionalIndemnityMinPerYear || 0).toLocaleString(
+                        'de-DE'
+                      )} €`
+                    : 'nicht gesetzlich vorgeschrieben'
+                }}
+                onEdit={hanldeEditPrmit}
+                onDelete={openDeleteConfirmation}
+              />
+            );
+          })}
+        </Box>
+      )}
 
       <form onSubmit={formik.handleSubmit}>
         <Box mb={4}>
@@ -395,13 +476,22 @@ function Qualification({
           )}
         </Stack>
       </form>
-
+      <DialogAlert
+        title={<Translations text="OFFERS.DELETE_TITLE" />}
+        subtitle={<Translations text="OFFERS.DELETE_SUBTITLE" />}
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={<Translations text="OFFERS.CONTINUE" />}
+        action={() => handlePermitDelete(editPermit)}
+      />
       <MuiDrawer open={openAddPermits} onClose={() => setOpenAddPermits(false)}>
         <PermitForm
           profileData={profileData}
           onClose={() => setOpenAddPermits(false)}
           user={user}
           reload={reload}
+          setPermits={setPermits}
+          editPermit={editPermit}
         />
       </MuiDrawer>
     </>
@@ -409,3 +499,147 @@ function Qualification({
 }
 
 export default Qualification;
+
+const PermitRow = ({ permit, onEdit, onDelete }) => {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        width: '100%',
+        minHeight: 52,
+        px: 0.5,
+        py: 0.5,
+        borderBottom: '1px solid #eeeeee'
+      }}>
+      {/* Permit type */}
+      <Chip
+        label={`§ ${permit.short} · ${permit.label}`}
+        size="small"
+        variant="outlined"
+        sx={{
+          flexShrink: 0,
+          height: 28,
+          borderColor: '#bdbdbd',
+          borderRadius: '14px',
+          fontSize: 13,
+          fontWeight: 600,
+          color: '#333',
+          backgroundColor: '#fff',
+
+          '& .MuiChip-label': {
+            px: 1.25
+          }
+        }}
+      />
+
+      {/* Permit information */}
+      <Box
+        sx={{
+          minWidth: 0,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          lineHeight: 1.2
+        }}>
+        <Typography
+          variant="body2"
+          sx={{
+            fontSize: 15,
+            color: '#666',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+          }}>
+          <Box component="span" sx={{ color: '#666' }}>
+            Nr. {permit.permitNumber}
+          </Box>
+
+          <Box component="span" sx={{ mx: 0.5 }}>
+            ·
+          </Box>
+
+          <Box component="span">{permit.authority}</Box>
+
+          <Box component="span" sx={{ mx: 0.5 }}>
+            ·
+          </Box>
+
+          <Box component="span">seit {permit.issuedAt}</Box>
+        </Typography>
+
+        <Typography
+          variant="body2"
+          sx={{
+            fontSize: 14,
+            color: '#999',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+          }}>
+          {permit.continuingEducation}
+
+          {permit.professionalQualification && (
+            <>
+              <Box component="span" sx={{ mx: 0.5 }}>
+                ·
+              </Box>
+              {permit.professionalQualification}
+            </>
+          )}
+
+          {permit.registerRequired && (
+            <>
+              <Box component="span" sx={{ mx: 0.5 }}>
+                ·
+              </Box>
+              Registerpflicht
+            </>
+          )}
+
+          {permit.insurance && (
+            <>
+              <Box component="span" sx={{ mx: 0.5 }}>
+                ·
+              </Box>
+              VSH {permit.insurance}
+            </>
+          )}
+        </Typography>
+      </Box>
+
+      {/* Actions */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          flexShrink: 0,
+          gap: 0.25
+        }}>
+        {/* Edit */}
+        <IconButton
+          size="small"
+          onClick={() => onEdit?.(permit)}
+          sx={{
+            color: '#888',
+            p: 0.5
+          }}>
+          <EditOutlinedIcon sx={{ fontSize: 25 }} />
+        </IconButton>
+
+        {/* Delete */}
+        <IconButton
+          size="small"
+          onClick={() => onDelete?.(permit)}
+          sx={{
+            color: '#888',
+            p: 0.5
+          }}>
+          <DeleteOutlineOutlinedIcon sx={{ fontSize: 25 }} />
+        </IconButton>
+      </Box>
+    </Box>
+  );
+};

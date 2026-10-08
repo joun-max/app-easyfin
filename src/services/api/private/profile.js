@@ -5,7 +5,7 @@ import { handleError } from '../Errors';
 // Common options for axios requests
 const getAxiosOptions = () => ({
   headers: {
-    'Content-Type': 'application/json',
+    'Content-Type': 'application/json'
     // Authorization: `Bearer ${LocalServices.getServices('token')}`
   }
 });
@@ -13,7 +13,7 @@ const getAxiosOptions = () => ({
 export const getPartnerProfile = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -32,7 +32,7 @@ export const getPartnerProfile = (id) => {
 export const getPartnerApprovedProfile = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -49,10 +49,70 @@ export const getPartnerApprovedProfile = (id) => {
     });
 };
 
+export const addPartnerPermit = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/permits/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
+export const updatePartnerPermit = (id, permitId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/permits/${permitId}`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
+export const deletePartnerPermit = (id, permitId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .delete(`${configs.api}/partners/${id}/permits/${permitId}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
 export const saveBasicInfo = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -71,7 +131,7 @@ export const saveBasicInfo = (id, data) => {
 export const updateProfilePicture = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -97,7 +157,7 @@ export const deleteProfilePicture = (id, data) => {
 export const uploadProvisionDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -112,7 +172,7 @@ export const uploadProvisionDoc = (id, data) => {
 export const uploadBaufinexStatus = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -127,7 +187,7 @@ export const uploadBaufinexStatus = (id, data) => {
 export const uploadForumStatus = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -142,7 +202,7 @@ export const uploadForumStatus = (id, data) => {
 export const uploadCompanyLogo = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -157,7 +217,7 @@ export const uploadCompanyLogo = (id, data) => {
 export const uploadCompanyIcon = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -172,7 +232,7 @@ export const uploadCompanyIcon = (id, data) => {
 export const uploadBuildingPicture = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -188,7 +248,7 @@ export const uploadBuildingPicture = (id, data) => {
 export const uploadCreditScore = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -203,7 +263,7 @@ export const uploadCreditScore = (id, data) => {
 export const uploadPoliceCertificate = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -218,7 +278,7 @@ export const uploadPoliceCertificate = (id, data) => {
 export const uploadTradeRegisterDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -233,7 +293,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
 export const uploadPhotoIdDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -248,7 +308,7 @@ export const uploadPhotoIdDoc = (id, data) => {
 export const uploadInsuranceDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -260,11 +320,30 @@ export const uploadInsuranceDoc = (id, data) => {
       return handleError(err);
     });
 };
+export const uploadPartnerPermitDocument = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(
+      `${configs.api}/partners/${id}/upload-permit-documents`,
+      data,
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
 
 export const uploadProof34iDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -280,7 +359,7 @@ export const uploadProof34iDoc = (id, data) => {
 export const uploadBusinessRegistrationDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -296,7 +375,7 @@ export const uploadBusinessRegistrationDoc = (id, data) => {
 export const addWebhookApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -311,7 +390,7 @@ export const addWebhookApi = (data) => {
 export const deleteWebhookApi = (webhookId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -326,7 +405,7 @@ export const deleteWebhookApi = (webhookId) => {
 export const sendDataWebhookApi = (partnerId, webhookId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };

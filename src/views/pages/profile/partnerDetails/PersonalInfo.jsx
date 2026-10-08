@@ -290,7 +290,7 @@ const PersonalInfo = ({ user, role, loading }) => {
 
       {user?.['@type'] === 'MAKLER' && (
         <ErrorBoundary>
-          <ProOverview />
+          <ProOverview user={user} loading={loading} />
           <Qualification user={user} loading={loading} />
           <SteuerInformation user={user} loading={loading} />
         </ErrorBoundary>
