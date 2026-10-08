@@ -162,14 +162,21 @@ function Qualification({
     }
   };
 
-  const getPermitLabel = (permit) => {
-    const category = ERLAUBNIS_KATALOG[permit.permitKey];
+const getPermitLabel = (permit) => {
+  const category = ERLAUBNIS_KATALOG[permit?.permitKey];
 
+  if (!category) {
     return {
-      short: category?.kurz || permit.permitKey,
-      label: category?.label || ''
+      short: permit?.permitKey || '',
+      label: ''
     };
+  }
+
+  return {
+    short: category.kurz === 'FA' ? '' : category.kurz || permit?.permitKey || '',
+    label: category.label || ''
   };
+};
   return (
     <>
       <Box mb={4}>

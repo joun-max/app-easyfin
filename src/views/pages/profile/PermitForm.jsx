@@ -7,7 +7,9 @@ import {
   TextField,
   FormLabel,
   FormControl,
-  CircularProgress
+  CircularProgress,
+  ListSubheader,
+  MenuItem
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
@@ -19,7 +21,11 @@ import FormDateField from './partnerDetails/ProDetails/PartnerForm/components/Fo
 import FormTextField from './partnerDetails/ProDetails/PartnerForm/components/FormTextField';
 import FormSelect from './partnerDetails/ProDetails/PartnerForm/components/FormSelect';
 import Translations from '@/layouts/components/Translations';
-import { ERLAUBNIS_KATALOG, AUFSICHTSBEHOERDEN } from '@/utils/erlaubnisKatalog';
+import {
+  ERLAUBNIS_KATALOG,
+  AUFSICHTSBEHOERDEN,
+  katalogNachBereich
+} from '@/utils/erlaubnisKatalog';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { addPartnerPermit, updatePartnerPermit } from '@/services/api/private/profile';
 
@@ -29,11 +35,24 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
   /**
    * Permission catalog
    */
+  // const catalogOptions = useMemo(() => {
+  //   return Object.entries(ERLAUBNIS_KATALOG).map(([key, permission]) => ({
+  //     value: key,
+  //     label: `${permission.kurz} · ${permission.label}`,
+  //     paragraph: permission.paragraph
+  //   }));
+  // }, []);
+
   const catalogOptions = useMemo(() => {
-    return Object.entries(ERLAUBNIS_KATALOG).map(([key, permission]) => ({
-      value: key,
-      label: `${permission.kurz} · ${permission.label}`,
-      paragraph: permission.paragraph
+    return katalogNachBereich().map((bereich) => ({
+      label: bereich.label,
+      options: bereich.eintraege.map(([key, permission]) => ({
+        value: key,
+        label:
+          permission.kurz === 'FA' ? permission.label : `${permission.kurz} · ${permission.label}`,
+        paragraph: permission.paragraph,
+        bereich: bereich.key
+      }))
     }));
   }, []);
 
@@ -81,6 +100,17 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
       scope: ''
     };
   }, [editPermit]);
+
+  const belegt = useMemo(
+    () =>
+      new Set(
+        profileData.permits
+          ?.filter((permit) => permit?.active !== false)
+          .map((permit) => permit.permitKey)
+          .filter(Boolean)
+      ),
+    [profileData]
+  );
 
   const permissionValidationSchema = Yup.object({
     permissionType: Yup.string().required('Required'),
@@ -235,11 +265,75 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
                   <Translations text="PARTNER.PERMISSION_TYPE" />
                 </FormLabel>
 
-                <FormSelect
+                <TextField
+                  select
+                  fullWidth
+                  size="small"
+                  label="Erlaubnisart (Katalog)"
                   name="permissionType"
-                  options={catalogOptions}
-                  disabled={!!editPermit}
-                />
+                  value={values.permissionType || ''}
+                  onChange={(e) => {
+                    setFieldValue('permissionType', e.target.value);
+                  }}
+                  SelectProps={{
+                    MenuProps: {
+                      PaperProps: {
+                        sx: {
+                          maxHeight: 600
+                        }
+                      }
+                    }
+                  }}>
+                  {katalogNachBereich().flatMap((bereich) => [
+                    <ListSubheader
+                      key={`bereich-${bereich.key}`}
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: 14,
+                        lineHeight: '40px',
+                        color: '#111827',
+                        backgroundColor: '#fff',
+                        textTransform: 'uppercase'
+                      }}>
+                      {bereich.label}
+                    </ListSubheader>,
+
+                    ...bereich.eintraege.map(([key, permission]) => {
+                      const isAlreadyRegistered = belegt.has(key);
+
+                      return (
+                        <MenuItem
+                          key={key}
+                          value={key}
+                          disabled={isAlreadyRegistered}
+                          sx={{
+                            minHeight: 48,
+                            px: 2,
+                            fontSize: 16,
+
+                            '&.Mui-selected': {
+                              backgroundColor: '#eaf4fc',
+                              color: '#1976d2'
+                            },
+
+                            '&.Mui-selected:hover': {
+                              backgroundColor: '#eaf4fc'
+                            },
+
+                            '&.Mui-disabled': {
+                              opacity: 0.45
+                            }
+                          }}>
+                          {permission.kurz === 'FA'
+                            ? permission.label
+                            : `${permission.kurz} · ${permission.label}`}
+
+                          {isAlreadyRegistered && ' (bereits erfasst)'}
+                        </MenuItem>
+                      );
+                    })
+                  ])}
+                </TextField>
               </Box>
 
               {/* Registration number + authority */}
@@ -355,7 +449,8 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
                   fontWeight: 600,
                   boxShadow: '0 2px 6px rgba(0,0,0,0.12)'
                 }}>
-                <Translations text={'COMMON.SUBMIT'} /> {isSubmitting && <CircularProgress size={20} sx={{ ml: 1 }} />}
+                <Translations text={'COMMON.SUBMIT'} />{' '}
+                {isSubmitting && <CircularProgress size={20} sx={{ ml: 1 }} />}
               </Button>
 
               <Button
