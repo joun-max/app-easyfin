@@ -163,10 +163,12 @@ function Qualification({
   };
 
   const getPermitLabel = (permit) => {
-    const category = ERLAUBNIS_KATALOG[permit.permitKey];
+    console.log('PERMITSSS', permit);
+    
+    const category = ERLAUBNIS_KATALOG[permit?.permitKey];
 
     return {
-      short: category?.kurz || permit.permitKey,
+      short: category?.kurz || permit?.permitKey,
       label: category?.label || ''
     };
   };
@@ -228,20 +230,20 @@ function Qualification({
 
             return (
               <PermitRow
-                key={permit._id}
+                // key={permit._id}
                 permit={{
                   ...permit,
                   ...category,
-                  continuingEducation: permit.continuingEducationScope,
+                  continuingEducation: permit?.continuingEducationScope,
 
-                  professionalQualification: permit.professionalQualificationRequired
+                  professionalQualification: permit?.professionalQualificationRequired
                     ? 'Sachkunde'
                     : '',
 
-                  insurance: permit.professionalIndemnityInsuranceRequired
-                    ? `${Number(permit.professionalIndemnityMinPerClaim || 0).toLocaleString(
+                  insurance: permit?.professionalIndemnityInsuranceRequired
+                    ? `${Number(permit?.professionalIndemnityMinPerClaim || 0).toLocaleString(
                         'de-DE'
-                      )} € / ${Number(permit.professionalIndemnityMinPerYear || 0).toLocaleString(
+                      )} € / ${Number(permit?.professionalIndemnityMinPerYear || 0).toLocaleString(
                         'de-DE'
                       )} €`
                     : 'nicht gesetzlich vorgeschrieben'
