@@ -31,7 +31,7 @@ import { partnerRequestApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 
-const List = () => {
+const RequestList = () => {
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
   const [totalRow, setTotalRow] = useState(0);
@@ -356,9 +356,9 @@ const List = () => {
     // }
   };
 
-    const refeshList = () => {
-      getRequestList(0, q ? q : '', rowsPerPage);
-    };
+  const refeshList = () => {
+    getRequestList(0, q ? q : '', rowsPerPage);
+  };
 
   return (
     <>
@@ -594,7 +594,7 @@ const List = () => {
   );
 };
 
-export default List;
+export default RequestList;
 
 const RefquestFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
   const schema = yup.object().shape({

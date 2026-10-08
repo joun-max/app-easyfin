@@ -150,7 +150,7 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link, loading
         </Box>
         <Box sx={{ marginLeft: { xs: 'unset', sm: 'auto' } }}>
           {link && (
-            <Link href={link}>
+            <Link href={link} target="_blank" rel="noopener noreferrer">
               <Button variant="outlined">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
