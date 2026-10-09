@@ -1,11 +1,21 @@
-import React from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { Box, Button, Typography,Stack,CircularProgress } from '@mui/material';
 import DrawIcon from '@mui/icons-material/Draw';
 
 import PartnerSection from './PartnerSection';
 import Translations from '@/layouts/components/Translations';
 
-const DigitalSignatureSection = () => {
+const DigitalSignatureSection = ({ user, loading }) => {
+  const [signetureLoading, setSignetureLoading] = useState(loading || false);
+  const [digitalSigneture, setDigitalSigneture] = useState(user?.digitalSignature?.viewUrl || null);
+
+  useEffect(() => {
+    setSignetureLoading(true);
+    setDigitalSigneture(user?.digitalSignature?.viewUrl || null);
+    setTimeout(() => {
+      setSignetureLoading(false);
+    }, 3000);
+  }, [user?.digitalSignature?.viewUrl]);
   return (
     <PartnerSection title={<Translations text="PARTNER.DIGITAL_SIGNATURE" />}>
       <Typography
@@ -44,13 +54,24 @@ const DigitalSignatureSection = () => {
             backgroundSize: '16px 16px',
             backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0'
           }}>
-          <Typography
-            sx={{
-              color: '#777',
-              fontSize: 16
-            }}>
-            <Translations text="PARTNER.NO_SIGNATURE" />
-          </Typography>
+          {signetureLoading && (
+            <Stack direction={'column'} justifyContent={'center'} alignItems={'center'}>
+              <CircularProgress />
+            </Stack>
+          )}
+          {!digitalSigneture && !signetureLoading && (
+            <Typography color="text.secondary">
+              <Translations text="PARTNER.NO_SIGNATURE" />
+            </Typography>
+          )}
+          {digitalSigneture && !signetureLoading && (
+            <img
+              src={digitalSigneture}
+              alt="Digital Signature"
+              style={{ maxWidth: '100%', maxHeight: '100%' }}
+            />
+          )}
+          
         </Box>
 
         {/* <Button

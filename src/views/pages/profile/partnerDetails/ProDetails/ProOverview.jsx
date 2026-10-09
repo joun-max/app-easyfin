@@ -46,7 +46,7 @@ function ProOverview({user,loading}) {
           <>
             {/* <PersonalDataSection />
             <TaxBankSection /> */}
-            <DigitalSignatureSection />
+            <DigitalSignatureSection user={user} loading={loading} />
             <SocialMediaSection user={user} loading={loading} />
           </>
         )}

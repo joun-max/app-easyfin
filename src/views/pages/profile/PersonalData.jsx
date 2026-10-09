@@ -74,7 +74,7 @@ function PersonalData({ role }) {
 
   useEffect(() => {
     getData();
-  }, [reload]);
+  }, [reload,q]);
 
   return (
     <>

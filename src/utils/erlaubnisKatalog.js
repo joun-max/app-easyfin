@@ -30,7 +30,472 @@
  *   vshMinEinzel     … gesetzliche Mindestdeckung je Schadenfall (EUR)
  *   vshMinJahr       … gesetzliche Mindestdeckung je Jahr (EUR)
  */
-export const ERLAUBNIS_KATALOG = {
+
+export const ERLAUBNIS_BEREICHE = [
+  { key: 'gewo34', label: 'Gewerbeerlaubnisse nach § 34 ff. GewO' },
+  { key: 'aufsicht', label: 'Finanzaufsicht (BaFin: KWG, WpIG, ZAG)' },
+  { key: 'steuern', label: 'Steuern & Wirtschaftsprüfung' },
+  { key: 'recht', label: 'Recht & Rechtsdienstleistung' },
+  { key: 'fachanwalt', label: 'Fachanwaltschaften (FAO)' },
+  { key: 'immobilien', label: 'Immobilien: Bewertung & Verwaltung' },
+  { key: 'energie_bau', label: 'Energieberatung, Planen & Bauen' }
+];
+
+/** Gemeinsame Katalogfelder einer Berufszulassung (siehe Dateikopf). */
+function beruf(bereich, kurz, label, zitat, rechtsgrundlage, extra = {}) {
+  const { bhvPflicht = false, bhvHinweis = '', wbUmfang = 0, wbZyklusJahre = 1, ...rest } = extra;
+
+  return {
+    paragraph: 'beruf',
+    bereich,
+    label,
+    kurz,
+    zitat,
+    wbUmfang,
+    wbZyklusJahre,
+    sachkunde: false,
+    vshPflicht: false,
+    registerPflicht: false,
+    vshMinEinzel: 0,
+    vshMinJahr: 0,
+    rechtsgrundlage,
+    bhvPflicht,
+    vshHinweis:
+      bhvHinweis ||
+      (bhvPflicht
+        ? 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben'
+        : 'Keine gesetzliche Berufshaftpflicht'),
+    ...rest
+  };
+}
+
+const BRAO_BHV = 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (§ 51 BRAO)';
+const STB_BHV = 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (§ 67 StBerG)';
+const RDG_BHV = 'Berufshaftpflicht Registrierungsvoraussetzung (§ 12 RDG)';
+const LAND_BHV = 'Berufshaftpflicht je nach Landesrecht vorgeschrieben';
+const EEE_WB = 'Fortbildungsnachweise nach Regelheft der Expertenliste';
+const EEE_ZITAT = 'Energieeffizienz-Expertenliste des Bundes';
+const EEE_STELLE = 'Listung durch die dena (BAFA / KfW)';
+
+/** Fachanwaltschaft nach FAO — 15 Zeitstunden Fortbildung je Kalenderjahr. */
+const fachanwalt = (key, gebiet) => [
+  `fa_${key}`,
+  beruf('fachanwalt', 'FA', `Fachanwalt für ${gebiet}`, '§ 43c BRAO i. V. m. FAO', '§ 15 FAO', {
+    wbUmfang: 15,
+    wbZyklusJahre: 1,
+    bhvHinweis: 'Berufshaftpflicht über die Anwaltszulassung (§ 51 BRAO)',
+    hinweis: 'Setzt die Zulassung als Rechtsanwalt voraus.'
+  })
+];
+
+
+const BERUFS_KATALOG = Object.fromEntries([
+  // ── Finanzaufsicht ─────────────────────────────────────────────────────────
+  [
+    'kwg_32',
+    beruf(
+      'aufsicht',
+      '§ 32 KWG',
+      'Kredit- / Finanzdienstleistungsinstitut',
+      '§ 32 KWG',
+      'Erlaubnis der BaFin'
+    )
+  ],
+  [
+    'wpig_15',
+    beruf('aufsicht', '§ 15 WpIG', 'Wertpapierinstitut', '§ 15 WpIG', 'Erlaubnis der BaFin')
+  ],
+  [
+    'wpig_3_2',
+    beruf(
+      'aufsicht',
+      '§ 3 Abs. 2 WpIG',
+      'Vertraglich gebundener Vermittler (Haftungsdach)',
+      '§ 3 Abs. 2 WpIG',
+      'Anzeige durch das haftende Institut, BaFin-Register',
+      { hinweis: 'Haftungsdach unter „Umfang / Einschränkung" eintragen.' }
+    )
+  ],
+  ['zag_10', beruf('aufsicht', '§ 10 ZAG', 'Zahlungsinstitut', '§ 10 ZAG', 'Erlaubnis der BaFin')],
+
+  // ── Steuern & Wirtschaftsprüfung ───────────────────────────────────────────
+  [
+    'stb',
+    beruf(
+      'steuern',
+      'StB',
+      'Steuerberater/in',
+      '§§ 35 ff. StBerG',
+      'Bestellung durch die Steuerberaterkammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: STB_BHV,
+        wbHinweis: 'Allgemeine Fortbildungspflicht (StBerG), keine feste Stundenzahl'
+      }
+    )
+  ],
+  [
+    'stbv',
+    beruf(
+      'steuern',
+      'StBv',
+      'Steuerbevollmächtigte/r',
+      'StBerG',
+      'Bestandsberuf, Steuerberaterkammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: STB_BHV
+      }
+    )
+  ],
+  [
+    'fb_intsteuer',
+    beruf(
+      'steuern',
+      'Fachberater',
+      'Fachberater/in für Internationales Steuerrecht',
+      'Fachberaterordnung der BStBK',
+      'Verleihung durch die Steuerberaterkammer'
+    )
+  ],
+  [
+    'fb_zoll',
+    beruf(
+      'steuern',
+      'Fachberater',
+      'Fachberater/in für Zölle und Verbrauchsteuern',
+      'Fachberaterordnung der BStBK',
+      'Verleihung durch die Steuerberaterkammer'
+    )
+  ],
+  [
+    'lohi',
+    beruf(
+      'steuern',
+      'LoHi',
+      'Beratungsstellenleiter/in Lohnsteuerhilfeverein',
+      '§ 23 StBerG',
+      'Anerkennung des Vereins durch die Aufsichtsbehörde'
+    )
+  ],
+  [
+    'bibu',
+    beruf(
+      'steuern',
+      'BiBu',
+      'Geprüfte/r Bilanzbuchhalter/in',
+      'BilBuchhFPrV · Befugnisse nach § 6 Nr. 4 StBerG',
+      'IHK-Fortbildungsprüfung'
+    )
+  ],
+  [
+    'wp',
+    beruf(
+      'steuern',
+      'WP',
+      'Wirtschaftsprüfer/in',
+      'WPO',
+      'Bestellung durch die Wirtschaftsprüferkammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (§ 54 WPO)',
+        wbHinweis: 'Fortbildungspflicht nach WPO / Berufssatzung WP/vBP'
+      }
+    )
+  ],
+  [
+    'vbp',
+    beruf(
+      'steuern',
+      'vBP',
+      'Vereidigte/r Buchprüfer/in',
+      'WPO',
+      'Bestellung durch die Wirtschaftsprüferkammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (WPO)'
+      }
+    )
+  ],
+
+  // ── Recht & Rechtsdienstleistung ───────────────────────────────────────────
+  [
+    'ra',
+    beruf(
+      'recht',
+      'RA',
+      'Rechtsanwalt / Rechtsanwältin',
+      'BRAO',
+      'Zulassung durch die Rechtsanwaltskammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: BRAO_BHV,
+        wbHinweis: 'Allgemeine Fortbildungspflicht (BRAO), keine feste Stundenzahl'
+      }
+    )
+  ],
+  [
+    'syndikus_ra',
+    beruf(
+      'recht',
+      'Syndikus-RA',
+      'Syndikusrechtsanwalt / -anwältin',
+      '§ 46 BRAO',
+      'Zulassung durch die Rechtsanwaltskammer'
+    )
+  ],
+  [
+    'notar',
+    beruf('recht', 'Notar', 'Notar/in', 'BNotO', 'Bestellung durch die Landesjustizverwaltung', {
+      bhvPflicht: true,
+      bhvHinweis: 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (§ 19a BNotO)'
+    })
+  ],
+  [
+    'patentanwalt',
+    beruf(
+      'recht',
+      'PA',
+      'Patentanwalt / Patentanwältin',
+      'PAO',
+      'Zulassung durch die Patentanwaltskammer',
+      {
+        bhvPflicht: true,
+        bhvHinweis: 'Eigene Berufshaftpflicht gesetzlich vorgeschrieben (PAO)'
+      }
+    )
+  ],
+  [
+    'rdg_inkasso',
+    beruf(
+      'recht',
+      '§ 10 RDG',
+      'Inkassodienstleistungen',
+      '§ 10 Abs. 1 Nr. 1 RDG',
+      'Registrierung im Rechtsdienstleistungsregister',
+      {
+        bhvPflicht: true,
+        bhvHinweis: RDG_BHV
+      }
+    )
+  ],
+  [
+    'rdg_rente',
+    beruf(
+      'recht',
+      '§ 10 RDG',
+      'Rentenberatung',
+      '§ 10 Abs. 1 Nr. 2 RDG',
+      'Registrierung im Rechtsdienstleistungsregister',
+      {
+        bhvPflicht: true,
+        bhvHinweis: RDG_BHV
+      }
+    )
+  ],
+  [
+    'rdg_ausland',
+    beruf(
+      'recht',
+      '§ 10 RDG',
+      'Rechtsdienstleistungen in ausländischem Recht',
+      '§ 10 Abs. 1 Nr. 3 RDG',
+      'Registrierung im Rechtsdienstleistungsregister',
+      {
+        bhvPflicht: true,
+        bhvHinweis: RDG_BHV
+      }
+    )
+  ],
+  [
+    'mediator',
+    beruf(
+      'recht',
+      'Mediator',
+      'Zertifizierte/r Mediator/in',
+      '§ 6 MediationsG · ZMediatAusbV',
+      'ZMediatAusbV',
+      {
+        wbUmfang: 40,
+        wbZyklusJahre: 4
+      }
+    )
+  ],
+
+  // ── Fachanwaltschaften (FAO, 24 Gebiete) ───────────────────────────────────
+  fachanwalt('agrar', 'Agrarrecht'),
+  fachanwalt('arbeit', 'Arbeitsrecht'),
+  fachanwalt('bank', 'Bank- und Kapitalmarktrecht'),
+  fachanwalt('bau', 'Bau- und Architektenrecht'),
+  fachanwalt('erb', 'Erbrecht'),
+  fachanwalt('familie', 'Familienrecht'),
+  fachanwalt('rechtsschutz', 'gewerblichen Rechtsschutz'),
+  fachanwalt('handel', 'Handels- und Gesellschaftsrecht'),
+  fachanwalt('it', 'Informationstechnologierecht'),
+  fachanwalt('insolvenz', 'Insolvenz- und Sanierungsrecht'),
+  fachanwalt('int_wirtschaft', 'Internationales Wirtschaftsrecht'),
+  fachanwalt('medizin', 'Medizinrecht'),
+  fachanwalt('miet', 'Miet- und Wohnungseigentumsrecht'),
+  fachanwalt('migration', 'Migrationsrecht'),
+  fachanwalt('sozial', 'Sozialrecht'),
+  fachanwalt('sport', 'Sportrecht'),
+  fachanwalt('steuer', 'Steuerrecht'),
+  fachanwalt('straf', 'Strafrecht'),
+  fachanwalt('transport', 'Transport- und Speditionsrecht'),
+  fachanwalt('urheber', 'Urheber- und Medienrecht'),
+  fachanwalt('vergabe', 'Vergaberecht'),
+  fachanwalt('verkehr', 'Verkehrsrecht'),
+  fachanwalt('versicherung', 'Versicherungsrecht'),
+  fachanwalt('verwaltung', 'Verwaltungsrecht'),
+
+  // ── Immobilien: Bewertung & Verwaltung ─────────────────────────────────────
+  [
+    'sv_36',
+    beruf(
+      'immobilien',
+      '§ 36 GewO',
+      'Öffentlich bestellte/r und vereidigte/r Sachverständige/r',
+      '§ 36 GewO',
+      'Bestellung durch IHK / HWK / Kammer',
+      {
+        hinweis:
+          'Sachgebiet (z. B. Bewertung bebauter und unbebauter Grundstücke) unter „Umfang" eintragen.'
+      }
+    )
+  ],
+  [
+    'sv_zert',
+    beruf(
+      'immobilien',
+      'ISO 17024',
+      'Zertifizierte/r Immobiliengutachter/in (HypZert, DIAZert, Sprengnetter …)',
+      'DIN EN ISO/IEC 17024',
+      'Personenzertifizierung durch akkreditierte Stelle',
+      { wbHinweis: 'Befristet, Rezertifizierung nach Vorgaben der Zertifizierungsstelle' }
+    )
+  ],
+  [
+    'weg_verwalter',
+    beruf(
+      'immobilien',
+      '§ 26a WEG',
+      'Zertifizierte/r Verwalter/in (WEG)',
+      '§ 26a WEG · ZertVerwV',
+      'IHK-Prüfung'
+    )
+  ],
+
+  // ── Energieberatung, Planen & Bauen ────────────────────────────────────────
+  [
+    'eee_wg',
+    beruf(
+      'energie_bau',
+      'EEE',
+      'Energieeffizienz-Experte/in Wohngebäude (BEG, EBW / iSFP)',
+      EEE_ZITAT,
+      EEE_STELLE,
+      { wbHinweis: EEE_WB }
+    )
+  ],
+  [
+    'eee_nwg',
+    beruf(
+      'energie_bau',
+      'EEE',
+      'Energieeffizienz-Experte/in Nichtwohngebäude (BEG, EBN)',
+      EEE_ZITAT,
+      EEE_STELLE,
+      { wbHinweis: EEE_WB }
+    )
+  ],
+  [
+    'eee_denkmal',
+    beruf('energie_bau', 'EEE', 'Energieeffizienz-Experte/in Baudenkmal', EEE_ZITAT, EEE_STELLE, {
+      wbHinweis: EEE_WB
+    })
+  ],
+  [
+    'energieauditor',
+    beruf(
+      'energie_bau',
+      'EDL-G',
+      'Energieauditor/in (DIN EN 16247)',
+      '§ 8b EDL-G',
+      'Registrierung beim BAFA'
+    )
+  ],
+  [
+    'geg_88',
+    beruf(
+      'energie_bau',
+      '§ 88 GEG',
+      'Ausstellungsberechtigung Energieausweis',
+      '§ 88 GEG',
+      'Qualifikation nach GEG'
+    )
+  ],
+  [
+    'architekt',
+    beruf(
+      'energie_bau',
+      'Architekt',
+      'Architekt/in (Kammereintragung)',
+      'Architektengesetz des Landes',
+      'Eintragung in die Architektenliste',
+      {
+        bhvHinweis: LAND_BHV
+      }
+    )
+  ],
+  [
+    'ingenieur',
+    beruf(
+      'energie_bau',
+      'Ingenieur',
+      'Beratende/r Ingenieur/in (Kammereintragung)',
+      'Ingenieurgesetz des Landes',
+      'Eintragung bei der Ingenieurkammer',
+      {
+        bhvHinweis: LAND_BHV
+      }
+    )
+  ],
+  [
+    'bauvorlage',
+    beruf(
+      'energie_bau',
+      'Bauvorlage',
+      'Bauvorlageberechtigung',
+      'Landesbauordnung (vgl. § 65 MBO)',
+      'Architekten- / Ingenieurkammer'
+    )
+  ],
+  [
+    'pruefsv',
+    beruf(
+      'energie_bau',
+      'Prüf-SV',
+      'Prüfingenieur/in bzw. Prüfsachverständige/r (Bautechnik)',
+      'Prüfverordnung des Landes',
+      'Anerkennung durch Land / Kammer'
+    )
+  ],
+  [
+    'hwk_meister',
+    beruf(
+      'energie_bau',
+      '§ 7 HwO',
+      'Eintragung in die Handwerksrolle (Meister)',
+      '§ 7 HwO',
+      'Handwerkskammer',
+      {
+        hinweis: 'Gewerk unter „Umfang" eintragen.'
+      }
+    )
+  ]
+]);
+
+const GEWO34_KATALOG = {
   '34c_nr1': {
     paragraph: '34c',
     label: 'Immobilienvermittlung',
@@ -123,6 +588,22 @@ export const ERLAUBNIS_KATALOG = {
     vshHinweis: 'Pflicht gem. § 9 VersVermV (indexiert, Stand 2024/2025)',
     iddNummer: true
   },
+  '34d_abs2': {
+    paragraph: '34d',
+    label: 'Versicherungsberatung',
+    kurz: '§ 34d Abs. 2',
+    zitat: '§ 34d Abs. 2 GewO',
+    wbUmfang: 15,
+    wbZyklusJahre: 1,
+    sachkunde: true,
+    vshPflicht: true,
+    registerPflicht: true,
+    vshMinEinzel: 1300380,
+    vshMinJahr: 1924560,
+    rechtsgrundlage: '§ 9 VersVermV',
+    vshHinweis: 'Pflicht gem. § 9 VersVermV (wie § 34d)',
+    iddNummer: true
+  },
   '34f': {
     paragraph: '34f',
     label: 'Finanzanlagenvermittlung',
@@ -183,7 +664,65 @@ export const ERLAUBNIS_KATALOG = {
     rechtsgrundlage: 'DarlVermV (noch nicht final)',
     vshHinweis: 'Verordnung (DarlVermV) noch nicht final – voraussichtlich analog § 34i',
     hinweis: 'Neu ab 20.11.2026. Alte-Hasen-Regel für § 34c-Bestand mit Antrag bis 31.05.2027.'
+  },
+  // Übrige Erlaubnisse des § 34-Blocks (Martin 23.09.2026: „vollständige
+  // liste nach den 34er lizenzen") — ohne feste Weiterbildung, ohne
+  // Vermittler-VSH; ihre eigenen Versicherungspflichten stehen im Hinweis.
+  '34_pfand': {
+    paragraph: '34',
+    label: 'Pfandleihgewerbe',
+    kurz: '§ 34',
+    zitat: '§ 34 GewO',
+    wbUmfang: 0,
+    wbZyklusJahre: 1,
+    sachkunde: false,
+    vshPflicht: false,
+    registerPflicht: false,
+    vshMinEinzel: 0,
+    vshMinJahr: 0,
+    rechtsgrundlage: 'PfandlV',
+    vshHinweis: 'Versicherung der Pfänder nach PfandlV'
+  },
+  '34a': {
+    paragraph: '34a',
+    label: 'Bewachungsgewerbe',
+    kurz: '§ 34a',
+    zitat: '§ 34a GewO',
+    wbUmfang: 0,
+    wbZyklusJahre: 1,
+    sachkunde: false,
+    vshPflicht: false,
+    registerPflicht: false,
+    vshMinEinzel: 0,
+    vshMinJahr: 0,
+    rechtsgrundlage: 'BewachV',
+    bhvPflicht: true,
+    vshHinweis: 'Eigene Haftpflicht gesetzlich vorgeschrieben (BewachV)',
+    hinweis:
+      'Unterrichtung bzw. Sachkundeprüfung und Bewacherregister statt DIHK-Vermittlerregister.'
+  },
+  '34b': {
+    paragraph: '34b',
+    label: 'Versteigerergewerbe',
+    kurz: '§ 34b',
+    zitat: '§ 34b GewO',
+    wbUmfang: 0,
+    wbZyklusJahre: 1,
+    sachkunde: false,
+    vshPflicht: false,
+    registerPflicht: false,
+    vshMinEinzel: 0,
+    vshMinJahr: 0,
+    rechtsgrundlage: 'VerstV',
+    vshHinweis: 'Keine gesetzliche Berufshaftpflicht'
   }
+};
+
+export const ERLAUBNIS_KATALOG = {
+  ...Object.fromEntries(
+    Object.entries(GEWO34_KATALOG).map(([key, k]) => [key, { bereich: 'gewo34', ...k }])
+  ),
+  ...BERUFS_KATALOG
 };
 
 /** Alle Katalog-Schlüssel (Enum-Quelle für Erlaubnis.erlaubnisKey). */
@@ -194,7 +733,18 @@ export const ERLAUBNIS_KEYS = Object.keys(ERLAUBNIS_KATALOG);
  * easyhypo/models/Compliance.ts:8; `34h` und `34k` sind die dokumentierte
  * additive Erweiterung (Begründung im Modell-Kopfkommentar).
  */
-export const ERLAUBNIS_PARAGRAPHEN = ['34c', '34d', '34f', '34h', '34i', '34k'];
+export const ERLAUBNIS_PARAGRAPHEN = [
+  '34c',
+  '34d',
+  '34f',
+  '34h',
+  '34i',
+  '34k',
+  '34',
+  '34a',
+  '34b',
+  'beruf'
+];
 
 /** Paragraphen, die easyhypo selbst kennt — alles darüber ist Suite-Erweiterung. */
 export const ERLAUBNIS_PARAGRAPHEN_EASYHYPO = ['34c', '34d', '34f', '34i'];
@@ -203,7 +753,25 @@ export const ERLAUBNIS_PARAGRAPHEN_EASYHYPO = ['34c', '34d', '34f', '34i'];
  * Erlaubnisse mit GwG-Pflicht (§ 6 Abs. 2 Nr. 6 GwG) — Port von
  * easyhypo/components/vermittlerApp.jsx:902.
  */
-export const GWG_PFLICHTIG = ['34c_nr1', '34d', '34f', '34i', '34k'];
+
+export const GWG_PFLICHTIG = [
+  '34c_nr1',
+  '34d',
+  '34f',
+  '34i',
+  '34k',
+  // Berufszulassungen mit GwG-Pflicht (§ 2 Abs. 1 Nr. 1–3, 10, 12 GwG)
+  'kwg_32',
+  'wpig_15',
+  'zag_10',
+  'stb',
+  'stbv',
+  'wp',
+  'vbp',
+  'ra',
+  'notar',
+  'patentanwalt'
+];
 
 /** Rechtsformen des Vermittlers (Port vermittlerApp.jsx:2488-2531, 15 Werte). */
 export const RECHTSFORMEN = [
@@ -223,6 +791,7 @@ export const RECHTSFORMEN = [
   'ag_co_kg',
   'gmbh_co_ohg'
 ];
+
 
 /** Rechtsformen, die eine Gesellschafts-Dokumentenmappe erzwingen (HR, GV, …). */
 export const RECHTSFORMEN_JURISTISCH = [
@@ -362,3 +931,11 @@ export const AUFSICHTSBEHOERDEN = [
   { land: 'Thüringen', name: 'IHK Ostthüringen zu Gera' },
   { land: 'Thüringen', name: 'IHK Südthüringen (Suhl)' }
 ];
+
+export function katalogNachBereich() {
+  return ERLAUBNIS_BEREICHE.map((b) => ({
+    ...b,
+    eintraege: Object.entries(ERLAUBNIS_KATALOG).filter(([, k]) => k.bereich === b.key)
+  })).filter((b) => b.eintraege.length);
+}
+

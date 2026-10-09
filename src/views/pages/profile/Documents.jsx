@@ -1021,11 +1021,37 @@ const Documents = ({
                   <Box>
                     {handleBack && (
                       <Button variant="outlined" onClick={handleBack} size="medium">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          style={{ marginRight: '8px' }}>
+                          <path d="M0 0h16v16H0z" fill="none" />
+                          <path
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                          />
+                        </svg>
                         <Translations text="COMMON.BACK" />
                       </Button>
                     )}
                     {viewMode && (
                       <Button variant="outlined" onClick={viewMode} size="medium">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          style={{ marginRight: '8px' }}>
+                          <path d="M0 0h16v16H0z" fill="none" />
+                          <path
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                          />
+                        </svg>
                         <Translations text="COMMON.BACK" />
                       </Button>
                     )}
@@ -1775,8 +1801,8 @@ const Documents = ({
                                           }
                                           startIcon={
                                             <svg
-                                              width="18"
-                                              height="18"
+                                              width="15"
+                                              height="15"
                                               viewBox="0 0 24 24"
                                               fill="none">
                                               <path
@@ -1809,37 +1835,37 @@ const Documents = ({
                                           component="span"
                                           disabled={document.loading}
                                           startIcon={
-                                            <svg
-                                              width="18"
-                                              height="18"
-                                              viewBox="0 0 24 24"
-                                              fill="none">
-                                              <path
-                                                d="M12 16V3"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                              />
-                                              <path
-                                                d="M7 8L12 3L17 8"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                              />
-                                              <path
-                                                d="M4 14V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V14"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                              />
-                                            </svg>
+                                            document.loading ? (
+                                              <CircularProgress size={18} />
+                                            ) : (
+                                              <svg
+                                                width="15"
+                                                height="15"
+                                                viewBox="0 0 24 24"
+                                                fill="none">
+                                                <path
+                                                  d="M12 16V3"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                />
+                                                <path
+                                                  d="M7 8L12 3L17 8"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                  strokeLinejoin="round"
+                                                />
+                                                <path
+                                                  d="M4 14V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V14"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                />
+                                              </svg>
+                                            )
                                           }>
-                                          {document.loading ? (
-                                            <CircularProgress size={18} />
-                                          ) : (
-                                            'Datei ersetzen'
-                                          )}
+                                          Datei ersetzen
                                         </Button>
                                       </label>
 
@@ -1877,37 +1903,37 @@ const Documents = ({
                                           component="span"
                                           disabled={document.loading}
                                           startIcon={
-                                            <svg
-                                              width="18"
-                                              height="18"
-                                              viewBox="0 0 24 24"
-                                              fill="none">
-                                              <path
-                                                d="M12 16V3"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                              />
-                                              <path
-                                                d="M7 8L12 3L17 8"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                              />
-                                              <path
-                                                d="M4 14V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V14"
-                                                stroke="currentColor"
-                                                strokeWidth="1.8"
-                                                strokeLinecap="round"
-                                              />
-                                            </svg>
+                                            document.loading ? (
+                                              <CircularProgress size={15} />
+                                            ) : (
+                                              <svg
+                                                width="15"
+                                                height="15"
+                                                viewBox="0 0 24 24"
+                                                fill="none">
+                                                <path
+                                                  d="M12 16V3"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                />
+                                                <path
+                                                  d="M7 8L12 3L17 8"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                  strokeLinejoin="round"
+                                                />
+                                                <path
+                                                  d="M4 14V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V14"
+                                                  stroke="currentColor"
+                                                  strokeWidth="1.8"
+                                                  strokeLinecap="round"
+                                                />
+                                              </svg>
+                                            )
                                           }>
-                                          {document.loading ? (
-                                            <CircularProgress size={18} />
-                                          ) : (
-                                            'Hochladen'
-                                          )}
+                                          Hochladen
                                         </Button>
                                       </label>
 
@@ -1968,11 +1994,37 @@ const Documents = ({
                   <Box>
                     {handleBack && (
                       <Button variant="outlined" onClick={handleBack} size="medium">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          style={{ marginRight: '8px' }}>
+                          <path d="M0 0h16v16H0z" fill="none" />
+                          <path
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                          />
+                        </svg>
                         <Translations text="COMMON.BACK" />
                       </Button>
                     )}
                     {viewMode && (
                       <Button variant="outlined" onClick={viewMode} size="medium">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          style={{ marginRight: '8px' }}>
+                          <path d="M0 0h16v16H0z" fill="none" />
+                          <path
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                          />
+                        </svg>
                         <Translations text="COMMON.BACK" />
                       </Button>
                     )}

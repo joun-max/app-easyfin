@@ -3,25 +3,30 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { DocumentCard } from './components';
 import Translations from '@/layouts/components/Translations';
 import { getPermitRequiredDocuments } from '@/utils/permitDocumentHelpers';
+import { ToastContainer } from 'react-toastify';
 const Documents = ({ user, loading, editMode }) => {
   const [permitDocuments, setPermitDocuments] = useState([]);
   const getAllPermitDocuments = (permits = []) => {
-      // console.log('profileData?.permitDocuments', profileData?.permitsDocuments);
-      return permits
-        .filter((permit) => permit?.active !== false)
-        .flatMap((permit) => getPermitRequiredDocuments(permit?.permitKey))
-        .map((document) => ({
-          ...document,
-          loading: false,
-          uploaded: false,
-          file: null,
-          fileSize: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.fileSize || '',
-          downloadUrl: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.viewUrl || null,
-          name: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.name || '',
-          fileType: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.fileType || '',
-          path: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.path || ''
-        }));
-    };
+    // console.log('profileData?.permitDocuments', profileData?.permitsDocuments);
+    return permits
+      .filter((permit) => permit?.active !== false)
+      .flatMap((permit) => getPermitRequiredDocuments(permit?.permitKey))
+      .map((document) => ({
+        ...document,
+        loading: false,
+        uploaded: false,
+        file: null,
+        fileSize:
+          user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.fileSize || '',
+        downloadUrl:
+          user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.viewUrl ||
+          null,
+        name: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.name || '',
+        fileType:
+          user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.fileType || '',
+        path: user?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.path || ''
+      }));
+  };
   const groupedDocuments = useMemo(() => {
     return Object.values(
       permitDocuments.reduce((groups, document) => {
@@ -50,7 +55,6 @@ const Documents = ({ user, loading, editMode }) => {
 
   return (
     <>
-    
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} mb={5}>
         <Typography as="h4" variant="h4">
           <Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.TITLE" />
@@ -153,7 +157,7 @@ const Documents = ({ user, loading, editMode }) => {
           />
         </Grid>
         {permitDocuments && groupedDocuments?.length > 0 && (
-           <Grid item xs={12}>
+          <Grid item xs={12}>
             {groupedDocuments.map((group) => (
               <Box key={group.group} mb={4}>
                 <Typography component="h6" variant="h6" mb={2}>
@@ -162,7 +166,6 @@ const Documents = ({ user, loading, editMode }) => {
 
                 <Box>
                   {group.documents.map((document) => {
-                    
                     return (
                       <Box key={document.key} mb={4}>
                         <DocumentCard
@@ -173,7 +176,6 @@ const Documents = ({ user, loading, editMode }) => {
                           fileType={document?.fileType}
                           link={document?.downloadUrl}
                         />
-                       
                       </Box>
                     );
                   })}
@@ -183,6 +185,7 @@ const Documents = ({ user, loading, editMode }) => {
           </Grid>
         )}
       </Grid>
+      <ToastContainer position="bottom-left" />
     </>
   );
 };
