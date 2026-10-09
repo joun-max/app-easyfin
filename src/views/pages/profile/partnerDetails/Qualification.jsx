@@ -230,9 +230,9 @@ const PermitDetails = ({ permits = [] }) => {
   return (
     <Box mt={3}>
       {permits
-        .filter((permit) => permit?.active !== false)
-        .map((permit) => (
-          <Box key={permit._id || permit.permitKey} mb={3}>
+        .filter((permit) => permit && permit.active !== false)
+        .map((permit, inkedex) => (
+          <Box key={permit?._id || inkedex} mb={3}>
             {/* Permit title */}
             <Stack direction="row" alignItems="center" spacing={0.75} mb={1}>
               <Typography

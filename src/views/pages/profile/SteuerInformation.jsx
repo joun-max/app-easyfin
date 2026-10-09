@@ -290,11 +290,37 @@ const SteuerInformation = ({
               <Box>
                 {handleBack && (
                   <Button variant="outlined" onClick={handleBack} size="medium">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 16 16"
+                      style={{ marginRight: '8px' }}>
+                      <path d="M0 0h16v16H0z" fill="none" />
+                      <path
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                      />
+                    </svg>
                     <Translations text="COMMON.BACK" />
                   </Button>
                 )}
                 {viewMode && (
                   <Button variant="outlined" onClick={viewMode} size="medium">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 16 16"
+                      style={{ marginRight: '8px' }}>
+                      <path d="M0 0h16v16H0z" fill="none" />
+                      <path
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                      />
+                    </svg>
                     <Translations text="COMMON.BACK" />
                   </Button>
                 )}

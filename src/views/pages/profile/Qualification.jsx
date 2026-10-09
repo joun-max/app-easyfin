@@ -149,10 +149,11 @@ function Qualification({
       const response = await deletePartnerPermit(user.roleId, permit._id);
 
       if (response?.code === 200 || response?.code === 204 || response?.success === true) {
-        setPermits((prevPermits) =>
-          prevPermits.filter((p) => String(p._id) !== String(permit._id))
+        setPermits((prevPermits = []) =>
+          prevPermits.filter(Boolean).filter((p) => String(p._id) !== String(permit?._id))
         );
         handleOpenDeleteConfirmation(false);
+        setEditPermit(null);
         return;
       }
 
@@ -162,23 +163,67 @@ function Qualification({
     }
   };
 
-const getPermitLabel = (permit) => {
-  const category = ERLAUBNIS_KATALOG[permit?.permitKey];
+  const getPermitLabel = (permit) => {
+    const category = ERLAUBNIS_KATALOG[permit?.permitKey];
 
-  if (!category) {
+    if (!category) {
+      return {
+        short: permit?.permitKey || '',
+        label: ''
+      };
+    }
+
     return {
-      short: permit?.permitKey || '',
-      label: ''
+      short: category.kurz === 'FA' ? '' : category.kurz || permit?.permitKey || '',
+      label: category.label || ''
     };
-  }
-
-  return {
-    short: category.kurz === 'FA' ? '' : category.kurz || permit?.permitKey || '',
-    label: category.label || ''
   };
-};
   return (
     <>
+      <Stack direction={'row'} justifyContent={'space-between'}>
+        {handleBack && (
+          <Box mt={5} ml={'auto'}>
+            <Button variant="outlined" onClick={handleBack} size="medium">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 16 16"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h16v16H0z" fill="none" />
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                />
+              </svg>
+
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
+        )}
+        {viewMode && (
+          <Box mt={5} ml={'auto'}>
+            <Button variant="outlined" onClick={viewMode} size="medium">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 16 16"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h16v16H0z" fill="none" />
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                />
+              </svg>
+
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
+        )}
+      </Stack>
       <Box mb={4}>
         <Box
           sx={{
@@ -235,20 +280,20 @@ const getPermitLabel = (permit) => {
 
             return (
               <PermitRow
-                key={permit._id}
+                key={permit?._id}
                 permit={{
                   ...permit,
                   ...category,
-                  continuingEducation: permit.continuingEducationScope,
+                  continuingEducation: permit?.continuingEducationScope,
 
-                  professionalQualification: permit.professionalQualificationRequired
+                  professionalQualification: permit?.professionalQualificationRequired
                     ? 'Sachkunde'
                     : '',
 
-                  insurance: permit.professionalIndemnityInsuranceRequired
-                    ? `${Number(permit.professionalIndemnityMinPerClaim || 0).toLocaleString(
+                  insurance: permit?.professionalIndemnityInsuranceRequired
+                    ? `${Number(permit?.professionalIndemnityMinPerClaim || 0).toLocaleString(
                         'de-DE'
-                      )} € / ${Number(permit.professionalIndemnityMinPerYear || 0).toLocaleString(
+                      )} € / ${Number(permit?.professionalIndemnityMinPerYear || 0).toLocaleString(
                         'de-DE'
                       )} €`
                     : 'nicht gesetzlich vorgeschrieben'
@@ -644,7 +689,7 @@ const PermitRow = ({ permit, onEdit, onDelete }) => {
             color: '#888',
             p: 0.5
           }}>
-          <DeleteOutlineOutlinedIcon sx={{ fontSize: 25 }} />
+          <DeleteOutlineOutlinedIcon sx={{ fontSize: 25 }} color="error" />
         </IconButton>
       </Box>
     </Box>

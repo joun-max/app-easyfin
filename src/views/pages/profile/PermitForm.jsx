@@ -43,18 +43,18 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
   //   }));
   // }, []);
 
-  const catalogOptions = useMemo(() => {
-    return katalogNachBereich().map((bereich) => ({
-      label: bereich.label,
-      options: bereich.eintraege.map(([key, permission]) => ({
-        value: key,
-        label:
-          permission.kurz === 'FA' ? permission.label : `${permission.kurz} · ${permission.label}`,
-        paragraph: permission.paragraph,
-        bereich: bereich.key
-      }))
-    }));
-  }, []);
+  // const catalogOptions = useMemo(() => {
+  //   return katalogNachBereich().map((bereich) => ({
+  //     label: bereich.label,
+  //     options: bereich.eintraege.map(([key, permission]) => ({
+  //       value: key,
+  //       label:
+  //         permission.kurz === 'FA' ? permission.label : `${permission.kurz} · ${permission.label}`,
+  //       paragraph: permission.paragraph,
+  //       bereich: bereich.key
+  //     }))
+  //   }));
+  // }, []);
 
   /**
    * Supervisory authority catalog
@@ -105,7 +105,7 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
     () =>
       new Set(
         profileData.permits
-          ?.filter((permit) => permit?.active !== false)
+          ?.filter((permit) => permit && permit?.active !== false)
           .map((permit) => permit.permitKey)
           .filter(Boolean)
       ),
@@ -214,7 +214,7 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
         });
 
         if (reload) {
-          await reload();
+          reload((prev) => !prev);
         }
 
         onClose();
@@ -269,7 +269,7 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
                   select
                   fullWidth
                   size="small"
-                  label="Erlaubnisart (Katalog)"
+                  // label="Erlaubnisart (Katalog)"
                   name="permissionType"
                   value={values.permissionType || ''}
                   onChange={(e) => {

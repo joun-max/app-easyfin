@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.69\] - 2026-10-09
+
+### Changed
+
+- Partner profile changes, dynamic qualifications and document upload added.
+
+---
 ## \[1.0.68\] - 2026-09-25
 
 ### Changed
