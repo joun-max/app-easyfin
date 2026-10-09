@@ -6,7 +6,6 @@ import Translations from '@/layouts/components/Translations';
 const SteuerInformation = ({ user, editMode }) => {
   return (
     <>
-      {console.log('EDITMORE', editMode)}
       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} mb={3}>
         <Typography as="h4" variant="h4" mb={3} mt={2}>
           <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.TITLE" />
@@ -45,6 +44,15 @@ const SteuerInformation = ({ user, editMode }) => {
             value={user?.taxId || 'N/A'}
           />
         </Grid>
+        <Grid item xs={12} sm={6}>
+          <InfoCard
+            title={<Translations text="PARTNER.TAX_IDENTIFICATION_NUMBER" />}
+            value={user?.taxIdentificationNo || 'N/A'}
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <InfoCard title={<Translations text="PARTNER.VAT_ID" />} value={user?.ustId || 'N/A'} />
+        </Grid>
 
         <Grid item xs={12} sm={6}>
           <InfoCard
@@ -57,6 +65,12 @@ const SteuerInformation = ({ user, editMode }) => {
           <InfoCard
             title={<Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.IBAN" />}
             value={user?.iban || 'N/A'}
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <InfoCard
+            title={<Translations text="PARTNER.ACCOUNT_HOLDER" />}
+            value={user?.accountHolderName || 'N/A'}
           />
         </Grid>
 

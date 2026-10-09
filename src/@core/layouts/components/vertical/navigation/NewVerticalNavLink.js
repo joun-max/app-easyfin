@@ -188,7 +188,7 @@ const NewVerticalNavLink = ({
                 (!themeConfig.menuTextTruncate && navCollapsed && !navHover)) && {
                 noWrap: true
               })}>
-              {item?.subTitle}
+              {item?.subTitle ? <Translations text={item.subTitle} /> : ''}
             </Typography>
 
             {/* {item.badgeContent ? (

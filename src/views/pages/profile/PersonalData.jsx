@@ -13,6 +13,11 @@ import Documents from './Documents';
 import Provision from './Provision';
 import Organization from './Organization';
 import { useRouter } from 'next/router';
+import SocialMedia from './SocialMedia';
+import Translations from '@/layouts/components/Translations';
+import DiginalSignature from './DiginalSignature';
+
+
 
 function PersonalData({ role }) {
   const [loading, setLoading] = useState(true);
@@ -69,7 +74,7 @@ function PersonalData({ role }) {
 
   useEffect(() => {
     getData();
-  }, [reload]);
+  }, [reload,q]);
 
   return (
     <>
@@ -90,6 +95,20 @@ function PersonalData({ role }) {
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}
+        id="socialMedia"
+        header={<Translations text="PARTNER.SOCIAL_MEDIA" />}>
+        <SocialMedia profileData={userData} user={user} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="digitalSinature"
+        header={<Translations text="PARTNER.DIGITAL_SIGNATURE" />}>
+        <DiginalSignature profileData={userData} user={user} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
         id="qualifikation"
         header="Qualifikation">
         <Qualification profileData={userData} user={user} />
@@ -98,7 +117,7 @@ function PersonalData({ role }) {
         expanded={expanded}
         handleChange={handleChange}
         id="steuer-informationen"
-        header="Steuer Informationen">
+        header="Steuer Informationen & Bank">
         <SteuerInformation profileData={userData} user={user} />
       </AccordianComp>
 
@@ -113,7 +132,7 @@ function PersonalData({ role }) {
         expanded={expanded}
         handleChange={handleChange}
         id="provision"
-        
+
         header="Provision">
         <Provision profileData={userData} user={user} profileId={profileId} />
       </AccordianComp>
