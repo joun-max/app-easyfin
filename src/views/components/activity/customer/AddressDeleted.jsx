@@ -3,12 +3,22 @@ import {  Tooltip, Typography } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
 
-const AddressDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
+const AddressDeleted = ({
+  partnerLink,
+  customerLink = '#',
+  name,
+  createdAt,
+  metaData,
+  toolTipDate
+}) => {
   return (
     <>
       <Typography as="p" variant="body2">
         {partnerLink ? (
-          <Link className="activeLink" href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+          <Link
+            className="activeLink"
+            href={partnerLink}
+            style={{ marginRight: '8px', textDecoration: 'underline' }}>
             {name}
           </Link>
         ) : (
