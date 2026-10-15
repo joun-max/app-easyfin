@@ -3,12 +3,15 @@ import {  Tooltip, Typography } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
 
-const ContactAdded = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
+const ContactAdded = ({ partnerLink, customerLink="#", name, createdAt, metaData, toolTipDate }) => {
   return (
     <>
       <Typography as="p" variant="body2">
         {partnerLink ? (
-          <Link className="activeLink" href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+          <Link
+            className="activeLink"
+            href={partnerLink}
+            style={{ marginRight: '8px', textDecoration: 'underline' }}>
             {name}
           </Link>
         ) : (
@@ -20,7 +23,7 @@ const ContactAdded = ({ partnerLink, customerLink, name, createdAt, metaData, to
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          <Translations text="ACTIVITY.have added a contact of customer" />{' '}
+          <Translations text="ACTIVITY.CONTACT_ADDED" />{' '}
           <Link className="activeLink" href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>
