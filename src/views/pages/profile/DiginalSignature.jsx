@@ -29,7 +29,7 @@ function DiginalSignature({ profileData, user, onUploadSignature }) {
     fileInputRef.current?.click();
   };
   const handleProfilePicture = async (e) => {
-    debugger;
+    
     e.preventDefault();
     const file = e.target.files[0];
 

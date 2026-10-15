@@ -1722,13 +1722,13 @@ export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
 export const moveCaseDocsToCustomerApi = (loanAppId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
   const url = `${configs.api}/loan-applications/${loanAppId}/case-document/move`;
-  
+
   return api
     .post(url, data, options)
     .then((res) => res.data)
@@ -1737,13 +1737,13 @@ export const moveCaseDocsToCustomerApi = (loanAppId, data) => {
 export const exportEasyBaufiToEasyCreditApi = (loanAppId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
   const url = `${configs.api}/loan-applications/${loanAppId}/export/baufi-credit`;
-  
+
   return api
     .post(url, data, options)
     .then((res) => res.data)
@@ -1828,6 +1828,22 @@ export const getJourneyApi = (id) => {
 
   return api
     .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const updatePartnerOnaboardingProfile = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/partners/${id}/onboarding/profile/update`;
+
+  return api
+    .post(url, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

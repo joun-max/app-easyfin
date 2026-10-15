@@ -2120,3 +2120,35 @@ export const getDocumentsByRoleAndStatus = (
     })
     .filter((group) => group.documentSlots.length > 0);
 };
+
+export function focusOnboardingTarget(target) {
+  const element = document.querySelector(`[data-onboarding-target="${target}"]`);
+
+  if (!element) {
+    console.warn(`Onboarding target not found: ${target}`);
+    return;
+  }
+
+  element.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+  // Restart animation if this field was highlighted previously.
+  element.classList.remove('onboarding-highlight');
+
+  // Force browser to restart the CSS animation.
+  void element.offsetWidth;
+
+  element.classList.add('onboarding-highlight');
+
+  const input = element.querySelector('input, textarea, select, button, [tabindex]');
+
+  window.setTimeout(() => {
+    (input || element).focus?.({ preventScroll: true });
+  }, 350);
+
+  window.setTimeout(() => {
+    element.classList.remove('onboarding-highlight');
+  }, 2800);
+}
