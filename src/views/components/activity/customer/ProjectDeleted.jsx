@@ -3,7 +3,14 @@ import { Tooltip, Typography } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
 
-const ProjectDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
+const ProjectDeleted = ({
+  partnerLink,
+  customerLink = '#',
+  name,
+  createdAt,
+  metaData,
+  toolTipDate
+}) => {
   return (
     <>
       <Typography as="p" variant="body2">

@@ -41,7 +41,7 @@ const ActivityTemplate = ({
   toolTipDate
 }) => {
   let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/details`;
-  
+  console.log("LIKNKKKKKKK",link)
   if (modelType === 'LOAN_APPLICATION') {
     if (eventType === EventTypeEnum.CREATED) {
       return (
@@ -914,6 +914,7 @@ const ActivityTemplate = ({
           </Typography>
           <AddressEdited
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -930,6 +931,7 @@ const ActivityTemplate = ({
           </Typography>
           <AddressDeleted
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -946,6 +948,7 @@ const ActivityTemplate = ({
           </Typography>
           <ContactAdded
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -962,6 +965,7 @@ const ActivityTemplate = ({
           </Typography>
           <ContactEdited
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -977,6 +981,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <ContactDeleted
+            customerLink={`/customers/${moduleId}/overview`}
             partnerLink={link}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
@@ -994,6 +999,7 @@ const ActivityTemplate = ({
           </Typography>
           <ProjectAdded
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -1011,6 +1017,7 @@ const ActivityTemplate = ({
           </Typography>
           <ProjectDeleted
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -1027,6 +1034,7 @@ const ActivityTemplate = ({
           </Typography>
           <CustomerDeleted
             partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}

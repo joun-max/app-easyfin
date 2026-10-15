@@ -16,6 +16,13 @@ this file.
 
 -------
 
+## \[1.0.71\] - 2026-10-15
+
+### Changed
+
+- Activity Customer link bug fix
+-------
+
 ## \[1.0.70\] - 2026-10-09
 
 ### Changed
