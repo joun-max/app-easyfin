@@ -19,7 +19,7 @@ import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import { UploadFile, Close } from '@mui/icons-material';
 import configs from '@/configs/config';
 import { toast } from 'react-toastify';
-import { permitRecordCertificateApi } from 'MyProject/src/services/api/private/profile';
+import { permitRecordCertificateApi } from '@/services/api/private/profile';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { ERLAUBNIS_KATALOG } from '@/utils/erlaubnisKatalog';
