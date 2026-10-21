@@ -371,6 +371,216 @@ export const uploadBusinessRegistrationDoc = (id, data) => {
       return handleError(err);
     });
 };
+export const uploadpersonRegistrationCertificatDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/personRegistrationCertificatDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const personDebtRegisterDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/personDebtRegisterDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const personInsolvencyDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/personInsolvencyDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const taxClearanceDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/taxClearanceDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const socialClearanceDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/socialClearanceDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const extractCommercialRegisterDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/extractCommercialRegisterDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const articlesAssociatesDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/articlesAssociatesDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const shareholderListDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/shareholderListDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const transparencyRegisterExtractDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/transparencyRegisterExtractDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const businessInfoDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/businessInfoDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const partnerContractDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/partnerContractDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const dataProcessingDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/dataProcessingDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const moneyLaunderingDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/moneyLaunderingDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const annexFiveDocApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/annexFiveDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
 
 export const addWebhookApi = (data) => {
   const options = {

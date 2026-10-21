@@ -40,6 +40,7 @@ import { UserRoleEnum } from '@/utils/userRoleEnum';
 import { useAuth } from '@/hooks/useAuth';
 import Activity from './partnerDetails/Activity';
 import UserJourney from '@/views/components/UserJourney';
+import WeiterbildungTab from '../partnerOnboarding/profile/WeiterbildungTab';
 
 /* -------------------------------------------------------------------------- */
 /*                                  CONSTANTS                                 */
@@ -55,7 +56,8 @@ const TAB_IDS = {
   ADVANCED: 'advanced',
   WEBHOOK: 'webhook',
   ACTIVITYM: 'activity',
-  JOURNEY: 'journey'
+  JOURNEY: 'journey',
+  WEITERBILUNG: 'weiterbildung'
 };
 
 const TABS = [
@@ -76,6 +78,11 @@ const TABS = [
   {
     id: TAB_IDS.CLEARANCE,
     label: 'CLEARANCE',
+    partnerType: UserRoleEnum.MAKLER
+  },
+  {
+    id: TAB_IDS.WEITERBILUNG,
+    label: 'WEITERBILUNG',
     partnerType: UserRoleEnum.MAKLER
   },
   {
@@ -570,6 +577,20 @@ const NewDetails = ({
 
       case TAB_IDS.CLEARANCE:
         return <ClearanceAssign user={user} loading={loading} />;
+
+      /* -------------------------------------------------------------------- */
+      /* Continuing education                                                            */
+      /* -------------------------------------------------------------------- */
+
+      case TAB_IDS.WEITERBILUNG:
+        return (
+          <WeiterbildungTab
+            roleId={router?.query?.id}
+            profileData={user}
+            loading={loading}
+            disableEdit={true}
+          />
+        );
 
       /* -------------------------------------------------------------------- */
       /* Permissions                                                          */

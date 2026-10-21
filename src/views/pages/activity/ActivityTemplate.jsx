@@ -41,7 +41,7 @@ const ActivityTemplate = ({
   toolTipDate
 }) => {
   let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/details`;
-  console.log("LIKNKKKKKKK",link)
+  
   if (modelType === 'LOAN_APPLICATION') {
     if (eventType === EventTypeEnum.CREATED) {
       return (

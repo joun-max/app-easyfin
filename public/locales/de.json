@@ -33,6 +33,7 @@
   "COMPANY_DETAILS": "Unternehmensdaten",
   "PERSONAL_DETAILS": "Persönliche Angaben",
   "CLEARANCE": "Freigabe",
+  "WEITERBILUNG": "weiterbildung",
   "PERMISSIONS": "Berechtigungen",
   "ACTIVITYM": "Tätigkeit",
   "ADVANCED": "Erweitert",
@@ -1044,6 +1045,8 @@
     "SUPERVISORY_AUTHORITY": "Aufsichtsbehörde",
     "ISSUED_SINCE": "Erteilt am (seit)",
     "SCOPE_RESTRICTION": "Umfang / Einschränkung",
+    "NO_WEITERBILDUNGSFENSTER": "Keine Weiterbildungsfenster",
+    "WEITERBILDUNGSFENSTER_EMPTY_DESCRIPTION": "Fenster entstehen erst mit einer aktiven Erlaubnis – die Zykluslänge und die Sollstunden kommen aus dem Erlaubniskatalog.",
     "PERMISSIONS": {
       "CATALOG": {
         "STEUERBERATER": "Steuerberater",

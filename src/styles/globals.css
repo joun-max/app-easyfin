@@ -249,3 +249,40 @@ label.required::after {
 .activeLink {
   color: #1a83cb !important;
 }
+
+/* Temporary highlight for the active onboarding field */
+.onboarding-highlight {
+  position: relative;
+  z-index: 2;
+  border-radius: 6px;
+  animation: onboardingPulse 3.5s ease-in-out;
+}
+
+@keyframes onboardingPulse {
+  0% {
+    box-shadow: 0 0 1px 4px rgba(234, 170, 0, 0);
+  }
+
+  20% {
+    box-shadow:
+      0 0 0 4px rgba(234, 170, 0, 0.25),
+      0 0 24px rgba(234, 170, 0, 0.45);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(234, 170, 0, 0.2),
+      0 0 28px rgba(234, 170, 0, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 170, 0, 0);
+  }
+  
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-highlight {
+    animation-duration: 0.01ms;
+  }
+}
