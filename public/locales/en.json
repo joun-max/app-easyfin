@@ -34,6 +34,7 @@
   "COMPANY_DETAILS": "Company details",
   "PERSONAL_DETAILS": "Personal details",
   "CLEARANCE": "Clearnace",
+  "WEITERBILUNG": "Continuing education",
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
   "JOURNEY": "Journey",
@@ -1042,6 +1043,8 @@
     "SUPERVISORY_AUTHORITY": "Supervisory authority",
     "ISSUED_SINCE": "Issued on (since)",
     "SCOPE_RESTRICTION": "Scope / Restriction",
+    "NO_WEITERBILDUNGSFENSTER": "No training periods",
+    "WEITERBILDUNGSFENSTER_EMPTY_DESCRIPTION": "Training periods are created only when an active permit exists – the cycle length and required hours come from the permit catalog.",
     "PERMISSIONS": {
       "CATALOG": {
         "STEUERBERATER": "Tax advisor",

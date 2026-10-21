@@ -552,7 +552,7 @@ function Qualification({
 
 export default Qualification;
 
-const PermitRow = ({ permit, onEdit, onDelete }) => {
+export const PermitRow = ({ permit, onEdit, onDelete }) => {
   return (
     <Box
       sx={{

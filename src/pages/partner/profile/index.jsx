@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
 import CloseIcon from '@mui/icons-material/Close';
-
+import { getPermitRequiredDocuments } from '@/utils/permitDocumentHelpers';
 import { focusOnboardingTarget } from '@/utils/hepler';
+import moment from '@/utils/momentWithLocale';
 import {
   Box,
   Paper,
@@ -63,34 +64,74 @@ import {
 } from '@/services/api/private/profile';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import { identity } from 'lodash';
+import PermitsTab from '@/views/pages/partnerOnboarding/profile/PermitsTab';
 
 const profileTabs = [
   'Vermittlerprofil',
   'Nachweise',
-  'Weiterbildung',
-  'Provision',
-  'Abrechnungen',
-  'Erlaubnisse'
+  'Erlaubnisse',
+  'Weiterbildung'
+  // 'Provision',
+  // 'Abrechnungen',
 ];
 
-const requirements = [
-  { label: 'Rechtsform', target: 'legalForm' },
-  { label: 'Geburtsdatum', target: 'birthDate' },
-  { label: 'Telefon', target: 'phone' },
-  { label: 'Anschrift', target: 'officeAddress' },
-  { label: 'Ausweisart', target: 'documentType' },
-  { label: 'Steuer-ID', target: 'taxId' },
-  { label: 'IBAN', target: 'iban' },
-  { label: 'Vertragstyp', target: 'contractType' },
-  { label: 'Social-Media-Profil (mind. eines)', target: 'socialMedia' },
-  { label: 'Personalausweis (V+R) oder Reisepass', target: 'identityDocuments' },
-  { label: 'Polizeiliches Führungszeugnis', target: 'policeCertificate' },
-  { label: 'Auszug Gewerbezentralregister', target: 'businessRegister' },
-  { label: 'SCHUFA-Bonitätsauskunft', target: 'schufa' },
-  { label: 'Gewerbeanmeldung', target: 'businessRegistration' },
-  { label: 'Kredithaus24 Partnervertrag', target: 'partnerContract' },
-  { label: 'Auftragsverarbeitungsvereinbarung (DSGVO Art. 28)', target: 'dataProcessingAgreement' }
+// const requirements = [
+//   { label: 'Rechtsform', target: 'legalForm' },
+//   { label: 'Geburtsdatum', target: 'birthDate' },
+//   { label: 'Telefon', target: 'phone' },
+//   { label: 'Anschrift', target: 'officeAddress' },
+//   { label: 'Ausweisart', target: 'documentType' },
+//   { label: 'Steuer-ID', target: 'taxIdentificationNo' },
+//   { label: 'IBAN', target: 'iban' },
+//   { label: 'Vertragstyp', target: 'contractType' },
+//   { label: 'Social-Media-Profil (mind. eines)', target: 'socialMedia' },
+//   { label: 'Personalausweis (V+R) oder Reisepass', target: 'identityDocuments' },
+//   { label: 'Polizeiliches Führungszeugnis', target: 'policeCertificate' },
+//   { label: 'Auszug Gewerbezentralregister', target: 'businessRegister' },
+//   { label: 'SCHUFA-Bonitätsauskunft', target: 'schufa' },
+//   { label: 'Gewerbeanmeldung', target: 'businessRegistration' },
+//   { label: 'Kredithaus24 Partnervertrag', target: 'partnerContract' },
+//   { label: 'Auftragsverarbeitungsvereinbarung (DSGVO Art. 28)', target: 'dataProcessingAgreement' }
+// ];
+
+const profileRequirements = [
+  { label: 'Rechtsform', target: 'legalForm', tab: 0 },
+  { label: 'Geburtsdatum', target: 'birthDate', tab: 0 },
+  { label: 'Telefon', target: 'phone', tab: 0 },
+  { label: 'Anschrift', target: 'officeAddress', tab: 0 },
+  { label: 'Ausweisart', target: 'documentType', tab: 0 },
+  { label: 'Steuer-ID', target: 'taxIdentificationNo', tab: 0 },
+  { label: 'IBAN', target: 'iban', tab: 0 },
+  { label: 'Vertragstyp', target: 'contractType', tab: 0 },
+  { label: 'Social-Media-Profil (mind. eines)', target: 'socialMedia', tab: 0 }
 ];
+
+const evidenceRequirements = [
+  { label: 'Personalausweis (V+R) oder Reisepass', id: 'identity' },
+  { label: 'Polizeiliches Führungszeugnis', id: 'police' },
+  { label: 'Auszug Gewerbezentralregister', id: 'business-register' },
+  { label: 'SCHUFA-Bonitätsauskunft', id: 'schufa' },
+
+  { label: 'Gewerbeanmeldung', id: 'trade-registration' },
+
+  { label: 'Handelsregisterauszug', id: 'extract-commercial-register' },
+  { label: 'Gesellschaftsvertrag / Satzung', id: 'articles-associates' },
+  { label: 'Aktuelle Gesellschafterliste', id: 'shareholder-list' },
+  {
+    label: 'Transparenzregisterauszug',
+    id: 'transparency-register-extract'
+  },
+  { label: 'Creditreform-/Wirtschaftsauskunft', id: 'business-info' },
+  { label: 'Kredithaus24 Partnervertrag', id: 'partner-contract' },
+  {
+    label: 'Auftragsverarbeitungsvereinbarung (DSGVO Art. 28)',
+    id: 'data-processing'
+  }
+].map((item) => ({
+  label: item.label,
+  target: `onboarding-evidence-${item.id}`,
+  tab: 1
+}));
 
 export default function ParnerProfile() {
   const [activeTab, setActiveTab] = useState(0);
@@ -100,6 +141,154 @@ export default function ParnerProfile() {
   const [error, setError] = useState(false);
   const [profileData, setProfileData] = useState([]);
   const [profileId, setProfileId] = useState(null);
+  const [pendingTarget, setPendingTarget] = useState(null);
+  const [reload, setReload] = useState(false);
+  const requirements = useMemo(() => {
+    const permitRequirements = [
+      ...new Map(
+        (profileData?.permits || [])
+          .filter((permit) => permit?.active !== false)
+          .flatMap((permit) => getPermitRequiredDocuments(permit?.permitKey))
+          .filter((document) => document?.key)
+          .map((document) => [document.key, document])
+      ).values()
+    ].map((document) => ({
+      label: document.label,
+      target: `onboarding-permit-${document.key}`,
+      tab: 1
+    }));
+
+    return [...profileRequirements, ...evidenceRequirements, ...permitRequirements];
+  }, [profileData?.permits]);
+
+  const handleRequirementNavigate = (requirement) => {
+    setActiveTab(requirement.tab);
+    setPendingTarget(requirement.target);
+  };
+
+  // Focus only after the destination tab has rendered.
+  useEffect(() => {
+    if (!pendingTarget) return undefined;
+
+    const timer = setTimeout(() => {
+      focusOnboardingTarget(pendingTarget);
+      setPendingTarget(null);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [activeTab, pendingTarget]);
+
+  const hasValue = (value) => {
+    if (value == null || value === '') return false;
+
+    if (typeof value === 'string') {
+      return value.trim().length > 0;
+    }
+
+    if (Array.isArray(value)) {
+      return value.some(hasValue);
+    }
+
+    if (typeof value === 'object') {
+      return Object.values(value).some(hasValue);
+    }
+
+    // false and 0 can be valid values; do not treat them as missing.
+    return true;
+  };
+
+  const hasUploadedDocument = (document) => {
+    if (!document || typeof document !== 'object') return false;
+
+    return Boolean(
+      document.id ||
+      document.mediaId ||
+      document.name ||
+      document.downloadUrl ||
+      document.viewUrl ||
+      document.path
+    );
+  };
+
+  const evidenceDocumentFields = {
+    identity: 'photoIdDoc',
+    registration: 'personRegistrationCertificatDoc',
+    police: 'criminalRecordDoc',
+    'business-register': 'tradeRegisterDoc',
+    schufa: 'creditScoreDoc',
+    'debt-register': 'personDebtRegisterDoc',
+    insolvency: 'personInsolvencyDoc',
+    'trade-registration': 'businessRegistrationDoc',
+    'tax-clearance': 'taxClearanceDoc',
+    'social-clearance': 'socialClearanceDoc',
+    'extract-commercial-register': 'extractCommercialRegisterDoc',
+    'articles-associates': 'articlesAssociatesDoc',
+    'shareholder-list': 'shareholderListDoc',
+    'transparency-register-extract': 'transparencyRegisterExtractDoc',
+    'business-info': 'businessInfoDoc',
+    'partner-contract': 'partnerContractDoc',
+    'data-processing': 'dataProcessingDoc',
+    'money-laundering': 'moneyLaunderingDoc',
+    'annex-five': 'annexFiveDoc'
+  };
+
+  const isRequirementComplete = (requirement, profileData) => {
+    if (requirement.tab === 0) {
+      switch (requirement.target) {
+        case 'legalForm':
+          return hasValue(profileData?.legalForm);
+
+        case 'birthDate':
+          return hasValue(profileData?.dob);
+
+        case 'phone':
+          return hasValue(profileData?.phoneNumber);
+
+        case 'officeAddress':
+          return hasValue(profileData?.officeAddress);
+
+        case 'documentType':
+          return hasValue(profileData?.idType);
+
+        case 'taxIdentificationNo':
+          return hasValue(profileData?.taxIdentificationNo);
+
+        case 'iban':
+          return hasValue(profileData?.iban);
+
+        case 'contractType':
+          return hasValue(profileData?.contractType);
+
+        case 'socialMedia':
+          return hasValue(profileData?.socialMedia);
+
+        default:
+          return false;
+      }
+    }
+
+    if (requirement.tab === 1) {
+      const evidenceId = requirement.target.replace('onboarding-evidence-', '');
+
+      const apiField = evidenceDocumentFields[evidenceId];
+
+      return apiField ? hasUploadedDocument(profileData?.[apiField]) : false;
+    }
+
+    if (requirement.tab === 1) {
+      const documentKey = requirement.target.replace('onboarding-permit-', '');
+
+      return (profileData?.permitsDocuments || []).some(
+        (document) => document?.documentKey === documentKey && hasUploadedDocument(document)
+      );
+    }
+
+    return false;
+  };
+
+  const pendingRequirements = useMemo(() => {
+    return requirements.filter((requirement) => !isRequirementComplete(requirement, profileData));
+  }, [requirements, profileData]);
 
   const getData = async () => {
     try {
@@ -122,14 +311,18 @@ export default function ParnerProfile() {
 
   useEffect(() => {
     getData();
-  }, []);
+  }, [reload]);
 
   return (
     <Box sx={{ bgcolor: '#f5f7f9', minHeight: '100vh' }}>
-      {loading && !error && <CircularProgress />}
+      {loading && !error && (
+        <Stack direction={'column'} height={'50vh'} justifyContent={'center'} alignItems={'center'}>
+          <CircularProgress />
+        </Stack>
+      )}
       {!loading && !error && (
         <>
-          {console.log('POROFIIFLLL', profileData)}
+          {/* {console.log('POROFIIFLLL', profileData)} */}
           <ProfileHeader />
           <Paper>
             <Paper elevation={1} square sx={{ borderBottom: '1px solid #e0e0e0' }}>
@@ -156,9 +349,20 @@ export default function ParnerProfile() {
             </Paper>
 
             <Box sx={{ p: { xs: 3, md: 6 } }}>
-              {showBanner && <OnboardingBanner onClose={() => setShowBanner(false)} />}
+              {
+                showBanner && pendingRequirements.length > 0 && (
+                  <OnboardingBanner
+                    onClose={() => setShowBanner(false)}
+                    requirements={pendingRequirements}
+                    onNavigate={handleRequirementNavigate}
+                    currentStep={1}
+                    completedCount={requirements.length - pendingRequirements.length}
+                  />
+                )
+                // <OnboardingBanner onClose={() => setShowBanner(false)} />
+              }
 
-              <ProfileSummary />
+              <ProfileSummary profileData={profileData} />
               {activeTab === 0 && <ProfileTab roleId={user?.roleId} profileData={profileData} />}
               {activeTab === 1 && (
                 <NachweiseTab
@@ -186,8 +390,7 @@ export default function ParnerProfile() {
                     businessInfo: businessInfoDocApi,
                     dataProcessing: dataProcessingDocApi,
                     moneyLaundering: moneyLaunderingDocApi,
-                    annexFive: annexFiveDocApi,
-                    
+                    annexFive: annexFiveDocApi
 
                     // Add the actual save APIs for the remaining documents.
                   }}
@@ -216,7 +419,20 @@ export default function ParnerProfile() {
                 />
               )}
               {activeTab === 2 && (
-                <WeiterbildungTab roleId={user?.roleId} profileData={profileData} />
+                <PermitsTab
+                  roleId={user?.roleId}
+                  profileId={profileId}
+                  profileData={profileData}
+                  getProfileData={setReload}
+                />
+              )}
+              {activeTab === 3 && (
+                <WeiterbildungTab
+                  roleId={user?.roleId}
+                  profileData={profileData}
+                  getProfileData={setReload}
+                  profileId={profileId}
+                />
               )}
             </Box>
           </Paper>
@@ -242,37 +458,34 @@ function ProfileHeader() {
   );
 }
 
-function OnboardingBanner({ onClose, currentStep = 2, completedCount = 2 }) {
-  const [activeIndex, setActiveIndex] = useState(2);
+function OnboardingBanner({
+  onClose,
+  requirements = [],
+  onNavigate,
+  currentStep = 1,
+  completedCount = 2
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const navigateTo = (index) => {
     const requirement = requirements[index];
-
     if (!requirement) return;
 
     setActiveIndex(index);
-    focusOnboardingTarget(requirement.target);
+    onNavigate?.(requirement);
   };
 
-  const handleBack = () => {
-    if (activeIndex === 0) return;
+  const totalRequirements = requirements.length;
 
-    navigateTo(activeIndex - 1);
+  const handleBack = () => {
+    if (activeIndex > 0) navigateTo(activeIndex - 1);
   };
 
   const handleNext = () => {
-    if (activeIndex >= requirements.length - 1) return;
-
-    navigateTo(activeIndex + 1);
+    if (activeIndex < totalRequirements - 1) {
+      navigateTo(activeIndex + 1);
+    }
   };
-
-  // const handleNext = () => {
-  //   navigateTo(activeIndex);
-
-  //   setActiveIndex((previous) =>
-  //     Math.min(previous + 1, requirements.length - 1)
-  //   );
-  // };
 
   return (
     <Paper
@@ -288,11 +501,13 @@ function OnboardingBanner({ onClose, currentStep = 2, completedCount = 2 }) {
         <RouteOutlinedIcon sx={{ color: '#ffdc45', mt: 0.25 }} />
         <Box flex={1} minWidth={0}>
           <Typography fontSize={15} fontWeight={700} color="#fff">
-            Geführte Einrichtung · Punkt {currentStep} von 16 · {completedCount}/16 erfüllt
+            Geführte Einrichtung · Punkt {activeIndex + 1} von {requirements.length}
+            {/* {' · '} */}
+            {/* {completedCount}/{requirements.length} erfüllt */}
           </Typography>
 
           <Typography fontSize={14} sx={{ mb: 1 }} color="#fff">
-            Jetzt ausfüllen: {requirements[activeIndex].label}
+            Jetzt ausfüllen: {requirements[activeIndex]?.label || ''}
           </Typography>
 
           <Stack direction="row" flexWrap="wrap" gap={1}>
@@ -379,8 +594,29 @@ function OnboardingBanner({ onClose, currentStep = 2, completedCount = 2 }) {
     </Paper>
   );
 }
-
-function ProfileSummary() {
+const legalForms = {
+  '': '— nicht erfasst —',
+  heading_natural: 'Natürliche Person',
+  natuerlich: 'Natürliche Person',
+  einzelunternehmen: 'Einzelunternehmen (e.K.)',
+  heading_capital: 'Kapitalgesellschaften',
+  gmbh: 'GmbH',
+  ug: 'UG (haftungsbeschränkt)',
+  ag: 'AG',
+  se: 'SE (Societas Europaea)',
+  heading_partnership: 'Personengesellschaften',
+  gbr: 'GbR',
+  ohg: 'OHG',
+  kg: 'KG',
+  partg: 'PartG (Partnerschaftsgesellschaft)',
+  partg_mbb: 'PartG mbB',
+  heading_mixed: 'Mischformen',
+  gmbh_co_kg: 'GmbH & Co. KG',
+  ug_co_kg: 'UG & Co. KG',
+  ag_co_kg: 'AG & Co. KG',
+  gmbh_co_ohg: 'GmbH & Co. OHG'
+};
+function ProfileSummary({ profileData }) {
   return (
     <Box
       sx={{
@@ -392,10 +628,11 @@ function ProfileSummary() {
       }}>
       <Box>
         <Typography fontSize={17} fontWeight={700}>
-          Bernhard Hnida
+          {profileData?.name_firm}
         </Typography>
         <Typography fontSize={15} color="text.secondary">
-          – nicht erfasst – angelegt am 31.08.2026
+          {profileData?.legalForm ? legalForms[profileData?.legalForm] : '– nicht erfasst –'}{' '}
+          angelegt am {moment(profileData?.contractCreatedAt).format('DD.MM.YYYY')}
         </Typography>
 
         <Stack direction="row" flexWrap="wrap" gap={1.5} mt={2}>
@@ -417,7 +654,7 @@ function ProfileSummary() {
               fontSize: 13
             }}
           />
-          <Chip
+          {/* <Chip
             label="keine Erlaubnis erfasst"
             size="small"
             variant="outlined"
@@ -433,11 +670,11 @@ function ProfileSummary() {
               color: '#ff8b40',
               borderColor: '#ffb37d'
             }}
-          />
+          /> */}
         </Stack>
       </Box>
 
-      <Box sx={{ width: 145, textAlign: 'right' }}>
+      {/* <Box sx={{ width: 145, textAlign: 'right' }}>
         <Typography color="error" fontSize={22} fontWeight={600}>
           11 %
         </Typography>
@@ -450,7 +687,7 @@ function ProfileSummary() {
           color="error"
           sx={{ height: 6, borderRadius: 2 }}
         />
-      </Box>
+      </Box> */}
     </Box>
   );
 }

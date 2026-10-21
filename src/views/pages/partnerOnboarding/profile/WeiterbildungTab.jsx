@@ -5,25 +5,21 @@ import {
   Stack,
   Typography,
   Button,
-  TextField,
-  MenuItem,
-  Switch,
-  FormControlLabel,
-  LinearProgress,
-  Chip,
+  Divider,
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions,
-  IconButton,
-  Divider
+  DialogActions
 } from '@mui/material';
 
-import { Add, UploadFile, SaveOutlined, InfoOutlined, Close } from '@mui/icons-material';
-
+import { Add, InfoOutlined } from '@mui/icons-material';
+import { addPartnerPermit, updatePartnerPermit } from '@/services/api/private/profile';
 import EducationCycleCard from './components/EducationCycleCard';
 import AmlTrainingForm from './components/AmlTrainingForm';
 import RecordEvidenceDialog from './components/RecordEvidenceDialog';
+import NoTrainingRecords from './components/NoTrainingRecords';
+import { buildPermitEducationWindows } from '@/utils/weiterbildung';
+import { ERLAUBNIS_KATALOG } from '@/utils/erlaubnisKatalog';
 
 const initialAmlForm = {
   year: '2026',
@@ -33,58 +29,166 @@ const initialAmlForm = {
   certificate: null
 };
 
-export default function WeiterbildungTab() {
+export default function WeiterbildungTab({
+  roleId,
+  profileData,
+  getProfileData,
+  profileId,
+  disableEdit = false
+}) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [amlForm, setAmlForm] = useState(initialAmlForm);
   const [records, setRecords] = useState([]);
   const [savedAml, setSavedAml] = useState(null);
   const [bookProofOpen, setBookProofOpen] = useState(false);
-
+  const [selectedPermit, setSelectedPermit] = useState(null);
+  const [selectedCycle, setSelectedCycle] = useState(null);
   const updateAmlField = (name, value) => {
     setAmlForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCapture = (record) => {
-    setRecords((prev) => [...prev, { ...record, id: Date.now() }]);
+  const permits = Array.isArray(profileData?.permits)
+    ? profileData.permits.filter((permit) => permit.active !== false)
+    : [];
+
+  const educationGroups = permits.map((permit) => ({
+    permit,
+    windows: buildPermitEducationWindows(permit, new Date().getFullYear(), profileData)
+  }));
+
+  const handleCapture = async (form) => {
+    const permit = selectedPermit;
+
+    if (!permit?._id) {
+      throw new Error('Bitte wählen Sie eine Erlaubnis aus.');
+    }
+
+    // if (form.certificate) {
+    //   certificate = await uploadWeiterbildungCertificate({
+    //     file: form.certificate,
+    //     permit
+    //   });
+    // }
+
+    const year = new Date(form.date).getFullYear();
+
+    const evidence = {
+      title: form.title.trim(),
+      date: form.date,
+      hours: Number(form.hours),
+      provider: form.provider?.trim() || '',
+      permitKey: permit.permitKey || '',
+      cycle: selectedCycle?.label || '',
+      mediaId: form?.certificate?.id,
+      s3Key: form?.certificate?.viewUrl
+    };
+
+    const payload = {
+      year,
+      permitKey: permit.permitKey || '',
+      evidence: [evidence]
+    };
+
+    // Replace with your compliance API function.
+    const response = await updatePartnerPermit(roleId, selectedPermit?._id, payload);
+
+    if (response?.code >= 400) {
+      throw new Error(response.message || 'Speichern fehlgeschlagen.');
+    }
+
+    getProfileData((prev) => !prev);
     setDialogOpen(false);
   };
 
   const handleSaveAml = () => {
     if (amlForm.carriedOut && !amlForm.date) {
-      alert('Please enter the AML training date.');
+      alert('Bitte geben Sie das Schulungsdatum ein.');
       return;
     }
 
-    // Replace with your API call.
+    // Bestehende Speicherlogik unverändert.
     setSavedAml({ ...amlForm });
     console.log('AML training:', amlForm);
   };
 
+  const ERLAUBNIS_LABELS = {
+    '34c_nr1': 'Immobilienvermittlung',
+    '34c_nr2': 'Darlehensvermittlung (Gewerbe & Verbraucher)',
+    '34c_nr3a': 'Bauträger',
+    '34c_nr3b': 'Baubetreuer',
+    '34d': 'Versicherungsvermittlung',
+    '34f': 'Finanzanlagenvermittlung',
+    '34i': 'Immobiliardarlehensvermittlung'
+  };
+
   return (
     <Box sx={{ width: '100%', bgcolor: '#fff' }}>
-      <Stack direction="row" justifyContent="flex-end" sx={{ mb: 1 }}>
-        <Button
-          variant="contained"
-          startIcon={<Add />}
-          onClick={() => setDialogOpen(true)}
-          sx={primaryButtonSx}>
-          Record evidence
-        </Button>
-      </Stack>
 
-      <EducationCycleCard records={records} onBookProof={() => setBookProofOpen(true)} />
+      {educationGroups.length > 0 ? (
+        <Stack spacing={3}>
+          {educationGroups.map(({ permit, windows }) => {
+            const permitKey = permit.permitKey ?? permit.erlaubnisKey ?? '';
+            const title =
+              ERLAUBNIS_KATALOG[permitKey].label ||
+              permit.continuingEducationScope ||
+              permit.scope ||
+              permitKey;
+            //  const requiredHours = Number(
+            //    fenster.requiredHours ?? fenster.soll ?? permit.continuingEducationHours ?? 0
+            //  );
+            return (
+              <Box key={permit._id} component={Paper}>
+                <Box p={4}>
+                  <Typography fontSize={15} fontWeight={700}>
+                    § {permit.paragraph || permitKey} · {title}
+                  </Typography>
 
-      <AmlTrainingForm
+                  {/* <Typography fontSize={13} color="text.secondary">
+                    {requiredHours} Stunden je{' '}
+                    {Number(permit.continuingEducationCycleYears || 1) === 1
+                      ? 'Kalenderjahr'
+                      : `${permit.continuingEducationCycleYears} Kalenderjahre`}
+                  </Typography> */}
+                </Box>
+                {windows.reverse().map((fenster) => (
+                  <EducationCycleCard
+                    key={`${permit._id}-${fenster.zyklus}`}
+                    permit={permit}
+                    fenster={fenster}
+                    disableEdit={disableEdit}
+                    onBookProof={(selectedPermit, selectedFenster) => {
+                      setSelectedPermit(selectedPermit);
+                      setSelectedCycle(selectedFenster);
+                      setDialogOpen(true);
+                    }}
+                  />
+                ))}
+              </Box>
+            );
+          })}
+        </Stack>
+      ) : (
+        <NoTrainingRecords />
+      )}
+
+      {/*<AmlTrainingForm
         form={amlForm}
         updateField={updateAmlField}
         onSave={handleSaveAml}
         saved={Boolean(savedAml)}
-      />
+      />*/}
 
       {records.length > 0 && (
-        <Paper elevation={1} sx={{ p: 1.5, mt: 1.5 }}>
+        <Paper
+          elevation={1}
+          sx={{
+            p: 1.5,
+            mt: 1.5,
+            borderRadius: 1.5,
+            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+          }}>
           <Typography fontSize={13} fontWeight={700} mb={1}>
-            Recorded continuing education certificates
+            Erfasste Weiterbildungsnachweise
           </Typography>
 
           {records.map((record) => (
@@ -92,14 +196,17 @@ export default function WeiterbildungTab() {
               <Typography fontSize={13} fontWeight={600}>
                 {record.title}
               </Typography>
+
               <Typography fontSize={12} color="text.secondary">
-                {record.date} · {record.hours} hours
+                {record.date} · {record.hours} Stunden
                 {record.provider ? ` · ${record.provider}` : ''}
               </Typography>
+
               <Typography fontSize={11} color="text.secondary">
-                Credits to: {record.creditsTo}
-                {record.cycle ? ` · Cycle: ${record.cycle}` : ''}
+                Zugeordnet zu: {record.creditsTo}
+                {record.cycle ? ` · Zeitraum: ${record.cycle}` : ''}
               </Typography>
+
               <Divider sx={{ mt: 1 }} />
             </Box>
           ))}
@@ -107,11 +214,12 @@ export default function WeiterbildungTab() {
       )}
 
       <Stack direction="row" spacing={0.5} sx={{ mt: 1.5 }}>
-        <InfoOutlined sx={{ fontSize: 15, color: '#9e9e9e', mt: 0.1 }} />
+        <InfoOutlined sx={{ fontSize: 15, color: '#9e9e9e', mt: 0.1, flexShrink: 0 }} />
+
         <Typography fontSize={12} color="text.disabled" lineHeight={1.25}>
-          Cycles, target hours, and legal bases are mirrored from the easyhypo database and are
-          subject to change pending legal approval. Recorded documentation cannot be deleted (due to
-          retention requirements) — corrections are made by providing counter-documentation.
+          Zyklen, Sollstunden und Rechtsgrundlagen sind aus dem easyhypo-Bestand gespiegelt und
+          stehen bis zur juristischen Freigabe unter Vorbehalt. Ein erfasster Nachweis kann nicht
+          gelöscht werden (Aufbewahrungspflicht) – eine Korrektur erfolgt durch einen Gegennachweis.
         </Typography>
       </Stack>
 
@@ -119,6 +227,9 @@ export default function WeiterbildungTab() {
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         onCapture={handleCapture}
+        permit={selectedPermit}
+        cycle={selectedCycle}
+        profileId={profileId}
       />
 
       <BookProofDialog open={bookProofOpen} onClose={() => setBookProofOpen(false)} />
@@ -134,20 +245,27 @@ const primaryButtonSx = {
   px: 2,
   minHeight: 38,
   bgcolor: '#1986c9',
-  '&:hover': { bgcolor: '#0875b4' }
+  boxShadow: 'none',
+  '&:hover': {
+    bgcolor: '#0875b4',
+    boxShadow: 'none'
+  }
 };
 
 function BookProofDialog({ open, onClose }) {
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle sx={{ fontSize: 17, fontWeight: 700 }}>Book proof</DialogTitle>
+      <DialogTitle sx={{ fontSize: 17, fontWeight: 700 }}>Nachweis buchen</DialogTitle>
+
       <DialogContent>
         <Typography fontSize={13} color="text.secondary">
-          Select a continuing education certificate to allocate it to the applicable training cycle.
+          Wählen Sie einen Weiterbildungsnachweis aus, um ihn dem passenden Weiterbildungszeitraum
+          zuzuordnen.
         </Typography>
       </DialogContent>
+
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>Abbrechen</Button>
       </DialogActions>
     </Dialog>
   );

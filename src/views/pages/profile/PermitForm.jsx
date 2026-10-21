@@ -31,7 +31,15 @@ import { addPartnerPermit, updatePartnerPermit } from '@/services/api/private/pr
 
 // import { permissionValidationSchema } from './permissionValidation';
 
-const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits }) => {
+const PermitForm = ({
+  profileData,
+  onClose,
+  user,
+  reload,
+  editPermit,
+  setPermits,
+  getProfileData
+}) => {
   /**
    * Permission catalog
    */
@@ -216,7 +224,9 @@ const PermitForm = ({ profileData, onClose, user, reload, editPermit, setPermits
         if (reload) {
           reload((prev) => !prev);
         }
-
+        if (getProfileData) {
+          getProfileData((prev) => !prev);
+        }
         onClose();
       }
     } catch (error) {

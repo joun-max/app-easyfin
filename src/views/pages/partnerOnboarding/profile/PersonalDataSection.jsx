@@ -150,6 +150,7 @@ function PersonalDataSection({ formik }) {
   ];
 
   const documentTypes = [
+    { value: '', label: '— nicht erfasst —' },
     { value: 'Personalausweis', label: 'Personalausweis' },
     { value: 'Reisepass', label: 'Reisepass' }
   ];
@@ -207,6 +208,7 @@ function PersonalDataSection({ formik }) {
             value={formik.values?.birthDate}
             onChange={updateField}
             type="date"
+            onboardingTarget="birthDate"
           />
         </Grid>
 
@@ -217,6 +219,7 @@ function PersonalDataSection({ formik }) {
             value={formik.values?.phone}
             onChange={updateField}
             type="tel"
+            onboardingTarget="phone"
           />
         </Grid>
       </Grid>
@@ -225,6 +228,7 @@ function PersonalDataSection({ formik }) {
         prefix="office"
         form={formik.values}
         onChange={updateField}
+        onboardingTarget="officeAddress"
       />
 
       <AddressSection
@@ -236,6 +240,7 @@ function PersonalDataSection({ formik }) {
         onSameAsOfficeChange={(checked) =>
           copyOfficeAddress('business', checked, 'sameBusinessAddress')
         }
+        onboardingTarget="BusinessAddress"
       />
 
       <AddressSection
@@ -247,6 +252,7 @@ function PersonalDataSection({ formik }) {
         onSameAsOfficeChange={(checked) =>
           copyOfficeAddress('private', checked, 'samePrivateAddress')
         }
+        onboardingTarget="PrivateAddress"
       />
 
       <Grid container spacing={1} sx={{ mt: 0.25 }}>
@@ -257,7 +263,7 @@ function PersonalDataSection({ formik }) {
             value={formik.values?.documentType}
             onChange={updateField}
             options={documentTypes}
-
+            onboardingTarget={'taxIdendocumentTypetificationNo'}
             helperText="Reisepass erzwingt zusätzlich eine Meldebescheinigung"
           />
         </Grid>
@@ -269,6 +275,7 @@ function PersonalDataSection({ formik }) {
             value={formik.values?.contractType}
             onChange={updateField}
             options={contractTypes}
+            onboardingTarget={'contractType'}
           />
         </Grid>
 
@@ -279,7 +286,6 @@ function PersonalDataSection({ formik }) {
             value={formik.values?.createdAt}
             onChange={updateField}
             type="date"
-            disabled
           />
         </Grid>
       </Grid>
@@ -294,7 +300,8 @@ function AddressSection({
   onChange,
   required = false,
   sameAsOffice = false,
-  onSameAsOfficeChange
+  onSameAsOfficeChange,
+  onboardingTarget
 }) {
   const addressFields = [
     { name: 'Street', label: 'Street', xs: 12, md: 8 },
@@ -348,6 +355,47 @@ function AddressSection({
                   required={required}
                   value={form?.[name] ?? ''}
                   onChange={(event) => onChange(name, event.target.value)}
+                  data-onboarding-target={onboardingTarget}
+                  sx={
+                    onboardingTarget && prefix === 'office'
+                      ? {
+                          '& .MuiOutlinedInput-root': {
+                            backgroundColor: '#FFFCF2',
+                            borderRadius: '4px',
+
+                            '& fieldset': {
+                              borderColor: '#EAAA00',
+                              borderWidth: '1.5px'
+                            },
+
+                            '&:hover fieldset': {
+                              borderColor: '#D99A00'
+                            },
+
+                            '&.Mui-focused fieldset': {
+                              borderColor: '#EAAA00',
+                              borderWidth: '2px'
+                            }
+                          },
+
+                          '& .MuiInputLabel-root': {
+                            color: '#A96B00'
+                          },
+
+                          '& .MuiInputLabel-root.Mui-focused': {
+                            color: '#A96B00'
+                          },
+
+                          '& .MuiInputBase-input': {
+                            color: '#222222'
+                          },
+
+                          '& .MuiSelect-icon': {
+                            color: '#888888'
+                          }
+                        }
+                      : {}
+                  }
                 />
               </Grid>
             );

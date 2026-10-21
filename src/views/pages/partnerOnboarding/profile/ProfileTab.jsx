@@ -12,12 +12,11 @@ import DigitalSignatureSection from './components/DigitalSignatureSection';
 import SocialMediaSection from './components/SocialMediaSection';
 import { updatePartnerOnaboardingProfile } from '@/services/api/private';
 
-
 const createInitialValues = (profileData) => {
   const profile = profileData?.data ?? profileData ?? {};
   const address = profile.officeAddress ?? {};
   const organization = profile.organization ?? {};
-console.log("oiuytrewqwertyui",profileData)
+
   return {
     name: profile?.name_firm || '',
 
@@ -110,7 +109,7 @@ const socialMediaShape = Object.fromEntries(
 const profileValidationSchema = Yup.object({
   socialMedia: Yup.object().shape(socialMediaShape)
 });
-function ProfileTab({ roleId,profileData }) {
+function ProfileTab({ roleId, profileData }) {
   const formik = useFormik({
     initialValues: createInitialValues(profileData),
     validationSchema: profileValidationSchema,
@@ -144,16 +143,17 @@ function ProfileTab({ roleId,profileData }) {
 
       <Stack spacing={3}>
         <PersonalDataSection formik={formik} />
-
-        <RepresentativesSection
-          representatives={formik.values.representatives}
-          onChange={(representatives) => formik.setFieldValue('representatives', representatives)}
-        />
+        {!['natuerlich', 'einzelunternehmen', 'gbr'].includes(formik.values.legalForm) && (
+          <RepresentativesSection
+            representatives={formik.values.representatives}
+            onChange={(representatives) => formik.setFieldValue('representatives', representatives)}
+          />
+        )}
 
         <TaxBankSection formik={formik} />
       </Stack>
       <Stack spacing={1.5} sx={{ mt: 1.5 }}>
-        <DigitalSignatureSection formik={formik} roleId={roleId} profileData={profileData}/>
+        <DigitalSignatureSection formik={formik} roleId={roleId} profileData={profileData} />
 
         <SocialMediaSection formik={formik} />
       </Stack>

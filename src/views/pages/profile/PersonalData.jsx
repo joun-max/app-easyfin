@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import SocialMedia from './SocialMedia';
 import Translations from '@/layouts/components/Translations';
 import DiginalSignature from './DiginalSignature';
+import WeiterbildungTab from '../partnerOnboarding/profile/WeiterbildungTab';
 
 
 
@@ -112,6 +113,13 @@ function PersonalData({ role }) {
         id="qualifikation"
         header="Qualifikation">
         <Qualification profileData={userData} user={user} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="weiterbildung"
+        header="weiterbildung">
+        <WeiterbildungTab profileData={userData} roleId={user?.roleId} profileId={profileId} getProfileData={setReload}  />
       </AccordianComp>
       <AccordianComp
         expanded={expanded}

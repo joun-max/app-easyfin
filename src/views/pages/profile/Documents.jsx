@@ -1,6 +1,25 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
+import {
+  annexFiveDocApi,
+  articlesAssociatesDocApi,
+  businessInfoDocApi,
+  dataProcessingDocApi,
+  extractCommercialRegisterDocApi,
+  getPartnerProfile,
+  moneyLaunderingDocApi,
+  partnerContractDocApi,
+  personDebtRegisterDocApi,
+  personInsolvencyDocApi,
+  shareholderListDocApi,
+  socialClearanceDocApi,
+  taxClearanceDocApi,
+  transparencyRegisterExtractDocApi,
+  uploadpersonRegistrationCertificatDoc,
+} from '@/services/api/private/profile';
+// import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 
+import NachweiseTab from '@/views/pages/partnerOnboarding/profile/NachweiseTab';
 import {
   Typography,
   Box,
@@ -1121,7 +1140,7 @@ const Documents = ({
                 />
               </RadioGroup>
             </Grid> */}
-            <Grid item xs={6} mb={3}>
+            {/* <Grid item xs={6} mb={3}>
               <Typography as="p" mb={2}>
                 Schufaauskunft
               </Typography>
@@ -1196,9 +1215,7 @@ const Documents = ({
                         uploading?.creditScore?.file &&
                         uploading?.creditScore?.file.name}
                     </Typography>
-                    {/* {!uploading?.creditScore?.loading &&
-                    uploading?.creditScore?.downloadUrl &&
-                    uploading?.creditScore?.file?.name} */}
+                    
                   </Stack>
                 </Box>
               </Stack>
@@ -1692,9 +1709,64 @@ const Documents = ({
                 </Box>
                 {showNamesFile(uploading?.businessRegistrationDoc)}
               </Stack>
+            </Grid> */}
+            <Grid item xs={12} mb={3}>
+             
+              <NachweiseTab
+                roleId={user?.roleId}
+                profileData={profileData}
+                profileId={profileId}
+                generateSignedUrl={generateSignedUrl}
+                uploadViaSignedUrl={uploadViaSignedUrl}
+                documentApis={{
+                  identity: uploadPhotoIdDoc,
+                  registration: uploadpersonRegistrationCertificatDoc,
+                  police: uploadPoliceCertificate,
+                  businessRegister: uploadTradeRegisterDoc,
+                  schufa: uploadCreditScore,
+                  tradeRegistration: uploadBusinessRegistrationDoc,
+                  insolvency: personInsolvencyDocApi,
+                  debtRegister: personDebtRegisterDocApi,
+                  taxClearance: taxClearanceDocApi,
+                  socialClearance: socialClearanceDocApi,
+                  partnerContract: partnerContractDocApi,
+                  extractCommercialRegister: extractCommercialRegisterDocApi,
+                  articlesAssociates: articlesAssociatesDocApi,
+                  shareholderList: shareholderListDocApi,
+                  transparencyRegisterExtract: transparencyRegisterExtractDocApi,
+                  businessInfo: businessInfoDocApi,
+                  dataProcessing: dataProcessingDocApi,
+                  moneyLaundering: moneyLaunderingDocApi,
+                  annexFive: annexFiveDocApi
+
+                  // Add the actual save APIs for the remaining documents.
+                }}
+                toast={toast}
+                existingDocuments={{
+                  identity: profileData?.photoIdDoc,
+                  registration: profileData?.personRegistrationCertificatDoc,
+                  police: profileData?.criminalRecordDoc,
+                  'business-register': profileData?.tradeRegisterDoc,
+                  schufa: profileData?.creditScoreDoc,
+                  'debt-register': profileData?.personDebtRegisterDoc,
+                  insolvency: profileData?.personInsolvencyDoc,
+                  'trade-registration': profileData?.businessRegistrationDoc,
+                  'tax-clearance': profileData?.taxClearanceDoc,
+                  'social-clearance': profileData?.socialClearanceDoc,
+                  'extract-commercial-register': profileData?.extractCommercialRegisterDoc,
+                  'articles-associates': profileData?.articlesAssociatesDoc,
+                  'shareholder-list': profileData?.shareholderListDoc,
+                  'transparency-register-extract': profileData?.transparencyRegisterExtractDoc,
+                  'business-info': profileData?.businessInfoDoc,
+                  'partner-contract': profileData?.partnerContractDoc,
+                  'data-processing': profileData?.dataProcessingDoc,
+                  'money-laundering': profileData?.moneyLaunderingDoc,
+                  'annex-five': profileData?.annexFiveDoc
+                }}
+              />
             </Grid>
             <Grid item xs={12} mb={3}>
-              {permitDocuments && groupedDocuments?.length > 0 && (
+              {/* {permitDocuments && groupedDocuments?.length > 0 && (
                 <Box mt={6}>
                   {groupedDocuments.map((group) => (
                     <Box key={group.group} mb={4}>
@@ -1718,13 +1790,13 @@ const Documents = ({
                                 alignItems={{ xs: 'flex-start', md: 'center' }}
                                 justifyContent="space-between"
                                 spacing={2}>
-                                {/* LEFT SIDE */}
+                                
                                 <Stack
                                   direction="row"
                                   alignItems="flex-start"
                                   spacing={2}
                                   sx={{ minWidth: 0, flex: 1 }}>
-                                  {/* STATUS */}
+                                 
                                   <Box
                                     sx={{
                                       minWidth: 104,
@@ -1745,7 +1817,7 @@ const Documents = ({
                                     {isUploaded ? 'Vorhanden' : 'Fehlt'}
                                   </Box>
 
-                                  {/* DOCUMENT INFORMATION */}
+                                  
                                   <Box sx={{ minWidth: 0 }}>
                                     <Typography
                                       component="div"
@@ -1773,12 +1845,12 @@ const Documents = ({
                                           ? `vermerkt am ${document.uploadedAt} · ${document.name}`
                                           : document.name
                                         : ''}{' '}
-                                      {/* ///kein Vermerk */}
+                                      
                                     </Typography>
                                   </Box>
                                 </Stack>
 
-                                {/* RIGHT SIDE */}
+                                
                                 <Stack
                                   direction="row"
                                   alignItems="center"
@@ -1787,7 +1859,7 @@ const Documents = ({
                                   justifyContent="flex-end">
                                   {isUploaded ? (
                                     <>
-                                      {/* PREVIEW */}
+                                      
                                       {document.downloadUrl && (
                                         <Button
                                           variant="outlined"
@@ -1827,7 +1899,7 @@ const Documents = ({
                                         </Button>
                                       )}
 
-                                      {/* REPLACE */}
+                                      
                                       <label htmlFor={`${document.key}-upload`}>
                                         <Button
                                           variant="outlined"
@@ -1869,33 +1941,11 @@ const Documents = ({
                                         </Button>
                                       </label>
 
-                                      {/* NOTE */}
-                                      {/* <Button
-                                  variant="outlined"
-                                  size="small"
-                                  onClick={() => handleEditDocumentNote(document)}
-                                  startIcon={
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                                      <path
-                                        d="M12 20H21"
-                                        stroke="currentColor"
-                                        strokeWidth="1.8"
-                                        strokeLinecap="round"
-                                      />
-                                      <path
-                                        d="M16.5 3.5C17.3284 2.67157 18.6716 2.67157 19.5 3.5C20.3284 4.32843 20.3284 5.67157 19.5 6.5L8 18L3 19L4 14L16.5 3.5Z"
-                                        stroke="currentColor"
-                                        strokeWidth="1.8"
-                                        strokeLinejoin="round"
-                                      />
-                                    </svg>
-                                  }>
-                                  Vermerk ändern
-                                </Button> */}
+                                      
                                     </>
                                   ) : (
                                     <>
-                                      {/* UPLOAD */}
+                                      
                                       <label htmlFor={`${document.key}-upload`}>
                                         <Button
                                           variant="outlined"
@@ -1937,29 +1987,12 @@ const Documents = ({
                                         </Button>
                                       </label>
 
-                                      {/* ADD NOTE */}
-                                      {/* <Button
-                                  variant="contained"
-                                  size="small"
-                                  onClick={() => handleAddDocumentNote(document)}
-                                  startIcon={
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                                      <path
-                                        d="M12 5V19M5 12H19"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                      />
-                                    </svg>
-                                  }>
-                                  Nachweis vermerken
-                                </Button> */}
+                                      
                                     </>
                                   )}
                                 </Stack>
                               </Stack>
 
-                              {/* ACTUAL FILE INPUT */}
                               <input
                                 id={`${document.key}-upload`}
                                 type="file"
@@ -1975,7 +2008,7 @@ const Documents = ({
                     </Box>
                   ))}
                 </Box>
-              )}
+              )} */}
             </Grid>
             {!disabled && (
               <Grid item xs={12}>

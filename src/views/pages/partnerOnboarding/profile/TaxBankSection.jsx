@@ -25,7 +25,7 @@ function TaxBankSection({ formik }) {
             value={values?.taxId}
             onChange={updateField}
             onBlur={() => formik.setFieldTouched('taxId', true)}
-   
+            onboardingTarget="taxIdentificationNo"
           />
         </Grid>
 
@@ -56,7 +56,7 @@ function TaxBankSection({ formik }) {
             value={values?.iban}
             onChange={updateField}
             onBlur={() => formik.setFieldTouched('iban', true)}
-            
+            onboardingTarget="iban"
           />
         </Grid>
 

@@ -4,6 +4,32 @@ import { DocumentCard } from './components';
 import Translations from '@/layouts/components/Translations';
 import { getPermitRequiredDocuments } from '@/utils/permitDocumentHelpers';
 import { ToastContainer } from 'react-toastify';
+import {
+  annexFiveDocApi,
+  articlesAssociatesDocApi,
+  businessInfoDocApi,
+  dataProcessingDocApi,
+  extractCommercialRegisterDocApi,
+  getPartnerProfile,
+  moneyLaunderingDocApi,
+  partnerContractDocApi,
+  personDebtRegisterDocApi,
+  personInsolvencyDocApi,
+  shareholderListDocApi,
+  socialClearanceDocApi,
+  taxClearanceDocApi,
+  transparencyRegisterExtractDocApi,
+  uploadBusinessRegistrationDoc,
+  uploadCreditScore,
+  uploadInsuranceDoc,
+  uploadpersonRegistrationCertificatDoc,
+  uploadPhotoIdDoc,
+  uploadPoliceCertificate,
+  uploadTradeRegisterDoc
+} from '@/services/api/private/profile';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+
+import NachweiseTab from '@/views/pages/partnerOnboarding/profile/NachweiseTab';
 const Documents = ({ user, loading, editMode }) => {
   const [permitDocuments, setPermitDocuments] = useState([]);
   const getAllPermitDocuments = (permits = []) => {
@@ -86,7 +112,7 @@ const Documents = ({ user, loading, editMode }) => {
         </Box>
       </Stack>
       <Grid container rowGap={4}>
-        <Grid item xs={12}>
+        {/* <Grid item xs={12}>
           <DocumentCard
             loading={loading}
             name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.CREDIT_SCORE" />}
@@ -155,8 +181,63 @@ const Documents = ({ user, loading, editMode }) => {
             fileType={user?.businessRegistrationDoc?.fileType}
             link={user?.businessRegistrationDoc?.downloadUrl}
           />
+        </Grid> */}
+        <Grid item xs={12}>
+          <NachweiseTab
+            editMode={false}
+            roleId={user?.roleId}
+            profileData={user}
+            // profileId={profileId}
+            // generateSignedUrl={generateSignedUrl}
+            // uploadViaSignedUrl={uploadViaSignedUrl}
+            documentApis={{
+              identity: uploadPhotoIdDoc,
+              registration: uploadpersonRegistrationCertificatDoc,
+              police: uploadPoliceCertificate,
+              businessRegister: uploadTradeRegisterDoc,
+              schufa: uploadCreditScore,
+              tradeRegistration: uploadBusinessRegistrationDoc,
+              insolvency: personInsolvencyDocApi,
+              debtRegister: personDebtRegisterDocApi,
+              taxClearance: taxClearanceDocApi,
+              socialClearance: socialClearanceDocApi,
+              partnerContract: partnerContractDocApi,
+              extractCommercialRegister: extractCommercialRegisterDocApi,
+              articlesAssociates: articlesAssociatesDocApi,
+              shareholderList: shareholderListDocApi,
+              transparencyRegisterExtract: transparencyRegisterExtractDocApi,
+              businessInfo: businessInfoDocApi,
+              dataProcessing: dataProcessingDocApi,
+              moneyLaundering: moneyLaunderingDocApi,
+              annexFive: annexFiveDocApi
+
+              // Add the actual save APIs for the remaining documents.
+            }}
+            // toast={toast}
+            existingDocuments={{
+              identity: user?.photoIdDoc,
+              registration: user?.personRegistrationCertificatDoc,
+              police: user?.criminalRecordDoc,
+              'business-register': user?.tradeRegisterDoc,
+              schufa: user?.creditScoreDoc,
+              'debt-register': user?.personDebtRegisterDoc,
+              insolvency: user?.personInsolvencyDoc,
+              'trade-registration': user?.businessRegistrationDoc,
+              'tax-clearance': user?.taxClearanceDoc,
+              'social-clearance': user?.socialClearanceDoc,
+              'extract-commercial-register': user?.extractCommercialRegisterDoc,
+              'articles-associates': user?.articlesAssociatesDoc,
+              'shareholder-list': user?.shareholderListDoc,
+              'transparency-register-extract': user?.transparencyRegisterExtractDoc,
+              'business-info': user?.businessInfoDoc,
+              'partner-contract': user?.partnerContractDoc,
+              'data-processing': user?.dataProcessingDoc,
+              'money-laundering': user?.moneyLaunderingDoc,
+              'annex-five': user?.annexFiveDoc
+            }}
+          />
         </Grid>
-        {permitDocuments && groupedDocuments?.length > 0 && (
+        {/* {permitDocuments && groupedDocuments?.length > 0 && (
           <Grid item xs={12}>
             {groupedDocuments.map((group) => (
               <Box key={group.group} mb={4}>
@@ -183,7 +264,7 @@ const Documents = ({ user, loading, editMode }) => {
               </Box>
             ))}
           </Grid>
-        )}
+        )} */}
       </Grid>
       <ToastContainer position="bottom-left" />
     </>
@@ -191,3 +272,5 @@ const Documents = ({ user, loading, editMode }) => {
 };
 
 export default Documents;
+
+

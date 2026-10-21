@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 
 import {
   Box,
@@ -12,6 +12,8 @@ import {
 } from '@mui/material';
 
 import { UploadFile, Download, Add, Edit, Visibility } from '@mui/icons-material';
+import { getPermitRequiredDocuments } from '@/utils/permitDocumentHelpers';
+import { uploadPartnerPermitDocument } from '@/services/api/private/profile';
 
 const evidenceGroups = [
   {
@@ -222,12 +224,14 @@ const documentConfig = {
 };
 
 export default function NachweiseTab({
+  editMode = true,
   profileId,
+  profileData,
   generateSignedUrl,
   uploadViaSignedUrl,
   documentApis = {},
   toast,
-  maxSizeInMB = 10,
+  maxSizeInMB = 25,
   existingDocuments = {},
   onReload,
   highlightedIds = [
@@ -244,6 +248,49 @@ export default function NachweiseTab({
     'data-processing'
   ]
 }) {
+  const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState({
+    creditScore: {
+      loading: false,
+      file: null
+    },
+    policeCertificate: {
+      loading: false,
+      file: null
+    },
+    insurance: {
+      loading: false,
+      file: null
+    },
+    personId: {
+      loading: false,
+      file: null
+    },
+    proof34iDoc: {
+      loading: false,
+      file: null
+    },
+    businessRegistrationDoc: {
+      loading: false,
+      file: null
+    },
+    centralBusiness: {
+      loading: false,
+      file: null
+    }
+  });
+  const [permitDocuments, setPermitDocuments] = useState([]);
+  const inputRef = useRef(null);
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'application/pdf'];
+  // const maxSizeInMB = 25;
+
+  const handleClick = () => {
+    // Reset input value to allow selecting the same file again
+    if (inputRef.current) {
+      inputRef.current.value = '';
+    }
+  };
+
   const [evidence, setEvidence] = useState(() => {
     const initial = {};
 
@@ -255,7 +302,7 @@ export default function NachweiseTab({
           status: doc.status || 'uploaded',
           loading: false
         };
-      }else{
+      } else {
         initial[id] = {
           ...doc,
           loading: false
@@ -265,6 +312,30 @@ export default function NachweiseTab({
 
     return initial;
   });
+
+  useEffect(() => {
+    setEvidence(() => {
+      const initial = {};
+
+      Object.entries(existingDocuments).forEach(([id, doc]) => {
+        console.log('existingDocument', id, doc);
+        if (doc && Object.keys(doc).length) {
+          initial[id] = {
+            ...doc,
+            status: doc.status || 'uploaded',
+            loading: false
+          };
+        } else {
+          initial[id] = {
+            ...doc,
+            loading: false
+          };
+        }
+      });
+
+      return initial;
+    });
+  }, [profileData]);
 
   const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
 
@@ -276,6 +347,158 @@ export default function NachweiseTab({
         ...changes
       }
     }));
+  };
+
+  const getAllPermitDocuments = (permits = []) => {
+    return permits
+      .filter((permit) => permit?.active !== false)
+      .flatMap((permit) => getPermitRequiredDocuments(permit?.permitKey))
+      .map((document) => ({
+        ...document,
+        loading: false,
+        uploaded: false,
+        file: null,
+        downloadUrl:
+          profileData?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)
+            ?.viewUrl || null,
+        name:
+          profileData?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.name ||
+          '',
+        fileType:
+          profileData?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)
+            ?.fileType || '',
+        path:
+          profileData?.permitsDocuments?.find((doc) => doc?.documentKey === document?.key)?.path ||
+          ''
+      }));
+  };
+  useEffect(() => {
+    const documents = getAllPermitDocuments(profileData?.permits);
+
+    setPermitDocuments(documents);
+  }, [profileData?.permits]);
+
+  const groupedDocuments = useMemo(() => {
+    return Object.values(
+      permitDocuments.reduce((groups, document) => {
+        const groupKey = document.group;
+
+        if (!groups[groupKey]) {
+          groups[groupKey] = {
+            group: groupKey,
+            groupLabel: document.groupLabel,
+            documents: []
+          };
+        }
+
+        groups[groupKey].documents.push(document);
+
+        return groups;
+      }, {})
+    );
+  }, [permitDocuments]);
+
+  const handlePermitDocumentUpload = async (e, document) => {
+    const file = e?.target?.files?.[0];
+
+    if (!file) {
+      toast.error('Please select a file');
+      return;
+    }
+
+    try {
+      if (file.size > maxSizeInBytes) {
+        toast.error(`File size exceeds ${maxSizeInMB} MB.`);
+        return;
+      }
+
+      if (!allowedTypes.includes(file.type)) {
+        toast.error('Invalid file type. Only JPEG, PNG, JPG, WEBP and PDF files are allowed.');
+        return;
+      }
+
+      // Set loading + selected file immediately
+      updatePermitDocument(document.key, {
+        loading: true,
+        file
+      });
+
+      const key = `media/partner/permit/${profileId}/${document.key}/${Date.now()}`;
+
+      const contentType = file.type;
+
+      const type = 'PERMITS_DOCUMENT';
+
+      const resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (!resUrl || !resUrl.success || !resUrl.data) {
+        toast.error('Failed to get AWS signed URL');
+        return;
+      }
+
+      const upload = await uploadViaSignedUrl({
+        file,
+        contentType,
+        url: resUrl.data.signedUrl
+      });
+
+      if (!upload || upload.status !== 200) {
+        toast.error('Failed to upload document');
+        return;
+      }
+
+      const response = await uploadPartnerPermitDocument(profileId, {
+        documentKey: document.key,
+        name: file.name,
+        path: resUrl.data.key,
+        fileSize: file.size,
+        fileType: file.type
+      });
+
+      if (response?.success) {
+        updatePermitDocument(document.key, {
+          loading: false,
+          uploaded: true,
+          file,
+          downloadUrl: response?.data?.file?.viewUrl || '',
+          name: file.name,
+          fileType: file.type,
+          path: resUrl.data.key
+        });
+
+        toast.success(`${document.label} uploaded successfully`);
+      } else {
+        toast.error(response?.message || 'Failed to save document');
+      }
+    } catch (error) {
+      console.error('Permit document upload error:', error);
+
+      toast.error(error?.message || 'Failed to upload document');
+    } finally {
+      updatePermitDocument(document.key, {
+        loading: false
+      });
+
+      if (e?.target) {
+        e.target.value = '';
+      }
+    }
+  };
+  const updatePermitDocument = (key, changes) => {
+    setPermitDocuments((prev) =>
+      prev.map((document) =>
+        document.key === key
+          ? {
+              ...document,
+              ...changes
+            }
+          : document
+      )
+    );
   };
 
   const handleUpload = async (id, file) => {
@@ -418,11 +641,20 @@ export default function NachweiseTab({
 
   return (
     <Box sx={{ width: '100%', bgcolor: '#fff' }}>
+     
       {evidenceGroups.map((group) => (
         <EvidenceSection key={group.title} title={group.title}>
           {group.items.map((item, index) => (
-            <Box key={item.id}>
+            <Box
+              key={item.id}
+              id={`onboarding-evidence-${item.id}`}
+              tabIndex={-1}
+              sx={{
+                scrollMarginTop: '100px',
+                outline: 'none'
+              }}>
               <EvidenceRow
+                editMode={editMode}
                 item={item}
                 evidence={evidence[item.id]}
                 highlighted={highlightedIds.includes(item.id)}
@@ -436,6 +668,38 @@ export default function NachweiseTab({
           ))}
         </EvidenceSection>
       ))}
+
+      <Box>
+        {permitDocuments && groupedDocuments?.length > 0 && (
+          <Box mt={1}>
+            {groupedDocuments.map((group) => (
+              <EvidenceSection key={group.group} title={group.groupLabel}>
+                {group.documents.map((document, index) => (
+                  <Box
+                    key={document.key}
+                    id={`onboarding-permit-${document.key}`}
+                    tabIndex={-1}
+                    sx={{
+                      scrollMarginTop: '100px',
+                      outline: 'none'
+                    }}>
+                    <PermitDocumentRow
+                      editMode={editMode}
+                      document={document}
+                      onUpload={(event) => handlePermitDocumentUpload(event, document)}
+                      onPreview={() => handleOpenDocument(document)}
+                    />
+
+                    {index < group.documents.length - 1 && (
+                      <Divider sx={{ borderColor: '#e0e0e0' }} />
+                    )}
+                  </Box>
+                ))}
+              </EvidenceSection>
+            ))}
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 }
@@ -462,7 +726,15 @@ export function EvidenceSection({ title, children }) {
   );
 }
 
-function EvidenceRow({ item, evidence = {}, highlighted = false, onUpload, onMark, onPreview }) {
+function EvidenceRow({
+  item,
+  evidence = {},
+  highlighted = false,
+  onUpload,
+  onMark,
+  onPreview,
+  editMode
+}) {
   const inputRef = useRef(null);
 
   const isUploaded = evidence.status === 'uploaded';
@@ -614,8 +886,9 @@ function EvidenceRow({ item, evidence = {}, highlighted = false, onUpload, onMar
                 event.target.value = '';
               }}
             />
+            {editMode && (
 
-            <Button
+              <Button
               size="small"
               variant="outlined"
               startIcon={<UploadFile />}
@@ -623,7 +896,8 @@ function EvidenceRow({ item, evidence = {}, highlighted = false, onUpload, onMar
               sx={actionButtonSx}>
               {isUploaded ? 'Datei ersetzen' : 'Hochladen'}
             </Button>
-
+              )}
+            {/* 
             <Button
               size="small"
               variant="contained"
@@ -641,7 +915,7 @@ function EvidenceRow({ item, evidence = {}, highlighted = false, onUpload, onMar
                 }
               }}>
               {isMarked ? 'Vermerk ändern' : 'Nachweis vermerken'}
-            </Button>
+            </Button> */}
           </>
         )}
       </Stack>
@@ -666,3 +940,164 @@ const actionButtonSx = {
     }
   }
 };
+
+function PermitDocumentRow({ document, onUpload, onPreview, editMode }) {
+  const inputRef = useRef(null);
+
+  const isUploaded = Boolean(document.uploaded) || Boolean(document.downloadUrl);
+
+  const isLoading = Boolean(document.loading);
+
+  const formatDate = (date) => {
+    if (!date) return '';
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) return '';
+
+    return new Intl.DateTimeFormat('de-DE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    }).format(parsedDate);
+  };
+
+  const noteText = isUploaded
+    ? `vermerkt am ${
+        formatDate(document.uploadedAt) || formatDate(new Date())
+      }${document.name ? ` · ${document.name}` : ''}`
+    : 'kein Vermerk';
+
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        px: 1,
+        py: 0.6,
+        minHeight: 48,
+        borderLeft: '3px solid transparent',
+        borderRadius: 0.5,
+        bgcolor: '#fff',
+        transition: 'background-color 0.2s ease',
+        flexWrap: { xs: 'wrap', md: 'nowrap' }
+      }}>
+      {/* Status: same design as EvidenceRow */}
+      <Box
+        sx={{
+          width: 104,
+          flex: '0 0 104px'
+        }}>
+        <Chip
+          label={isUploaded ? 'Vorhanden' : 'Fehlt'}
+          size="small"
+          variant={isUploaded ? 'filled' : 'outlined'}
+          sx={{
+            width: '100%',
+            height: 25,
+            borderRadius: 20,
+            fontSize: 11,
+            fontWeight: 600,
+            bgcolor: isUploaded ? '#20c779' : 'transparent',
+            color: isUploaded ? '#fff' : '#111',
+            borderColor: isUploaded ? '#20c779' : '#c5c5c5',
+            '& .MuiChip-label': {
+              px: 1
+            }
+          }}
+        />
+      </Box>
+
+      {/* Document title and metadata */}
+      <Box
+        sx={{
+          flex: '1 1 auto',
+          minWidth: 160,
+          overflow: 'hidden'
+        }}>
+        <Typography
+          sx={{
+            fontSize: 14,
+            lineHeight: 1.35,
+            fontWeight: 400,
+            color: '#111',
+            overflowWrap: 'anywhere'
+          }}>
+          {document.label}
+        </Typography>
+
+        <Typography
+          sx={{
+            fontSize: 14,
+            lineHeight: 1.3,
+            color: '#999',
+            overflowWrap: 'anywhere'
+          }}>
+          {isLoading ? 'Dokument wird hochgeladen …' : noteText}
+        </Typography>
+      </Box>
+
+      {/* Actions: same button styling as EvidenceRow */}
+      <Stack
+        direction="row"
+        spacing={0.75}
+        alignItems="center"
+        justifyContent="flex-end"
+        sx={{
+          flex: '0 0 auto',
+          ml: { xs: 0, md: 1 },
+          width: { xs: '100%', md: 'auto' },
+          flexWrap: 'wrap'
+        }}>
+        {isLoading ? (
+          <Button
+            size="small"
+            variant="outlined"
+            disabled
+            startIcon={<CircularProgress size={13} />}
+            sx={actionButtonSx}>
+            Upload läuft
+          </Button>
+        ) : (
+          <>
+            {isUploaded && document.downloadUrl && (
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<Visibility />}
+                onClick={onPreview}
+                sx={actionButtonSx}>
+                Vorschau
+              </Button>
+            )}
+
+            <input
+              ref={inputRef}
+              type="file"
+              hidden
+              accept=".pdf,.jpg,.jpeg,.png,.webp"
+              onChange={(event) => {
+                if (event.target.files?.[0]) {
+                  onUpload(event);
+                } else {
+                  event.target.value = '';
+                }
+              }}
+            />
+            {editMode && (
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<UploadFile />}
+                onClick={() => inputRef.current?.click()}
+                sx={actionButtonSx}>
+                {isUploaded ? 'Datei ersetzen' : 'Hochladen'}
+              </Button>
+            )}
+          </>
+        )}
+      </Stack>
+    </Box>
+  );
+}

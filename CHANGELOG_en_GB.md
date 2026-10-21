@@ -16,6 +16,20 @@ this file.
 
 -------
 
+## \[1.0.72\] - 2026-10-21
+
+### Changed
+
+- partner profile changes
+    - new document upload created
+    - Permits document upload dynamic creation upladed
+    - Reading of permits module record progress added
+
+
+
+
+-------
+
 ## \[1.0.71\] - 2026-10-15
 
 ### Changed

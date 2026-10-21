@@ -50,7 +50,7 @@ const UserLayout = ({ children, contentHeightFixed }) => {
   }
 
   const routeProfile = () => {
-    router.push('/onboarding');
+    router.push('/partner/profile');
   };
 
   return (
