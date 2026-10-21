@@ -68,6 +68,25 @@ export const addPartnerPermit = (id, data) => {
       }
     });
 };
+export const permitRecordCertificateApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/upload/permit-record-certificate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
 
 export const updatePartnerPermit = (id, permitId, data) => {
   const options = {
