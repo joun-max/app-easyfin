@@ -18,14 +18,18 @@ import {
   IconButton,
   Menu,
   Button,
-  Checkbox
+  Checkbox,
+  Paper,
+  Chip,
+  ToggleButtonGroup,
+  ToggleButton
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
 import Applicant2 from '@/views/components/forms/Applicant2';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import NoRecord from '@/images/NoRecord.jpg';
-
+import { aktenKnopfSx, aktenToggleSx } from '@/views/components/templates/aktenLeisteStil';
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
 import FixedFooter from '@/views/includes/FixedFooter';
@@ -85,6 +89,7 @@ import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
 import CaseDocuments from '@/views/pages/easybaufi/documents';
 import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
 import ImportDocumentWithTab from '@/views/pages/easybaufi/ImportWithTab';
+import Completeness from '@/views/components/Completeness';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -144,6 +149,16 @@ function LoanApplication({ id }) {
   const [appError, setAppError] = useState({});
   const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
+
+
+  const [ansicht, setAnsicht] = useState('klassisch');
+  const [ansichtZiel, setAnsichtZiel] = useState(null);
+    const verlaufRef = React.useRef({ stapel: [], pos: -1 });
+    const autosavePauseRef = React.useRef(false);
+    const [verlaufStand, setVerlaufStand] = useState({ pos: -1, laenge: 0 });
+    const [epoche, setEpoche] = useState(0);
+
+  
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
       if (ep2SavedOffers) {
@@ -669,8 +684,106 @@ function LoanApplication({ id }) {
       </Stack>
     );
   }
+
+  // ── Aktenleiste: Undo/Redo + Speicherstatus + Klassisch/Pro-Umschalter ────
+  const aktenLeiste = (
+    <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1} sx={{ mb: 3 }}>
+      <Tooltip title="Rückgängig (letzter Speicherstand)">
+        <span>
+          <IconButton
+            size="small"
+            disabled={verlaufStand.pos <= 0}
+            onClick={() => springeImVerlauf(-1)}>
+            <Icon icon="tabler:arrow-back-up" />
+          </IconButton>
+        </span>
+      </Tooltip>
+      <Tooltip title="Wiederholen">
+        <span>
+          <IconButton
+            size="small"
+            disabled={verlaufStand.pos >= verlaufStand.laenge - 1}
+            onClick={() => springeImVerlauf(1)}>
+            <Icon icon="tabler:arrow-forward-up" />
+          </IconButton>
+        </span>
+      </Tooltip>
+      <Chip
+        size="small"
+        variant="outlined"
+        color={saving ? 'info' : formDirty ? 'warning' : 'success'}
+        label={saving ? 'Speichert…' : formDirty ? 'Änderungen…' : 'Gespeichert'}
+      />
+      {/* Aktionsgruppe rechts (Martin 01.10.2026: „diese ansicht einheitlicher
+          designen"): alle Knöpfe gleiche Form (aktenLeisteStil), gap 8 px,
+          rechtsbündig, auf schmalen Breiten umbrechend. */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="flex-end"
+        flexWrap="wrap"
+        gap="8px"
+        ml="auto">
+      
+        {/* <Ep2SprungMenue
+          fallId={id}
+          onExportieren={() => setExportDrawer(true)}
+          exportListePfad={`/easybaufi/${id}/export/list`}
+        />
+        
+        <Absprung
+          href={`/easydocs/${id}`}
+          icon="tabler:files"
+          titel="Absprung zur verknüpften Unterlagenliste in EasyDocs">
+          EasyDocs
+        </Absprung>
+        <Absprung
+          href={`/pro/antragsturbo?caseId=${id}`}
+          icon="tabler:swords"
+          titel="Absprung in die Antragsarena: Antragsreife, Varianten und Arena-Check zu diesem Fall">
+          Antragsarena
+        </Absprung>
+        
+        <Tooltip arrow placement="top" title="Zu den Angeboten am Seitenende springen">
+          <Button
+            variant="outlined"
+            onClick={handleOfferModalOpen}
+            startIcon={<Icon icon="tabler:report-money" width={18} />}
+            sx={aktenKnopfSx}>
+            Angebote
+          </Button>
+        </Tooltip> */}
+       
+        <ToggleButtonGroup
+          value={ansicht}
+          exclusive
+          onChange={(_e, neu) => {
+            if (neu !== 'klassisch' && neu !== 'pro') return;
+            if (formDirty || saving) {
+             
+              setAnsichtZiel(neu);
+              if (!saving) handleSave();
+            } else {
+              setAnsicht(neu);
+            }
+          }}
+          size="small"
+          color="primary"
+          aria-label="Fall-Ansicht">
+          <ToggleButton value="klassisch" sx={aktenToggleSx}>
+            Klassisch
+          </ToggleButton>
+          <ToggleButton value="pro" sx={aktenToggleSx}>
+            Pro
+          </ToggleButton>
+        </ToggleButtonGroup>
+      </Stack>
+    </Stack>
+  );
+
   return (
     <>
+      {aktenLeiste}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={12} md={12} lg={9} xl={9}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
@@ -1372,6 +1485,9 @@ function LoanApplication({ id }) {
                 </IconButton>
               </Box>
             </Stack>
+            <Paper>
+              <Completeness gemerkteAngebote={ep2SavedOffers} />
+            </Paper>
             <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
 
             <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
@@ -1395,11 +1511,7 @@ function LoanApplication({ id }) {
           applicationId={id}
           reload={setReload}
         /> */}
-        <ImportDocumentWithTab
-          close={() => setOpenDocumentFetch(false)}
-          applicationId={id}
-          
-        />
+        <ImportDocumentWithTab close={() => setOpenDocumentFetch(false)} applicationId={id} />
       </MuiDrawer>
 
       <MuiModal
