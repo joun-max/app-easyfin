@@ -79,6 +79,8 @@ const AuthProvider = ({ children }) => {
     additional: 0,
     liabilityCost: 0,
     immobileCost: 0,
+    capitalRise:0,
+    capitalCost:0,
     personalContribution: 0
   });
   const [caseDocTabReload, setCaseDocTabReload] = useState(false);
@@ -461,7 +463,23 @@ const AuthProvider = ({ children }) => {
       case 'ANSCHLUSSFINANZIERUNG':
         {
           const consultantFee = formik.values?.agentFee;
-          gTotal = Number(consultantFee);
+         const toNumber = (value) => {
+           const number = Number(value);
+           return Number.isFinite(number) ? number : 0;
+         };
+
+         const costan =
+           toNumber(
+             formik.values.finPurpose?.modernizationCostsCapture
+               ?.modernizationCostsIncludingOwnServices
+           ) +
+           toNumber(formik.values.finPurpose?.modernizationCostsCapture?.renovationCosts) -
+           toNumber(formik.values.finPurpose?.costsAlreadyPaid) +
+           toNumber(formik.values?.finPurpose?.capitalTobeRaisedCapture?.capitalTobeRaised?.amount);
+           total = total + costan
+           
+
+          gTotal = Number(consultantFee)+costan;
           setCaculationResults((prevState) => ({
             ...prevState,
             financialNeeds: parseFloat(total.toFixed(2)),
@@ -648,6 +666,7 @@ const AuthProvider = ({ children }) => {
     };
     if (Array.isArray(loansArray)) {
       loansArray.forEach((loan, index) => {
+        
         addResidualDebt(loan?.loan?.residualDebt?.forTheReplacementDate, condition[index]);
       });
     }

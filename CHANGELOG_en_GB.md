@@ -16,6 +16,17 @@ this file.
 
 -------
 
+## \[1.0.73\] - 2026-10-22
+
+### Changed
+
+- EasyBaufi stats of applications added
+- Kinder calculation added
+- finpurpose bug fix
+
+
+
+-------
 ## \[1.0.72\] - 2026-10-21
 
 ### Changed
