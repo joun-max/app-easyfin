@@ -90,6 +90,8 @@ import CaseDocuments from '@/views/pages/easybaufi/documents';
 import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
 import ImportDocumentWithTab from '@/views/pages/easybaufi/ImportWithTab';
 import Completeness from '@/views/components/Completeness';
+import { FieldHighlightProvider } from '@/pro/native/fieldHighlightProvider';
+import ProAkteNativ from '@/pro/native/ProAkteNativ';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -150,7 +152,7 @@ function LoanApplication({ id }) {
   const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
 
-
+// Verion toggler
   const [ansicht, setAnsicht] = useState('klassisch');
   const [ansichtZiel, setAnsichtZiel] = useState(null);
     const verlaufRef = React.useRef({ stapel: [], pos: -1 });
@@ -780,6 +782,82 @@ function LoanApplication({ id }) {
       </Stack>
     </Stack>
   );
+   const fallAblage = (
+     <>
+       {/* <FallDropZone
+         modul="baufi"
+         fallId={id}
+         fallNummer={loanBasicInfo?.applicationNumber || loanBasicInfo?.caseId || id}
+       /> */}
+       <ToastContainer
+         position="bottom-left"
+         autoClose={5000}
+         hideProgressBar={false}
+         newestOnTop={false}
+         closeOnClick={false}
+         rtl={false}
+         pauseOnFocusLoss
+         pauseOnHover
+       />
+     </>
+   );
+
+  if (ansicht === 'pro' && Object.keys(applicantData ?? {}).length > 0) {
+    return (
+      <>
+        {aktenLeiste}
+        {fallAblage}
+
+        {/* Drawer/Dialoge der Menü-Aktionen — im Pro-Return eigens gerendert,
+            weil der Klassik-Zweig (wo sie sonst leben) hier nie mountet. */}
+
+        <FieldHighlightProvider>
+          <Grid container spacing={4} key={`pro-${epoche}`}>
+            <Grid item xs={12} lg={9} xl={9}>
+              <ProAkteNativ
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+                saving={saving}
+                fallId={id}
+                ep2Nr={loanBasicInfo?.caseId}
+                ep2Angebote={ep2SavedOffers ?? ep2Offers}
+                // startBereich={startBereich}
+                // startAktion={startAktion}
+                
+              />
+            </Grid>
+
+            <Grid item xs={12} lg={3} xl={3} sx={{ display: { xs: 'none', lg: 'block' } }}>
+              <Box
+                sx={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 1,
+                  maxHeight: '100vh',
+                  overflowY: 'auto'
+                }}>
+                {/* Vollständigkeitsanalyse + EP2-Rückmeldung + KI-Kreditvotum */}
+                {/* Bibi-Fallchat: gefuehrte Vervollstaendigung, Felder blau markiert (Martin 06.09.2026) */}
+                {/* <FallChat
+                  fallId={id}
+                  fallnummer={String(loanBasicInfo?.caseId ?? '')}
+                  gemerkteAngebote={ep2SavedOffers ?? []}
+                />
+                <SeitenPanel
+                  fallId={id}
+                  ep2Angebote={ep2SavedOffers ?? ep2Offers}
+                  gemerkteAngebote={ep2SavedOffers}
+                /> */}
+                <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
+                <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
+              </Box>
+            </Grid>
+          </Grid>
+        </FieldHighlightProvider>
+      </>
+    );
+  }
 
   return (
     <>
