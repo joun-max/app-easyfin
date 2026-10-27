@@ -39,6 +39,7 @@ import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { useRouter } from 'next/router';
 import Offers from '@/views/components/offer/Offers';
 import OffersData from '@/data/offer';
+import BridgeFianacing from '@/views/components/forms/applicantStep3/BridgeFinancing';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -260,9 +261,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
       case 'MODERNISIERUNG_UMBAU_ANBAU':
         return <CostsModernization formik={formik} />;
       case 'ANSCHLUSSFINANZIERUNG':
-        return <></>;
+        return <BridgeFianacing formik={formik} />;
       case 'KAPITALBESCHAFFUNG':
-        return <></>;
+        return <></>
+        // return <BridgeFianacing formik={formik} />;
 
       default:
         break;
@@ -395,7 +397,11 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
             <Box my={4}>
               <ErrorBoundary>
-                <ImmobileBlocks ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
+                <ImmobileBlocks
+                  ubmitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  formik={formik}
+                />
               </ErrorBoundary>
             </Box>
             <Box my={5}>

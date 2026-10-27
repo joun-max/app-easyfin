@@ -861,7 +861,7 @@ function LoanApplication({ id }) {
 
   return (
     <>
-      {aktenLeiste}
+    
       <Grid container spacing={4}>
         <Grid item xs={12} sm={12} md={12} lg={9} xl={9}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
