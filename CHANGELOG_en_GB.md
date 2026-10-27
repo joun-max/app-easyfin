@@ -16,6 +16,16 @@ this file.
 
 -------
 
+## \[1.0.74\] - 2026-10-23
+
+### Changed
+
+- EasyBaufi stats vorhaben calculation bug fix
+
+
+
+-------
+
 ## \[1.0.73\] - 2026-10-22
 
 ### Changed

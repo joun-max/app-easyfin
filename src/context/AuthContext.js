@@ -79,8 +79,8 @@ const AuthProvider = ({ children }) => {
     additional: 0,
     liabilityCost: 0,
     immobileCost: 0,
-    capitalRise:0,
-    capitalCost:0,
+    capitalRise: 0,
+    capitalCost: 0,
     personalContribution: 0
   });
   const [caseDocTabReload, setCaseDocTabReload] = useState(false);
@@ -462,30 +462,36 @@ const AuthProvider = ({ children }) => {
         break;
       case 'ANSCHLUSSFINANZIERUNG':
         {
+        
           const consultantFee = formik.values?.agentFee;
-         const toNumber = (value) => {
-           const number = Number(value);
-           return Number.isFinite(number) ? number : 0;
-         };
+          const toNumber = (value) => {
+            const number = Number(value);
+            return Number.isFinite(number) ? number : 0;
+          };
 
-         const costan =
-           toNumber(
-             formik.values.finPurpose?.modernizationCostsCapture
-               ?.modernizationCostsIncludingOwnServices
-           ) +
-           toNumber(formik.values.finPurpose?.modernizationCostsCapture?.renovationCosts) -
-           toNumber(formik.values.finPurpose?.costsAlreadyPaid) +
-           toNumber(formik.values?.finPurpose?.capitalTobeRaisedCapture?.capitalTobeRaised?.amount);
-           total = total + costan
-           
+          const costan =
+            toNumber(
+              formik.values.finPurpose?.modernizationCostsCapture
+                ?.modernizationCostsIncludingOwnServices
+            ) +
+            toNumber(formik.values.finPurpose?.modernizationCostsCapture?.renovationCosts) -
+            toNumber(formik.values.finPurpose?.costsAlreadyPaid) +
+            toNumber(
+              formik.values?.finPurpose?.capitalTobeRaisedCapture?.capitalTobeRaised?.amount
+            );
+          total = total + costan;
 
-          gTotal = Number(consultantFee)+costan;
-          setCaculationResults((prevState) => ({
-            ...prevState,
-            financialNeeds: parseFloat(total.toFixed(2)),
-            total: parseFloat(gTotal.toFixed(2)),
-            cTotal
-          }));
+          gTotal = Number(consultantFee) + costan;
+        
+          setCaculationResults((prevState) => {
+          
+            return {
+              ...prevState,
+              financialNeeds: parseFloat(total.toFixed(2)),
+              total: parseFloat(gTotal.toFixed(2)),
+              cTotal
+            };
+          });
         }
         break;
       case 'KAPITALBESCHAFFUNG':
@@ -666,7 +672,6 @@ const AuthProvider = ({ children }) => {
     };
     if (Array.isArray(loansArray)) {
       loansArray.forEach((loan, index) => {
-        
         addResidualDebt(loan?.loan?.residualDebt?.forTheReplacementDate, condition[index]);
       });
     }
@@ -839,7 +844,7 @@ const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       console.error('LOGOUT', error);
-    }finally{
+    } finally {
       document.cookie = '_easyfin24AuthId=;expires=Thu, 01 jan 1990 00:00:00 GMT;path=/;';
     }
     setUser(null);

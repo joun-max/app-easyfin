@@ -202,9 +202,9 @@ function ModernizationCosts({ formik, onRecalculate }) {
       <SectionHeader
         title="Kosten"
         amount={`Kosten: ${euro(
-         ( formik.values.finPurpose?.modernizationCostsCapture
+          formik.values.finPurpose?.modernizationCostsCapture
             ?.modernizationCostsIncludingOwnServices +
-            formik.values.finPurpose?.modernizationCostsCapture?.renovationCosts) -
+            formik.values.finPurpose?.modernizationCostsCapture?.renovationCosts -
             formik.values.finPurpose?.costsAlreadyPaid
         )}`}
       />
@@ -229,21 +229,54 @@ function ModernizationCosts({ formik, onRecalculate }) {
                 formik.values?.finPurpose?.modernizationCostsCapture?.['@type'] ||
                 'KEINE_MODERNISIERUNGSKOSTEN'
               }
+
               onChange={(e) => {
-                setDetach((prev) => e.target.value === 'VORHANDENE_MODERNISIERUNGSKOSTEN');
-                formik.setFieldValue(`finPurpose.modernizationCostsCapture.@type`, e.target.value);
+                const selectedValue = e.target.value;
+                const hasModernizationCosts = selectedValue === 'VORHANDENE_MODERNISIERUNGSKOSTEN';
+
+                setDetach(hasModernizationCosts);
+
+                if (!hasModernizationCosts) {
+                  const updatedValues = {
+                    ...formik.values,
+                    finPurpose: {
+                      ...formik.values.finPurpose,
+                      modernizationCostsCapture: {
+                        ...formik.values.finPurpose?.modernizationCostsCapture,
+                        '@type': selectedValue,
+                        modernizationCostsIncludingOwnServices: '',
+                        renovationCosts: ''
+                      },
+                      costsAlreadyPaid: ''
+                    }
+                  };
+
+                  // formik.setValues(updatedValues).then(() => {
+                    
+                  //   onRecalculate?.(formik);
+                  // });
+                  formik.setValues(updatedValues).then(() => {
+                    const updatedFormik = {
+                      ...formik,
+                      values: updatedValues
+                    };
+
+                    onRecalculate?.(updatedFormik);
+                  });
+                } else {
+                  formik.setFieldValue(`${base}.@type`, selectedValue);
+                }
               }}>
               <FormControlLabel
-                checked={detach === true}
+                value="VORHANDENE_MODERNISIERUNGSKOSTEN"
                 sx={{ fontSize: '14px' }}
-                value={'VORHANDENE_MODERNISIERUNGSKOSTEN'}
                 control={<Radio size="small" />}
                 label={<Translations text="COMMON.YES" />}
               />
+
               <FormControlLabel
-                checked={detach === false}
+                value="KEINE_MODERNISIERUNGSKOSTEN"
                 sx={{ fontSize: '14px' }}
-                value={'KEINE_MODERNISIERUNGSKOSTEN'}
                 control={<Radio size="small" />}
                 label={<Translations text="COMMON.NO" />}
               />
@@ -256,7 +289,7 @@ function ModernizationCosts({ formik, onRecalculate }) {
                   formik={formik}
                   name={`${base}.modernizationCostsIncludingOwnServices`}
                   label="Modernisierungskosten"
-                  onBlur={onRecalculate}
+                  onBlur={() => onRecalculate(formik)}
                 />
               </Grid>
 
@@ -265,7 +298,7 @@ function ModernizationCosts({ formik, onRecalculate }) {
                   formik={formik}
                   name={`${base}.renovationCosts`}
                   label="Renovierungskosten"
-                  onBlur={onRecalculate}
+                  onBlur={() => onRecalculate(formik)}
                 />
               </Grid>
 
@@ -291,7 +324,7 @@ function ModernizationCosts({ formik, onRecalculate }) {
                   formik={formik}
                   name="finPurpose.costsAlreadyPaid"
                   label="Davon bereits beglichene Kosten"
-                  onBlur={onRecalculate}
+                  onBlur={() => onRecalculate(formik)}
                 />
               </Grid>
             </>
@@ -321,6 +354,7 @@ function AdditionalCapital({ formik, onRecalculate }) {
             <Typography as="label" variant="label4" mb={1}>
               Soll zusätzliches Kapital beschafft werden?
             </Typography>
+
             <RadioGroup
               size="small"
               row
@@ -330,25 +364,49 @@ function AdditionalCapital({ formik, onRecalculate }) {
                 'KEIN_ZU_BESCHAFFENDES_KAPITAL'
               }
               onChange={(e) => {
-                formik.setFieldValue(
-                  `${base}.@type`,
-                  e.target.value === 'VORHANDENES_ZU_BESCHAFFENDES_KAPITAL'
-                );
-                setCapitalTobeRaied(
-                  (prev) => e.target.value === 'VORHANDENES_ZU_BESCHAFFENDES_KAPITAL'
-                );
+                const selectedValue = e.target.value;
+                const hasCapitalToRaise = selectedValue === 'VORHANDENES_ZU_BESCHAFFENDES_KAPITAL';
+
+                setCapitalTobeRaied(hasCapitalToRaise);
+
+                if (!hasCapitalToRaise) {
+                  const updatedValues = {
+                    ...formik.values,
+                    finPurpose: {
+                      ...formik.values.finPurpose,
+                      capitalTobeRaisedCapture: {
+                        ...formik.values.finPurpose?.capitalTobeRaisedCapture,
+                        '@type': selectedValue,
+                        capitalTobeRaised: {
+                          ...formik.values.finPurpose?.capitalTobeRaisedCapture?.capitalTobeRaised,
+                          amount: ''
+                        }
+                      }
+                    }
+                  };
+
+                  formik.setValues(updatedValues).then(() => {
+                    const updatedFormik = {
+                      ...formik,
+                      values: updatedValues
+                    };
+
+                    onRecalculate?.(updatedFormik);
+                  });
+                } else {
+                  formik.setFieldValue(`${base}.@type`, selectedValue);
+                }
               }}>
               <FormControlLabel
-                checked={capitalTobeRaied === true}
+                value="VORHANDENES_ZU_BESCHAFFENDES_KAPITAL"
                 sx={{ fontSize: '14px' }}
-                value={'VORHANDENES_ZU_BESCHAFFENDES_KAPITAL'}
                 control={<Radio size="small" />}
                 label={<Translations text="COMMON.YES" />}
               />
+
               <FormControlLabel
-                checked={capitalTobeRaied === false}
+                value="KEIN_ZU_BESCHAFFENDES_KAPITAL"
                 sx={{ fontSize: '14px' }}
-                value={'KEIN_ZU_BESCHAFFENDES_KAPITAL'}
                 control={<Radio size="small" />}
                 label={<Translations text="COMMON.NO" />}
               />
@@ -357,12 +415,11 @@ function AdditionalCapital({ formik, onRecalculate }) {
 
           <Grid item xs={8} sm={2.5}>
             {capitalTobeRaied && (
-
               <EuroField
-              formik={formik}
-              name={`${base}.capitalTobeRaised.amount`}
-              label="Zusätzliches Kapital"
-              onBlur={onRecalculate}
+                formik={formik}
+                name={`${base}.capitalTobeRaised.amount`}
+                label="Zusätzliches Kapital"
+                onBlur={() => onRecalculate(formik)}
               />
             )}
           </Grid>
@@ -441,7 +498,7 @@ function FinancingFees({ formik, onRecalculate }) {
             formik={formik}
             name="finPurpose.consultingFee"
             label="Beratungshonorar"
-            onBlur={onRecalculate}
+             onBlur={() => onRecalculate(formik)}
           />
         </Box>
       </Box>
@@ -452,15 +509,17 @@ function FinancingFees({ formik, onRecalculate }) {
 export default function Anschlussfinanzierung({ formik }) {
   const { financialNeedsCalculation } = useAuth();
 
-  const recalculate = () => financialNeedsCalculation(formik);
+  const recalculate = (f) => {
+    financialNeedsCalculation(f ?? formik);
+  };
 
   return (
     <Box>
       {/* <FinancingPurpose formik={formik} /> */}
 
-      <ModernizationCosts formik={formik} />
+      <ModernizationCosts formik={formik} onRecalculate={recalculate} />
 
-      <AdditionalCapital formik={formik} />
+      <AdditionalCapital formik={formik} onRecalculate={recalculate} />
     </Box>
   );
 }
