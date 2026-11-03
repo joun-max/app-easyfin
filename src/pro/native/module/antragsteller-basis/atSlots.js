@@ -79,11 +79,11 @@ export function slotBasis(slot, haushaltIndex = 0) {
  */
 export function proBasis(slot, haushaltIndex = 0, daten = null) {
   const hh = Number(haushaltIndex) || 0;
-  if (hh === 0) return `proAnalyse.antragsteller.at${slot}`;
+  if (hh === 0) return `proAnalysis.applicants.AT${slot}`;
   const alt = daten ? altSlotDesHaushalts(daten, hh, slot) : null;
-  if (alt) return `proAnalyse.antragsteller.at${alt}`;
+  if (alt) return `proAnalysis.applicants.AT${alt}`;
 
-  return `proAnalyse.antragsteller.hh${hh}.at${slot}`;
+  return `proAnalysis.applicants.hh${hh}.AT${slot}`;
 }
 
 export function proWert(daten, slot, rest, haushaltIndex = 0) {

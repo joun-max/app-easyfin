@@ -1,0 +1,67 @@
+{
+  "stand": "2026-07-29",
+  "_meta": {
+    "zweck": "Landkarte der 5 verbliebenen Landesbausparkassen mit EP2-Abfragbarkeit + Kontaktadressen für Konditionsanfragen Modernisierungs-BLANKODARLEHEN. KEIN Versand aus dieser Datei heraus.",
+    "geschwister": "anschreiben-blankodarlehen.json (Debeka/Badenia-Textentwürfe) — Anschreibentext für LBS ist dort noch NICHT hinterlegt.",
+    "ep2Belege": {
+      "bankenverzeichnis": "C:/dev/easyhypo-cowork/docs/finanzierung/ep2-finanzierungskriterien-2026-07-18.json — 658 Banken aus dem EP2-Login (18.07.2026). Enthält genau 6 LBS-Einträge: LBS_HESSEN_THUERINGEN (59 gepflegte Kriterien), LBS_OST = 'LBS NordOst' (28), LBS_BAYERN = 'LBS Süd (Marktgebiet Bayern)' (28), LBS_SAAR (23), LBS_NORD = 'LBS NordWest' (2), LBS_WEST = 'LBS NordWest (MG West)' (2). KEIN Eintrag für LBS Südwest / Baden-Württemberg / Rheinland-Pfalz.",
+      "enumNamensraum": "C:/dev/easyfin-app/src/utils/LoanAppEnums.js Z.689-703 — EP2 führt noch die kompletten Vorfusions-IDs (LBS_BADEN_WUERTTEMBERG, LBS_BREMEN, LBS_RHEINLAND_PFALZ, LBS_SCHLESWIG_HOLSTEIN_HAMBURG, LBS_SHH, LBS_SUEDWEST). Diese IDs sind im aktuellen Bankenverzeichnis NICHT mehr aktiv — Enum ≠ Verfügbarkeit.",
+      "produktanbieter": "C:/dev/easyfin-app/src/data/offer.js Z.114/417 — einziger fest verdrahteter LBS-Produktanbieter: LBS_HESSEN_THUERINGEN.",
+      "echteAngebote": "C:/dev/easyhypo-cowork/docs/finanzierung/ep2-pricing/sweep/*.json (Vorgang CR8Q9E, 20.-23.07.2026) — 'LBS NordOst' liefert in 5 Sweep-Punkten validierte Angebote (z.B. Annuitätendarlehen 5,22 % soll / 5,37 % eff, Provision 2,55 %). Keine Angebote von LBS Süd, LBS Saar, LBS NordWest oder LBS HT in diesen Läufen — Objekt-PLZ des Testvorgangs ist NICHT dokumentiert, deshalb kein Negativbeweis.",
+      "blankoKatalog": "C:/dev/easyhypo-cowork/docs/easymod/BLANKODARLEHEN-REVERSE-ENGINEERING.md + lib/blanko/blankoProdukte.ts — EP2-Blankostrecke liefert als Anbieternamen nur 'LBS HT' und 'LBS NW'. Alle 5 LBS sind im EasyMod-Katalog als 'nur Plattform, Auszahlung nur gegen Rechnungen' hinterlegt (Stand 27.06.2026).",
+      "bestandsdaten": "C:/dev/easyhypo-cowork/lib/bibi/darlehensgeberKontakte.ts Z.309-310 — EP2-Modal 'Darlehensdaten anfragen' führt 'LBS NordOst' und 'LBS Süd (Marktgebiet Bayern)' als nichtUnterstuetzt (keine Kontaktdaten hinterlegt)."
+    },
+    "kontaktqualitaet": "Alle Mailadressen stammen aus den amtlichen Impressen auf lbs.de (Anbieterkennzeichnung § 5 DDG). Es sind FUNKTIONALE Zentraladressen — keine der 5 LBS veröffentlicht eine eigene Makler-/Vermittlerbetreuungsadresse. Nicht geraten, nicht abgeleitet.",
+    "kanalhinweis": "Die LBS-Gruppe vertreibt strukturell über Sparkassen + eigene Handelsvertreter; ein freier Maklerkanal existiert nur über die Plattform (Europace). Anschreiben zielt deshalb auf 'Ansprechpartner für Vermittleranbindung / Kooperationsvertrieb benennen'.",
+    "recht": "B2B-Geschäftsanbahnung § 7 UWG — Ansprache ausschließlich an funktionale Firmenadressen.",
+    "versand": "manuell und gesammelt über EasyConnect-Postfach nach Freigabe.",
+    "freigabe": "ausstehend"
+  },
+  "institute": [
+    {
+      "name": "LBS Landesbausparkasse Süd",
+      "gebiet": "Baden-Württemberg, Bayern, Rheinland-Pfalz (PLZ-Räume 54-56, 65-67 RLP · 68-79, 88-89 BW · 80-97 BY). Sitze Stuttgart und München, weitere Standorte Mainz und Karlsruhe. Entstanden 2023 aus LBS Südwest + LBS Bayern; größte deutsche Landesbausparkasse (Bilanzsumme ~38 Mrd. EUR).",
+      "ep2Abfragbar": "unklar",
+      "ep2Hinweis": "GETEILT: Im EP2-Bankenverzeichnis existiert ausschließlich 'LBS Süd (Marktgebiet Bayern)' (ID LBS_BAYERN, 28 gepflegte Kriterien). Für das Marktgebiet Südwest (Baden-Württemberg, Rheinland-Pfalz) gibt es KEINEN aktiven EP2-Produktanbieter mehr — die Alt-IDs LBS_SUEDWEST / LBS_BADEN_WUERTTEMBERG / LBS_RHEINLAND_PFALZ stehen nur noch im Enum, nicht im Bankenverzeichnis. In keinem Pricing-Sweep ist ein LBS-Süd-Angebot aufgetaucht, und die EP2-Blankostrecke kennt LBS Süd nicht. → BW/RLP-PLZ per Mail anschreiben; für BY-PLZ vorher einen EP2-Testvorgang mit bayerischer Objekt-PLZ fahren. Anschreiben-Zieladresse Marktgebiet Südwest: info-sw@lbs-sued.de; Marktgebiet Bayern: info-by@lbs-sued.de; institutsweite Zentraladresse: info@lbs-sued.de.",
+      "email": "info-sw@lbs-sued.de",
+      "telefon": "+49 711 183-0 (Stuttgart) / +49 89 41113-0 (München)",
+      "quelle": "https://www.lbs.de/impressum/impressum-sued · https://www.lbs.de/impressum (marktgebietsbezogene Adressen info-sw@ / info-by@) · https://www.lbs.de/unternehmen/bausparkassen/lbs-sued/kontaktmoeglichkeiten (Standorte/Telefon) · https://de.wikipedia.org/wiki/Landesbausparkasse (Geschäftsgebiet, Fusion)"
+    },
+    {
+      "name": "LBS Landesbausparkasse NordWest",
+      "gebiet": "Nordrhein-Westfalen, Niedersachsen, Berlin, Bremen (PLZ-Räume 10-14 Berlin · 21-31, 37-38, 48-49 NDS · 28 HB · 32-33, 40-59 NRW). Sitze Münster und Hannover; 191 Standorte, ~850 Außendienstberater. Entstanden 01.09.2023 aus LBS West + LBS Nord (Berlin-Hannover).",
+      "ep2Abfragbar": "ja",
+      "ep2Hinweis": "Zwei EP2-Einträge: 'LBS NordWest' (LBS_NORD) und 'LBS NordWest (MG West)' (LBS_WEST) — beide mit nur 2 gepflegten Finanzierungskriterien, also praktisch keine hinterlegten Annahmerichtlinien. Die EP2-Blankostrecke liefert 'LBS NW' als Anbieternamen (belegt in BLANKODARLEHEN-REVERSE-ENGINEERING.md). Einreichung NUR über die Plattform, Auszahlung ausschließlich gegen Vorlage von Rechnungen. Kein Anschreiben nötig; Mailadresse nur als Rückfallkanal für Konditions-/Annahmedetails, die EP2 nicht ausweist.",
+      "email": "info@lbs-nw.de",
+      "telefon": "0251 412-6600 (Münster) / 0511 926-0 (Hannover)",
+      "quelle": "https://www.lbs.de/impressum/impressum-nordwest · https://www.lbs.de/unternehmen/bausparkassen/lbs-nordwest/kontaktmoeglichkeiten/telefon-adressen · https://www.lbs.de/unternehmen/bausparkassen/lbs-nordwest (Geschäftsgebiet NRW/NDS/Berlin/Bremen)"
+    },
+    {
+      "name": "LBS Landesbausparkasse NordOst AG",
+      "gebiet": "Schleswig-Holstein, Hamburg, Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt sowie Berlin-Ost (PLZ-Räume 01-09 SN · 06, 38-39 ST · 14-16, 03 BB · 17-19 MV · 20-25 HH/SH · Berlin-Ost 10-13). Sitz Potsdam, weitere Standorte Hamburg und Kiel; ~15,1 Mio. Einwohner im Gebiet. Entstanden 01.09.2023 aus LBS Ost + LBS Schleswig-Holstein-Hamburg.",
+      "ep2Abfragbar": "ja",
+      "ep2Hinweis": "EP2-Eintrag 'LBS NordOst' (ID LBS_OST, 28 gepflegte Kriterien). VERIFIZIERT durch echte Angebote: In 5 Pricing-Sweep-Punkten (Vorgang CR8Q9E, 20.-23.07.2026) hat LBS NordOst validierte Angebote geliefert — u.a. Annuitätendarlehen 439.000 EUR / ZB 10 J: 5,22 % soll, 5,37 % eff, Provision 2,55 %, Entscheid 3 Tage; sowie 'Vorfinanzierungskredit Alternative' 250.000 EUR: 5,39 % soll, 6,31 % eff, Provision 3,325 %. ACHTUNG Berlin-Abgrenzung: NordWest beansprucht Berlin, NordOst-Tochter LBSi nennt 'Berlin Ost' — bei Berliner PLZ beide Häuser prüfen. Bestandsdatenabruf über EP2 wird für LBS NordOst NICHT unterstützt (darlehensgeberKontakte.ts) — dafür ist die Mailadresse der einzige Weg.",
+      "email": "info@lbs-nordost.de",
+      "telefon": "0331 969-00 (Potsdam) / 040 2021-0 (Hamburg)",
+      "quelle": "https://www.lbs.de/impressum/impressum-nordost · https://www.lbs.de/unternehmen/bausparkassen/lbs-nordost/portraet · https://lbsi-ost.de/unternehmen/geschaeftsgebiet (Geschäftsgebiet inkl. Berlin Ost)"
+    },
+    {
+      "name": "Landesbausparkasse Hessen-Thüringen (LBS HT)",
+      "gebiet": "Hessen und Thüringen (PLZ-Räume 34-36, 60-65 HE · 07, 96-99 TH). Rechtlich unselbständiger Geschäftsbereich der Landesbank Hessen-Thüringen (Helaba); Sitze Offenbach am Main und Erfurt; Zusammenarbeit mit 46 Sparkassen.",
+      "ep2Abfragbar": "ja",
+      "ep2Hinweis": "Bestabgedeckter LBS-Produktanbieter in EP2: ID LBS_HESSEN_THUERINGEN mit 59 gepflegten Finanzierungskriterien und als einziger LBS fest im Produktanbieter-Katalog der App verdrahtet (src/data/offer.js Z.114/417, Logo europace2.de/produktanbieter-logos/logo/LBS_HESSEN_THUERINGEN.svg). Blankostrecke liefert 'LBS HT'. Einreichung NUR über die Plattform, Auszahlung ausschließlich gegen Vorlage von Rechnungen. Kein Anschreiben nötig.",
+      "email": "info@lbs-ht.de",
+      "telefon": "0361 217-7007",
+      "quelle": "https://www.lbs.de/impressum/impressum-ht · https://www.lbs.de/unternehmen/bausparkassen/lbs-ht/portraet"
+    },
+    {
+      "name": "LBS Landesbausparkasse Saar",
+      "gebiet": "Saarland (PLZ-Raum 66). Rechtlich unselbständiger Geschäftsbereich der SaarLB (Landesbank Saar); Sitz Saarbrücken, Beethovenstr. 35-39. Einzige Bausparkasse mit Sitz im Saarland; Töchter LBS Immobilien GmbH und LBS Vertriebs GmbH.",
+      "ep2Abfragbar": "unklar",
+      "ep2Hinweis": "Im EP2-Bankenverzeichnis vorhanden (ID LBS_SAAR, 23 gepflegte Kriterien — u.a. 'Tilgungsaussetzung nur gegen Bausparvertrag der LBS Saar'), aber: kein einziges LBS-Saar-Angebot in den Pricing-Sweeps, kein Eintrag in der EP2-Blankostrecke ('LBS HT'/'LBS NW' only) und kein eigener Produktanbieter in offer.js. Verfügbarkeit eines Modernisierungs-Blankodarlehens über EP2 damit UNGEKLÄRT. → Mit saarländischer Objekt-PLZ einen EP2-Testvorgang fahren UND parallel anschreiben.",
+      "email": "service@lbs-saar.de",
+      "telefon": "0681 383-290",
+      "quelle": "https://www.lbs.de/impressum/impressum-saar · https://www.lbs.de/unternehmen/bausparkassen/lbs-saar · https://saarlb.de/en/about-us/lbs-saar/"
+    }
+  ]
+}

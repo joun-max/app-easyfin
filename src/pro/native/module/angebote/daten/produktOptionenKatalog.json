@@ -1,0 +1,2682 @@
+{
+ "stand": "2026-09-07",
+ "quelle": "myQ-Produktanbieterblätter (Qualitypool), easyfin docs/finanzierung/myq-produktanbieter",
+ "blaetterGesamt": 513,
+ "banken": [
+  {
+   "name": "1822direkt",
+   "gruppe": "sparkassen",
+   "schluessel": "1822direkt",
+   "stand": "2026-09-07",
+   "geaendert": "15.05.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Der Tilgungssatz bezogen auf die ursprüngliche Darlehenssumme kann auf schriftlichen Wunsch des Darlehensnehmers innerhalb einer Bandbreite von 1,0% bis 5,0 % erhöht werden. Die anfänglich gewählte Tilgung stellt automatisch die Untergrenze der Tilgungskorridors da.\nEine Tilgungsänderung in dieser Bandbreite ist während der Darlehenslaufzeit kostenlos. Die Änderung erfolgt zum nächst möglichen Tilgungstermin und erhält Gültigkeit nach schriftlicher Bestätigung durch den Produktanbieter. Nicht möglich für Volltilgerdarlehen!",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Allianz Lebensversicherung",
+   "gruppe": "ueberregional",
+   "schluessel": "allianz",
+   "stand": "2026-09-07",
+   "geaendert": "13.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Ein Tilgungssatzwechsel ist während der Zinsbindung zweimal gebührenfrei in der Spanne von 2% bis 4% oder auf den anfänglich vereinbarten Tilgungssatz möglich (z.B. Volltilger).\nBei einer Reduzierung des Tilgungssatzes darf die jeweilige Mindesttilgung nicht unterschritten werden. Evtl. gewährte Tilgungsrabatte entfallen, wenn der anfängliche Tilgungssatz unterschritten wird.\nSollte der Tilgungssatz wieder erhöht werden, wird kein Tilgungsrabatt mehr gewährt. Die Darlehenssumme darf maximal 999.999 € betragen",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Das Ereignis muss in geeigneter Weise spätestens 6 Monate nach Eintritt nachgewiesen (z. B. Bescheid Arbeitsamt, Bescheinigung Arzt etc.) und die Tilgungsaussetzung schriftlich beantragt werden. Die Ausübung einer Tilgungsaussetzung hat keinen Einfluss auf die Konditionierung.",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Unabhängig von der Vorgabe des gewünschten Tilgungsbeginns setzt die Tilgung frühestens mit Fälligkeit der ersten Rate nach Vollauszahlung des Darlehens ein.",
+     "verneint": false
+    },
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Eine Nichtabnahmegebühr für diesen Verzicht wird dabei nicht geltend gemacht. Ausgenommen von dieser Regel sind mitbeantragte Förderdarlehen.Die ursprünglich vereinbarte Annuität (Leistungsrate) bleibt unverändert, d. h. im Fall der Nichtabnahme erhöht sich der Tilgungsanteil innerhalb der Rate.",
+     "verneint": false
+    },
+    {
+     "slug": "forwarddarlehen",
+     "label": "Forwarddarlehen",
+     "gruppe": "weitere",
+     "text": "– maximal 36 Monate im Voraus möglich\n– die ersten 12 Monate sind Freimonate, d. h. für diese ist kein Aufschlag zu kalkulieren– die Summe aus Forwardzeit und Zinsbindung darf maximal 40 Jahre betragen– die Ablösetermine dürfen insgesamt maximal 18 Monate auseinander liegen– Ablösetermine, welche innerhalb eines Monats liegen, können zusammengefasst werden– Ablösetermine, die nicht innerhalb eines Monats liegen, müssen separat kalkuliert werden– es gibt keine Beschränkung bzgl. der Anzahl der abzulösenden Darlehen zu einem Ablösetermin",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "BestAger-Darlehen",
+     "quelle": "Kriterium „Tilgung mind. (%)\"",
+     "auszug": "…ngster DN ≥ 60 Jahre Mindesttilgung liegt bei 3% (Ausnahme: BestAger-Darlehen)"
+    },
+    {
+     "name": "Rückzahlungsoption",
+     "quelle": "Dokument",
+     "auszug": "Factsheet Rückzahlungsoption.pdf"
+    },
+    {
+     "name": "Grünes Darlehen / Grüne Baufinanzierung",
+     "quelle": "Kriterium „Modernisierungsdarlehen\"",
+     "auszug": "…ann mit der KfW-Rabattaktion sowie den Effizienzabschlägen (Grüne Baufinanzierung) kombiniert werden"
+    },
+    {
+     "name": "Anschlussfinanzierung",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Anschlussfinanzierung.pdf"
+    },
+    {
+     "name": "Baufinanzierung Basis",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Baufinanzierung Basis.pdf"
+    },
+    {
+     "name": "energetisches Modernisierungsdarlehen",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet energetisches Modernisierungsdarlehen.pdf"
+    },
+    {
+     "name": "Energieeffizienzpricing",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Energieeffizienzpricing.pdf"
+    },
+    {
+     "name": "Flexibilität",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Flexibilität.pdf"
+    },
+    {
+     "name": "Kreditrahmen",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Kreditrahmen.pdf"
+    },
+    {
+     "name": "Zusatzobjekt",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Zusatzobjekt.pdf"
+    },
+    {
+     "name": "Zwischenfinanzierung",
+     "quelle": "Produktinformation",
+     "auszug": "Factsheet Zwischenfinanzierung.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Alte Leipziger",
+   "gruppe": "ueberregional",
+   "schluessel": "alte leipziger",
+   "stand": "2026-09-07",
+   "geaendert": "16.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "2 x während der Zinsbindung kostenfrei - möglich innerhalb der Spanne 1-10%\nDas Recht auf Tilgungssatzwechsel ist jeweils zum Beginn eines Monats mit einer Vorankündigung von einem Monat in Anspruch zu nehmen; es kann erstmals nach Vollauszahlung des Kredites in Anspruch genommen werden.\nJeder weitere Wechsel bemisst sich nach dem \"Preis- und Leistungsverzeichnis\"",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "5 / 10 \nKostenfrei: einmal jährlich von bis zu 5 % des Ursprungsdarlehen. Erhöhung auf 10 % gegen Zinsaufschlag möglich\nGegen Zinsaufschlag: 5 Jahre nach Vollauszahlung kann das Darlehen einmal pro Jahr ganz oder teilweise zurückgezahlt werden (ausgenommen: Rückzahlung aus Kreditmitteln; gilt nicht für KfW-Darlehen)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "AXA",
+   "gruppe": "ueberregional",
+   "schluessel": "axa",
+   "stand": "2026-09-07",
+   "geaendert": "01.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Sollzinsaufschlag 0,05%.\nAusnahme: Volltilgerdarlehen",
+     "verneint": false
+    },
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Bei Neubauten: in Höhe eines Darlehensbetrages von max. 20.000,00 EUR\nBei Modernisierungs- und Sanierungsmaßnahmen: bis zu 15% der finanzierten Modernisierungs- und Sanierungskosten",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "AXA Future",
+     "quelle": "Produktinformation",
+     "auszug": "Highlightblatt AXA Future.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Bausparkasse Schwäbisch Hall AG",
+   "gruppe": "ueberregional",
+   "schluessel": "schwaebisch hall",
+   "stand": "2026-09-07",
+   "geaendert": "17.07.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Erweiterte Sondertilgung",
+     "quelle": "Dokument",
+     "auszug": "Erweiterte Sondertilgung.pdf"
+    },
+    {
+     "name": "BSH fuchsbaudarlehen smart",
+     "quelle": "Produktinformation",
+     "auszug": "BSH_fuchsbaudarlehen_smart_05_2026.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Bausparkasse Wüstenrot",
+   "gruppe": "ueberregional",
+   "schluessel": "wuestenrot",
+   "stand": "2026-09-07",
+   "geaendert": "27.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Zustimmung der Wüstenrot Bausparkasse AG ist erforderlich",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. 5%\nJährliche Rückzahlungssumme max. 5 % des bewilligten Betrages, in einer Summe immer zum gleichen Termin, immer zum Monatsende (möglichst Quartalsende).\nDarlehen darf nicht vor Ablauf der Zinsfestschreibungszeit zurückgezahlt werden\nBei Volltilgerdarlehen ist keine Sondertilgung möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Wohndarlehen Turbo",
+     "quelle": "Produktinformation",
+     "auszug": "Produktblatt Wohndarlehen Turbo.pdf"
+    },
+    {
+     "name": "Wohndarlehen Classic auf BaufiSmart",
+     "quelle": "Produktinformation",
+     "auszug": "Wohndarlehen Classic auf BaufiSmart.pdf"
+    },
+    {
+     "name": "Wohndarlehensmodelle der Wüstenrot",
+     "quelle": "Produktinformation",
+     "auszug": "Wohndarlehensmodelle der Wüstenrot.pdf"
+    }
+   ]
+  },
+  {
+   "name": "BBBank",
+   "gruppe": "ueberregional",
+   "schluessel": "bbbank",
+   "stand": "2026-09-07",
+   "geaendert": "02.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "2mal gegen Aufschlag zwischen 1% bis 5% gegen Sollzinsaufschlag von 0,20 % möglich\nnur bei Zinsbindungen 5 und 10 Jahre möglich",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Pro Kalenderjahr sind Sondertilgungen von2%, 5% oder 10% des  Darlehensnominalbetrags/ Ursprungsdarlehens (Neudarlehen) des aktuellen Darlehensstandes (beiZinsneuvereinbarungen/Prolongationen)möglich.\nNicht erfolgte Sondertilgungen könnenweder auf das nächste Kalenderjahr nochauf ein anderes Darlehenskonto übertragenwerden.\nDie Vereinbarung über dieSondertilgungsmöglichkeit gilt bis zumEnde der Sollzinsbindung.\nSondertilgungen sind ab Vollvalutierung desDarlehens möglich und müssen mindestens1.000,00 EUR betragen. Sofern diemaximale Sondertilgungshöhe denMindestbetrag unterschreitet, kann diejährliche Sondertilgung ausschließlich ineiner Summe erfolgen.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Berliner Sparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "berliner sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "02.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "bei Tilgungsaussetzung gegen Bausparen LBS NordWest (nur diese BSK) erfolgt Provisionszahlung (ist auf Europace hinterlegt)\nbei LBS-Bausparer zur freien Besparung keine Provisionszahlung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "BHW",
+   "gruppe": "ueberregional",
+   "schluessel": "bhw",
+   "stand": "2026-09-07",
+   "geaendert": "27.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "5 Sondertilgungen p.a. kostenfrei / max. 5%, Sondertilgungsoption erst ab € 30.000,- DN möglich,Mindestbetrag € 1.500\nBeim Kombi-Darlehen 5%, muss zwingend vorab erfasst werden, nachträgliche Anpassung nicht möglich",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "Sparbeginn kann bei TA-Darlehen bis max. 6 Monate nach Vertragsbeginn ausgesetzt werden",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "Sparbeginn kann bei TA-Darlehen bis max. 6 Monate nach Vertragsbeginn ausgesetzt werden",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Wohn-Riester",
+     "quelle": "News 19.08.",
+     "auszug": "BHW - Staatliche Förderung von WohnRiester-Verträge ab 01.01.2027"
+    }
+   ]
+  },
+  {
+   "name": "BKM - Bausparkasse Mainz AG",
+   "gruppe": "ueberregional",
+   "schluessel": "bkm mainz",
+   "stand": "2026-09-07",
+   "geaendert": "03.07.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Blankodarlehen",
+     "quelle": "Produktinformation",
+     "auszug": "BKM Blankodarlehen.pdf"
+    },
+    {
+     "name": "Energiespar-Darlehen",
+     "quelle": "Produktinformation",
+     "auszug": "BKM_Energiespar-Darlehen.pdf"
+    },
+    {
+     "name": "Tarifmerkmale Tarif J-PlusLine",
+     "quelle": "Produktinformation",
+     "auszug": "BKM Tarifmerkmale_Tarif_J-PlusLine.pdf"
+    },
+    {
+     "name": "Mainzer Direkt-Darlehen (MDD)",
+     "quelle": "Produktinformation",
+     "auszug": "Mainzer Direkt-Darlehen (MDD).pdf"
+    }
+   ]
+  },
+  {
+   "name": "BKM Bausparen",
+   "gruppe": "bausparen",
+   "schluessel": "bkm bausparen",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Flexible Wahlzuteilung",
+     "quelle": "Produktinformation",
+     "auszug": "Flexible Wahlzuteilung.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Braunschweigische Landessparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "braunschweigische landessparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "24.04.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Entfällt bei Beleihungsauslauf >110% oderhöherer Starttilgung.",
+     "verneint": true
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Commerzbank",
+   "gruppe": "ueberregional",
+   "schluessel": "commerzbank",
+   "stand": "2026-09-07",
+   "geaendert": "01.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "WICHTIG: TSW als Option kostet einen Aufschlag (Kondition). Die Ausübung ist dann aber 2x kostenfrei, danach kann kein weiterer TSW durchgeführt werden.\nDie maximale Gesamtlaufzeit ist einzuhalten: MFH max. 30 Jahre, EFH max. 40 Jahre.\nDer Tilgungssatz kann während der Sollzinsbindung zwischen 1% und 5% gewechselt werden (unabhängig von der Anfangstilgung).\nDer Tilgungssatz kann frühestens 12 Monate nach Vollauszahlung des Darlehens und maximal einmal pro Monat gewechselt werden.\nAusgeschlossen für endfällig Darlehen und Volltilger, sowie Finanzierungen mit einem BLA > 111,12 % (auf Basis AHK)\nWeitere Voraussetzungen für die Inanspruchnahme des Rechts auf Tilgungssatzwechsel ist, dass\nkeine Leistungsstörung (z.B. Verzug mit fälligen Zahlungen oder der Erfüllung sonstiger vertraglicher Pflichten bestehen und\nkein Insolvenzverfahren beantragt oder eröffnet worden ist und keine Zwangsvollstreckungsmaßnahmen gegen den Darlehensnehmer seitens der Bank oder Dritter durchgeführt werden",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Tilgungsaussetzung gegen Bausparen:\nWICHTIG! : Bei Zinsbindungen größer 15 Jahren im endfälligen Baustein ist die Darstellung aktuell nur über Bausparer von Wüstenrot, Signal Iduna und Alte Leipziger gewährleistet.\nBei anderen Bausparkassen muss eine Bestätigung erbracht werden, dass nicht vom Sonderkündigungsrecht gemäß AGB Gebrauch gemacht wird.",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Ausübung Sondertilgungsoption nur zum 30.06.\nfrühestens 1 Jahr nach Vollauszahlung möglich\nMindestbetrag T€ 1",
+     "verneint": false
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "36 ohne Einschränkung auf EUROPACE, generell bis 60 möglich (Vorabsprache zur Kondition in Filiale)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Zinsgarantiemodell",
+     "quelle": "Produktinformation",
+     "auszug": "Vorstellung Zinsgarantiemodell.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Deutsche Bank",
+   "gruppe": "ueberregional",
+   "schluessel": "deutsche",
+   "stand": "2026-09-07",
+   "geaendert": "29.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Der vereinbarte Tilgungssatz kann bis zu 3 mal und bis maximal 5% innerhalb der Sollzinsbindung angepasst werden. Der Minimum-Wert entspricht immer dem ursprünglich vereinbarten Tilgungssatz.\nMindest-Sollzinsbindung 5 Jahre\nMindest-Darlehensbetrag pro Baustein 25 TEUR",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "nur für Darlehen mit einem Beleihungsauslauf bis zu 100% möglich\nbei annuitätischer Tilgung in Monatsschritten von 0-120 Monate möglich\nauf die Dauer der Zinsbindung begrenzt\nAbtretung eines Tilgungssurrogats obligatorisch\nTilgungssatzmittel muss bei Fälligkeit die Darlehenssumme vollständig ablösen\nMax. ein Tilgungsersatzmittel je Darlehenstranche\nNur gegen Bausparverträge möglich",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "bei Neugeschäft: Ultimo des auf die Auszahlung folgenden Monats(Ausnahme: Erfolgt die Auszahlung am Ultimo eines Monats, verschiebt sich der Tilgungsbeginn um einen weiteren Monat nach hinten)\nbei eigener Umschuldung/Prolongation: Ultimo des auf die Auszahlung folgenden Monats",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Sondertilgungsoption (5% bzw. 10 % der Darlehenssumme pro Jahr, mind. 1.250 €) optional möglich, muss im Darlehensvertrag vereinbart werden\nfrühester Zahlungstermin 12 Monate nach Vollauszahlung\n1 x pro Kalenderjahr, nicht kumulierbar\nZahlungseingänge werden in einer Summe zum Monatsultimo +/- 4 Bankarbeitstage berücksichtigt",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Grünes Darlehen / Grüne Baufinanzierung",
+     "quelle": "Kriterium „Grenzgänger\"",
+     "auszug": "…reich, Niederlande): Finanzierung ist möglich, auch in der “Grüne Baufinanzierung” Grenzgänger ins EU-Ausland mit Nicht-EUR als Landeswährung (z.B. Dänemark, Po…"
+    }
+   ]
+  },
+  {
+   "name": "DKB",
+   "gruppe": "ueberregional",
+   "schluessel": "dkb",
+   "stand": "2026-09-07",
+   "geaendert": "07.09.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Sondertilgungsoption bei Volltilgerdarlehen sind möglich (Höhe abhängig vom Konditionsmodell)",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "Neubau und Kauf: 12 /24\nweitere Vorhaben: 3 / 24",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Grünes Darlehen / Grüne Baufinanzierung",
+     "quelle": "Kriterium „Energieausweis\"",
+     "auszug": "…rabbestätigung der Energieeffizienzklasse“ kann nur für die grüne Baufinanzierung genutzt werden. Sofern bereits ein Energieausweis vorliegt, muss dieser zwinge…"
+    }
+   ]
+  },
+  {
+   "name": "Dortmunder Volksbank",
+   "gruppe": "vr",
+   "schluessel": "dortmunder volksbank",
+   "stand": "2026-09-07",
+   "geaendert": "15.06.26",
+   "optionen": [
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "(keine Anrechnung der Forwardmonate auf die Zinsbindung)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "DZ HYP",
+   "gruppe": "ueberregional",
+   "schluessel": "dz hyp",
+   "stand": "2026-09-07",
+   "geaendert": "17.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Der Aufschlag beträgt 0,02 % und muss manuell angepasst werden. \nBitte bei Beantragung auf Tilgungssatzwechsel-Wunsch hinweisen.",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "bei Sondertilgungsoption = 5% p.a. kann die erste Sondertilgung frühestens nach Vollauszahlung des Darlehens erfolgen.\nbei Sondertilgungsoption = 10% p.a. kann die erste Sondertilgung ab dem 6. Jahr (nach Vollauszahlung des Darlehens) erfolgen\nbei Sondertilgungsoption = 100% p.a. nach Ablauf von 3 Jahren nach Auszahlung des Darlehens besteht die Möglichkeit einer kompletten oder teilweisen Rückzahlung (mindestens 10 TEUR je Tilgungsleistung)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Kombi Produkt",
+     "quelle": "Produktinformation",
+     "auszug": "Flyer Kombi Produkt.pdf"
+    }
+   ]
+  },
+  {
+   "name": "ERGO",
+   "gruppe": "ueberregional",
+   "schluessel": "ergo",
+   "stand": "2026-09-07",
+   "geaendert": "02.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "2 mal kostenfrei, Mindesttilgung 1% bis 4% möglich\nBeleihungsausläufe über 80% ist nur ein Wechsel zwischen 2% und 4% möglich\nweitere Änderungen sind mit vorheriger Absprache kostenpflichtig möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Nachtragsdarlehen",
+     "quelle": "Produktinformation",
+     "auszug": "Nachtragsdarlehen.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Frankfurter Sparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "frankfurter sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "bei 13-24 Monaten Zinsaufschlag von 0,02 % je Monat der Verlängerung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Frankfurter Volksbank eG",
+   "gruppe": "vr",
+   "schluessel": "frankfurter volksbank",
+   "stand": "2026-09-07",
+   "geaendert": "10.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Bei Zusatzsicherheiten (Guthaben, Grundschulden, Rückkaufswerte etc.) muss der Sicherheitenwert der einzelnen Zusatzsicherheit mind. 50.000 Euro betragen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Gladbacher Bank",
+   "gruppe": "vr",
+   "schluessel": "gladbacher",
+   "stand": "2026-09-07",
+   "geaendert": "04.09.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "5 / keine Begrenzung\nSoTi i.H.v. 10% ab 6. Jahr kostenfrei möglich;\n100 % Ab dem 4. Jahr bei 10-jähriger Zinsbindung gegen Aufschlag 0,25 % möglich > über \"Extras\" in BaufiSmart zubuchbar",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Hannoversche Leben",
+   "gruppe": "ueberregional",
+   "schluessel": "hannoversche leben",
+   "stand": "2026-09-07",
+   "geaendert": "26.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "1 x im Kalenderjahr, max. 10 %  (mind. 2.500 EUR), max. 10 %\nVolltilgung vor Ende der Zinsbindung möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Hanseatic Bank",
+   "gruppe": "ueberregional",
+   "schluessel": "hanseatic",
+   "stand": "2026-09-07",
+   "geaendert": "31.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "AVD - Ja, Ablösegebühr 1% des Sonderzahlungsbetrages (ist die Kreditrestlaufzeit kleiner als 12 Monate = 0,5 % Gebühr).",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "HASPA - Hamburger Sparkasse AG",
+   "gruppe": "sparkassen",
+   "schluessel": "haspa hamburger sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "04.09.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Haspa TopZins Baufi",
+     "quelle": "Produktinformation",
+     "auszug": "Haspa TopZins Baufi.pdf"
+    }
+   ]
+  },
+  {
+   "name": "HUK Baufinanzierung",
+   "gruppe": "ueberregional",
+   "schluessel": "huk baufinanzierung",
+   "stand": "2026-09-07",
+   "geaendert": "29.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "einmal pro Kalenderjahr möglich - Mindestbetrag 2.500,- € - max. 5 % des Ursprungsdarlehens",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "HypoVereinsbank - UniCredit Bank GmbH",
+   "gruppe": "ueberregional",
+   "schluessel": "hypovereinsbank unicredit",
+   "stand": "2026-09-07",
+   "geaendert": "21.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Ein optionaler Tilgungssatzwechsel wird nicht angeboten. \nMöglich ist eine feste Vereinbarung zum Tilgungswechsel gegen Zinsaufschlag.Diese Vereinbarung lässt der Kunde bei Abschluss des Darlehensvertrages in den Vertrag aufnehmen.\nBei Einreichung im Begleittext den Tilgungssatzwechselwunsch konkret beschreiben, d. h. Angabe des genauen Datums (muss Monats-Ultimo sein) und des neuen Tilgungssatzes. Die Bank prüft die einzuhaltende maximale Darlehenslaufzeit von 40 Jahren und passt ggf. das Pricing an.",
+     "verneint": true
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "0 - 5% frei wählbar im Vorgang / 10% per Anfrage (mindestens 1.250,00 EUR)\nBei Beantragung sollte bereits ein fester Wunschtermin zum Monatsultimo angegeben werden. Der 31.12. als Sondertilgungstermin ist nicht möglich.\nBei Forward-Darlehen: Bei Vereinbarung einer optionalen Sondertilgung darf die Zinsbindung inkl. Vorlaufzeit 13 Jahre nicht überschreiten.",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "6 / 24\nBei Kauf vom Bauträger/ eigenem Bauvorhaben: grundsätzlich 6 Monate – Verlängerung auf bis zu 24 Monate möglich (über Schnittstelle kalkulierbar).",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "2 / 12\nBei Kauf von Bestandsobjekten: gegen Aufschlag verlängerbar auf maximal 12 Monate (über Schnittstelle kalkulierbar) \nBei Kauf vom Bauträger/ eigenem Bauvorhaben: grundsätzlich 6 Monate – Verlängerung auf bis zu 24 Monate möglich (über Schnittstelle kalkulierbar).",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "ING",
+   "gruppe": "ueberregional",
+   "schluessel": "ing",
+   "stand": "2026-09-07",
+   "geaendert": "28.07.26",
+   "optionen": [
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Die Nichtabnahme von Darlehensteilen ist bis zu einem Betrag von 25.000 Euro gegen eine Gebühr von 1 % des nicht abgenommenen Betrags möglich.Der Betrag von 25.000 Euro ist nicht konto-, sondern auf die Gesamtfinanzierung bezogen.\nDie Mindestdarlehenssumme muss weiterhin eingehalten werden \nBei höheren Beträgen wird seitens der ING für die  gesamte Summe, die nicht abgenommen wurde, eine Nichtabnahmeentschädigung berechnet.\nBei Baufi Energy zusätzlich einmalig kostenfreie Nichtabnahme bis 30 % der Modernisierungs-/Kernsanierungskosten innerhalb der 18 Monate BZ-freien Zeit.",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "Baufi Energy: 18 Monate bereitstellungszinsfrei.",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "Baufi Energy: 18 Monate bereitstellungszinsfrei.",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Der Antragsteller kann das Darlehen unter bestimmten Voraussetzungen über eine Lebens-/Rentenversicherung oder einen Bausparvertrag tilgen. Näheres dazu findest du in den Herauslagekriterien.\nPro Darlehenskonto kann nur ein Tilgungsersatzprodukt (LV oder BSV) hinterlegt werden. Insgesamt können für eine Finanzierung max. 2 Lebensversicherungen oder max. 3 Bausparverträge abgetreten werden. Bei Austausch der Tilgungsersatzprodukte muss der neu abzutretende Tilgungsersatz den geltenden Anforderungen entsprechen und Werte in Höhe des bisherigen Tilgungs-ersatzes enthalten oder die bereits angesparte Summe wird auf das Darlehenskonto eingezahlt. \nDie Abtretung von riestergeförderten Lebensversicherungen und Bausparverträgen ist nicht möglich. Während der Zinsbindung ist ein Wechsel von einer direkten Tilgung zu einem Tilgungsersatzprodukt ausgeschlossen.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Baufi-Energy Produktinfo",
+     "quelle": "Produktinformation",
+     "auszug": "Baufi-Energy Produktinfo.pdf"
+    },
+    {
+     "name": "Baufi-Green",
+     "quelle": "Produktinformation",
+     "auszug": "Baufi-Green-Flyer.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Kasseler Sparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "kasseler sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "04.09.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Premium Paket",
+     "quelle": "Produktinformation",
+     "auszug": "Kasseler Sparkasse Flyer - Premium Paket.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Kreis- und Stadtsparkasse Unna-Kamen",
+   "gruppe": "sparkassen",
+   "schluessel": "kreis und stadtsparkasse unna kamen",
+   "stand": "2026-09-07",
+   "geaendert": "15.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Tilgungssatzwechsel sind 2 mal während der ersten Zinsfestschreibung kostenfrei möglich: \nErhöhung um max. 1 % im Vergleich zu anfänglichen Tilgung möglich\nReduzierung nur bis zur anfänglichen Tilgung möglich",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Frühestmöglicher Tilgungsbeginn: Nach erster Teilauszahlung\nSpätmöglicher Tilgungsbeginn: 12 Monate nach Darlehensbeantragung oder Vollvalutierung, bei Neubau: 24 Monate",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Kreissparkasse Freudenstadt",
+   "gruppe": "sparkassen",
+   "schluessel": "kreissparkasse freudenstadt",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Die optionale jährliche Sondertilgung ist ertmals zulässig im übernächsten auf die Vereinbarung folgenden Kalenderjahr und zahlbar in einer Summe",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "KSK Herzogtum Lauenburg",
+   "gruppe": "sparkassen",
+   "schluessel": "ksk herzogtum lauenburg",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "im Rahmen des Tilgungskorridors 1 % - 3 % p. a. oder 2 % - 4 % p. a.\nwährend der vereinbarten Festzinsbindung\nfür Finanzierungen ab 50 TEUR• max. 3 x Ausnutzung\nbei höheren Tilgungssätzen nicht möglich",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "bis zu 5 % p. a. des ursprünglichen Darlehensbetrages ohne Zinsaufschlag\nbis zu 10 % p. a. des ursprünglichen Darlehensbetrages mit Zinsaufschlag 0,20 % nom.\nfür die vereinbarte Festzinsbindung\nfür Finanzierungen ab 50 TEUR\nmax. 1 Tranche p. a.\nnicht nachholbar",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "0,25 % p. M.Top-Baufi: 6 Monate kostenfrei, Ausweitung gegen Zinsaufschlag möglich\nPremium-Baufi: 24 Monate frei(Das Produkt „Premium-Baufi“ kann nur bei Neubau oder Kauf vermittelt werden. Es gilt nicht für Anschlussfinanzierungen oder Forwarddarlehen)",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "Premium-Baufi: 24 Monate frei(Das Produkt „Premium-Baufi“ kann nur bei Neubau oder Kauf vermittelt werden. Es gilt nicht für Anschlussfinanzierungen oder Forwarddarlehen)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "KSK Ludwigsburg",
+   "gruppe": "sparkassen",
+   "schluessel": "ksk ludwigsburg",
+   "stand": "2026-09-07",
+   "geaendert": "11.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Tilgungsänderung innerhalb eines festen Tilgungskorridors, welcher den vereinbarten Tilgungssatz plus 3 %-  Punkte umfasst (Beispiel: vereinbarter Tilgungssatz = 2 %; Tilgungskorridor beträgt 2 – 5 %)\nDie Regeltilgung darf die Festzinslaufzeit nicht verkürzen. Beispiel: 10 % Tilgung bei einer Festzinslaufzeit von 10 Jahren, darunter fallen Volltilger-Darlehen (d. h. bei Volltilger-Darlehen ist kein Tilgungskorridor möglich)\nEine Erhöhung bzw. Herabsetzung der Tilgung innerhalb des vertraglich vereinbarten Tilgungskorridors ist eine „schlichte“ Vertragsänderung und bedarf damit keines neuen Verbraucherdarlehensvertrags\nBeschränkung der Anzahl der Tilgungsänderungen auf eine Änderung pro Kalenderjahr\nKeine Festlegung eines festen Zeitpunktes für die Änderung der Tilgung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "KSK Ravensburg",
+   "gruppe": "sparkassen",
+   "schluessel": "ksk ravensburg",
+   "stand": "2026-09-07",
+   "geaendert": "03.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Spätester Tilgungsbeginn bei Neubau/Sanierung orientiert sich an der geplanten Fertigstellung.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "LBS NordOst (vormals LBS Ost)",
+   "gruppe": "ueberregional",
+   "schluessel": "lbs nordost vormals lbs ost",
+   "stand": "2026-09-07",
+   "geaendert": "31.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "nur bei LBS-Annuitätendarlehen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "LBS Süd Bausparen",
+   "gruppe": "bausparen",
+   "schluessel": "lbs sued bausparen",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Wohn-Riester",
+     "quelle": "Produktanbieter Informationen",
+     "auszug": "…Übersicht „Eco!Logisch!Gut!“ Zinsabschlag möglich Auch als Wohn-Riester möglich Zinssparer ... wenn es um den günstigen Sollzins geht! Der Sollzins ist das Aus…"
+    }
+   ]
+  },
+  {
+   "name": "Meine Volksbank Raiffeisenbank eG, Rosenheim",
+   "gruppe": "vr",
+   "schluessel": "meine volksbank raiffeisenbank rosenheim",
+   "stand": "2026-09-07",
+   "geaendert": "11.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Die jährlichen Sondertilgungen können auch auf mehrereZahlungen aufgeteilt werden, d.h. volle Flexibilität",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "MHB - Münchener Hypothekenbank",
+   "gruppe": "ueberregional",
+   "schluessel": "mhb muenchener",
+   "stand": "2026-09-07",
+   "geaendert": "21.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "3 mal kostenfrei zwischen 1% bis 5% möglich, sofern der Anfangstilgungssatz max. 5 % beträgt (frühster Tilgungssatzwechsel 6 Monate nach Vollauszahlung)\nAusnahme: Volltilgerdarlehen",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Spätester Tilgungsbeginn:  • 3 Jahre nach Zusage (gilt nicht für Forwarddarlehen)  • Prolongationen von zeitweilig tilgungsfrei gestellten Darlehen müssen mindestens 1,00 % Regeltilgung haben.",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "• Ab dem zweiten Jahr nach Vollauszahlung  • Höchstens 5,00 % p. a. des Darlehensbetrages  • Mindestbetrag pro Sondertilgung: 200,00 EUR  • Die monatliche Rate bleibt unverändert.  • Wiederauszahlbare Sondertilgungen: Münchener Reverse",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Münchener Reverse",
+     "quelle": "Kriterium „Sondertilgung p.a. kostenfrei / max. (%)\"",
+     "auszug": "…e bleibt unverändert. • Wiederauszahlbare Sondertilgungen: Münchener Reverse"
+    },
+    {
+     "name": "Münchener Forward",
+     "quelle": "Kriterium „Zinsbindung (Jahre)\"",
+     "auszug": "5 - 30 > Forwarddarlehen Ausnahmen: · Münchener Forward · Grünes Darlehen · Familiendarlehen"
+    },
+    {
+     "name": "Familiendarlehen",
+     "quelle": "Kriterium „Zinsbindung (Jahre)\"",
+     "auszug": "…en Ausnahmen: · Münchener Forward · Grünes Darlehen · Familiendarlehen"
+    },
+    {
+     "name": "Wiederauszahlbare Sondertilgung",
+     "quelle": "Kriterium „Sondertilgung p.a. kostenfrei / max. (%)\"",
+     "auszug": "…g: 200,00 EUR • Die monatliche Rate bleibt unverändert. • Wiederauszahlbare Sondertilgungen: Münchener Reverse"
+    },
+    {
+     "name": "Darlehen 67+",
+     "quelle": "Dokument",
+     "auszug": "Darlehen 67+.pdf"
+    },
+    {
+     "name": "Grünes Darlehen / Grüne Baufinanzierung",
+     "quelle": "Kriterium „Zinsbindung (Jahre)\"",
+     "auszug": "…- 30 > Forwarddarlehen Ausnahmen: · Münchener Forward · Grünes Darlehen · Familiendarlehen"
+    }
+   ]
+  },
+  {
+   "name": "Niederrheinische Sparkasse Rhein-Lippe (NISPA)",
+   "gruppe": "sparkassen",
+   "schluessel": "niederrheinische sparkasse rhein lippe nispa",
+   "stand": "2026-09-07",
+   "geaendert": "10.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Nur mit Tilgungsersatz über LBS-Bausparvertrag möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Oldenburgische Landesbank OLB",
+   "gruppe": "ueberregional",
+   "schluessel": "oldenburgische landesbank olb",
+   "stand": "2026-09-07",
+   "geaendert": "24.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Die tatsächliche Tilgung beginnt erst, wenn das Darlehen voll valutiert ist\nSofern eine kurzfristige Vollvalutierung nicht darstellbar ist (z.B. Neubau / Bauträger, ist einetilgungsfreie Zeit zu vereinbaren (max. 24 Monate)",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Im Falle von endf. Finanzierungen gegen Bausparen ist die höhere Rate (Vergleich zwischen Ansparrate des BSV zzgl. Zinsrate aus der Vorfinanzierung mit der Zins- und Tilgungsrate aus der Bauspardarlehensphase) in der HHR anzusetzen. Die Plattform rechnet hier immer mit der Belastung in der Vorfinanzierung.Wird bei Ansatz der höheren Rate eine Unterdeckung ausgewiesen (s. Lebensphasenplanung „Zuteilung Bausparer“) ist der Vorgang nicht genehmigungsfähig.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "PSD Hannover",
+   "gruppe": "psd",
+   "schluessel": "psd hannover",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "FerienimmobilienKredit",
+     "quelle": "Produktinformation",
+     "auszug": "FerienimmobilienKredit.pdf"
+    },
+    {
+     "name": "Tiny House Finanzierung",
+     "quelle": "Produktinformation",
+     "auszug": "Tiny House Finanzierung.pdf"
+    }
+   ]
+  },
+  {
+   "name": "PSD Hessen-Thüringen",
+   "gruppe": "psd",
+   "schluessel": "psd hessen thueringen",
+   "stand": "2026-09-07",
+   "geaendert": "02.03.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Bis zu 5 % ohne Aufschlag\nBis zu 7,5 % mit Aufschlag 0,05 %\nBis zu 10 % mit Aufschlag 0,15 %",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "PSD Karlsruhe-Neustadt",
+   "gruppe": "psd",
+   "schluessel": "psd karlsruhe neustadt",
+   "stand": "2026-09-07",
+   "geaendert": "31.08.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "ImmoEnergie",
+     "quelle": "Produktinformation",
+     "auszug": "PSD ImmoEnergie Onepager.pdf"
+    }
+   ]
+  },
+  {
+   "name": "PSD Nord",
+   "gruppe": "psd",
+   "schluessel": "psd nord",
+   "stand": "2026-09-07",
+   "geaendert": "31.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Tilgungsaussetzung mit allen Bausparkassen möglich\nZuteilung innerhalb der Zinsbindung und vollständige Spar- und Darlehensphasenberechnung erforderlich",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Eine monatlich variable Sondertilgung von bis zu 1.200 Euro p.a. ist im Standard immer inklusive.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "AllzweckHypo",
+     "quelle": "Produktinformation",
+     "auszug": "AllzweckHypo.pdf"
+    },
+    {
+     "name": "WohndarlehenFlex",
+     "quelle": "Produktinformation",
+     "auszug": "WohndarlehenFlex.pdf"
+    }
+   ]
+  },
+  {
+   "name": "PSD West",
+   "gruppe": "psd",
+   "schluessel": "psd west",
+   "stand": "2026-09-07",
+   "geaendert": "27.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "10% pro Kalenderjahr mit Konditionsaufschlag möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Raiffeisen-Volksbank Oder-Spree eG",
+   "gruppe": "vr",
+   "schluessel": "raiffeisen volksbank oder spree",
+   "stand": "2026-09-07",
+   "geaendert": "23.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Der Darlehensnehmer erhält die Option, den jeweils aktuellen Tilgungssatz zwischen 2% und 5% p.a. des Nennbetrags des Darlehens zzgl. ersparter Zinsen neu festzulegen. Von diesem Recht kann der Darlehensnehmer während der aktuellen Sollzinsfestschreibung 2 mal kostenlos Gebrauch machen.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Raiffeisenbank Wittelsbacher Land eG",
+   "gruppe": "vr",
+   "schluessel": "raiffeisenbank wittelsbacher land",
+   "stand": "2026-09-07",
+   "geaendert": "08.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "bis 10% kostenfrei\nmind. 4 Jahre Zinsbindung\nmax. 50% (gegen Zinsaufschlag)",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "ab 4. Monat +0,02 % pro Monat",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Rheinhessen Sparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "rheinhessen sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "11.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. 10 % p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Signal Iduna Bauspar AG",
+   "gruppe": "ueberregional",
+   "schluessel": "signal iduna bauspar",
+   "stand": "2026-09-07",
+   "geaendert": "23.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "(Beim Ergänzungsdarlehen: immer FREIraum F30 mit 1,6 % Abschlussgebühr)",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "auch mit Volltilgern kombinierbar\nBegrenzung Gesamtsumme aller Sondertilgungen bei Tilgungen zwischen 1-5% in den ersten 10 Jahren nach Vollauszahlung wie folgt begrenzt:\nbei Sondertilgungsoption in Höhe von 5% auf max. 25% der Darlehenssumme und\nbei Sondertilgungsoption in Höhe von 10% auf max. 50%\nBei Volltilgerdarlehen ist zusätzlich ab dem 6. Jahr eine vollständige Rückzahlung aus Eigenkapital ohne Berechnung einer Vorfälligkeitsentschädigung möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Signal Iduna Bausparen",
+   "gruppe": "bausparen",
+   "schluessel": "signal iduna bausparen",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Bauspartarif FREIraum",
+     "quelle": "Produktinformation",
+     "auszug": "Bauspartarif_FREIraum.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Sparda-Bank Baden-Württemberg",
+   "gruppe": "sparda",
+   "schluessel": "sparda baden wuerttemberg",
+   "stand": "2026-09-07",
+   "geaendert": "10.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Keine Sondertilgungsoption für Schnelltilgerdarlehen/Volltilgerdarlehen",
+     "verneint": true
+    },
+    {
+     "slug": "forwarddarlehen",
+     "label": "Forwarddarlehen",
+     "gruppe": "weitere",
+     "text": "Abtretungen von Grundschulden der Wüstenrot Bausparkasse, BBBank und der APO sind nicht möglich. Löschung und Neueintragung sind erforderlich.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "OneClick Produkteigenschaften",
+     "quelle": "Produktinformation",
+     "auszug": "OneClick Produkteigenschaften.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Sparda-Bank Hamburg",
+   "gruppe": "sparda",
+   "schluessel": "sparda hamburg",
+   "stand": "2026-09-07",
+   "geaendert": "15.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Der erste Tilgungstermin ist bitte zwingend anzugeben und im Vorweg mit dem Kunden abzustimmen, sofern Doppelbelastungen vermieden werden sollen. Ein Vorziehen auf einen früheren Termin ist möglich, ein Verschieben ist ausgeschlossen.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparda-Bank Hannover",
+   "gruppe": "sparda",
+   "schluessel": "sparda hannover",
+   "stand": "2026-09-07",
+   "geaendert": "31.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "30. des Monats nach Vollauszahlung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparda-Bank München eG",
+   "gruppe": "sparda",
+   "schluessel": "sparda muenchen",
+   "stand": "2026-09-07",
+   "geaendert": "03.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Die Tilgung muss zwischen 1% und 5% liegen\nEs fällt ein Sollzinsaufschlag von 0,10% an. Dieser ist händisch auf die Kondition zu rechnen, da er systemseitig nicht hinterlegt ist, bzw. sich zieht\nWenn der Kunde/die Kundin einen Tilgungssatzwechsel beauftragt, dann fallen Bearbeitungsgebühren laut Preis- und Leistungsverzeichnis an. Dies sind aktuell 100,00 Euro für einen Auftrag.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Gemeinwohlbonus",
+     "quelle": "Produktinformation",
+     "auszug": "Gemeinwohlbonus.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Sparda-Bank Nürnberg",
+   "gruppe": "sparda",
+   "schluessel": "sparda nuernberg",
+   "stand": "2026-09-07",
+   "geaendert": "28.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "muss zwingend in BaufiSmart eingepflegt werden, da dieser ins Vertragswerk aufgenommen wird und zwingend für die Tilgung genutzt wird, unabhängig davon, wann das Darlehen vollständig abgerufen wurde> bei Neubau besser späteres Datum nehmen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparda-Bank Südwest",
+   "gruppe": "sparda",
+   "schluessel": "sparda suedwest",
+   "stand": "2026-09-07",
+   "geaendert": "07.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "kein fester Termin, mindestens 1000,00 €, mehrere unterjährige Sonderzahlungen möglich",
+     "verneint": true
+    },
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Bausparverträge nur bei TA-Varianten\nZusatzsicherheiten wie RV/LV werden erst ab 20 TEUR berücksichtig",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Bielefeld",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse bielefeld",
+   "stand": "2026-09-07",
+   "geaendert": "14.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "BSV (100%)\nSparguthaben (100%)\nLV/RV (kapitalbildend 100%, fondsgebunden 60%)\nWertpapiere (50%)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Bremen",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse bremen",
+   "stand": "2026-09-07",
+   "geaendert": "03.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Kein Mindestbetrag, unterjährig möglich",
+     "verneint": true
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "0,02 % Forwardaufschlag pro Monat ab dem 7. Monat",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Chemnitz",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse chemnitz",
+   "stand": "2026-09-07",
+   "geaendert": "29.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Nein",
+     "verneint": true
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. 5% bzw. 25.000 EUR",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Essen",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse essen",
+   "stand": "2026-09-07",
+   "geaendert": "13.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Jährliche Sondertilgungsoption bis 5 % möglich gegen Zinsaufschlag (+0,02% pro 1% SoTi-Recht)\nSoTi muss mind. € 1.000,00 betragen",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "(Verlängerung bis zu 12 Monaten gegen Zinsaufschlag +0,01% p.M. möglich)",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "(Verlängerung bis zu 12 Monaten gegen Zinsaufschlag +0,01% p.M. möglich)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Hanauerland",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse hanauerland",
+   "stand": "2026-09-07",
+   "geaendert": "18.05.26",
+   "optionen": [
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Kostenfreier Darlehensverzicht bis 25% der Darlehenssumme möglich (bei höherem Verzicht wird eine Gebühr von 1 v.H. des nicht ausbezahlten Darlehensbetrages in Rechnung gestellt)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Hannover",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse hannover",
+   "stand": "2026-09-07",
+   "geaendert": "19.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "5 Wechsel innerhalb vereinbarter Tilgung bis max. 5% p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Hellweg-Lippe",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse hellweg lippe",
+   "stand": "2026-09-07",
+   "geaendert": "27.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Volltilger und endfällige Darlehen sind ausgeschlossen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Hildesheim Goslar Peine",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse hildesheim goslar peine",
+   "stand": "2026-09-07",
+   "geaendert": "31.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Frühester Tilgungsbeginn: nach erster Teilauszahlung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Karlsruhe",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse karlsruhe",
+   "stand": "2026-09-07",
+   "geaendert": "18.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "max. 6 Monate\nnur mit LBS-BSV möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse KölnBonn",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse koelnbonn",
+   "stand": "2026-09-07",
+   "geaendert": "01.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "(variables Darlehen: max. 12 Monate)",
+     "verneint": false
+    },
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Kostenfreie Nichtabnahme i.H.v. 10% der bewilligten Darlehenssumme möglich (max. € 15.000,00)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Lemgo",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse lemgo",
+   "stand": "2026-09-07",
+   "geaendert": "11.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Tilgungsaussetzung gegen Bausparvertrag oder Kapitallebensversicherung möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Lüneburg",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse lueneburg",
+   "stand": "2026-09-07",
+   "geaendert": "10.04.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. 20.000 €",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Mainfranken-Würzburg",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse mainfranken wuerzburg",
+   "stand": "2026-09-07",
+   "geaendert": "11.05.26",
+   "optionen": [
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Kostenfrei bis zu 10% des bewilligten Kreditbetrags, falls diese nicht benötigt werden\nDie Einbindung ist optional\nBei Inanspruchnahme verringert sich die Annuität des Darlehens entsprechend der Nichtabnahme,d h. der vereinbarte Tilgungssatz bleibt gleich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Märkisch Oderland",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse maerkisch oderland",
+   "stand": "2026-09-07",
+   "geaendert": "13.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Der Tilgungssatz darf nach einer Änderung max. 3% über und nicht unter dem ursprünglich im Darlehensvertrag vereinbarten Anfangstilgungssatz liegen.\nDer Tilgungsbetrag wird gleichmäßig auf die vereinbarte Zahlungsweise aufgeteilt. Ein ggf. zusätzlich vereinbartes jährliches Sondertilgungsrecht wird bei einer Erhöhung des Tilgungsanteils angepasst. Das jährliche Sondertilgungsrecht und die Erhöhung des Tilgungsanteils dürfen insgesamt nicht mehr als das vereinbarte Sondertilgungsrecht betragen.",
+     "verneint": false
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "Ein Zinsaufschlag wird erst ab dem 13. Monat erhoben",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Mittelholstein",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse mittelholstein",
+   "stand": "2026-09-07",
+   "geaendert": "28.05.26",
+   "optionen": [
+    {
+     "slug": "variables-darlehen",
+     "label": "Variables Darlehen",
+     "gruppe": "weitere",
+     "text": "kann nur in Zusammenhang mit einem Annuitätendarlehen von mind. 50 TEuro und mind. 5 Jahren Zinsbindung beantragt werden",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Münsterland-Ost",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse muensterland ost",
+   "stand": "2026-09-07",
+   "geaendert": "04.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Bis 3 Monate in begründeten Einzelfällen.",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Verspäteter Tilgungsbeginn möglich, sofern max. Gesamtlaufzeit 35 Jahre",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Neckartal-Odenwald",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse neckartal odenwald",
+   "stand": "2026-09-07",
+   "geaendert": "15.05.26",
+   "optionen": [
+    {
+     "slug": "besonderheit-zur-tilgung",
+     "label": "Besonderheit zur Tilgung",
+     "gruppe": "tilgung",
+     "text": "weitere Sicherheiten neben Grundschulden\nBSV und LV der Verbundpartner nur als Tilgungsersatzleistung\nVerpfändung Guthaben im eigenen Haus\nAbtretung BSV innerhalb Modell 1% Tilgung ohne Ansparüberwachung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Neubrandenburg-Demmin",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse neubrandenburg demmin",
+   "stand": "2026-09-07",
+   "geaendert": "14.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "bis 5 % 0,05 % Aufschlag, darüber 0,25 % Aufschlag",
+     "verneint": false
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "3 kostenfreie Forwardmonate\nMargenaufschlag:  bis   6 Monate 0,010 % pro Monat bis 12 Monate 0,020 % pro Monat bis 18 Monate 0,025 % pro Monat bis 24 Monate 0,035 % pro Monat bis 36 Monate 0,040 % pro Monat",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Neuss",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse neuss",
+   "stand": "2026-09-07",
+   "geaendert": "14.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "bis 999 T€",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Nürnberg",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse nuernberg",
+   "stand": "2026-09-07",
+   "geaendert": "11.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "10 % p. a. (max. bis 30.000 EUR p. a.) sind gegen jeweils 10 BP Zinsaufschlag möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Osnabrück",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse osnabrueck",
+   "stand": "2026-09-07",
+   "geaendert": "01.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Für die Zinsbindungen 20 und 25 Jahre sind Sonderzahlungen von maximal 5 % p.a. möglich.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Vest-Recklinghausen",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse vest recklinghausen",
+   "stand": "2026-09-07",
+   "geaendert": "15.04.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. TEUR 15 pro Darlehen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Sparkasse Vorpommern",
+   "gruppe": "sparkassen",
+   "schluessel": "sparkasse vorpommern",
+   "stand": "2026-09-07",
+   "geaendert": "10.04.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Klima-Kredit",
+     "quelle": "Produktinformation",
+     "auszug": "Klima-Kredit OnePager.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Stadtsparkasse Dessau",
+   "gruppe": "sparkassen",
+   "schluessel": "stadtsparkasse dessau",
+   "stand": "2026-09-07",
+   "geaendert": "16.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Standard: 1 Monat nach Vollvalutierung \nbei Beantragung max. 12 Monate nach Antragsstellung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Stadtsparkasse Düsseldorf",
+   "gruppe": "sparkassen",
+   "schluessel": "stadtsparkasse duesseldorf",
+   "stand": "2026-09-07",
+   "geaendert": "11.05.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Nur gegen BSV der LBS West möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Steyler Ethik Bank GmbH",
+   "gruppe": "ueberregional",
+   "schluessel": "steyler ethik",
+   "stand": "2026-09-07",
+   "geaendert": "23.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mind. 1.000€ p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Vereinigte Volksbank eG Bramgau Osnabrück Wittlage",
+   "gruppe": "vr",
+   "schluessel": "vereinigte volksbank bramgau osnabrueck wittlage",
+   "stand": "2026-09-07",
+   "geaendert": "17.06.26",
+   "optionen": [
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Die Bank verzichtet bei Neubauvorhaben bei Nichtabnahme von maximal 10% des Bankdarlehens (max. 25.000 EUR) auf die Erhebung der Nichtabnahmegebühr. Diese Option steht für maximal 12 Monate zur Verfügung.\nKapitaldienst muss trotz Puffer gegeben sein.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Vereinigte VR Bank Kur- und Rheinpfalz",
+   "gruppe": "vr",
+   "schluessel": "vereinigte vr kur und rheinpfalz",
+   "stand": "2026-09-07",
+   "geaendert": "17.06.26",
+   "optionen": [
+    {
+     "slug": "besonderheit-zur-tilgung",
+     "label": "Besonderheit zur Tilgung",
+     "gruppe": "tilgung",
+     "text": "Pro Jahr ist eine einmonatige Tilgungsaussetzung möglich (gilt nicht für KfW-Darlehen). Weitere Tilgungsaussetzungen gegen Aufschlag möglich.\nNeuaufnahme bereits getilgter Darlehensteile zu den dann geltenden Konditionen gegen Aufschlag möglich",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Vereinte Volksbank eG Dorsten",
+   "gruppe": "vr",
+   "schluessel": "vereinte volksbank dorsten",
+   "stand": "2026-09-07",
+   "geaendert": "17.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank an der Niers eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank an der niers",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "5% und 10% gegen Aufschlag\nmind. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Bodensee-Oberschwaben eG (vormals VR-Bank Ravensburg-Weingarten)",
+   "gruppe": "vr",
+   "schluessel": "volksbank bodensee oberschwaben vormals vr ravensburg weingarten",
+   "stand": "2026-09-07",
+   "geaendert": "12.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "gilt nicht für Volltilger",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Börde-Bernburg eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank boerde bernburg",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min 1.000 € p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Bremen-Nord",
+   "gruppe": "vr",
+   "schluessel": "volksbank bremen nord",
+   "stand": "2026-09-07",
+   "geaendert": "17.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "max. 10%\nmind. 1.000€ p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Düsseldorf Neuss",
+   "gruppe": "vr",
+   "schluessel": "volksbank duesseldorf neuss",
+   "stand": "2026-09-07",
+   "geaendert": "06.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 2.500€ p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank eG - Die Gestalterbank",
+   "gruppe": "vr",
+   "schluessel": "volksbank die gestalterbank",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "gilt nicht für Volltilger",
+     "verneint": false
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "einmaliger Forward-Aufschlag 0,09 %",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Kapitalbildende LV\nRV\nBausparvertrag der BSK Schwäbisch Hall AG",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank eG Hildesheim-Lehrte-Pattensen",
+   "gruppe": "vr",
+   "schluessel": "volksbank hildesheim lehrte pattensen",
+   "stand": "2026-09-07",
+   "geaendert": "30.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "bei Neubau bis 18 Monate\nbei Kauf bis 12 Monate",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Erft eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank erft",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 5 Jahre ZB",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Filder eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank filder",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Deutsche Kapitallebensversicherung / Fondspolice / Rentenversicherung( Verrentung muss ausgeschlossen sein). Die Versicherungssumme undÜberschussbeteiligung muss nach Steuern zur Darlehenstilgung ausreichen.Für ab 2005 abgeschlossene Verträge muss die prognostizierte Ablaufleistungmindestens 120% des Darlehens betragen. Bei Fondspolicen kann eineWertentwicklung von max. 4% angesetzt werden. Bei Antragstellung bitte immer eineindividuelle Modellrechnung beizufügen.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Freiburg eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank freiburg",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 5% (ohne Aufschlag)\nmax. 10% (0,1% Zinsaufschlag)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Hameln-Stadthagen",
+   "gruppe": "vr",
+   "schluessel": "volksbank hameln stadthagen",
+   "stand": "2026-09-07",
+   "geaendert": "09.03.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Zukunftsdarlehen",
+     "quelle": "Produktinformation",
+     "auszug": "Zukunftsdarlehen.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Volksbank Heinsberg eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank heinsberg",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "5% und 10%\nmind. 1.000€ p.a.\nSondertilgungen von 10% sind erst ab dem 6. Jahr nach Vollauszahlung nutzbar",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank im bergischen Land",
+   "gruppe": "vr",
+   "schluessel": "volksbank im bergischen land",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Min. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank in der Region eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank in der region",
+   "stand": "2026-09-07",
+   "geaendert": "21.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Jederzeitige Sondertilgung oder vorzeitige Rückzahlung ohne Kündigungsfrist und ohne Vorfälligkeitsentschädigung oder Gebührenbelastung möglich!",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Kraichgau eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank kraichgau",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Gilt nicht für Volltilger",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Mittelhessen",
+   "gruppe": "vr",
+   "schluessel": "volksbank mittelhessen",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Nicht möglich bei Volltilgerdarlehen",
+     "verneint": true
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Spätestmöglicher Tilgungsbeginn ist nicht genau definiert und kann in begründeten Fällen individuell mit der Bank abgesprochen werden",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Wenn vertraglich vereinbart, können Sondertilgungen innerhalb eines Kalenderjahres in beliebiger Quantität ausgeführt werden unter Einhaltung der vereinbarten maximalen Summe pro Kalenderjahr",
+     "verneint": false
+    },
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "Ab dem 13. Monat wird ein Konditionsaufschlag von 0,01% für jeden weiteren Monat eingerechnet.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Raiffeisenbank Bayern Mitte eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank raiffeisenbank bayern mitte",
+   "stand": "2026-09-07",
+   "geaendert": "03.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Soti\nAufschlag\n0 %\nAbschlag 0,05 %\n5 %\nVoreingestellt\n10 %\nAufschlag 0,05 %",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Kapitalbildende Lebens-/Rentenversicherung zu max. 100% vom Rückkaufswert\nBausparverträge\nBank-/Sparguthaben\nWertpapiere maximal zu 50%",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Raiffeisenbank Niederschlesien eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank raiffeisenbank niederschlesien",
+   "stand": "2026-09-07",
+   "geaendert": "02.06.26",
+   "optionen": [
+    {
+     "slug": "forwardperiode-in-monaten",
+     "label": "Forwardperiode (Monate)",
+     "gruppe": "weitere",
+     "text": "36\nderzeit ohne Aufschlag angeboten",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Rhein-Erft-Köln eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank rhein erft koeln",
+   "stand": "2026-09-07",
+   "geaendert": "28.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Sparratenüberwachung zwingend erforderlich",
+     "verneint": false
+    },
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Sofern der Tilgungsbeginn später erfolgen soll, ist dies über BaufiSmart manuell zu erfassen",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Rhein-Lippe eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank rhein lippe",
+   "stand": "2026-09-07",
+   "geaendert": "20.04.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mind. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Rhein-Ruhr",
+   "gruppe": "vr",
+   "schluessel": "volksbank rhein ruhr",
+   "stand": "2026-09-07",
+   "geaendert": "16.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mind. 1.000€ p.a.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Sauerland eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank sauerland",
+   "stand": "2026-09-07",
+   "geaendert": "04.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Ja, 3-maliger Tilgungssatzwechsel pro Zinsbindung innerhalb von 1% - 5% unter Berücksichtigung der Starttilgung, gilt nicht für Volltilger\nMindesttilgung darf nicht unterschritten werden\nNach Ablauf der ersten Zinsbindungsfrist entfällt diese Recht",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Stendal eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank stendal",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "Sondertilgung 100% möglich ab 3.Jahr der Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Thüringen Mitte eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank thueringen mitte",
+   "stand": "2026-09-07",
+   "geaendert": "19.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsbeginn",
+     "label": "Tilgungsbeginn / tilgungsfreie Zeit",
+     "gruppe": "tilgung",
+     "text": "Sollte das Darlehen noch eine verbleibende offene Zusage haben, verschiebt sich der Tilgungsbeginn auf den nächsten Monat (Bitte beachten bei Neubau etc.)",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Überlingen",
+   "gruppe": "vr",
+   "schluessel": "volksbank ueberlingen",
+   "stand": "2026-09-07",
+   "geaendert": "03.09.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Über genossenschaftliche Verbundpartner (BSH, R+V) möglich; Einzelfallprüfung.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Ulm-Biberach",
+   "gruppe": "vr",
+   "schluessel": "volksbank ulm biberach",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "Bei Neubau (oder Umbaumaßnahmen ab 100.000 Euro) können 10% der Darlehenssumme des Annuitätendarlehen kostenfrei zurückgegeben werden",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Viersen eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank viersen",
+   "stand": "2026-09-07",
+   "geaendert": "31.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mind. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Volksbank Westmünsterland eG",
+   "gruppe": "vr",
+   "schluessel": "volksbank westmuensterland",
+   "stand": "2026-09-07",
+   "geaendert": "09.07.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Finanzierung Pflege- und Spezialimmobilien",
+     "quelle": "Produktinformation",
+     "auszug": "Finanzierung Pflege- und Spezialimmobilien.pdf"
+    }
+   ]
+  },
+  {
+   "name": "VolkswohlBund",
+   "gruppe": "ueberregional",
+   "schluessel": "volkswohlbund",
+   "stand": "2026-09-07",
+   "geaendert": "29.07.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "nicht im Darlehensvertrag angeboten\nKunde hat im Verlauf des Darlehensverhältnisses die Möglichkeit einen 1 x jährlichen kostenfreien Tilgungssatzwechsel zu beantragen (zwischen 1%-10%). Diese Möglichkeit wird ihm vom Volkswohlbund anschließend schriftlich bestätigt.",
+     "verneint": false
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mindestens 2.500 EUR (einmal im Kalenderjahr kostenfrei möglich)",
+     "verneint": false
+    },
+    {
+     "slug": "nichtabnahmeoption",
+     "label": "Nichtabnahmeoption",
+     "gruppe": "auszahlung",
+     "text": "kostenfrei / bis max. 20% der Darlehenssumme \nder tatsächliche Darlehensbetrag darf € 25.000,00 nicht unterschreiten",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR Bank Dreieich-Offenbach eG",
+   "gruppe": "vr",
+   "schluessel": "vr dreieich offenbach",
+   "stand": "2026-09-07",
+   "geaendert": "10.06.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "min. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR Bank in Thüringen eG (zuvor VR-Bank Westthüringen)",
+   "gruppe": "vr",
+   "schluessel": "vr in thueringen zuvor vr westthueringen",
+   "stand": "2026-09-07",
+   "geaendert": "03.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Anzahl: 1\nTilgungsersatzleistung: 1,5% p.a., Zuteilungseife nach Abschluss Zinsbindung\nVertragssumme der Tilgungsersatzleistung: mind. 100% der Darlehenssumme\nTilgungsersatzprodukte: Bausparvertrag, kapitalbildende Lebens- oder Rentenversicherung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR Bank Ried-Überwald eG (ehemals Raiffeisenbank Ried eG)",
+   "gruppe": "vr",
+   "schluessel": "vr ried ueberwald ehemals raiffeisenbank ried",
+   "stand": "2026-09-07",
+   "geaendert": "07.08.26",
+   "optionen": [
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "mind. 1.000€ Sondertilgung, mind. 5 Jahre Zinsbindung",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR TeilhaberBank (zuvor VR-Bank Metropolregion Nürnberg)",
+   "gruppe": "vr",
+   "schluessel": "vr teilhaberbank zuvor vr metropolregion nuernberg",
+   "stand": "2026-09-07",
+   "geaendert": "18.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "keine Unterschreitung des ursprünglichen Tilgungssatzes\nfrühestens nach 12 Monate möglich (gelten nicht für TA-Darlehen)",
+     "verneint": true
+    },
+    {
+     "slug": "sondertilgung-p.a.-kostenfrei-max.-percent",
+     "label": "Sondertilgung (Bankregel)",
+     "gruppe": "sondertilgung",
+     "text": "nicht bei Volltilgern",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": [
+    {
+     "name": "Grünkredit",
+     "quelle": "Produktinformation",
+     "auszug": "Grünkredit.pdf"
+    }
+   ]
+  },
+  {
+   "name": "VR-Bank Bonn Rhein-Sieg",
+   "gruppe": "vr",
+   "schluessel": "vr bonn rhein sieg",
+   "stand": "2026-09-07",
+   "geaendert": "07.08.26",
+   "optionen": [
+    {
+     "slug": "tilgungssatzwechsel",
+     "label": "Tilgungssatzwechsel",
+     "gruppe": "tilgung",
+     "text": "Die Untergrenze wird durch die Starttilgung definiert.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR-Bank Fläming-Elsterland eG",
+   "gruppe": "vr",
+   "schluessel": "vr flaeming elsterland",
+   "stand": "2026-09-07",
+   "geaendert": "30.04.26",
+   "optionen": [],
+   "sonderprodukte": [
+    {
+     "name": "Ratenpause / Ratenaussetzung",
+     "quelle": "Kriterium „Besonderheiten Finanzierung\"",
+     "auszug": "Ratenaussetzung: Der Kreditnehmer erhält das Recht, einmalig während der Vertragslaufzeit die Tilgung für 6 Monate auszusetzen."
+    }
+   ]
+  },
+  {
+   "name": "VR-Bank Lausitz",
+   "gruppe": "vr",
+   "schluessel": "vr lausitz",
+   "stand": "2026-09-07",
+   "geaendert": "30.04.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "möglich\nTilgungsersatzprodukte:  alle von der BaFin zertifizierten Emittenten",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VR-Bank Rhein-Neckar eG",
+   "gruppe": "vr",
+   "schluessel": "vr rhein neckar",
+   "stand": "2026-09-07",
+   "geaendert": "10.06.26",
+   "optionen": [
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Neubau)",
+     "gruppe": "auszahlung",
+     "text": "Bereitstellungszinsen in Höhe von 0,23% p.M ab dem 7. Monat\nBei Neubauvorhaben in Höhe von 0,25% p.M. ab dem 12. Monat",
+     "verneint": false
+    },
+    {
+     "slug": "bz-freie-zeit-kostenfrei-max.-monate-nicht-neubau",
+     "label": "Bereitstellungszinsfreie Zeit (Bestand)",
+     "gruppe": "auszahlung",
+     "text": "Bereitstellungszinsen in Höhe von 0,23% p.M ab dem 7. Monat\nBei Neubauvorhaben in Höhe von 0,25% p.M. ab dem 12. Monat",
+     "verneint": false
+    },
+    {
+     "slug": "forwarddarlehen",
+     "label": "Forwarddarlehen",
+     "gruppe": "weitere",
+     "text": "wird angeboten\nUntergrenze: 50.000",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "VReG -Volksbank Raiffeisenbank eG",
+   "gruppe": "vr",
+   "schluessel": "vreg volksbank raiffeisenbank",
+   "stand": "2026-09-07",
+   "geaendert": "18.06.26",
+   "optionen": [
+    {
+     "slug": "tilgungsaussetzung",
+     "label": "Tilgungsaussetzung",
+     "gruppe": "tilgung",
+     "text": "Tilgungsaussetzung gegen Tilgungsersatzprodukt möglich.\nTilgungsaussetzung bei wirtschaftlichen Schwierigkeiten ebenfalls möglich.",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  },
+  {
+   "name": "Weser-Elbe Sparkasse",
+   "gruppe": "sparkassen",
+   "schluessel": "weser elbe sparkasse",
+   "stand": "2026-09-07",
+   "geaendert": "17.04.26",
+   "optionen": [
+    {
+     "slug": "tilgungsersatzprodukte",
+     "label": "Tilgungsersatzprodukte",
+     "gruppe": "weitere",
+     "text": "Als Tilgungsersatzmittel für Endfällige Darlehen werden nur Produkte der LBS Nord oder der VGH akzeptiert",
+     "verneint": false
+    }
+   ],
+   "sonderprodukte": []
+  }
+ ]
+}

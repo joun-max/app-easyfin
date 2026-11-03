@@ -32,24 +32,27 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
   return (
     <Grid container spacing={2}>
       {sichtbar.map((feld) => {
-        const wert = werte?.[feld.key];
+        // console.log('wwwwwww', feld);
+        const wert = werte?.[feld.new_key];
         const label = feld.required ? `${feld.label} *` : feld.label;
-        const hilfe = fehlt(feld.key) ? 'Pflichtangabe' : feld.hint;
+        const hilfe = fehlt(feld.new_key) ? 'Pflichtangabe' : feld.hint;
         const spalten = feld.type === 'multi' ? { xs: 12 } : { xs: 12, sm: 6 };
-
+        
         if (feld.type === 'radio') {
           return (
-            <Grid item key={feld.key} {...spalten}>
+            <Grid item key={feld.new_key} {...spalten}>
               <FormLabel
                 sx={{
                   fontSize: 14,
                   fontWeight: 600,
-                  color: fehlt(feld.key) ? FEHLT_FARBE : 'text.primary'
-                }}
-              >
+                  color: fehlt(feld.new_key) ? FEHLT_FARBE : 'text.primary'
+                }}>
                 {label}
               </FormLabel>
-              <RadioGroup row value={wert ?? ''} onChange={(e) => setze(feld.key, e.target.value)}>
+              <RadioGroup
+                row
+                value={wert ?? ''}
+                onChange={(e) => setze(feld.new_key, e.target.value)}>
                 {(feld.options ?? []).map(([w, l]) => (
                   <FormControlLabel
                     key={w}
@@ -60,7 +63,9 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
                 ))}
               </RadioGroup>
               {hilfe ? (
-                <Typography fontSize={12.5} color={fehlt(feld.key) ? FEHLT_FARBE : 'text.secondary'}>
+                <Typography
+                  fontSize={12.5}
+                  color={fehlt(feld.new_key) ? FEHLT_FARBE : 'text.secondary'}>
                   {hilfe}
                 </Typography>
               ) : null}
@@ -71,14 +76,13 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
         if (feld.type === 'multi') {
           const liste = Array.isArray(wert) ? wert : [];
           return (
-            <Grid item key={feld.key} {...spalten}>
+            <Grid item key={feld.new_key} {...spalten}>
               <FormLabel
                 sx={{
                   fontSize: 14,
                   fontWeight: 600,
-                  color: fehlt(feld.key) ? FEHLT_FARBE : 'text.primary'
-                }}
-              >
+                  color: fehlt(feld.new_key) ? FEHLT_FARBE : 'text.primary'
+                }}>
                 {label}
               </FormLabel>
               <Stack direction="row" flexWrap="wrap">
@@ -91,7 +95,7 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
                         checked={liste.includes(o)}
                         onChange={(e) =>
                           setze(
-                            feld.key,
+                            feld.new_key,
                             e.target.checked ? [...liste, o] : liste.filter((x) => x !== o)
                           )
                         }
@@ -102,7 +106,9 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
                 ))}
               </Stack>
               {hilfe ? (
-                <Typography fontSize={12.5} color={fehlt(feld.key) ? FEHLT_FARBE : 'text.secondary'}>
+                <Typography
+                  fontSize={12.5}
+                  color={fehlt(feld.new_key) ? FEHLT_FARBE : 'text.secondary'}>
                   {hilfe}
                 </Typography>
               ) : null}
@@ -112,17 +118,16 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
 
         if (feld.type === 'select') {
           return (
-            <Grid item key={feld.key} {...spalten}>
+            <Grid item key={feld.new_key} {...spalten}>
               <TextField
                 select
                 size="small"
                 fullWidth
                 label={label}
-                error={fehlt(feld.key)}
+                error={fehlt(feld.new_key)}
                 helperText={hilfe}
                 value={wert ?? feld.default ?? ''}
-                onChange={(e) => setze(feld.key, e.target.value)}
-              >
+                onChange={(e) => setze(feld.new_key, e.target.value)}>
                 <MenuItem value="">
                   <em>—</em>
                 </MenuItem>
@@ -153,18 +158,18 @@ export default function SchemaFormular({ felder, werte, onAendern, fehlend }) {
                 : {};
 
         return (
-          <Grid item key={feld.key} {...spalten}>
+          <Grid item key={feld.new_key} {...spalten}>
             <TextField
               size="small"
               fullWidth
               label={label}
-              error={fehlt(feld.key)}
+              error={fehlt(feld.new_key)}
               helperText={hilfe}
               value={wert ?? feld.default ?? ''}
               {...typProps}
               onChange={(e) =>
                 setze(
-                  feld.key,
+                  feld.new_key,
                   feld.type === 'eur' || feld.type === 'number'
                     ? e.target.value === ''
                       ? ''

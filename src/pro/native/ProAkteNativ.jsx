@@ -36,8 +36,11 @@ import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
 import BankDetails from '@/views/components/forms/BankDetails';
 import { antragstellerGruppen } from './antragstellerFelder';
 import { istGefuellt, liesPfad, schreibePfad } from './feldWerkzeuge';
-import { atHatName, hhAnzeigeName } from './module/haushaltsModell';
+import { atHatName, hhAnzeigeName } from './module/haushalte-beteiligte/haushaltsModell';
 import AntragstellerBasis from './module/antragsteller-basis/AntragstellerBasis';
+import KlappAbschnitt from './KlappAbschnitt';
+import { EinkommenBereich, ElterngeldBlock, KindergeldBlock } from './module/einkommen-kalkulatoren';
+import BilanzVollausbau from './module/bilanz-vollausbau/BilanzVollausbau';
 
 const AT1_BASIS = 'households.0.applicants.firstApplicant';
 const AT2_BASIS = 'households.0.applicants.secondApplicant';
@@ -323,7 +326,7 @@ export default function ProAkteNativ({
                 zum Haushalt-Modul (Martin 03.08., Screenshot 2). */}
                 <Divider sx={{ my: 3 }} />
                 <ErrorBoundary>
-                  {/* <EinkommenBereich daten={applicantData} aendere={aendere} fallId={fallId} /> */}
+                  <EinkommenBereich daten={applicantData} aendere={aendere} fallId={fallId} />
                 </ErrorBoundary>
               </Box>
             </KlappAbschnitt>
@@ -333,7 +336,7 @@ export default function ProAkteNativ({
               Kindergeld + Elterngeld hängen seit 03.08. DIREKT am Kinder-Block
               (Martin: „diese beiden informationsmodule kind gehören direkt
               zusammen, bitte nicht auseinanderziehen"). */}
-            {/* <KlappAbschnitt
+            <KlappAbschnitt
               icon="tabler:baby-carriage"
               titel="Kinder & Familienleistungen"
               offen={klapp.kinder}
@@ -356,24 +359,24 @@ export default function ProAkteNativ({
                   <ElterngeldBlock daten={applicantData} aendere={aendere} />
                 </ErrorBoundary>
               </Box>
-            </KlappAbschnitt> */}
+            </KlappAbschnitt>
 
             {/* Sozialleistungs-Check & Erfassung als EIGENES Modul, default zu
               (Martin 18.08.2026: „organisiere das nochmal übersichtlicher
               ggf. eigene module") — vorher hing der Katalog mit im
               Kinder-Modul und machte es unlesbar lang. */}
-            <KlappAbschnitt
+            {/* <KlappAbschnitt
               icon="tabler:heart-handshake"
               titel="Sozialleistungen"
               offen={klapp.sozial}
               onToggle={() => klappe('sozial')}>
               <ErrorBoundary>
-                {/* <SozialleistungenBlock daten={applicantData} aendere={aendere} /> */}
+                <SozialleistungenBlock daten={applicantData} aendere={aendere} />
               </ErrorBoundary>
-            </KlappAbschnitt>
+            </KlappAbschnitt> */}
 
             
-            {/* <KlappAbschnitt
+            <KlappAbschnitt
               icon="tabler:scale"
               titel="Vermögensbilanz"
               offen={klapp.bilanz}
@@ -389,7 +392,7 @@ export default function ProAkteNativ({
                   unterzeile="Aktiva, Passiva und Reinvermögen — Positionen unten erfassen, Autosave beim Feldwechsel"
                 />
               </ErrorBoundary>
-            </KlappAbschnitt> */}
+            </KlappAbschnitt>
 
             {/* {(liesPfad(applicantData, 'proAnalyse.beteiligungen') ?? []).some((b) =>
               String(b?.firma ?? '').trim()

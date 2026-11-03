@@ -124,3 +124,32 @@ export function smEntfernen(str, index) {
 
   return smSerialisieren(eintraege);
 }
+
+
+export function atMoreContact(eintraege) {
+  return (eintraege || []).map((e) => ({
+    '@type': e['@type'] ?? e.art,
+    value: e.value ?? e.wert
+  }));
+}
+
+export function atMoreContactAdd(str, art, wert) {
+  const eintraege = str || [];
+
+  const neuerEintrag = {
+    '@type': art,
+    value: String(wert).trim()
+  };
+
+  eintraege.push(neuerEintrag);
+
+  return atMoreContact(eintraege);
+}
+
+export function atMoreContactP(str, index) {
+  const eintraege = str || [];
+
+  eintraege.splice(index, 1);
+
+  return atMoreContact(eintraege);
+}

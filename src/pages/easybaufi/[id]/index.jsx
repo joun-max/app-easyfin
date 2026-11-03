@@ -151,16 +151,20 @@ function LoanApplication({ id }) {
   const [appError, setAppError] = useState({});
   const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
-
-// Verion toggler
+  // Verion toggler
   const [ansicht, setAnsicht] = useState('klassisch');
   const [ansichtZiel, setAnsichtZiel] = useState(null);
-    const verlaufRef = React.useRef({ stapel: [], pos: -1 });
-    const autosavePauseRef = React.useRef(false);
-    const [verlaufStand, setVerlaufStand] = useState({ pos: -1, laenge: 0 });
-    const [epoche, setEpoche] = useState(0);
+  const verlaufRef = React.useRef({ stapel: [], pos: -1 });
+  const autosavePauseRef = React.useRef(false);
+  const [verlaufStand, setVerlaufStand] = useState({ pos: -1, laenge: 0 });
+  const [epoche, setEpoche] = useState(0);
 
-  
+  useEffect(() => {
+    if (!formDirty || saving || autosavePauseRef.current) return undefined;
+    const t = setTimeout(() => handleSave(), 1500);
+    return () => clearTimeout(t);
+  }, [formDirty, saving]);
+
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
       if (ep2SavedOffers) {
@@ -726,7 +730,6 @@ function LoanApplication({ id }) {
         flexWrap="wrap"
         gap="8px"
         ml="auto">
-      
         {/* <Ep2SprungMenue
           fallId={id}
           onExportieren={() => setExportDrawer(true)}
@@ -755,14 +758,13 @@ function LoanApplication({ id }) {
             Angebote
           </Button>
         </Tooltip> */}
-       
+
         <ToggleButtonGroup
           value={ansicht}
           exclusive
           onChange={(_e, neu) => {
             if (neu !== 'klassisch' && neu !== 'pro') return;
             if (formDirty || saving) {
-             
               setAnsichtZiel(neu);
               if (!saving) handleSave();
             } else {
@@ -782,25 +784,25 @@ function LoanApplication({ id }) {
       </Stack>
     </Stack>
   );
-   const fallAblage = (
-     <>
-       {/* <FallDropZone
+  const fallAblage = (
+    <>
+      {/* <FallDropZone
          modul="baufi"
          fallId={id}
          fallNummer={loanBasicInfo?.applicationNumber || loanBasicInfo?.caseId || id}
        /> */}
-       <ToastContainer
-         position="bottom-left"
-         autoClose={5000}
-         hideProgressBar={false}
-         newestOnTop={false}
-         closeOnClick={false}
-         rtl={false}
-         pauseOnFocusLoss
-         pauseOnHover
-       />
-     </>
-   );
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
+    </>
+  );
 
   if (ansicht === 'pro' && Object.keys(applicantData ?? {}).length > 0) {
     return (
@@ -824,7 +826,6 @@ function LoanApplication({ id }) {
                 ep2Angebote={ep2SavedOffers ?? ep2Offers}
                 // startBereich={startBereich}
                 // startAktion={startAktion}
-                
               />
             </Grid>
 
@@ -861,7 +862,7 @@ function LoanApplication({ id }) {
 
   return (
     <>
-    
+      {aktenLeiste}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={12} md={12} lg={9} xl={9}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>

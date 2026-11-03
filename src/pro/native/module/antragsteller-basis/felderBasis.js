@@ -38,12 +38,36 @@ export const PEP_INFO =
 
 // Adressfelder einer (Vor-)Anschrift — Basis für PositionsListe.
 export const ANSCHRIFT_FELDER = [
-  { pfad: 'strasse', label: 'Straße', typ: 'text', spalten: { xs: 12, sm: 6, md: 4 } },
-  { pfad: 'hausnummer', label: 'Nr.', typ: 'text', spalten: { xs: 6, sm: 3, md: 2 } },
-  { pfad: 'plz', label: 'PLZ', typ: 'text', spalten: { xs: 6, sm: 3, md: 2 } },
-  { pfad: 'ort', label: 'Ort', typ: 'text', spalten: { xs: 12, sm: 6, md: 4 } },
-  { pfad: 'von', label: 'Zeitraum von', typ: 'datum', spalten: { xs: 12, sm: 6, md: 6 } },
-  { pfad: 'bis', label: 'Zeitraum bis', typ: 'datum', spalten: { xs: 12, sm: 6, md: 6 } }
+  {
+    pfad: 'strasse',
+    eFinFad: 'street',
+    label: 'Straße',
+    typ: 'text',
+    spalten: { xs: 12, sm: 6, md: 4 }
+  },
+  {
+    pfad: 'hausnummer',
+    eFinFad: 'houseNo',
+    label: 'Nr.',
+    typ: 'text',
+    spalten: { xs: 6, sm: 3, md: 2 }
+  },
+  { pfad: 'plz', eFinFad: 'plz', label: 'PLZ', typ: 'text', spalten: { xs: 6, sm: 3, md: 2 } },
+  { pfad: 'ort', eFinFad: 'ort', label: 'Ort', typ: 'text', spalten: { xs: 12, sm: 6, md: 4 } },
+  {
+    pfad: 'von',
+    eFinFad: 'periodOf',
+    label: 'Zeitraum von',
+    typ: 'datum',
+    spalten: { xs: 12, sm: 6, md: 6 }
+  },
+  {
+    pfad: 'bis',
+    eFinFad: 'periodUntil',
+    label: 'Zeitraum bis',
+    typ: 'datum',
+    spalten: { xs: 12, sm: 6, md: 6 }
+  }
 ];
 
 // Pflicht-Voranschrift (< 24 Monate wohnhaft) — ohne Zeitraum-von/bis, weil sie

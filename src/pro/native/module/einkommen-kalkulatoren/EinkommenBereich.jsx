@@ -171,7 +171,7 @@ export default function EinkommenBereich({
       {hh === 0 && (
         <>
           <ErrorBoundary>
-            <LebensphasenPlanung daten={daten} aendere={aendere} fallId={fallId} />
+            {/* <LebensphasenPlanung daten={daten} aendere={aendere} fallId={fallId} /> */}
           </ErrorBoundary>
 
           {/* Der Block „Einnahmen des Haushalts" (EinkommenUebersicht mit

@@ -40,11 +40,8 @@ import {
   getEffectiveNbSchema,
   pruefeNebenbesch
 } from './nebenbeschTypen';
-import {
-  euroDe,
-  getNebenbeschAnrechenbar,
-  getNebenbeschMonatsbetrag
-} from './einkommenRechnen';
+import { euroDe, getNebenbeschAnrechenbar, getNebenbeschMonatsbetrag } from './einkommenRechnen';
+import AlertDialog from '@/views/components/AlertDialog';
 
 // Kanonischer Pfad (= proAnalyse.einkommen.nebenbeschaeftigungen); Lesen inkl. Altpfad
 // proAnalyse.nebenbeschaeftigungen, Schreiben mit Migration-on-write —
@@ -66,25 +63,36 @@ export default function NebenbeschaeftigungenBlock({
   const [entwurf, setEntwurf] = useState(null); // {id?, at, typ, werte}
   const [bestaetigt, setBestaetigt] = useState(false);
   const [fehlend, setFehlend] = useState([]);
-
+const [deleteAlert, setDeleteAlert] = useState(false);
+ const [toRemove, setToRemove] = useState(null);
   const kontext = { bestandMitMiete };
+
+   const openDeleteAlert = (id) => {
+     setToRemove(id);
+     setDeleteAlert(true);
+   };
+   const closeDeleteAlert = (contact) => {
+     setToRemove(null);
+     setDeleteAlert(false);
+   };
 
   const oeffneNeu = (at, typ) => {
     const schema = getEffectiveNbSchema(typ);
     const start = {};
     (schema?.fields ?? []).forEach((f) => {
-      if (f.default !== undefined) start[f.key] = f.default;
+      if (f.default !== undefined) start[f.new_key] = f.default;
     });
     setChooserFuer(null);
     setFehlend([]);
     setBestaetigt(false);
-    setEntwurf({ at, typ, werte: start });
+    setEntwurf({ at,  typ, werte: start });
   };
 
   const oeffneBearbeiten = (n) => {
+    
     setFehlend([]);
     setBestaetigt(false);
-    setEntwurf({ id: n.id, at: n.at, typ: n.typ, werte: { ...n } });
+    setEntwurf({ id: n.id, at: n.at, "typ": n.jobType, werte: { ...n } });
   };
 
   const pruefung = entwurf
@@ -106,7 +114,7 @@ export default function NebenbeschaeftigungenBlock({
       ...entwurf.werte,
       id: entwurf.id ?? `nb-${Date.now()}`,
       at: entwurf.at,
-      typ: entwurf.typ
+      'jobType': entwurf.typ
     };
     schreibe(
       PFAD,
@@ -116,12 +124,13 @@ export default function NebenbeschaeftigungenBlock({
     setBestaetigt(false);
   };
 
-  const loeschen = (id) => {
-    if (!window.confirm('Nebenbeschäftigung entfernen?')) return;
+  const loeschen = () => {
+    if (!toRemove) return;
     schreibe(
       PFAD,
-      liste.filter((n) => n.id !== id)
+      liste.filter((n) => n.id !== toRemove)
     );
+    closeDeleteAlert();
   };
 
   const bruttoSumme = liste.reduce((s, n) => s + getNebenbeschMonatsbetrag(n), 0);
@@ -151,8 +160,7 @@ export default function NebenbeschaeftigungenBlock({
           variant="outlined"
           sx={{ textTransform: 'none', fontSize: 14 }}
           startIcon={<Icon icon="tabler:plus" />}
-          onClick={() => setChooserFuer('at1')}
-        >
+          onClick={() => setChooserFuer('at1')}>
           AT1: Nebenbeschäftigung
         </Button>
         {at2Vorhanden && (
@@ -160,8 +168,7 @@ export default function NebenbeschaeftigungenBlock({
             variant="outlined"
             sx={{ textTransform: 'none', fontSize: 14 }}
             startIcon={<Icon icon="tabler:plus" />}
-            onClick={() => setChooserFuer('at2')}
-          >
+            onClick={() => setChooserFuer('at2')}>
             AT2: Nebenbeschäftigung
           </Button>
         )}
@@ -192,8 +199,7 @@ export default function NebenbeschaeftigungenBlock({
                   bgcolor="var(--ef-flaeche)"
                   px={1.75}
                   py={1.25}
-                  height="100%"
-                >
+                  height="100%">
                   <Typography fontSize={14} color="var(--ef-text-leise)">
                     {k.label}
                   </Typography>
@@ -218,7 +224,7 @@ export default function NebenbeschaeftigungenBlock({
         </Typography>
       ) : (
         liste.map((n) => {
-          const s = NEBENBESCH_TYPEN[n.typ];
+          const s = NEBENBESCH_TYPEN[n.jobType ?? n.typ];
           const a = getNebenbeschAnrechenbar(n);
           const ton = faktorTon(a.faktor);
           return (
@@ -233,8 +239,7 @@ export default function NebenbeschaeftigungenBlock({
               px={2}
               py={1.25}
               mb={1}
-              flexWrap="wrap"
-            >
+              flexWrap="wrap">
               <Typography fontSize={14} fontWeight={700} color="primary.main" minWidth={34}>
                 {String(n.at ?? 'at1').toUpperCase()}
               </Typography>
@@ -243,7 +248,7 @@ export default function NebenbeschaeftigungenBlock({
                 {s?.label ??
                   (istNebenbeschKurzerfassung(n)
                     ? `${n.bezeichnung || 'Nebentätigkeit'} (Kurzerfassung)`
-                    : n.typ)}
+                    : n.jobType)}
               </Typography>
               <Typography fontSize={14} color="var(--ef-text-leise)">
                 {euroDe(a.brutto)} →{' '}
@@ -263,7 +268,10 @@ export default function NebenbeschaeftigungenBlock({
               {/* Kurzerfassung hat kein Katalog-Schema → Bearbeitung in der
                   Vermögensbilanz (dieselben Einträge, kanonischer Pfad). */}
               {s ? (
-                <IconButton size="small" onClick={() => oeffneBearbeiten(n)} aria-label="Bearbeiten">
+                <IconButton
+                  size="small"
+                  onClick={() => oeffneBearbeiten(n)}
+                  aria-label="Bearbeiten">
                   <Icon icon="tabler:pencil" width={18} />
                 </IconButton>
               ) : (
@@ -271,14 +279,20 @@ export default function NebenbeschaeftigungenBlock({
                   Bearbeitung in der Vermögensbilanz
                 </Typography>
               )}
-              <IconButton size="small" onClick={() => loeschen(n.id)} aria-label="Entfernen">
+              <IconButton size="small" onClick={() => openDeleteAlert(n.id)} aria-label="Entfernen">
                 <Icon icon="tabler:trash" width={18} />
               </IconButton>
             </Stack>
           );
         })
       )}
-
+      <AlertDialog
+        save={loeschen}
+        open={deleteAlert}
+        close={closeDeleteAlert}
+        title="Sind Sie sicher, dass Sie löschen wollen?"
+        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+      />
       {/* Schritt 1: Typ-Kachelauswahl */}
       <Dialog open={!!chooserFuer} onClose={() => setChooserFuer(null)} maxWidth="md" fullWidth>
         <DialogTitle sx={{ fontSize: 15, fontWeight: 800 }}>
@@ -301,8 +315,7 @@ export default function NebenbeschaeftigungenBlock({
                     // Primärblau erscheint als Rahmen beim Überfahren.
                     '&:hover': { borderColor: 'primary.main', bgcolor: 'var(--ef-flaeche)' }
                   }}
-                  onClick={() => oeffneNeu(chooserFuer, t.wert)}
-                >
+                  onClick={() => oeffneNeu(chooserFuer, t.wert)}>
                   <BiberIcon zeichen={t.icon} groesse={24} />
                   <Typography fontSize={15} fontWeight={700} mt={0.5}>
                     {t.label}

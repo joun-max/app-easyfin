@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "zweck": "Anschreiben-ENTWÜRFE für Konditionsanfragen Blanko-/Modernisierungsdarlehen an Bausparkassen-Agenturen (Debeka, Badenia). KEIN Versand aus dieser Datei heraus.",
+    "vorlage": "C:/dev/easyhypo-cowork/lib/gewerbeanbindung.ts (anfrageEntwurf) — Ton, Struktur und Absenderblock übernommen",
+    "absender": {
+      "inhaber": "Martin Petter",
+      "firma": "Kredithaus24 (Einzelunternehmen Martin Petter)",
+      "plzOrt": "63110 Rodgau",
+      "email": "martin.petter@kredithaus24.com",
+      "gewerbeRegisterNr": "[Erlaubnis § 34c GewO — Registernummer eintragen]"
+    },
+    "platzhalter": {
+      "{{agentur}}": "Name der Agentur / Geschäftsstelle",
+      "{{ort}}": "Ort der Agentur"
+    },
+    "versand": "manuell über EasyConnect-Postfach, ausschließlich an funktionale Agenturadressen mit belegter Quelle",
+    "recht": "B2B-Geschäftsanbahnung, § 7 UWG — Ansprache nur an funktionale Firmenadressen",
+    "stand": "2026-07-29",
+    "freigabe": "ausstehend"
+  },
+  "freigabe": "ausstehend",
+  "debeka": {
+    "freigabe": "ausstehend",
+    "produktbezug": {
+      "produkt": "WohnWertBlanko-Darlehen (Modernisierungskredit)",
+      "maxBetrag": 50000,
+      "laufzeitJahre": "1–10",
+      "grundbuch": "ohne Grundbucheintrag",
+      "quelle": "https://www.debeka.de/privatkunden/zuhausefahrenreisen/hauswohnen/modernisierungskredit.html",
+      "hinweis": "Zinsangaben der Website sind Stand der Recherche 29.07.2026 und werden im Anschreiben bewusst NICHT zitiert — genau danach fragen wir."
+    },
+    "betreff": "Konditionsanfrage Blanko-/Modernisierungsdarlehen (WohnWertBlanko) — Zusammenarbeit mit Kredithaus24",
+    "text": "Sehr geehrte Damen und Herren,\n\nwir sind ein unabhängiges Finanzierungshaus mit Sitz in 63110 Rodgau bei Frankfurt\nund vermitteln seit über 15 Jahren Baufinanzierungen, Modernisierungs- und\nRatenkredite. Über unsere Plattform EasyFin bündeln wir Beratung, Antrags-\nstrecke und Unterlagenmanagement in einem durchgängigen Prozess.\n\nIn der Beratung fragen unsere Kunden zunehmend nach Modernisierungs- und\nSanierungsdarlehen ohne Grundbucheintrag — typischerweise für Heizungstausch,\nFenster, Dämmung und Photovoltaik. Für diese Fälle möchten wir mit Ihrer\nAgentur {{agentur}} in {{ort}} zusammenarbeiten und das WohnWertBlanko-Darlehen\nder Debeka Bausparkasse regelmäßig anbieten.\n\nDafür bitten wir Sie um:\n\n1. Ihre aktuelle Konditionsübersicht\n   - Sollzins und effektiver Jahreszins gestaffelt nach Laufzeit (1 bis 10 Jahre)\n   - Zinsstaffelung nach Darlehensbetrag, sofern vorhanden\n   - maximaler Blankobetrag je Kunde bzw. je Haushalt und ob Bestandskunden\n     oder ein bestehender Bausparvertrag den Rahmen erhöhen\n   - Mindestbetrag, Bearbeitungsentgelte und Sondertilgungsmöglichkeiten\n\n2. Ihre Annahmerichtlinien\n   - Bonitäts- und Einkommensanforderungen (Beschäftigungsdauer, Probezeit,\n     Selbstständige, Rentner, Höchstalter bei Laufzeitende)\n   - Haushaltsrechnung: welche Pauschalen Sie ansetzen\n   - zulässige Verwendungszwecke und die Form des Verwendungsnachweises\n     (Rechnungen, Kostenvoranschläge, Vermittlerbestätigung)\n   - Objektbezug: nur selbstgenutztes Wohneigentum oder auch vermietete\n     Objekte und Mieter-Modernisierungen\n\n3. Ihre Vermittlerkonditionen\n   - Provisionssatz je Abschluss bzw. je Darlehensvolumen, Abrechnungsturnus\n     und Stornohaftungszeiten\n   - Voraussetzungen für die Anlage einer Vermittlernummer für unser Haus\n\n4. Den Einreichungs- und Rückmeldeweg\n   - an welche Adresse wir Anträge einreichen und mit welcher Bearbeitungs-\n     dauer bis zur Zusage wir rechnen können\n   - ob ein Vermittler-/Partnerportal oder eine digitale Antragsstrecke besteht\n\nÜber aktuelle Produktunterlagen — Produktblatt, Antragsformulare, vorvertrag-\nliche Informationen und Konditionsliste — als PDF würden wir uns freuen; gern\nauch als Verteiler für künftige Konditionsänderungen.\n\nUnsere Unterlagen (Gewerbeanmeldung, Erlaubnis nach § 34c GewO\n{{gewerberegisterNr}}, Registerauszug, Nachweis der Vermögensschadenhaft-\npflicht) senden wir Ihnen auf Wunsch umgehend zu.\n\nBitte nennen Sie uns einen Ansprechpartner für die Vermittleranbindung. Eine\nkurze Rückmeldung per E-Mail an martin.petter@kredithaus24.com genügt uns;\nfür ein Telefonat stehen wir jederzeit zur Verfügung.\n\nMit freundlichen Grüßen\n\nMartin Petter\nKredithaus24 (Einzelunternehmen Martin Petter)\n63110 Rodgau\nmartin.petter@kredithaus24.com"
+  },
+  "badenia": {
+    "freigabe": "ausstehend",
+    "produktbezug": {
+      "produkt": "ImmoKomfort (Modernisierung, Blankovariante ohne Grundbucheintrag)",
+      "maxBetragBlanko": 30000,
+      "laufzeitJahre": "12 / 15 / 20 (blanko), 20 / 25 / 30 mit Grundbucheintrag",
+      "quelle": "https://www.badenia.de/ziele-wuensche/modernisieren/schnell-und-einfach-ihre-wohnwuensche-erfuellen",
+      "hinweis": "Betragsgrenze 30.000 EUR stammt aus Sekundärquelle (mein-bauspar-vergleich.de) und ist im Anschreiben bewusst als Frage formuliert, nicht als Behauptung."
+    },
+    "betreff": "Konditionsanfrage Blanko-/Modernisierungsdarlehen (ImmoKomfort) — Zusammenarbeit mit Kredithaus24",
+    "text": "Sehr geehrte Damen und Herren,\n\nwir sind ein unabhängiges Finanzierungshaus mit Sitz in 63110 Rodgau bei Frankfurt\nund vermitteln seit über 15 Jahren Baufinanzierungen, Modernisierungs- und\nRatenkredite. Über unsere Plattform EasyFin bündeln wir Beratung, Antrags-\nstrecke und Unterlagenmanagement in einem durchgängigen Prozess.\n\nIn der Beratung fragen unsere Kunden zunehmend nach Modernisierungsdarlehen\nohne Grundbucheintrag — typischerweise für Heizungstausch, Fenster, Dämmung\nund Photovoltaik. Für diese Fälle möchten wir mit Ihrer Agentur {{agentur}} in\n{{ort}} zusammenarbeiten und ImmoKomfort der Deutschen Bausparkasse Badenia\nregelmäßig anbieten — sowohl in der Blankovariante als auch, bei größeren\nMaßnahmen, mit grundpfandrechtlicher Sicherung.\n\nDafür bitten wir Sie um:\n\n1. Ihre aktuelle Konditionsübersicht\n   - Sollzins und effektiver Jahreszins je Laufzeitvariante (12, 15 und 20 Jahre\n     blanko sowie 20, 25 und 30 Jahre mit Grundbucheintrag)\n   - Zinsstaffelung nach Darlehensbetrag, sofern vorhanden\n   - bis zu welchem Betrag Sie blanko, also ohne Grundbucheintrag, darstellen\n     und ob ein bestehender Bausparvertrag diesen Rahmen erhöht\n   - Mindestbetrag, Bearbeitungsentgelte und Sondertilgungsmöglichkeiten\n\n2. Ihre Annahmerichtlinien\n   - Bonitäts- und Einkommensanforderungen (Beschäftigungsdauer, Probezeit,\n     Selbstständige, Rentner, Höchstalter bei Laufzeitende)\n   - Haushaltsrechnung: welche Pauschalen Sie ansetzen\n   - zulässige Verwendungszwecke und die Form des Verwendungsnachweises\n     (Rechnungen, Kostenvoranschläge, Vermittlerbestätigung)\n   - Objektbezug: nur selbstgenutztes Wohneigentum oder auch vermietete\n     Objekte und Mieter-Modernisierungen\n   - ob und wie sich Fördermittel (KfW, BAFA) mit ImmoKomfort kombinieren lassen\n\n3. Ihre Vermittlerkonditionen\n   - Provisionssatz je Abschluss bzw. je Darlehensvolumen, Abrechnungsturnus\n     und Stornohaftungszeiten\n   - Voraussetzungen für die Anlage einer Vermittlernummer für unser Haus\n\n4. Den Einreichungs- und Rückmeldeweg\n   - an welche Adresse wir Anträge einreichen und mit welcher Bearbeitungs-\n     dauer bis zur Zusage wir rechnen können\n   - ob ein Vermittler-/Partnerportal oder eine digitale Antragsstrecke besteht\n\nÜber aktuelle Produktunterlagen — Produktblatt, Antragsformulare, vorvertrag-\nliche Informationen und Konditionsliste — als PDF würden wir uns freuen; gern\nauch als Verteiler für künftige Konditionsänderungen.\n\nUnsere Unterlagen (Gewerbeanmeldung, Erlaubnis nach § 34c GewO\n{{gewerberegisterNr}}, Registerauszug, Nachweis der Vermögensschadenhaft-\npflicht) senden wir Ihnen auf Wunsch umgehend zu.\n\nBitte nennen Sie uns einen Ansprechpartner für die Vermittleranbindung. Eine\nkurze Rückmeldung per E-Mail an martin.petter@kredithaus24.com genügt uns;\nfür ein Telefonat stehen wir jederzeit zur Verfügung.\n\nMit freundlichen Grüßen\n\nMartin Petter\nKredithaus24 (Einzelunternehmen Martin Petter)\n63110 Rodgau\nmartin.petter@kredithaus24.com"
+  },
+  "nachfass": {
+    "freigabe": "ausstehend",
+    "tage": [14, 21],
+    "betreff": "Erinnerung: Konditionsanfrage Blanko-/Modernisierungsdarlehen — Kredithaus24",
+    "text": "Sehr geehrte Damen und Herren,\n\nwir hatten uns vor einigen Wochen wegen der Konditionen für Ihr Blanko- bzw.\nModernisierungsdarlehen an {{agentur}} in {{ort}} gewandt. Eine Rückmeldung\nliegt uns bisher nicht vor.\n\nWir gehen davon aus, dass die Anfrage im Tagesgeschäft untergegangen ist. Für\nden Einstieg genügt uns zunächst Ihre aktuelle Konditionsübersicht nebst\nProduktblatt; alles Weitere klären wir gern in einem kurzen Gespräch.\n\nMit freundlichen Grüßen\n\nMartin Petter\nKredithaus24 (Einzelunternehmen Martin Petter)\n63110 Rodgau\nmartin.petter@kredithaus24.com"
+  }
+}

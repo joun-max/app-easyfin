@@ -22,7 +22,7 @@
 // Mit Endung importiert: die Assertions laufen als Node-ESM ohne Bundler.
 // ─────────────────────────────────────────────────────────────────────────────
 import { namensSchluessel } from '../../../../moduleNativ/easybiz/fynbizImport.js';
-import { hrSchluessel } from '../../../../server/easybiz/firmenwertStand.js';
+import { hrSchluessel } from '@/utils/hepler.js';
 
 export const ARBEITGEBER_PFADE = {
   name: 'financialData.occupation.employmentType.employer.name',

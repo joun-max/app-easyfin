@@ -239,6 +239,7 @@ export default function AntragstellerSpalte({
 
   const basis = slotBasis(slot, haushaltIndex);
   const proPfad = proBasis(slot, haushaltIndex, daten);
+  console.log('proPfad', slot, haushaltIndex, proPfad);
   const p = (rest) => `${basis}.${rest}`;
   const istZusatzHaushalt = (Number(haushaltIndex) || 0) > 0;
 
@@ -315,6 +316,7 @@ export default function AntragstellerSpalte({
   const brancheQuelle = liesPfad(daten, brancheQuellePfad) || '';
 
   const brancheMatchen = async (beruf) => {
+    console.log('BBBBBBRRRRANCCCCCH')
     setBrancheMatchLaedt(true);
     try {
       const antwort = await fetch('/api/pro/branche-match', {
@@ -568,7 +570,7 @@ export default function AntragstellerSpalte({
         onAenderung={aendere}
         spalten={spalten}
       />
-
+      
       <KontaktWeitere
         proPfad={proPfad}
         daten={daten}

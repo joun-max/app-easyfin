@@ -3,23 +3,23 @@
 // Nebenbeschäftigungen (Martin 01.10.2026: „ja umsetzen" — Datenpfade
 // bereinigen).
 //
-// BEFUND: Elterngeld lag an drei Pfaden (proAnalyse.einkommen.elterngeld,
-// proAnalyse.elterngeldEintraege, proAnalyse.elterngeld), Nebenbeschäftigungen
-// an zwei (proAnalyse.einkommen.nebenbeschaeftigungen,
-// proAnalyse.nebenbeschaeftigungen). Einkommensbereich und Vermögensbilanz
+// BEFUND: Elterngeld lag an drei Pfaden (proAnalysis.einkommen.elterngeld,
+// proAnalysis.elterngeldEintraege, proAnalysis.elterngeld), Nebenbeschäftigungen
+// an zwei (proAnalysis.einkommen.nebenbeschaeftigungen,
+// proAnalysis.nebenbeschaeftigungen). Einkommensbereich und Vermögensbilanz
 // lasen jeweils nur „ihren" Pfad → Liste und Bilanzsumme konnten abweichen.
 //
 // KANONISCH (Entscheidung, nachvollziehbar):
-//   Elterngeld            proAnalyse.einkommen.elterngeld
-//   Nebenbeschäftigungen  proAnalyse.einkommen.nebenbeschaeftigungen
+//   Elterngeld            proAnalysis.einkommen.elterngeld
+//   Nebenbeschäftigungen  proAnalysis.einkommen.nebenbeschaeftigungen
 // Begründung: Alle Pfade stammen aus demselben Snapshot (31.07.2026), der
 // Einkommens-Pfad ist aber der MEISTGENUTZTE (je 4 Leser: Einkommensblock,
 // Haushaltsrechnung, vollständige Selbstauskunft, Sozialleistungs-Check bzw.
 // Selbständigen-Netto), trägt das vollständige Schema (Elterngeld-Assistent mit
 // Variante/Netto/Bezugszeitraum, Nebenbeschäftigungs-Katalog mit Banken-
 // Anrechnungslogik) und folgt dem Präzedenzfall Kinder-Zusatz
-// (KINDER_ZUSATZ = proAnalyse.einkommen.kinderZusatz, Martin 30.07.).
-// proAnalyse.elterngeld hatte keinen Schreiber mehr (nur Altdaten-Leser).
+// (KINDER_ZUSATZ = proAnalysis.einkommen.kinderZusatz, Martin 30.07.).
+// proAnalysis.elterngeld hatte keinen Schreiber mehr (nur Altdaten-Leser).
 //
 // LESEN: kanonischer Pfad + Altpfade als Rückfall, vereinigt ohne Dubletten
 // (gleiche id, sonst konservativer Inhaltsabgleich); der kanonische Eintrag
@@ -32,13 +32,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { liesPfad, schreibePfad } from '../../feldWerkzeuge.js';
 
-export const ELTERNGELD_PFAD = 'proAnalyse.einkommen.elterngeld';
+export const ELTERNGELD_PFAD = 'proAnalysis.income.externalId';
 /** Altpfade (Reihenfolge = Vorrang): Bilanz-Erfassung, Original-Altpfad. */
-export const ELTERNGELD_ALTPFADE = ['proAnalyse.elterngeldEintraege', 'proAnalyse.elterngeld'];
+export const ELTERNGELD_ALTPFADE = ['proAnalysis.parentBenefitsRecords', 'proAnalysis.externalId'];
 
-export const NEBENBESCH_PFAD = 'proAnalyse.einkommen.nebenbeschaeftigungen';
+export const NEBENBESCH_PFAD = 'proAnalysis.income.partTimeJobs';
 /** Altpfad der Bilanz-Erfassung (Kurzerfassung inkl. Original-Feldern). */
-export const NEBENBESCH_ALTPFADE = ['proAnalyse.nebenbeschaeftigungen'];
+export const NEBENBESCH_ALTPFADE = ['proAnalysis.partTimeJobs'];
 
 const gefuellt = (v) => v !== undefined && v !== null && String(v).trim() !== '';
 const zahl = (v) => {
@@ -242,4 +242,4 @@ export function migriereListe(daten, name) {
 }
 
 /** Kurzerfassung (Bilanz/Klassik) = Nebenbeschäftigung ohne Katalog-Typ. */
-export const istNebenbeschKurzerfassung = (n) => !gefuellt(n?.typ);
+export const istNebenbeschKurzerfassung = (n) => !gefuellt(n?.jobType);

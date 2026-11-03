@@ -78,8 +78,7 @@ export default function PositionsListe({
             size="small"
             sx={{ ml: 'auto', textTransform: 'none' }}
             startIcon={<Icon icon="tabler:plus" />}
-            onClick={anlegen}
-          >
+            onClick={anlegen}>
             {hinzufuegenLabel ?? 'Hinzufügen'}
           </Button>
         )}
@@ -97,8 +96,7 @@ export default function PositionsListe({
             borderRadius={1}
             p={2}
             mb={1.5}
-            position="relative"
-          >
+            position="relative">
             <Stack direction="row" alignItems="center" mb={1}>
               <Typography variant="caption" color="text.secondary" fontWeight={600}>
                 {zeilenTitel ? zeilenTitel(eintrag, index) : `Position ${index + 1}`}
@@ -117,15 +115,13 @@ export default function PositionsListe({
                     onClick={() => {
                       setLoeschFrage(null);
                       loeschen(index);
-                    }}
-                  >
+                    }}>
                     Löschen
                   </Button>
                   <Button
                     size="small"
                     sx={{ textTransform: 'none', minWidth: 0 }}
-                    onClick={() => setLoeschFrage(null)}
-                  >
+                    onClick={() => setLoeschFrage(null)}>
                     Abbrechen
                   </Button>
                 </Stack>
@@ -134,8 +130,7 @@ export default function PositionsListe({
                   <IconButton
                     size="small"
                     sx={{ ml: 'auto' }}
-                    onClick={() => setLoeschFrage(index)}
-                  >
+                    onClick={() => setLoeschFrage(index)}>
                     <Icon icon="tabler:trash" width={16} />
                   </IconButton>
                 </Tooltip>
@@ -150,7 +145,7 @@ export default function PositionsListe({
               // erscheinen"). Arrays verhalten sich unverändert.
               felder={(typeof felder === 'function' ? felder(eintrag, index) : felder).map((f) => ({
                 ...f,
-                pfad: `${pfad}.${index}.${f.pfad}`
+                pfad: `${pfad}.${index}.${f.eFinFad}`
               }))}
               daten={daten}
               onAenderung={onAenderung}

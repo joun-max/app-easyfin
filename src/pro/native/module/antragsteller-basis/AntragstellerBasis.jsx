@@ -199,9 +199,6 @@ export default function AntragstellerBasis({ daten, aendere, haushaltIndex = 0 }
               <ErrorBoundary>
                 <AntragstellerSpalte
                   slot={2}
-                  // Zusatzhaushalte laufen immer mit der vollen Feldtiefe
-                  // („keine beschränkten angaben", Martin 30.07.); in
-                  // Haushalt 1 bleibt die EP2-Kurzform für AT2 wie bisher.
                   voll={istZusatzHaushalt || !!liesPfad(daten, `${proBasis(2, hh, daten)}.voll`)}
                   removable
                   daten={daten}

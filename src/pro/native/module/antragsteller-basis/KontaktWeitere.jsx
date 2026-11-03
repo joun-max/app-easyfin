@@ -19,6 +19,8 @@ import {
 import { Icon } from '@iconify/react';
 import { liesPfad } from '../../feldWerkzeuge';
 import {
+  atMoreContactAdd,
+  atMoreContactP,
   KONTAKT_ARTEN,
   smEntfernen,
   smHinzufuegen,
@@ -32,10 +34,10 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
   const [wert, setWert] = React.useState('');
   const [hinweis, setHinweis] = React.useState('');
 
-  const pfad = `${proPfad}.kontaktWeitere`;
+  const pfad = `${proPfad}.moreContacts`;
   const roh = liesPfad(daten, pfad) ?? '';
-  const eintraege = smParse(roh);
-
+  const eintraege = roh;
+  console.log('roh', roh);
   const suchen = () => {
     const url = smSuchUrl(art, wert, personName);
     if (!url) {
@@ -54,7 +56,7 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
       return;
     }
     setHinweis('');
-    aendere(pfad, smHinzufuegen(roh, art, wert));
+    aendere(pfad, atMoreContactAdd(roh, art, wert));
     setWert('');
   };
 
@@ -70,8 +72,7 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
           label="Art"
           value={art}
           onChange={(e) => setArt(e.target.value)}
-          sx={{ minWidth: 170 }}
-        >
+          sx={{ minWidth: 170 }}>
           {KONTAKT_ARTEN.map((a) => (
             <MenuItem key={a} value={a}>
               {a}
@@ -92,8 +93,7 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
               variant="outlined"
               sx={{ textTransform: 'none' }}
               startIcon={<Icon icon="tabler:search" />}
-              onClick={suchen}
-            >
+              onClick={suchen}>
               Suchen
             </Button>
           </span>
@@ -103,8 +103,7 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
           variant="contained"
           sx={{ textTransform: 'none', background: '#0177b3' }}
           startIcon={<Icon icon="tabler:plus" />}
-          onClick={hinzufuegen}
-        >
+          onClick={hinzufuegen}>
           Hinzufügen
         </Button>
       </Stack>
@@ -117,6 +116,8 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
       {eintraege.length ? (
         <Stack gap={0.5} mt={1}>
           {eintraege.map((e, i) => {
+             const art = e['@type'];
+             const wert = e.value;
             const url = smLinkFuer(e.art, e.wert);
 
             return (
@@ -130,26 +131,24 @@ export default function KontaktWeitere({ proPfad, daten, aendere, personName }) 
                 border={1}
                 borderColor="divider"
                 borderRadius={1}
-                sx={{ background: 'var(--ef-flaeche)', fontSize: 13.5 }}
-              >
+                sx={{ background: 'var(--ef-flaeche)', fontSize: 13.5 }}>
                 <Box component="span" fontWeight={700} color="text.secondary" minWidth={96}>
-                  {e.art}
+                  {art}
                 </Box>
                 {url ? (
                   <Link
                     href={url}
                     target="_blank"
                     rel="noopener"
-                    sx={{ wordBreak: 'break-all', color: '#0177b3' }}
-                  >
-                    {e.wert}
+                    sx={{ wordBreak: 'break-all', color: '#0177b3' }}>
+                    {wert}
                   </Link>
                 ) : (
-                  <Box component="span">{e.wert}</Box>
+                  <Box component="span">{wert}</Box>
                 )}
                 <Box flex={1} />
                 <Tooltip title="Eintrag entfernen">
-                  <IconButton size="small" onClick={() => aendere(pfad, smEntfernen(roh, i))}>
+                  <IconButton size="small" onClick={() => aendere(pfad, atMoreContactP(roh, i))}>
                     <Icon icon="tabler:x" width={14} />
                   </IconButton>
                 </Tooltip>

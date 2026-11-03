@@ -69,8 +69,7 @@ export default function VoranschriftBlock({ basis, proPfad, daten, aendere }) {
           size="small"
           sx={{ mt: 1, textTransform: 'none' }}
           startIcon={<Icon icon="tabler:plus" />}
-          onClick={() => setOptionalOffen(true)}
-        >
+          onClick={() => setOptionalOffen(true)}>
           Voranschrift optional erfassen
         </Button>
       ) : null}
@@ -82,8 +81,7 @@ export default function VoranschriftBlock({ basis, proPfad, daten, aendere }) {
           py={1.75}
           border={1}
           borderColor="#fde68a"
-          sx={{ background: 'var(--ef-ton-gelb)', borderRadius: '6px' }}
-        >
+          sx={{ background: 'var(--ef-ton-gelb)', borderRadius: '6px' }}>
           <Stack direction="row" alignItems="center" gap={1} mb={1.5}>
             <Icon icon="tabler:alert-triangle" width={16} color="var(--ef-ton-text-gelb)" />
             <Typography fontSize={12.5} fontWeight={700} color="var(--ef-ton-text-gelb)">
@@ -93,19 +91,21 @@ export default function VoranschriftBlock({ basis, proPfad, daten, aendere }) {
             </Typography>
           </Stack>
           <FeldKatalog
-            felder={VORANSCHRIFT_FELDER.map((f) => ({
-              ...f,
-              pfad: `${proPfad}.voranschrift.${f.pfad}`
-            }))}
+            felder={VORANSCHRIFT_FELDER.map((f) => {
+              console.log('VORANSCHRIFT_FELDER', `${proPfad}.voranschrift.${f.eFinFad}`);
+              return {
+                ...f,
+                pfad: `${basis}.livingSituation.previousAddress.${f.eFinFad}`
+              };
+            })}
             daten={daten}
             onAenderung={aendere}
             spalten={{ xs: 12, sm: 6, md: 3 }}
           />
-          {/* addVoranschrift(): beliebig viele weitere Voranschriften bei
-              mehrfachem Umzug — je Karte Anschrift + Zeitraum von/bis. */}
+          
           <PositionsListe
             titel="Weitere Voranschriften"
-            pfad={`${proPfad}.voranschriftenWeitere`}
+            pfad={`${proPfad}.moreAddresses`}
             felder={ANSCHRIFT_FELDER}
             daten={daten}
             onAenderung={aendere}

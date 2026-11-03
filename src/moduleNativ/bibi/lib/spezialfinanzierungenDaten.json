@@ -1,0 +1,102 @@
+{
+  "stand": "2026-07-20",
+  "quelle": "Vertriebsinfo „Finanzierungstipps – Spezialfinanzierungen: Wer macht was?“ (Screenshot 05.03.2025, erfasst 20.07.2026)",
+  "hinweis": "Kuratierte Spezialisten-Empfehlung (welche Bank finanziert welche Sonderkonstellation grundsätzlich). Kein Konditions-/Zusageversprechen — Machbarkeit immer im Einzelfall + über den Antragsbeschleuniger prüfen. Bankkürzel teils aus der Vorlage übernommen; mit „unsicher“ markierte Institute vor Nutzung verifizieren.",
+  "kategorien": [
+    {
+      "key": "microappartments",
+      "label": "Microappartments & Tinyhouse",
+      "beschreibung": "Kleinstwohnungen / Micro-Living und Tiny-House-Objekte — oft schwierig zu beleihen (geringe Wohnfläche, Sonderobjekt).",
+      "synonyme": ["microappartment", "micro appartement", "mikroappartement", "mikroapartment", "micro-apartment", "micro living", "microliving", "tinyhouse", "tiny house", "tinyhaus", "tiny-haus", "mobilheim", "kleinstwohnung", "kleinwohnung", "apartment"],
+      "kriterienBezug": ["Mobilheim/Tinyhaus"],
+      "banken": [
+        { "roh": "Voba Viersen", "matchName": "Volksbank Viersen", "region": "", "unsicher": false },
+        { "roh": "PSD West", "matchName": "PSD Bank West", "region": "", "unsicher": false },
+        { "roh": "PSD Hannover", "matchName": "PSD Bank Hannover", "region": "", "unsicher": false }
+      ]
+    },
+    {
+      "key": "pflegeimmobilien",
+      "label": "Pflegeimmobilien",
+      "beschreibung": "Pflegeappartements, betreutes Wohnen, Seniorenresidenzen — Kapitalanlage in Pflegeimmobilien.",
+      "synonyme": ["pflegeimmobilie", "pflegeimmobilien", "pflegeappartement", "pflegeapartment", "betreutes wohnen", "seniorenresidenz", "seniorenwohnen", "pflegeheim", "pflege"],
+      "kriterienBezug": ["Pflegeimmobilie/betreutes Wohnen", "Ansatz Pflegegeld"],
+      "banken": [
+        { "roh": "PSD Braunschweig", "matchName": "PSD Bank Braunschweig", "region": "", "unsicher": false },
+        { "roh": "Voba Gescher", "matchName": "Volksbank Gescher", "region": "bundesweit", "unsicher": false },
+        { "roh": "Voba Ostwestfalen", "matchName": "Volksbank Ostwestfalen", "region": "", "unsicher": false },
+        { "roh": "Kvp. Anleger", "matchName": "", "region": "", "unsicher": true, "hinweis": "Kürzel „Kvp.“ aus Vorlage unklar — Institut vor Nutzung verifizieren." }
+      ]
+    },
+    {
+      "key": "ferienimmobilien",
+      "label": "Ferienimmobilien (Deutschland)",
+      "beschreibung": "Ferienwohnungen / Ferienhäuser in Deutschland (Kapitalanlage / Eigennutzung).",
+      "synonyme": ["ferienimmobilie", "ferienimmobilien", "ferienimmo", "ferienwohnung", "ferienhaus", "ferienobjekt", "ferien", "zweitwohnsitz freizeit"],
+      "kriterienBezug": ["Ferienobjekt", "Mieteinnahmen aus Ferienobjekten"],
+      "banken": [
+        { "roh": "Voba Gescher", "matchName": "Volksbank Gescher", "region": "", "unsicher": false },
+        { "roh": "VR Westküste", "matchName": "VR Bank Westküste", "region": "Norden", "unsicher": false }
+      ]
+    },
+    {
+      "key": "bluecard",
+      "label": "BlueCard",
+      "beschreibung": "Finanzierung für Inhaber einer EU-Blue-Card (Blaue Karte EU) — qualifizierte Fachkräfte aus Nicht-EU-Staaten mit Aufenthaltstitel.",
+      "synonyme": ["bluecard", "blue card", "blaue karte", "blaue karte eu", "eu blue card", "fachkraefte ausland", "aufenthaltstitel"],
+      "kriterienBezug": ["Aufenthaltstitel/Staatsangehörigkeit"],
+      "banken": [
+        { "roh": "Sparda Südwest", "matchName": "Sparda-Bank Südwest", "region": "", "unsicher": false },
+        { "roh": "Wolfenbüttel", "matchName": "Volksbank Wolfenbüttel", "region": "", "unsicher": true, "hinweis": "Nur „Wolfenbüttel“ in Vorlage — vermutlich Volksbank BraWo / Wolfenbüttel; verifizieren." },
+        { "roh": "Voba Köln Bonn", "matchName": "Volksbank Köln Bonn", "region": "", "unsicher": false }
+      ]
+    },
+    {
+      "key": "bauherrengemeinschaft",
+      "label": "Bauherrengemeinschaft",
+      "beschreibung": "Finanzierung von Baugruppen / Bauherrengemeinschaften (gemeinschaftliches Bauen).",
+      "synonyme": ["bauherrengemeinschaft", "bauherrengemeinschaften", "baugemeinschaft", "baugruppe", "gemeinschaftliches bauen", "bauherren"],
+      "kriterienBezug": [],
+      "banken": [
+        { "roh": "Voba Neckar Odenwald Main-Tauber", "matchName": "Volksbank Neckar-Odenwald Main-Tauber", "region": "", "unsicher": true, "hinweis": "Zusammengesetzte Bezeichnung aus Vorlage — genaues Institut/Schreibweise prüfen." },
+        { "roh": "Voba Gescher", "matchName": "Volksbank Gescher", "region": "", "unsicher": false }
+      ]
+    },
+    {
+      "key": "weg",
+      "label": "WEG-Finanzierungen",
+      "beschreibung": "Darlehen an Wohnungseigentümergemeinschaften (WEG) — z. B. für Sanierung / gemeinschaftliche Maßnahmen.",
+      "synonyme": ["weg", "weg-finanzierung", "weg finanzierung", "wohnungseigentuemergemeinschaft", "wohnungseigentümergemeinschaft", "eigentuemergemeinschaft", "eigentümergemeinschaft", "gemeinschaftsdarlehen", "weg-sanierung"],
+      "kriterienBezug": [],
+      "banken": [
+        { "roh": "Voba Gescher", "matchName": "Volksbank Gescher", "region": "", "unsicher": false },
+        { "roh": "PSD Hannover", "matchName": "PSD Bank Hannover", "region": "", "unsicher": false }
+      ]
+    },
+    {
+      "key": "schweizer",
+      "label": "Finanzierungen von Schweizern",
+      "beschreibung": "Finanzierung für in der Schweiz wohnhafte Kunden / Grenzgänger (Einkommen in CHF, Wohnsitz Schweiz).",
+      "synonyme": ["schweizer", "schweiz", "grenzgaenger", "grenzgänger", "ch", "eidgenossen", "einkommen chf", "wohnsitz schweiz"],
+      "kriterienBezug": ["Grenzgänger", "Einkommen in Fremdwährung", "Sitz des Arbeitgebers"],
+      "banken": [
+        { "roh": "Voba Gestalterbank", "matchName": "Volksbank Gestalterbank", "region": "", "unsicher": false },
+        { "roh": "Drei Ländereck Voba", "matchName": "Volksbank Dreiländereck", "region": "", "unsicher": false },
+        { "roh": "Voba Kreisgau", "matchName": "Volksbank Kreisgau", "region": "", "unsicher": true, "hinweis": "Schreibweise prüfen (evtl. Volksbank Breisgau)." },
+        { "roh": "Hochrhein", "matchName": "Volksbank Hochrhein", "region": "", "unsicher": false },
+        { "roh": "Mittlerer Schwarzwald", "matchName": "Volksbank Mittlerer Schwarzwald", "region": "", "unsicher": false }
+      ]
+    },
+    {
+      "key": "kapitalanleger",
+      "label": "Kapitalanleger",
+      "beschreibung": "Finanzierung reiner Kapitalanleger / vermieteter Renditeobjekte (bundesweite Anlagestrategie).",
+      "synonyme": ["kapitalanleger", "kapitalanlage", "anleger", "investor", "renditeobjekt", "vermietung", "buy to let", "buy-to-let", "anlageimmobilie"],
+      "kriterienBezug": ["Anforderungen Kapitalanleger", "Mieteinnahmen"],
+      "banken": [
+        { "roh": "SPK Main Fracke Würzburg", "matchName": "Sparkasse Mainfranken Würzburg", "region": "bundesweit", "unsicher": true, "hinweis": "Vorlage „Main Fracke“ = vermutlich Mainfranken; verifizieren." },
+        { "roh": "KSK Köln", "matchName": "Kreissparkasse Köln", "region": "", "unsicher": false }
+      ]
+    }
+  ]
+}

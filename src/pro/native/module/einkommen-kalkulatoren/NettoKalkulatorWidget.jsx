@@ -79,8 +79,8 @@ function BetragsFeld({ label, wert, onCommit }) {
  */
 export function nettoUebernehmen({ aendere, atSchluessel, atBasis, modus, ergebnis: r }) {
   if (!r) return;
-  if (modus === 'min' || modus === 'beide') aendere(ekPfadAt(atSchluessel, 'nettoMin'), r.minNetto);
-  if (modus === 'avg' || modus === 'beide') aendere(ekPfadAt(atSchluessel, 'nettoAvg'), r.avgNetto);
+  if (modus === 'min' || modus === 'beide') aendere(ekPfadAt(atSchluessel, 'minimumNetIncome'), r.minNetto);
+  if (modus === 'avg' || modus === 'beide') aendere(ekPfadAt(atSchluessel, 'averageNetIncome'), r.avgNetto);
   if (modus === 'min' || modus === 'beide')
     aendere(`${atBasis}.financialData.monthlyIncome`, r.minNetto);
   if (modus === 'avg') aendere(`${atBasis}.financialData.monthlyIncome`, r.avgNetto);
@@ -105,8 +105,8 @@ export default function NettoKalkulatorWidget({
   const nachname = liesPfad(daten, `${atBasis}.personData.person.lastName`) ?? '';
   const name = `${vorname} ${nachname}`.trim() || `Antragsteller ${nummer ?? 1}`;
 
-  const nettoMin = liesPfad(daten, ekPfadAt(atSchluessel, 'nettoMin'));
-  const nettoAvg = liesPfad(daten, ekPfadAt(atSchluessel, 'nettoAvg'));
+  const nettoMin = liesPfad(daten, ekPfadAt(atSchluessel, 'minimumNetIncome'));
+  const nettoAvg = liesPfad(daten, ekPfadAt(atSchluessel, 'averageNetIncome'));
   const selbstSeit = liesPfad(daten, ekPfadAt(atSchluessel, 'selbstSeit'));
   const kalk = liesPfad(daten, ekPfadAt(atSchluessel, 'kalk')) ?? {};
   const ergebnis = kalk.result;
@@ -199,12 +199,12 @@ export default function NettoKalkulatorWidget({
             <BetragsFeld
               label="Mindest-Netto (laut AV)"
               wert={nettoMin}
-              onCommit={(v) => aendere(ekPfadAt(atSchluessel, 'nettoMin'), v)}
+              onCommit={(v) => aendere(ekPfadAt(atSchluessel, 'minimumNetIncome'), v)}
             />
             <BetragsFeld
               label="Realist. Ø-Netto (inkl. Zulagen)"
               wert={nettoAvg}
-              onCommit={(v) => aendere(ekPfadAt(atSchluessel, 'nettoAvg'), v)}
+              onCommit={(v) => aendere(ekPfadAt(atSchluessel, 'averageNetIncome'), v)}
             />
           </Stack>
 

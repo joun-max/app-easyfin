@@ -1,0 +1,1693 @@
+{
+  "stand": "2026-07-08",
+  "taxonomie": [
+    "Zinsumfeld & Geldpolitik",
+    "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+    "Vermittlerpflichten & Vergütung",
+    "Verbraucherschutz & Kreditverträge",
+    "Scoring, Datenschutz & KI",
+    "Förderprogramme & Finanzierung",
+    "Immobilienbewertung & Beleihungswert",
+    "ESG & Nachhaltigkeit",
+    "Kapitalanforderungen & Makroprudenzielles",
+    "Aufsicht, Meldewesen & Geldwäsche"
+  ],
+  "eintraege": [
+    {
+      "titel": "EZB-Zinserhöhung vom 11.06.2026: +25 Basispunkte – erste Anhebung seit September 2023 (Zinswende)",
+      "behoerde": "EZB",
+      "typ": "Leitzinsentscheid",
+      "status": "in_kraft",
+      "kategorie": "Zinsumfeld & Geldpolitik",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Der EZB-Rat hob am 11.06.2026 alle drei Leitzinsen um je 25 Basispunkte an – die erste Erhöhung seit September 2023. Der Einlagesatz stieg von 2,00 % auf 2,25 %. Grund war der erneut gestiegene Inflationsdruck (Euroraum-HICP im Mai 2026 rund 3,2 %), getrieben u. a. durch den Nahost-Konflikt und höhere Energiepreise.",
+      "auswirkungKreditentscheidung": "Markiert das Ende des Zinssenkungszyklus und eine Trendwende nach oben. Für Kreditnehmer: Ratenkredit- und variable Zinsen steigen unmittelbar, die Talsohle bei den Bauzinsen ist durchschritten, Anschluss- und Forward-Finanzierungen werden tendenziell teurer. Banken kalkulieren Neuangebote mit höheren Refinanzierungskosten.",
+      "praxisTipp": "Kunden auf die Zinswende hinweisen: Wer eine Anschlussfinanzierung in den nächsten 12–36 Monaten braucht, sollte Forward-Darlehen und die Absicherung der Zinsbindung jetzt prüfen, statt auf weiter fallende Zinsen zu spekulieren.",
+      "rechtsgrundlage": "Geldpolitischer Beschluss des EZB-Rats vom 11.06.2026 (Art. 127 AEUV, ESZB-Satzung)",
+      "quelleUrl": "https://www.bundesbank.de/resource/blob/999304/8dfd6b0b8bb100fbb26377c5e0c9d2fb/472B63F073F071307366337C94F8C870/2026-06-11-beschluesse-download.pdf",
+      "gueltigAb": "2026-06-17",
+      "letzteAenderung": "2026-06-11",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Alle Fakten (25 Bp, Einlagesatz 2,00%→2,25%, erste Anhebung seit 09/2023, Inflation ~3,2%) gegen die EZB-Pressemitteilung vom 11.06.2026 (ecb.mp260611) bestätigt. Die verlinkte Bundesbank-PDF resolved als gültiges offizielles Dokument (de-DE), ließ sich maschinell aber nur teilweise auslesen; alternativ als robuste Quelle die ECB-PM nutzbar.",
+      "id": "ezb-2",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "EZB-Leitzinsen aktuell (Juli 2026): Einlagesatz 2,25 %, Hauptrefinanzierungssatz 2,40 %, Spitzenrefinanzierungssatz 2,65 %",
+      "behoerde": "EZB",
+      "typ": "Leitzinsentscheid",
+      "status": "in_kraft",
+      "kategorie": "Zinsumfeld & Geldpolitik",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Nach der Anhebung vom 11.06.2026 gelten seit dem 17.06.2026 folgende Leitzinsen: Einlagefazilität (der maßgebliche Steuerungssatz) 2,25 %, Hauptrefinanzierungsgeschäft 2,40 %, Spitzenrefinanzierungsfazilität 2,65 %. Der Einlagesatz ist seit März 2024 der zentrale geldpolitische Leitzins des Eurosystems.",
+      "auswirkungKreditentscheidung": "Der Einlagesatz bestimmt die kurzfristigen Geldmarktzinsen (Euribor) und damit direkt die Refinanzierungskosten der Banken für variable und kurzfristige Kredite: Ratenkredit-, Dispo- und variable Baufinanzierungszinsen sowie Forward-Aufschläge orientieren sich eng daran. Langfristige Baufi-Sollzinsen (10-/15-Jahres-Bindung) hängen dagegen stärker von den Bundesanleihe-/Swap-Renditen ab und reagieren nur mittelbar. Für die Kalkulation bedeutet das erhöhte, nicht mehr fallende Sollzinsen.",
+      "praxisTipp": "Bei Ratenkrediten und variablen Baufi-Bausteinen mit dem aktuellen Zinsniveau rechnen und keine baldigen Senkungen unterstellen. Kunden erklären, dass Bauzinsen nicht 1:1 dem Leitzins folgen, sondern der Rendite 10-jähriger Bundesanleihen.",
+      "rechtsgrundlage": "Geldpolitischer Beschluss des EZB-Rats (Art. 127 AEUV, ESZB-Satzung)",
+      "quelleUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "gueltigAb": "2026-06-17",
+      "letzteAenderung": "2026-06-11",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "id": "ezb-1",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "Nächster EZB-Zinsentscheid am 23.07.2026 – weitere Anhebung möglich",
+      "behoerde": "EZB",
+      "typ": "Leitzinsentscheid (Termin)",
+      "status": "kommend",
+      "kategorie": "Zinsumfeld & Geldpolitik",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Die nächste geldpolitische Sitzung des EZB-Rats findet am 23.07.2026 statt (Bekanntgabe 14:15 Uhr, Pressekonferenz 14:45 Uhr). Weitere Sitzungen 2026: 10.09., 29.10. und 17.12. Bei anhaltender Inflation über dem 2-%-Ziel sind weitere Erhöhungen nicht ausgeschlossen.",
+      "auswirkungKreditentscheidung": "Rund um Zinsentscheide können Banken Baufi-Konditionen kurzfristig anpassen. Bindefristen von Kreditangeboten und Sollzinsbindungszusagen sollten mit Blick auf den Termin gesteuert werden; steigt die Markterwartung weiterer Erhöhungen, ziehen die langfristigen Bauzinsen oft schon vor dem Entscheid an.",
+      "praxisTipp": "Vor dem 23.07. abgegebene Angebote möglichst zeitnah zur Annahme bringen. Kunden auf mögliche Konditionsänderung nach dem Entscheid hinweisen; bei erwarteter Erhöhung Zinssicherung frühzeitig fixieren.",
+      "rechtsgrundlage": "Sitzungskalender des EZB-Rats 2026",
+      "quelleUrl": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+      "gueltigAb": "2026-07-23",
+      "letzteAenderung": "2026-07-08",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Sitzungstermin 23.07.2026 sowie 10.09./29.10./17.12.2026 und Uhrzeiten (14:15/14:45) gegen den EZB-Sitzungskalender bestätigt.",
+      "id": "ezb-4",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "CCD II-Umsetzungsgesetz: strengere Prüfung für Ratenkredite, Kleinkredite und BNPL ab 20.11.2026",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz (Umsetzung RL (EU) 2023/2225) inkl. AbsFinAG",
+      "status": "kommend",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "ratenkredit"
+      ],
+      "gueltigAb": "2026-11-20",
+      "rechtsgrundlage": "RL (EU) 2023/2225 (CCD II); deutsches Umsetzungsgesetz; Absatzfinanzierungsaufsichtsgesetz (AbsFinAG)",
+      "zusammenfassung": "Deutschland setzt die neue EU-Verbraucherkreditrichtlinie (CCD II) um: Bundestag-Beschluss am 17.04.2026, Befassung des Bundesrats am 08.05.2026, Anwendung ab 20.11.2026. Neu einbezogen werden Kleinkredite bis 200 EUR, zins- und gebührenfreie Kredite sowie 'Buy-now-pay-later'. Mit dem AbsFinAG kann die BaFin auch Kreditgeber/Händler ohne Banklizenz beaufsichtigen. Verbraucher erhalten ein Recht auf menschliche Überprüfung automatisierter Kreditwürdigkeitsprüfungen; Zinsobergrenzen (Wucher) werden gesetzlich verankert.",
+      "auswirkungKreditentscheidung": "Eine verpflichtende, dokumentierte Kreditwürdigkeitsprüfung gilt künftig auch bei Kleinst-, 0 %- und BNPL-Finanzierungen, die bislang oft formlos vergeben wurden - das führt zu mehr Ablehnungen bei dünner Bonität. Vollautomatisierte Ablehnungen brauchen eine nachprüfbare menschliche Letztentscheidung, und der Ratenkreditprozess erfordert mehr Vorvertragsinformation und Dokumentation.",
+      "praxisTipp": "Prozesse und Dokumentation für Ratenkredit/BNPL bis 20.11.2026 anpassen: vollständige Bonitäts- und Haushaltsprüfung auch bei Kleinkrediten, nachweisbare menschliche Letztentscheidung vorhalten. Kunden darauf vorbereiten, dass auch 0 %-Finanzierungen künftig eine echte Bonitätsprüfung durchlaufen.",
+      "quelleUrl": "https://www.bundesregierung.de/breg-de/aktuelles/schutz-kreditvertraege-2382528",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-05-08",
+      "korrekturNotiz": "Bestätigt: Bundestag 17.04.2026, Anwendung 20.11.2026, AbsFinAG (BaFin-Aufsicht über Nicht-Bank-Kreditgeber/POS-Finanzierer), BNPL/0 %/Kleinkredite <=200 EUR, Recht auf menschliche Prüfung. Hinweis: Bundesrat hat am 08.05.2026 einem Teilaspekt (Schuldnerberatungsgesetz) die Zustimmung versagt; das Anwendungsdatum 20.11.2026 steht dennoch fest.",
+      "id": "aktuell-6",
+      "quellbereich": "aktuell",
+      "normRefs": [
+        "eu-ccd2"
+      ]
+    },
+    {
+      "titel": "Vermittlerpflichten Immobiliardarlehen (§ 34i GewO, ESIS-Merkblatt, Koppelungsverbot)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Vermittlerpflichten & Vergütung",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2016-03-21",
+      "letzteAenderung": "2016-03-21",
+      "rechtsgrundlage": "§ 34i GewO (Erlaubnis, Koppelungsverbot Abs. 3), ImmVermV; ESIS/vorvertragl. Information über § 491a BGB, Art. 247 EGBGB",
+      "zusammenfassung": "Wer Immobiliar-Verbraucherdarlehen gewerblich vermittelt oder dazu berät, braucht eine Erlaubnis nach § 34i GewO (Zuverlässigkeit, geordnete Vermögensverhältnisse, Berufshaftpflicht, Sachkunde). Hinzu kommen Wohlverhaltens-, Beratungs- und Dokumentationspflichten, die Aushändigung des Europäischen Standardisierten Merkblatts (ESIS) und ein grundsätzliches Koppelungsverbot (Darlehen darf nicht zwingend an andere Finanzprodukte gebunden werden, § 34i Abs. 3 GewO).",
+      "auswirkungKreditentscheidung": "Die Pflichten formen den Ablauf: Ohne rechtzeitiges ESIS-Merkblatt und ordnungsgemäße Beratungsdokumentation ist die Vermittlung angreifbar; fehlerhafte vorvertragliche Information kann Widerrufsfristen verlängern und die Durchsetzbarkeit gefährden. Das Koppelungsverbot begrenzt, welche Zusatzprodukte die Bank zur Bedingung machen darf - erlaubt bleiben zulässige Bündel (z. B. Konto/RSV als Option), nicht aber Zwangskopplungen. Verstöße können Erlaubnis und Provision kosten.",
+      "praxisTipp": "ESIS immer rechtzeitig vor Vertragsschluss und produktkonkret aushändigen, Beratung/Empfehlung nachvollziehbar protokollieren (Bedarf, Alternativen, Empfehlungsgrund). Sachkunde/Weiterbildung (20 Std./Jahr) und Haftpflicht aktuell halten. Zusatzprodukte nur als echte Option anbieten, nie als Bedingung der Zusage darstellen.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/gewo/__34i.html",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "stand": "2026-07-08",
+      "id": "recht-7",
+      "quellbereich": "recht",
+      "normRefs": [
+        "gewo-34i",
+        "immvermv-1",
+        "bgb-491a"
+      ]
+    },
+    {
+      "titel": "Wohnimmobilienkreditrichtlinie (MCD): Prüfpflicht, Kopplungsverbot, Beratungspflichten",
+      "behoerde": "EU",
+      "typ": "Richtlinie (national umgesetzt)",
+      "status": "in_kraft",
+      "kategorie": "Vermittlerpflichten & Vergütung",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Die EU-Wohnimmobilienkreditrichtlinie (2014/17/EU, MCD) ist seit 21.03.2016 in deutsches Recht umgesetzt (u.a. §§ 491, 505a-505e BGB, § 18a KWG, § 34i GewO). Sie verpflichtet zur vorvertraglichen Kreditwürdigkeitsprüfung, zur Aushändigung des ESIS-Merkblatts, gewährt Widerrufsrechte, begrenzt Kopplungsgeschäfte und regelt Beratungs-, Wohlverhaltens- und Qualifikationspflichten der Vermittler.",
+      "auswirkungKreditentscheidung": "Ohne ordnungsgemäße Kreditwürdigkeitsprüfung darf ein Immobiliar-Verbraucherdarlehensvertrag nicht geschlossen werden; Verstöße führen zu Sanktionen (u.a. Ermäßigung des Sollzinses, erschwerte Kündigung durch die Bank). Das Kopplungsverbot begrenzt Zwangsprodukte (z.B. Pflicht-Restschuldversicherung) als Vergabebedingung und beeinflusst so die Angebots- und Konditionsgestaltung.",
+      "praxisTipp": "ESIS-Merkblatt und Widerrufsbelehrung korrekt und rechtzeitig aushändigen. Restschuldversicherung nur als optionales, separat kalkuliertes Angebot ohne Kopplungszwang platzieren. Vollständige, dokumentierte Bonitätsprüfung sichert die Wirksamkeit des Vertrags und schützt vor Rückabwicklungsrisiken.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__505a.html",
+      "rechtsgrundlage": "RL 2014/17/EU (MCD); §§ 505a-505e BGB; § 18a KWG; § 34i GewO",
+      "gueltigAb": "2016-03-21",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-14",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "eu-mcd",
+        "bgb-505a",
+        "bgb-505b",
+        "bgb-505c",
+        "bgb-505d",
+        "bgb-505e",
+        "kredwg-18a",
+        "gewo-34i"
+      ]
+    },
+    {
+      "titel": "Darlehensvermittlungsvertrag (§§ 655a-655d BGB): Erfolgsabhängige Vergütung, Nebenentgeltverbot und Umschuldungs-Verschlechterungsverbot",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Vermittlerpflichten & Vergütung",
+      "betrifft": [
+        "ratenkredit",
+        "baufi"
+      ],
+      "zusammenfassung": "Bei der Vermittlung von Verbraucherdarlehen entsteht eine Vermittlervergütung des Verbrauchers nur, wenn das Darlehen tatsächlich ausgezahlt wird UND das Widerrufsrecht erloschen ist (§ 655c BGB). Bei Umschuldung eines dem Vermittler bekannten Altdarlehens besteht der Vergütungsanspruch nur, wenn sich der effektive Jahreszins nicht erhöht. Nebenentgelte für die Vermittlung sind grundsätzlich unzulässig; § 655a verpflichtet zu Textform-Offenlegung von Vergütung und Zahlungen des Darlehensgebers.",
+      "auswirkungKreditentscheidung": "Die Norm steuert, ob und wie eine Vermittlung wirtschaftlich zulässig ist: Eine Umschuldung, die den Effektivzins erhöht, darf gegenüber dem Verbraucher nicht vergütet werden - solche 'Verschlechterungs-Umschuldungen' sind kein tragfähiges Ergebnis. Verdeckte Doppel-/Nebenprovisionen können den Vergütungsanspruch entfallen lassen und Widerrufs-/Rückabwicklungsrisiken auslösen.",
+      "praxisTipp": "Vergütung nur bei Auszahlung + abgelaufenem Widerruf ansetzen; bei Umschuldungen den neuen Effektivzins gegen den alten rechnen und nur bei Verbesserung als Kundenvergütung darstellen. Vergütung und Provision des Darlehensgebers immer in Textform offenlegen, keine zusätzlichen Nebenentgelte vereinbaren.",
+      "rechtsgrundlage": "§§ 655a, 655b, 655c, 655d BGB",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__655c.html",
+      "gueltigAb": "",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-8",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Kreditwürdigkeitsprüfung bei Verbraucherdarlehen (§§ 505a, 505d BGB) inkl. Sanktionen bei Verstoß",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi",
+        "ratenkredit"
+      ],
+      "gueltigAb": "2016-03-21",
+      "letzteAenderung": "2016-03-21",
+      "rechtsgrundlage": "§ 505a BGB, § 505d BGB (zivilrechtlich); Umsetzung Wohnimmobilienkreditrichtlinie 2014/17/EU",
+      "zusammenfassung": "§ 505a BGB verpflichtet den Darlehensgeber, vor Vertragsschluss die Kreditwürdigkeit zu prüfen. Für Allgemein-Verbraucherdarlehen (Ratenkredit) darf der Vertrag nur geschlossen werden, wenn 'keine erheblichen Zweifel' bestehen; bei Immobiliar-Verbraucherdarlehen gilt der strengere, zukunftsgerichtete Maßstab, dass es 'wahrscheinlich ist, dass der Darlehensnehmer seinen Verpflichtungen vertragsgemäß nachkommt'. § 505d BGB regelt die zivilrechtlichen Folgen bei Verstoß.",
+      "auswirkungKreditentscheidung": "Der Prüfungsmaßstab entscheidet direkt über Annahme/Ablehnung: Beim Ratenkredit reicht Fehlen 'erheblicher Zweifel', bei der Baufi muss die dauerhafte Tragfähigkeit positiv wahrscheinlich sein - deshalb lehnen Banken Baufi bei knapper Haushaltsrechnung strenger ab. Bei Verstoß gegen § 505a sanktioniert § 505d BGB die Bank hart: Ermäßigung des Sollzinses auf den marktüblichen Zinssatz zum Abschlusszeitpunkt UND jederzeitiges fristloses Kündigungsrecht des Kunden OHNE Vorfälligkeitsentschädigung; zudem kann die Bank keine Ansprüche aus Pflichtverletzungen herleiten, die bei ordnungsgemäßer Prüfung zur Ablehnung geführt hätten. Deshalb verlangen Banken lückenlose Einkommens-/Ausgabennachweise und dokumentieren die Haushaltsrechnung penibel.",
+      "praxisTipp": "Reiche vollständige, plausible Unterlagen (Gehalt/BWA, bestehende Verpflichtungen, SCHUFA) ein und rechne selbst eine belastbare Haushaltsrechnung mit Puffer. Bei Baufi den zukunftsgerichteten Maßstab bedienen: Anschlussfinanzierungs- und Zinsänderungsrisiko, Renteneintritt und Bewirtschaftungskosten offen darstellen. Keine 'geschönten' Ausgaben - die Bank haftet für Fehlprüfung, prüft daher lieber konservativ.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__505a.html",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "stand": "2026-07-08",
+      "id": "recht-1",
+      "quellbereich": "recht",
+      "normRefs": [
+        "bgb-505a",
+        "bgb-505d",
+        "eu-mcd"
+      ]
+    },
+    {
+      "titel": "§ 18a KWG: Kreditwürdigkeitsprüfung bei Verbraucherdarlehen - Werthaltigkeit reicht nicht",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi",
+        "ratenkredit"
+      ],
+      "zusammenfassung": "§ 18a KWG verpflichtet Institute, vor Abschluss eines Verbraucherdarlehens die Kreditwürdigkeit eingehend zu prüfen. Bei Immobiliar-Verbraucherdarlehen darf der Vertrag nur geschlossen werden, wenn es wahrscheinlich ist, dass der Darlehensnehmer seinen Verpflichtungen vertragsgemäß nachkommt. Die Prüfung darf sich NICHT hauptsächlich auf einen den Darlehensbetrag übersteigenden Immobilienwert oder auf angenommene Wertsteigerungen stützen.",
+      "auswirkungKreditentscheidung": "Kernnorm für Annahme/Ablehnung von Privatkrediten: Entscheidend ist die nachhaltige Kapitaldienstfähigkeit aus dem Einkommen, nicht der Objektwert. Selbst bei hohem Objektwert und niedrigem Beleihungsauslauf muss die Bank ablehnen, wenn das laufende Einkommen die Rate dauerhaft nicht trägt. Verstöße lösen zivilrechtliche Sanktionen aus (u.a. Ermäßigung des Sollzinses, erschwerte Kündigung durch die Bank).",
+      "praxisTipp": "Haushaltsrechnung (Einnahmen/Ausgaben, Bestandsverbindlichkeiten) sauber und nachhaltig darstellen; künftige Einkommensbrüche (Rentenlücke, befristete Einkünfte, Elternzeit) offenlegen und mit Puffer rechnen. Das Argument 'die Immobilie ist doch die Sicherheit' trägt gegenüber der Bank NICHT.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/kredwg/__18a.html",
+      "rechtsgrundlage": "§ 18a KWG i.V.m. §§ 505a-505d BGB",
+      "gueltigAb": "2016-03-21",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-6",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "kredwg-18a",
+        "bgb-505a",
+        "bgb-505b",
+        "bgb-505c",
+        "bgb-505d"
+      ]
+    },
+    {
+      "titel": "Immobiliar-Kreditwürdigkeitsprüfungsleitlinien-Verordnung (ImmoKWPLV)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2018-05-01",
+      "letzteAenderung": "2018-05-01",
+      "rechtsgrundlage": "ImmoKWPLV (Verordnung v. 24.04.2018, BGBl. I S. 529) auf Grundlage § 505e BGB / § 18a Abs. 10a KWG",
+      "zusammenfassung": "Die ImmoKWPLV (in Kraft seit 01.05.2018) konkretisiert die Kriterien und Methoden der Kreditwürdigkeitsprüfung bei Immobiliar-Verbraucherdarlehen nach §§ 505a, 505b BGB und § 18a KWG. Sie legt fest, welche Faktoren zu Einkommen, Ausgaben, Vermögen und Verpflichtungen wie einzubeziehen sind und dass die Gesamtbewertung auf die wahrscheinliche vertragsgemäße Erfüllung abzielt.",
+      "auswirkungKreditentscheidung": "Die Verordnung standardisiert, WAS die Bank abfragen und plausibilisieren muss - z. B. Berücksichtigung absehbarer Einkommensänderungen (Elternzeit, Renteneintritt, Befristung) und laufender Verpflichtungen. Dadurch werden Anträge, bei denen künftige Einkommensrückgänge (etwa Renteneintritt innerhalb der Zinsbindung) nicht abgedeckt sind, häufiger abgelehnt oder mit höherer Anfangstilgung/kürzerer Laufzeit konditioniert.",
+      "praxisTipp": "Antizipiere die von der ImmoKWPLV geforderten Faktoren aktiv: Rentenlücke, auslaufende Befristungen und geplante Familienphasen im Antrag adressieren und mit tragfähiger Rechnung unterlegen. Das nimmt der Bank die Ablehnungsgründe vorweg.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/immokwplv/BJNR052900018.html",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: Inkrafttreten 01.05.2018, Rechtsgrundlage § 505e BGB und § 18a Abs. 10a KWG, URL gültig.",
+      "stand": "2026-07-08",
+      "id": "recht-4",
+      "quellbereich": "recht",
+      "normRefs": [
+        "immokwplv-1",
+        "immokwplv-2",
+        "immokwplv-3",
+        "immokwplv-4",
+        "bgb-505e",
+        "kredwg-18a"
+      ]
+    },
+    {
+      "titel": "Bewertungsgrundlage der Immobiliar-Kreditwürdigkeitsprüfung (§ 505b BGB) - Immobilienwert nicht allein maßgeblich",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2016-03-21",
+      "letzteAenderung": "2016-03-21",
+      "rechtsgrundlage": "§ 505b Abs. 1-4 BGB (Grundlage/Bewertung der Kreditwürdigkeit)",
+      "zusammenfassung": "§ 505b BGB bestimmt, auf welcher Grundlage geprüft wird. Zentral: Nach § 505b Abs. 2 darf die Kreditwürdigkeitsprüfung NICHT hauptsächlich darauf gestützt werden, dass der Wert der Wohnimmobilie den Darlehensbetrag übersteigt, oder auf die Annahme, dass der Immobilienwert zunimmt. Ausnahme: Der Darlehensvertrag dient dem Bau oder der Renovierung der Wohnimmobilie.",
+      "auswirkungKreditentscheidung": "Ein hoher Beleihungswert / niedriger Beleihungsauslauf allein rechtfertigt KEINE Kreditzusage - die Bank muss die Kapitaldienstfähigkeit aus Einkommen tragfähig belegen. Reine 'Substanzfinanzierungen' (viel Immobilienwert, dünnes Einkommen) werden abgelehnt oder mit Zusatzsicherheiten/Tilgung nachgebessert. Nur bei Bau-/Renovierungsdarlehen darf der (künftige) Wertzuwachs stärker berücksichtigt werden, was solche Vorhaben etwas leichter genehmigungsfähig macht.",
+      "praxisTipp": "Nicht mit 'die Immobilie ist ja mehr wert' argumentieren - das trägt rechtlich nicht. Stelle immer die laufende Kapitaldienstfähigkeit in den Vordergrund. Bei Modernisierungs-/Sanierungsvorhaben die Bau-/Renovierungsausnahme aktiv nutzen und den wertsteigernden Zweck (inkl. energetischer Maßnahmen) sauber dokumentieren.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__505b.html",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "stand": "2026-07-08",
+      "id": "recht-2",
+      "quellbereich": "recht",
+      "normRefs": [
+        "bgb-505b"
+      ]
+    },
+    {
+      "titel": "KfW-/BEG-Förderprogramme (WEF 300, KFN 297/298, Wohngebäude 261, Heizung 458) als Finanzierungsbaustein",
+      "behoerde": "Gesetzgeber",
+      "typ": "Förderprogramm/Verwaltungsvorschrift (BEG)",
+      "status": "in_kraft",
+      "kategorie": "Förderprogramme & Finanzierung",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Zinsverbilligte KfW-Förderdarlehen und Zuschüsse sind fester Bestandteil vieler Baufinanzierungen. Wohneigentum für Familien (KfW 300) bietet seit 23.10.2025 rund 1,12 % Sollzins (statt 1,71 %) bis 270.000 EUR bei Einkommens- und Effizienzhaus-40-Grenzen; Klimafreundlicher Neubau (297/298, Grundstandard EH40/QNG, 2026 zusätzlich neues EH55-Niveau), Wohngebäude-Kredit 261 (bis 150.000 EUR/WE + Tilgungszuschuss) und Heizungsförderung 458 (30-70 % Zuschuss) ergänzen die Struktur.",
+      "auswirkungKreditentscheidung": "KfW-Tranchen senken den durchschnittlichen Sollzins und damit die monatliche Rate - dadurch verbessert sich die Kapitaldienstfähigkeit in der Haushaltsrechnung, und Fälle, die zum Marktzins gescheitert wären, werden tragfähig. Der Förderkredit verringert zudem den bankseitig zu refinanzierenden Betrag und kann den Beleihungsauslauf des teureren Bankdarlehens senken (bessere Kondition). Wegfall/Deckelung von Fördermitteln (Budget 297/298) kann Finanzierungen kippen.",
+      "praxisTipp": "Förderfähigkeit (Kinder<18, Einkommensgrenze, kein Voreigentum 10 J., EH40/QNG) vor Objektfestlegung prüfen und KfW-Tranche in die Gesamtkalkulation einrechnen; Antrag vor Vorhabenbeginn stellen. Budgetstopps (KfW 297/298) laufend beobachten - eingeplante Förderung ohne Zusage ist ein Ablehnungsrisiko.",
+      "rechtsgrundlage": "Bundesförderung effiziente Gebäude (BEG); KfW-Programm 300/297/298/261/458",
+      "quelleUrl": "https://www.kfw.de/inlandsfoerderung/",
+      "gueltigAb": "",
+      "letzteAenderung": "2025-10-23",
+      "korrekturNotiz": "WEF 300 bestätigt (1,12 % statt 1,71 %, bis 270.000 EUR, seit 23.10.2025); 261 (bis 150.000 EUR/WE + Tilgungszuschuss) und Heizung 458 (30-70 %) plausibel bestätigt. Korrektur bei 297/298: Grundstandard ist Effizienzhaus 40 mit QNG (nicht EH55); 2026 wurde in KFN NEU ein EH55-Niveau eingeführt (Zins ~1,0 %). Die ursprüngliche Formulierung 'EH55 verlängert bis 31.12.2026' war ungenau und wurde ersetzt. Budget/Konditionen laufend gegen aktuelle KfW-Merkblätter prüfen.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-2",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "SCHUFA-Score-Reform (12 Kriterien) und EuGH-Rechtsprechung zu automatisierten Kreditentscheidungen",
+      "behoerde": "Rechtsprechung",
+      "typ": "EuGH-Urteil (Art. 22 DSGVO) + Score-Reform",
+      "status": "in_kraft",
+      "kategorie": "Scoring, Datenschutz & KI",
+      "betrifft": [
+        "baufi",
+        "ratenkredit",
+        "gewerbe"
+      ],
+      "gueltigAb": "2026-03-17",
+      "rechtsgrundlage": "Art. 22 DSGVO; EuGH C-634/21 (SCHUFA-Scoring, 07.12.2023); EuGH-Urteil zur Nachvollziehbarkeit (Februar 2025); ergänzend BGH-Urteil (Dezember 2025)",
+      "zusammenfassung": "Auf Basis der EuGH-Rechtsprechung (C-634/21: SCHUFA-Scoring ist automatisierte Einzelentscheidung nach Art. 22 DSGVO, wenn der Score für die Kreditentscheidung massgeblich ist; Februar-2025-Urteil zur verständlichen Erläuterung) und eines BGH-Urteils (12/2025) hat die SCHUFA zum 17.03.2026 ein neues Score-Modell mit 12 offengelegten Kriterien und einer Skala von 100 bis 999 eingeführt. Betroffene haben Anspruch darauf, nachzuvollziehen, welche Daten wie in die automatisierte Entscheidung eingeflossen sind (Gewichtung/Formel bleiben Geschäftsgeheimnis); digitale Score-Einsicht ab 17.05.2026.",
+      "auswirkungKreditentscheidung": "Eine reine 'Score-zu-schlecht'-Ablehnung ohne menschliche Einzelfallwürdigung ist unzulässig, wenn der Score massgeblich war; Banken müssen Scores individuell würdigen und die Ablehnung erläutern können. Das verändert Ablehnungsbegründungen und macht Nachbesserung durch eine bessere Datenlage transparenter und angreifbarer.",
+      "praxisTipp": "Vor dem Antrag SCHUFA-Selbstauskunft prüfen und die 12 Kriterien (u.a. Zahlungshistorie, Anzahl Kreditanfragen, bestehende Verschuldung) optimieren. Bei Ablehnung menschliche Einzelfallprüfung und Erläuterung der massgeblichen Datenpunkte einfordern; Konto- und Kreditanfragen vor einer Baufi bündeln, um unnötige Score-Belastung zu vermeiden.",
+      "quelleUrl": "https://www.verbraucherzentrale.nrw/pressemeldungen/geld-versicherungen/neuer-schufascore-ab-17-maerz-was-sich-aendert-und-was-nicht-118286",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-03-17",
+      "korrekturNotiz": "Bestätigt: neues SCHUFA-Modell seit 17.03.2026, 12 offengelegte Kriterien, Skala 100-999, digitale Einsicht ab 17.05.2026; EuGH C-634/21 (07.12.2023) und EuGH-Urteil 02/2025 zur Nachvollziehbarkeit korrekt. Ergänzt: BGH-Urteil 12/2025 als weiterer Treiber. quelleUrl auf belastbarere Quelle (Verbraucherzentrale NRW) gesetzt.",
+      "id": "aktuell-8",
+      "quellbereich": "aktuell",
+      "normRefs": []
+    },
+    {
+      "titel": "Pfändungsfreigrenzen ab 01.07.2026 (Grundfreibetrag 1.587,40 EUR): Wirkung auf Haushaltsrechnung und Kapitaldienstfähigkeit",
+      "behoerde": "Gesetzgeber",
+      "typ": "Pfändungsfreigrenzenbekanntmachung",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "ratenkredit",
+        "baufi"
+      ],
+      "zusammenfassung": "Zum 01.07.2026 stieg der unpfändbare monatliche Grundfreibetrag auf 1.587,40 EUR (zuvor 1.555,00 EUR); ab 4.866,30 EUR Netto ist der übersteigende Teil voll pfändbar (Geltung bis 30.06.2027, Bekanntmachung im BGBl. Nr. 80 v. 26.03.2026). Der pfändbare/unpfändbare Einkommensanteil bestimmt, welcher Betrag realistisch für Kreditraten und im Verwertungsfall zur Verfügung steht.",
+      "auswirkungKreditentscheidung": "Banken orientieren Pauschalen/Mindestbelastungen in der Haushaltsrechnung an den Pfändungsfreigrenzen: Der unpfändbare Sockel plus Unterhaltszuschläge begrenzt die anrechenbare Kapitaldienstfähigkeit - bei knappen Fällen entscheidet die Aktualisierung über Annahme/Ablehnung oder die maximale Ratenhöhe. Höhere Freigrenzen senken zugleich den im Ernstfall pfändbaren Betrag und damit die Recovery-Erwartung der Bank.",
+      "praxisTipp": "Haushaltsrechnung mit den ab 01.07.2026 gültigen Werten und korrekten Unterhaltszuschlägen rechnen; bei mehreren Unterhaltspflichtigen erhöht sich der Freibetrag spürbar. Kunden mit knappem Nettoeinkommen nur mit realistischem, pfändungsfrei tragbarem Ratenspielraum vorlegen.",
+      "rechtsgrundlage": "§ 850c ZPO; Pfändungsfreigrenzenbekanntmachung 2026 (BGBl. Nr. 80 v. 26.03.2026)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/zpo/__850c.html",
+      "gueltigAb": "2026-07-01",
+      "letzteAenderung": "2026-07-01",
+      "korrekturNotiz": "Vollständig bestätigt: Grundfreibetrag 1.587,40 EUR (zuvor 1.555,00 EUR), Vollpfändbarkeit ab 4.866,30 EUR netto, Bekanntmachung BGBl. Nr. 80 v. 26.03.2026, Geltung 01.07.2026-30.06.2027.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-7",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Bank Lending Survey Deutschland Q1 2026: Wohnungsbaukredite +4 %, Konsumkredite +11 % strenger",
+      "behoerde": "Bundesbank",
+      "typ": "Statistische Erhebung",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi",
+        "ratenkredit"
+      ],
+      "zusammenfassung": "Die deutschen Teilnehmer des BLS (April 2026, Q1) verschärften die Kreditrichtlinien netto: Wohnungsbaukredite +4 % (nach +11 % im Vorquartal – also etwas geringere Straffung), Konsumenten-/sonstige Kredite an Haushalte +11 %, Unternehmenskredite +16 %. Die Kreditnachfrage privater Haushalte sank erstmals seit 2023. Begründung: gestiegenes Kreditrisiko, schwache Konjunktur und geringere Risikotoleranz.",
+      "auswirkungKreditentscheidung": "Konkret für den deutschen Markt: Baufi-Standards nur noch leicht straffer (leichte Entspannung ggü. Vorquartal), aber weiter restriktiv – kein Zurück zu lockeren Bedingungen. Ratenkredite spürbar strenger: höhere Bonitätsschwellen, mehr Ablehnungen. Wegen sinkender Nachfrage kämpfen Banken bei Top-Bonitäten teils wettbewerbsbedingt um Kunden (bessere Konditionen für sehr gute Profile).",
+      "praxisTipp": "Ratenkredit-Anfragen schwächerer Bonität gezielt bei kulanteren Häusern platzieren. Bei einwandfreier Bonität den Wettbewerb der Banken um gute Kunden nutzen und mehrere Angebote einholen.",
+      "rechtsgrundlage": "Bank Lending Survey für Deutschland (nationale Ergebnisse der Eurosystem-Erhebung, Deutsche Bundesbank)",
+      "quelleUrl": "https://www.bundesbank.de/de/presse/pressenotizen/april-ergebnisse-der-umfrage-zum-kreditgeschaeft-bank-lending-survey-in-deutschland-936696",
+      "gueltigAb": "2026-04-28",
+      "letzteAenderung": "2026-04-28",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "quelleUrl korrigiert: richtige April-2026-Pressenotiz endet auf -936696 (nicht -945432). Kennzahlen (Wohnungsbau +4 % nach +11 %, Konsum +11 %, Unternehmen +16 %, 33 Banken, Haushaltsnachfrage erstmals seit 2023 rückläufig) gegen die Bundesbank-Pressenotiz bestätigt.",
+      "id": "ezb-10",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "AFS/BaFin warnen vor hohen Beleihungsausläufen (WIFSta-Daten Q4 2025)",
+      "behoerde": "AFS",
+      "typ": "Warnung / Monitoring-Ergebnis",
+      "status": "empfehlung",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2026-05-11",
+      "rechtsgrundlage": "AFS-/BaFin-Mitteilung vom 11.05.2026 (auf Basis Bundesbank-WIFSta, Q4 2025)",
+      "zusammenfassung": "Am 11.05.2026 haben AFS und BaFin auf Basis der neuen WIFSta-Daten (Q4 2025) vor lockeren Kreditvergabestandards gewarnt: durchschnittlicher Beleihungsauslauf (LTV) 83 %, Schuldendienstquote (DSTI) rund 38 % und 14 % der Neukredite mit LTV über 100 % (Darlehen übersteigt den Immobilienwert). Der AFS behält sich weitere makroprudenzielle Massnahmen ausdrücklich vor; Bundesbank/BaFin prüfen zusätzliche Sicherheiten und risikomindernde Faktoren vertieft.",
+      "auswirkungKreditentscheidung": "Banken werden bei sehr hohen Beleihungsausläufen (über 90-100 %) und hoher Schuldendienstquote vorsichtiger: strengere Prüfung, Zinsaufschläge oder Ablehnung von Voll-/110 %-Finanzierungen. Zugleich steigt die Wahrscheinlichkeit künftiger verbindlicher Vergabebeschränkungen (z.B. LTV- oder DSTI-Obergrenzen), die die Kreditvergabe direkt begrenzen würden.",
+      "praxisTipp": "Vollfinanzierungen werden schwerer und teurer - Eigenkapital- und Nebenkostenabdeckung frühzeitig mit dem Kunden klären und die DSTI möglichst unter rund 40 % halten. Mit möglichen künftigen LTV-/Schuldendienst-Grenzen rechnen und Finanzierungen entsprechend robust aufstellen.",
+      "quelleUrl": "https://www.afs-bund.de/afs/Content/DE/Pressemitteilungen/AFS-Aktivitaeten/2026/2026_05_11_WiFSta.html",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-05-11",
+      "korrekturNotiz": "Vollständig bestätigt (AFS/BaFin 11.05.2026: LTV 83 %, DSTI ~38 %, 14 % der Neukredite LTV>100 %; quelleUrl exakt korrekt). Ergänzt: vertiefte Prüfung zusätzlicher Sicherheiten angekündigt.",
+      "id": "aktuell-9",
+      "quellbereich": "aktuell",
+      "normRefs": []
+    },
+    {
+      "titel": "Restschuldversicherung: Provisionsdeckel (§ 50a VAG), 7-Tage-Wartefrist (§ 7a VVG) und Kopplungsverbot (§ 492a BGB)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Vermittlerpflichten & Vergütung",
+      "betrifft": [
+        "ratenkredit",
+        "baufi"
+      ],
+      "zusammenfassung": "Bei Restschuld-/Restkreditversicherungen (RSV) darf die Abschlussprovision seit 01.07.2022 höchstens 2,5 % der versicherten Darlehenssumme betragen (§ 50a VAG); zuvor gingen teils 50-80 % der Prämie als Provision. Seit 01.01.2025 (Zukunftsfinanzierungsgesetz) verlangt § 7a VVG eine 7-Tage-Wartefrist: Die RSV zum Allgemein-Verbraucherdarlehen darf frühestens eine Woche nach Kreditabschluss gezeichnet werden - Verstoß macht die RSV nichtig. § 492a BGB verbietet die Kopplung des Kredits an eine RSV.",
+      "auswirkungKreditentscheidung": "Die Kreditvergabe darf NICHT vom RSV-Abschluss abhängig gemacht werden - eine Ablehnung/Konditionsverschlechterung wegen fehlender RSV ist unzulässig. RSV-Prämien fließen in die 'zusammenhängenden Kosten' und damit in den effektiven Jahreszins ein und verändern die Gesamtkostenbetrachtung; überteuerte oder falsch getrennte RSV kann Effektivzins- und Widerrufsfehler auslösen (Sanktionsrisiko, vgl. EuGH C-472/23).",
+      "praxisTipp": "RSV strikt getrennt und frühestens 7 Tage nach dem Kreditvertrag anbieten, nie als Bedingung darstellen; Nutzen/Preis offen kalkulieren. Provision im 2,5-%-Rahmen halten und RSV-Kosten korrekt in den Effektivzins einrechnen - sonst drohen Nichtigkeit der RSV und Zinssanktionen beim Kredit.",
+      "rechtsgrundlage": "§ 50a VAG; § 7a VVG; § 492a BGB",
+      "quelleUrl": "https://www.gesetze-im-internet.de/vag_2016/__50a.html",
+      "gueltigAb": "2025-01-01",
+      "letzteAenderung": "2025-01-01",
+      "korrekturNotiz": "Alle drei Normen bestätigt: § 50a VAG (Provisionsdeckel 2,5 %, seit 01.07.2022), § 7a VVG (7-Tage-Wartefrist, seit 01.01.2025, Nichtigkeit bei Verstoss), § 492a BGB (Kopplungsverbot). Referenz EuGH C-472/23 verifiziert (Urteil 13.02.2025, Lexitor): betrifft die transparente Angabe des effektiven Jahreszinses/Kosten - Bank kann bei Verstoss den Zins-/Kostenanspruch verlieren; als Beleg für Effektivzins-/Widerrufsrisiko passend zitiert.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-5",
+      "quellbereich": "luecken",
+      "normRefs": [
+        "bgb-492a"
+      ]
+    },
+    {
+      "titel": "Effektivzins- und Werbevorgaben bei Kreditwerbung (PAngV 2022, § 17 i. V. m. § 16)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "alle"
+      ],
+      "gueltigAb": "2022-05-28",
+      "letzteAenderung": "2022-05-28",
+      "rechtsgrundlage": "§ 17 PAngV 2022 (Werbung für Verbraucherdarlehen: Pflichtangaben; repräsentatives Beispiel und Zwei-Drittel-Regel in § 17 Abs. 4), § 16 PAngV 2022 (Berechnung des effektiven Jahreszinses, mit Anlage)",
+      "zusammenfassung": "Die PAngV schreibt vor, dass bei Werbung für Verbraucherdarlehen mit Zinssätzen oder Zahlen der effektive Jahreszins anzugeben ist und die Pflichtangaben (Soll-/effektiver Jahreszins, Nettodarlehensbetrag, Gesamtbetrag, Laufzeit, Raten) klar, verständlich und auffallend anhand eines repräsentativen Beispiels darzustellen sind. Nach der Zwei-Drittel-Regel muss der beworbene Effektivzins für mindestens zwei Drittel der zustande kommenden Verträge erreichbar sein.",
+      "auswirkungKreditentscheidung": "Nicht die Genehmigung selbst, aber die Konditionskommunikation ist reguliert: Banken/Vermittler dürfen keine unrealistischen 'Ab-Zinssätze' als Lockvogel bewerben. Der bonitätsabhängige Zins, den ein einzelner Kunde tatsächlich erhält, kann daher deutlich über dem beworbenen 2/3-Effektivzins liegen - das erklärt die Spanne zwischen Schaufenster-Kondition und individuellem Angebot. Verstöße sind wettbewerbs-/bußgeldbewehrt und werden abgemahnt.",
+      "praxisTipp": "In Werbung und Kundenkommunikation immer den effektiven Jahreszins mit repräsentativem Beispiel nennen, keine isolierten 'Ab-Zins'-Aussagen. Kunden früh erklären, dass der Individualzins bonitäts-, laufzeit- und beleihungsabhängig ist, damit die Differenz zum beworbenen 2/3-Zins nicht als Wortbruch wirkt.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/pangv_2022/__17.html",
+      "verifiziert": false,
+      "korrekturNotiz": "KORRIGIERT: Kreditwerbung ist in der geltenden PAngV 2022 in § 17 geregelt, NICHT in § 6a (das war die alte PAngV 1985). Effektivzinsberechnung in § 16 (+ Anlage), repräsentatives Beispiel und Zwei-Drittel-Regel in § 17 Abs. 4. Titel/Rechtsgrundlage/URL entsprechend korrigiert; Inkrafttreten 28.05.2022 bestätigt.",
+      "stand": "2026-07-08",
+      "id": "recht-6",
+      "quellbereich": "recht",
+      "normRefs": [
+        "pangv_2022-16",
+        "pangv_2022-17"
+      ]
+    },
+    {
+      "titel": "Widerrufsrecht bei Verbraucherdarlehen und 'Kaskadenverweis'-Rechtsprechung (§§ 495, 356b BGB)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "baufi",
+        "ratenkredit"
+      ],
+      "gueltigAb": "2016-06-21",
+      "letzteAenderung": "2020-03-26",
+      "rechtsgrundlage": "§§ 495, 356b BGB, Art. 247 EGBGB (Pflichtangaben/Widerrufsinformation); EuGH C-66/19 v. 26.03.2020 (Kaskadenverweis), BGH XI. Zivilsenat",
+      "zusammenfassung": "Verbraucher können Darlehensverträge binnen 14 Tagen widerrufen; die Frist beginnt erst mit ordnungsgemäßer Widerrufsinformation und vollständigen Pflichtangaben. Der EuGH (C-66/19, 26.03.2020) beanstandete den sog. Kaskadenverweis (Verweisketten in der Widerrufsinformation) für Allgemein-Verbraucherdarlehen; der BGH hält das gesetzliche Muster für Immobiliardarlehen wegen Gesetzlichkeitsfiktion dagegen für wirksam. Bei fehlerhaften Angaben verlängert sich die Widerrufsfrist erheblich ('Widerrufsjoker').",
+      "auswirkungKreditentscheidung": "Fehlerhafte Widerrufsinformation/Pflichtangaben halten das Widerrufsrecht offen und geben dem Kunden einen Ausstieg ohne Vorfälligkeitsentschädigung - ein starker Umschuldungs-/Verhandlungshebel. Deshalb pflegen Banken ihre Vertragsmuster streng nach BGH-Vorgaben und lehnen abweichende Individualtexte ab. Wichtig: Für Neuverträge wird das 'ewige Widerrufsrecht' durch die CCD-II-Umsetzung ab 20.11.2026 auf max. 12 Monate + 14 Tage begrenzt - der Joker verliert für neue Ratenkredite an Schlagkraft.",
+      "praxisTipp": "Bei Umschuldungs-/Ablösewünschen prüfen, ob die Widerrufsinformation und Pflichtangaben des Altvertrags fehlerhaft sind - dann Widerruf statt (teurer) Ablösung mit VFE erwägen und anwaltlich prüfen lassen. Bei Neuabschlüssen ab Ende 2026 Kunden nicht mehr mit unbefristetem Widerruf beraten; die Frist ist dann gedeckelt.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__356b.html",
+      "verifiziert": true,
+      "korrekturNotiz": "Inhaltlich bestätigt (EuGH C-66/19 v. 26.03.2020 zum Kaskadenverweis ergänzt). Hinweis: gültigAb 2016-06-21 markiert das Erlöschen der Altfall-Immobiliardarlehens-Widerrufe nach Art. 229 § 38 EGBGB; die Kernnormen §§ 495/356b gelten teils bereits seit 2014/2016.",
+      "stand": "2026-07-08",
+      "id": "recht-12",
+      "quellbereich": "recht",
+      "normRefs": [
+        "bgb-495"
+      ]
+    },
+    {
+      "titel": "BGH-Rechtsprechung zu Pflichtangaben und Vorfälligkeitsentschädigung (XI ZR 75/23, 22/24, 187/23)",
+      "behoerde": "Rechtsprechung",
+      "typ": "Urteil",
+      "status": "in_kraft",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2024-12-03",
+      "letzteAenderung": "2025-10-21",
+      "rechtsgrundlage": "BGH XI ZR 75/23 (03.12.2024), XI ZR 22/24 (20.05.2025), XI ZR 187/23 (21.10.2025); § 502 BGB, Art. 247 § 7 EGBGB",
+      "zusammenfassung": "Der BGH hat 2024/2025 präzisiert, welche Angaben zur Berechnung der Vorfälligkeitsentschädigung (VFE) klar und verständlich im Immobiliar-Verbraucherdarlehensvertrag stehen müssen. Die wesentlichen Berechnungsparameter sind zumindest in groben Zügen so anzugeben, dass der Verbraucher die VFE nachvollziehen kann (eine finanzmathematische Formel ist nicht erforderlich). Fehlen diese Angaben oder sind sie unvollständig/intransparent, verliert die Bank ihren VFE-Anspruch (§ 502 Abs. 2 Nr. 2 BGB).",
+      "auswirkungKreditentscheidung": "Bei vorzeitiger Rückzahlung/Umschuldung entscheidet die Qualität der Vertragsklausel darüber, ob überhaupt eine VFE anfällt: Sind die Pflichtangaben fehlerhaft, ist die VFE komplett ausgeschlossen und bereits gezahlte VFE ist rückforderbar (der BGH kippte u. a. eine verbreitete Sparkassen-Klausel). Banken haben ihre Vertragswerke und VFE-Berechnungen daraufhin überarbeitet; einige lehnen Sondertilgungs-/Ablöseszenarien restriktiver ab oder kalkulieren VFE konservativer. Für Umschuldungsberatung ist das ein starker Hebel.",
+      "praxisTipp": "Bei jeder Ablöse/Umschuldung die VFE-Klausel des Altvertrags prüfen: Enthält sie die vom BGH geforderten Berechnungsparameter transparent? Wenn nicht, VFE anfechten bzw. bereits gezahlte VFE zurückfordern - das kann die Umschuldung erst wirtschaftlich machen. Bei Neuabschlüssen auf saubere, BGH-konforme VFE-Angaben achten.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__502.html",
+      "verifiziert": true,
+      "korrekturNotiz": "Alle drei Aktenzeichen und Daten bestätigt: XI ZR 75/23 (03.12.2024), XI ZR 22/24 (20.05.2025, Sparkassen-Klausel), XI ZR 187/23 (21.10.2025).",
+      "stand": "2026-07-08",
+      "id": "recht-9",
+      "quellbereich": "recht",
+      "normRefs": [
+        "bgb-502"
+      ]
+    },
+    {
+      "titel": "EuGH C-472/23 (13.02.2025) - Zinsverlust-Sanktion bei fehlerhaftem Effektivzins/intransparenten Pflichtangaben",
+      "behoerde": "Rechtsprechung",
+      "typ": "Urteil",
+      "status": "in_kraft",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "ratenkredit",
+        "baufi"
+      ],
+      "gueltigAb": "2025-02-13",
+      "letzteAenderung": "2025-02-13",
+      "rechtsgrundlage": "EuGH Urt. v. 13.02.2025, C-472/23 (Verbraucherkreditrichtlinie 2008/48, Art. 10 Abs. 2); national § 494 BGB, Art. 247 EGBGB",
+      "zusammenfassung": "Der EuGH bestätigte seine verbraucherfreundliche Linie: Verstoßen Banken gegen ihre vorvertraglichen/vertraglichen Informationspflichten - etwa durch fehlerhafte Angabe des effektiven Jahreszinses oder durch Einbeziehung nicht geschuldeter Kosten in die Zinsberechnung - kann der vollständige Verlust des Anspruchs auf Zinsen und Kosten als unionsrechtskonforme Sanktion zulässig sein. Der Effektivzins muss klar und an prominenter Stelle korrekt angegeben sein.",
+      "auswirkungKreditentscheidung": "Fehlerhafte Zins-/Kostenangaben werden für Banken existenziell teuer (Zins- und Kostenverlust), weshalb Kreditgeber ihre Vertrags- und Berechnungssysteme verschärft prüfen und standardisieren. Für Kunden entsteht ein Prüf-/Rückforderungshebel bei laufenden und abgelösten Krediten mit falschem Effektivzins. Praktisch führt das zu sorgfältigeren, aber auch formalistischeren Kreditprozessen und weniger Spielraum für 'kreative' Kostenbestandteile.",
+      "praxisTipp": "Bei Bestandsverträgen den ausgewiesenen Effektivzins gegen die tatsächliche Kostenstruktur gegenrechnen - werden laufzeitunabhängige Entgelte oder Kosten falsch einbezogen, lohnt die anwaltliche Prüfung auf Zins-/Kostenrückforderung. Bei Neuvermittlung nur Angebote mit korrektem, vollständigem Effektivzins weiterreichen.",
+      "quelleUrl": "https://curia.europa.eu/juris/liste.jsf?num=C-472/23",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "stand": "2026-07-08",
+      "id": "recht-10",
+      "quellbereich": "recht",
+      "normRefs": [
+        "bgb-494"
+      ]
+    },
+    {
+      "titel": "Sittenwidrigkeit/Zinswucher (§ 138 BGB): Zinsobergrenze für Ratenkredite nach BGH-Rechtsprechung",
+      "behoerde": "Rechtsprechung",
+      "typ": "Gesetz + st. BGH-Rechtsprechung",
+      "status": "in_kraft",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "ratenkredit"
+      ],
+      "zusammenfassung": "Nach § 138 BGB und ständiger BGH-Rechtsprechung ist ein Ratenkredit sittenwidrig (nichtig), wenn ein auffälliges Missverhältnis zwischen Leistung und Gegenleistung besteht. Faustformel: relativer Verstoß bei einem effektiven Jahreszins von rund dem Doppelten des marktüblichen Effektivzinses; ergänzend gilt ein absoluter Maßstab von etwa +12 Prozentpunkten über dem Marktzins. In der gestiegenen Zinsphase 2026 verschiebt sich die absolute Grenze mit dem Marktniveau.",
+      "auswirkungKreditentscheidung": "Effektivzinsen, die die Wucher-/Sittenwidrigkeitsschwelle reißen (typisch bei bonitätsschwachen Kunden, Umschuldungen, Vermittlerzuschlägen), machen den Vertrag nichtig - der Darlehensgeber verliert den Zinsanspruch. Seriöse Banken deckeln daher die risikoadjustierte Bepreisung; überzogene Zinsangebote sind kein tragfähiges Ergebnis, sondern ein Rechtsrisiko.",
+      "praxisTipp": "Effektivzins-Angebote gegen das aktuelle Marktniveau (EWU-Statistik/Vergleichszins) spiegeln - grob: mehr als das Doppelte oder mehr als ca. 12 Prozentpunkte darüber ist rote Zone. Bei sehr schwacher Bonität lieber Ablehnung/Alternativen als grenzwertige Kondition; Vermittleraufschläge nicht in die Sittenwidrigkeit treiben.",
+      "rechtsgrundlage": "§ 138 Abs. 1 u. 2 BGB; st. BGH-Rspr. (doppelter Marktzins / +12 Prozentpunkte)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__138.html",
+      "gueltigAb": "",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-4",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Sittenwidrige Angehörigenbürgschaft/Mithaftung (§ 138 BGB): Werthaltigkeit von Personalsicherheiten",
+      "behoerde": "Rechtsprechung",
+      "typ": "st. BGH-Rechtsprechung zu § 138 BGB",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Nach ständiger BGH-Rechtsprechung ist die Bürgschaft oder Mithaftung eines emotional verbundenen Angehörigen (Ehegatte, Kind, Partner) sittenwidrig und nichtig, wenn der Bürge finanziell krass überfordert ist und die Bank die emotionale Verbundenheit ausgenutzt hat. Krasse Überforderung wird vermutet, wenn der Bürge nicht einmal die laufenden Zinsen aus pfändbarem Einkommen/Vermögen tragen kann.",
+      "auswirkungKreditentscheidung": "Eine einkommens-/vermögenslose Mithaftung/Bürgschaft naher Angehöriger ist als Sicherheit meist wertlos - die Bank darf sie nicht bonitätsstützend anrechnen; ein nur so 'gerechneter' Fall wird abgelehnt oder erfordert echte Sicherheiten. Umgekehrt tragen nur Mitverpflichtete mit eigenem, ausreichendem Einkommen die Haushalts-/Kapitaldienstrechnung wirksam mit.",
+      "praxisTipp": "Mithaftende/Bürgen nur einplanen, wenn sie aus eigenem pfändbarem Einkommen mindestens den Kapitaldienst mittragen können; reine 'Unterschrifts-Mithaftung' des einkommenslosen Partners bringt weder Sicherheit noch Bonitätsplus. Bei Baufi echte dingliche Sicherheiten statt Angehörigenbürgschaft priorisieren.",
+      "rechtsgrundlage": "§ 138 Abs. 1 BGB; st. BGH-Rspr. (krasse finanzielle Überforderung, z.B. BGH XI ZR)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/bgb/__138.html",
+      "gueltigAb": "",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-9",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Speicher-/Löschfristen der Kreditauskunfteien: Restschuldbefreiung (EuGH C-26/22) und Löschung erledigter Negativmerkmale",
+      "behoerde": "Rechtsprechung",
+      "typ": "EuGH-Urteil + angepasste Verhaltensregeln",
+      "status": "in_kraft",
+      "kategorie": "Scoring, Datenschutz & KI",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Der EuGH (verb. Rs. C-26/22 u. C-64/22, 07.12.2023) untersagt es Auskunfteien, eine erteilte Restschuldbefreiung länger zu speichern als das öffentliche Insolvenzregister - also nur 6 Monate statt bisher 3 Jahre. Ergänzend gilt die SCHUFA-100-Tage-Regel für zeitnah beglichene Forderungen; der neue punktbasierte SCHUFA-Score NextGen (12 Kriterien, Skala 100-999) gilt seit 17.03.2026.",
+      "auswirkungKreditentscheidung": "Ehemals Insolvente werden deutlich früher wieder kreditwürdig: 6 Monate nach Restschuldbefreiung darf das Merkmal die Bonität/Score nicht mehr belasten - Fälle, die bisher 3 Jahre gesperrt waren, werden bankfähig. Zeitnah beglichene Zahlungsstörungen belasten kürzer. Nutzt eine Bank noch veraltete/zu lang gespeicherte Merkmale zur Ablehnung, ist das angreifbar (DSGVO-Löschanspruch, Schadensersatzrisiko).",
+      "praxisTipp": "Bei Kunden mit erledigter Insolvenz/Restschuldbefreiung SCHUFA-Selbstauskunft prüfen und Löschung nach 6 Monaten aktiv einfordern, bevor ein Antrag gestellt wird - so verhindert man eine Ablehnung wegen eines eigentlich zu löschenden Eintrags. Erledigte Forderungen dokumentieren und Timing des Antrags nach Löschung planen.",
+      "rechtsgrundlage": "EuGH verb. Rs. C-26/22 u. C-64/22 (07.12.2023); Art. 17 DSGVO; Verhaltensregeln dt. Auskunfteien",
+      "quelleUrl": "https://curia.europa.eu/juris/liste.jsf?num=C-26/22",
+      "gueltigAb": "",
+      "letzteAenderung": "2026-03-17",
+      "korrekturNotiz": "Kernaussagen bestätigt: EuGH verb. Rs. C-26/22 u. C-64/22 (07.12.2023), Speicherung Restschuldbefreiung nur 6 Monate statt 3 Jahre; neuer punktbasierter SCHUFA-Score NextGen (12 Kriterien, Skala 100-999) seit 17.03.2026 verifiziert. Die ursprüngliche Angabe 'erledigte Zahlungsstörungen 18 statt 36 Monate' konnte NICHT unabhängig bestätigt werden (100-Tage-Regel existiert; reguläre Speicherfrist für erledigte Forderungen vielfach weiterhin 3 Jahre) - Formulierung entschärft, Detail vor Kundenkommunikation gesondert prüfen.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-6",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Geldwäscheprävention (GwG) & EU-Geldwäschepaket (AMLR/AMLA): KYC/Identifizierung als Voraussetzung der Kreditauszahlung",
+      "behoerde": "EU",
+      "typ": "Verordnung/Gesetz (EU-AML-Paket + GwG)",
+      "status": "in_kraft",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Kreditinstitute sind nach dem GwG geldwäscherechtlich Verpflichtete: Vor Begründung der Geschäftsbeziehung müssen Identität (KYC), wirtschaftlich Berechtigter, PEP-Status und ggf. Mittelherkunft geklärt sein. Das EU-Geldwäschepaket harmonisiert diese Pflichten: Die unmittelbar geltende Geldwäsche-VO (AMLR) greift ab 10.07.2027, die neue EU-Behörde AMLA legt bis 10.07.2026 technische Standards zur Kundensorgfalt vor. Ab 01.03.2026 laufen Verdachtsmeldungen bundesweit verpflichtend elektronisch über das goAML-Portal der FIU (GwG-Meldeverordnung).",
+      "auswirkungKreditentscheidung": "Ohne vollständige, plausible Identifizierung und geklärte Mittelherkunft (v.a. bei Eigenkapital aus Schenkung/Ausland/Bargeld) wird die Auszahlung gesperrt oder der Antrag abgelehnt - unabhängig von Bonität und Beleihungsauslauf. PEP-Treffer, unklare wirtschaftlich Berechtigte (GmbH/Holding) oder Auffälligkeiten führen zu verstärkten Sorgfaltspflichten, Nachforderungen und Bearbeitungsverzögerung; Verdachtsfälle können ganz gestoppt werden.",
+      "praxisTipp": "Eigenkapitalherkunft von Anfang an belegen lassen (Kontoauszüge, Schenkungsvertrag, Verkaufserlös); bei jur. Personen Transparenzregister-/UBO-Nachweis und Beteiligungskette früh anfordern. PEP-Frage aktiv stellen (siehe internes PEP-Feld) - fehlende AML-Unterlagen sind der häufigste vermeidbare Auszahlungsstopper.",
+      "rechtsgrundlage": "§§ 10-17 GwG; VO (EU) 2024/1624 (AMLR, ab 10.07.2027); VO (EU) 2024/1620 (AMLA); GwG-Meldeverordnung (GwGMeldV, in Kraft 01.03.2026)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/gwg_2017/",
+      "gueltigAb": "",
+      "letzteAenderung": "2026-03-01",
+      "korrekturNotiz": "Bestätigt: AMLR (VO 2024/1624) gilt ab 10.07.2027, AMLA-VO 2024/1620 (Sitz Frankfurt, aktiv seit 01.07.2025), CDD-/Kundensorgfalts-Standards der AMLA bis 10.07.2026. goAML-Pflicht beruht präzise auf der GwG-Meldeverordnung (in Kraft 01.03.2026) - Rechtsgrundlage ergänzt. Hinweis: Die '3.000-EUR-Schwelle' für Identifizierung gilt transaktions-/branchenspezifisch v.a. unter der ab 2027 geltenden AMLR; die heutige GwG-Standardschwelle für Gelegenheitstransaktionen liegt bei 10.000 EUR. Satz zur 3.000-EUR-Schwelle daher entschärft.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-1",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "CCD II: Neue EU-Verbraucherkreditrichtlinie (RL (EU) 2023/2225)",
+      "behoerde": "EU",
+      "typ": "Richtlinie",
+      "status": "kommend",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "ratenkredit"
+      ],
+      "gueltigAb": "2026-11-20",
+      "rechtsgrundlage": "RL (EU) 2023/2225 (ersetzt RL 2008/48/EG); Umsetzungsfrist 20.11.2025, Anwendung ab 20.11.2026",
+      "zusammenfassung": "Die neue Verbraucherkreditrichtlinie löst die alte CCD (2008/48/EG) ab. Sie erweitert den Anwendungsbereich auf Kleinkredite unter 200 €, zinslose Händlerfinanzierungen und Buy-Now-Pay-Later (BNPL); die Obergrenze steigt auf 100.000 €. Die Kreditwürdigkeitsprüfung wird verschärft und stärker an das Immobiliardarlehensrecht angeglichen.",
+      "auswirkungKreditentscheidung": "Für alle Konsumkredite - inklusive bislang ungeregelter BNPL- und 0%-Finanzierungen - ist künftig eine dokumentierte Bonitätsprüfung Pflicht; ein Kredit darf nur bei wahrscheinlicher Rückzahlbarkeit vergeben werden. Folge: mehr Ablehnungen bei knapper Haushaltsrechnung, verpflichtende Berücksichtigung angehäufter Kleinkredite und deutlich weniger prüfungsfreie Sofort-Zusagen.",
+      "praxisTipp": "Kunden darauf einstellen, dass ab 20.11.2026 auch bei Kleinbeträgen und 0%-Finanzierungen eine lückenlose Bonitätsprüfung erfolgt. Bestehende BNPL- und Kleinkredite offenlegen - sie zählen künftig in die Haushaltsrechnung und können neue Ratenkredite blockieren.",
+      "quelleUrl": "https://eur-lex.europa.eu/eli/dir/2023/2225/oj",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: RL (EU) 2023/2225, Umsetzungsfrist 20.11.2025, Anwendung ab 20.11.2026, Anwendungsbereich <200€, zinslose/BNPL-Kredite, Obergrenze 100.000€.",
+      "id": "eu-7",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-ccd2"
+      ]
+    },
+    {
+      "titel": "EBA-Leitlinien für Kreditvergabe und -überwachung (EBA/GL/2020/06)",
+      "behoerde": "EBA",
+      "typ": "Leitlinie",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "alle"
+      ],
+      "gueltigAb": "2021-06-30",
+      "rechtsgrundlage": "EBA/GL/2020/06; in DE über MaRisk (BTO 1) in die Aufsichtspraxis überführt",
+      "zusammenfassung": "EBA-Leitlinien zu Governance, Kreditwürdigkeitsprüfung, Sicherheitenbewertung und Monitoring über den gesamten Kreditlebenszyklus, anwendbar seit 30.06.2021 (mit gestaffelten Anwendungsterminen für Bestandsgeschäft und Monitoring bis 2024). Sie definieren Mindestkataloge an Kunden- und Objektinformationen, die vor Vertragsschluss vorliegen müssen, und verlangen erstmals die Einbeziehung von ESG-Faktoren in Risikoappetit und Kreditprozesse.",
+      "auswirkungKreditentscheidung": "Banken fordern standardisiert mehr und aktuellere Unterlagen (Einkommen, bestehende Verpflichtungen, Objekt, Nachhaltigkeit) und bewerten Sicherheiten strenger nach anerkannten Methoden. Folge: unvollständige oder veraltete Nachweise führen häufiger zu Rückfragen, Verzögerung oder Ablehnung; energetisch schwache Objekte werden im Sicherheitenwert vorsichtiger angesetzt.",
+      "praxisTipp": "Vollständige, aktuelle Unterlagenpakete (Gehaltsnachweise, Verpflichtungen, Objektunterlagen, Energieausweis) erhöhen Zusagequote und Bearbeitungstempo spürbar. Die Sicherheitenbewertung der Bank nachvollziehen und bei Abschlägen gezielt Gutachten oder Belege nachreichen.",
+      "quelleUrl": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "id": "eu-5",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-eba-gl-2020-06",
+        "eu-marisk"
+      ]
+    },
+    {
+      "titel": "§ 18 KWG: Offenlegung der wirtschaftlichen Verhältnisse ab 750.000 Euro",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "§ 18 KWG verpflichtet Institute, sich bei Krediten über 750.000 Euro (oder mehr als 10 % des haftenden Eigenkapitals des Instituts) die wirtschaftlichen Verhältnisse des Kreditnehmers offenlegen zu lassen - z.B. durch Einkommensnachweise, Vermögensaufstellungen, Jahresabschlüsse - und diese laufend zu überwachen.",
+      "auswirkungKreditentscheidung": "Ab dieser Schwelle MUSS die Bank umfangreiche Bonitätsunterlagen anfordern; eine fehlende oder unzureichende Offenlegung führt aufsichtsrechtlich faktisch zur Ablehnung bzw. Nicht-Valutierung. Betrifft vor allem große Baufinanzierungen und Gewerbekredite; mehrere Kredite werden zusammengerechnet.",
+      "praxisTipp": "Bei Darlehen über 750.000 Euro frühzeitig vollständige Einkommens- und Vermögensunterlagen und ggf. Jahresabschlüsse/BWA sammeln, um Verzögerungen und Nachforderungen zu vermeiden. Auch bei Aufteilung auf mehrere Kredite greift die Schwelle über die Summenbetrachtung.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/kredwg/__18.html",
+      "rechtsgrundlage": "§ 18 KWG",
+      "gueltigAb": "",
+      "letzteAenderung": "",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-5",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "kredwg-18"
+      ]
+    },
+    {
+      "titel": "Gebäudeenergiegesetz (GEG) / Gebäudemodernisierungsgesetz 2026: Heizungs- und Sanierungspflichten mit Wirkung auf Beleihungswert und Haushaltsrechnung",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz (Novelle GEG -> GModG/GMG)",
+      "status": "kommend",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Das GEG 2024 (Heizungsgesetz) soll durch das Gebäudemodernisierungsgesetz (GModG/GMG) abgelöst werden - Kabinettsbeschluss 13.05.2026, 1. Lesung im Bundestag 11.06.2026 (an die Ausschüsse verwiesen), Verabschiedung parlamentarisch noch offen und voraussichtlich erst nach der Sommerpause (September); Inkrafttreten zum 01.11.2026 geplant, aber unter Vorbehalt. Die starre 65-%-Erneuerbaren-Pflicht (§§ 71, 71b-71p GEG) soll gestrichen und durch einen mit der Zeit steigenden Erneuerbaren-Anteil (Grüngas-/Grünheizöl-Quote) ersetzt werden. Energetischer Zustand und anstehender Heizungstausch bleiben wertbildend.",
+      "auswirkungKreditentscheidung": "Energetisch schlechte Objekte (alte Öl-/Gasheizung, niedrige Effizienzklasse) werden von Banken mit Sanierungsabschlägen im Beleihungswert bewertet - das senkt den Beleihungsauslauf-Spielraum und verteuert die Kondition oder erzwingt mehr Eigenkapital. Absehbare Pflicht-Sanierungs-/Heizungskosten muss die Bank als Belastung in der Kapitaldienstfähigkeit berücksichtigen; unklare Rechtslage 2026 erhöht Bewertungsvorsicht.",
+      "praxisTipp": "Energieausweis und Heizungsalter früh erfassen und Sanierungs-/Heizungstauschkosten realistisch in die Haushaltsrechnung einstellen; KfW 458/261 als Gegenfinanzierung mitdenken. Bei Bestandskauf mit alter Heizung Bewertungsabschlag der Bank einkalkulieren und Kunden auf mögliche Nachrüstpflicht hinweisen.",
+      "rechtsgrundlage": "GEG 2024; Regierungsentwurf Gebäudemodernisierungsgesetz (GModG/GMG), Kabinettsbeschluss 13.05.2026",
+      "quelleUrl": "https://www.bmwsb.bund.de/DE/bauen/innovation-klimaschutz/gebaeudeenergiegesetz/gebaeudeenergiegesetz_node.html",
+      "gueltigAb": "2026-11-01",
+      "letzteAenderung": "2026-07-07",
+      "korrekturNotiz": "Status/Chronologie präzisiert: GModG per Kabinett am 13.05.2026 beschlossen, 1. Lesung Bundestag 11.06.2026 (Ausschussverweisung), Verabschiedung voraussichtlich erst nach der Sommerpause (September); Inkrafttreten 01.11.2026 weiterhin nur geplant und parlamentarisch nicht final - Datum unter Vorbehalt (Status 'kommend' korrekt). Ablösung der 65-%-EE-Pflicht durch steigenden EE-Anteil/Grüngas-Quote bestätigt.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-3",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "EPBD 2024 (RL (EU) 2024/1275): Energieeffizienz von Wohngebäuden und Wirkung auf Beleihungswerte",
+      "behoerde": "EU",
+      "typ": "Richtlinie",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2024-05-28",
+      "rechtsgrundlage": "RL (EU) 2024/1275; nationale Umsetzung bis 29.05.2026",
+      "zusammenfassung": "Novellierte EU-Gebäuderichtlinie, in Kraft seit 28.05.2024, Umsetzungsfrist 29.05.2026. Für Wohngebäude gelten nationale Ziele (keine EU-weite Einzelsanierungspflicht): Der durchschnittliche Primärenergieverbrauch soll bis 2030 um 16% und bis 2035 um 20-22% gegenüber 2020 sinken, wobei mehr als die Hälfte durch Sanierung der schlechtesten Gebäude erreicht werden muss. Die Energieausweis-Klassen A-G werden EU-weit vereinheitlicht.",
+      "auswirkungKreditentscheidung": "Energetisch schlechte Wohnimmobilien tragen ein Wert- und Transitionsrisiko: Banken setzen für solche Objekte vorsichtigere, nachhaltige Beleihungswerte an, kalkulieren erwartete Sanierungskosten ein und begrenzen teils den Beleihungsauslauf. Folge: geringere Finanzierungshöhe oder schlechtere Kondition für schwache Effizienzklassen; sanierte/effiziente Objekte profitieren bei Wert und Zins.",
+      "praxisTipp": "Energieausweis-Klasse früh erfassen; bei schlechten Klassen die Sanierungskosten und einen Sanierungsfahrplan direkt in die Finanzierung integrieren (Kauf plus Sanierung, KfW). So bleibt der Beleihungswert stabil und der Auslauf finanzierbar - effiziente Objekte als Konditionsargument nutzen.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ:L_202401275",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: RL (EU) 2024/1275, in Kraft 28.05.2024, Umsetzung bis 29.05.2026; Wohngebäude-Ziele -16% (2030) und -20-22% (2035), mehr als die Hälfte durch Sanierung der schlechtesten Gebäude.",
+      "id": "eu-11",
+      "quellbereich": "eu",
+      "normRefs": []
+    },
+    {
+      "titel": "CRR III: Neue Risikogewichte für wohnwirtschaftliche Immobilienkredite (ETV-Bänder, Loan-Splitting vs. Whole-Loan)",
+      "behoerde": "EU",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2025-01-01",
+      "rechtsgrundlage": "Art. 124-125 CRR III (VO (EU) 2024/1623, ändert VO (EU) 575/2013)",
+      "zusammenfassung": "Basel-IV-Umsetzung, anwendbar seit 01.01.2025. Für wohnwirtschaftliche Beleihungen wird der besicherte Teil bis 55% ETV mit nur 20% risikogewichtet (statt bisher 35%). Die Kennzahl ETV (Exposure-to-Value = Buchwert der Forderung plus offene Zusagen) ersetzt den bisherigen LTV. Nicht-ertragsabhängige Objekte laufen über den Loan-Splitting-Ansatz, ertragsabhängige (IPRE) über den Whole-Loan-Ansatz mit Risikogewichten von 30-105% je ETV.",
+      "auswirkungKreditentscheidung": "Banken müssen für Baufinanzierungen bis 55% Beleihungsauslauf deutlich weniger Eigenkapital hinterlegen - das schafft Spielraum für bessere Konditionen im niedrigen ETV-Band. Oberhalb 55% steigt das Risikogewicht (der ungedeckte Teil trägt das volle Schuldnergewicht), was Zinsaufschläge oder Ablehnungen bei hohem Auslauf begünstigt. Im Whole-Loan-Ansatz (vermietete/ertragsabhängige Objekte) wirkt jeder Prozentpunkt Auslauf direkt auf die Eigenkapitalkosten, weshalb Konditionen zunehmend nach ETV-Band gestaffelt werden.",
+      "praxisTipp": "Beleihungsauslauf aktiv unter die 55%-Schwelle drücken (mehr Eigenkapital, realistischer Beleihungswert) - das schlägt sich oft spürbar im Zins nieder. Kunden mit hohem Auslauf frühzeitig auf mögliche Aufschläge oder Ablehnung vorbereiten und das ETV-Band beim Bankenvergleich bewusst als Konditionentreiber mitdenken.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32024R1623",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "",
+      "id": "eu-1",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-crr3",
+        "eu-crr-konsolidiert"
+      ]
+    },
+    {
+      "titel": "Sektoraler Systemrisikopuffer für Wohnimmobilienkredite von 2 % auf 1 % gesenkt",
+      "behoerde": "BaFin",
+      "typ": "Allgemeinverfügung",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Am 30.04.2025 senkte die BaFin per Allgemeinverfügung den sektoralen Systemrisikopuffer nach § 10e KWG für mit inländischen Wohnimmobilien besicherte Risikopositionen von 2,0 % auf 1,0 % hartes Kernkapital (CET1). Anzuwenden ab dem 01.05.2025. Begründung: Die Verwundbarkeiten am Wohnimmobilienmarkt haben sich teilweise abgebaut, die Preise steigen seit rund einem Jahr wieder moderat. Freigesetztes Kapital rund 2 bis 2,5 Mrd. Euro (ca. 0,4 % des Kernkapitals des Bankensektors).",
+      "auswirkungKreditentscheidung": "Banken müssen für Baufinanzierungs-Risikopositionen weniger hartes Kernkapital vorhalten. Das schafft Spielraum in der Kreditvergabe, wirkt tendenziell angebots- und margenfreundlich und erleichtert bei zuvor kapitalnahen Instituten die Genehmigung von Wohnimmobilienkrediten. Kein direkter Effekt auf die einzelne Haushaltsrechnung des Kunden, aber auf die grundsätzliche Vergabebereitschaft und Konditionsgestaltung der Bank.",
+      "praxisTipp": "Bei Ablehnungen mit Verweis auf 'Kapitalknappheit' gezielt weitere Häuser ansprechen, da sich die Kapitalseite entspannt hat. Der Puffer betrifft nur Wohnimmobilien-Risikopositionen, nicht Ratenkredite oder Gewerbeimmobilien.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2025/meldung_2025_04_30_BaFin_senkt_Systemrisikopuffer.html",
+      "rechtsgrundlage": "§ 10e KWG (Allgemeinverfügung vom 30.04.2025)",
+      "gueltigAb": "2025-05-01",
+      "letzteAenderung": "2025-04-30",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-1",
+      "quellbereich": "bafin",
+      "normRefs": []
+    },
+    {
+      "titel": "BelWertV-Novelle 2022: Kleindarlehensgrenze 600.000 Euro, dynamischer Kapitalisierungszins",
+      "behoerde": "BaFin",
+      "typ": "Änderungsverordnung",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "Zum 08.10.2022 trat die novellierte Beleihungswertermittlungsverordnung (BelWertV) in Kraft. Wichtigste Änderungen: Anhebung der Kleindarlehensgrenze (Verfahrenserleichterungen nach § 24 BelWertV) von 400.000 auf 600.000 Euro; Ablösung der starren Mindestkapitalisierungszinssätze (5 % Wohnen / 6 % Gewerbe) durch ein dynamisches Modell (Zins der 30-jährigen Bundesanleihe zzgl. Risikozuschlag 3 % Wohnen / 4 % Gewerbe, mit Ober-/Untergrenzen 3,5-5,5 % Wohnen bzw. 4,5-6,5 % Gewerbe); dauerhafte Zulassung von Videobesichtigung und statistischen Verfahren zur Unterstützung.",
+      "auswirkungKreditentscheidung": "Bis 600.000 Euro Beleihungswert dürfen Banken vereinfachte Bewertungsverfahren nutzen - schnellere, günstigere Beleihungswertermittlung und weniger Gutachtenaufwand bei kleineren Baufinanzierungen. Der dynamische Kapitalisierungszins koppelt Beleihungswerte an das Zinsniveau: steigende Zinsen führen tendenziell zu niedrigeren Ertragswerten, damit niedrigerem Beleihungswert, höherem Beleihungsauslauf und schlechteren Konditionsklassen. Der Beleihungswert ist zudem Basis der Pfandbrieffähigkeit (nur 60 % deckungsfähig).",
+      "praxisTipp": "Beleihungswert (vorsichtig, dauerhaft) klar vom Kaufpreis/Marktwert unterscheiden und dem Kunden erklären, warum die Bank oft weniger ansetzt. In Hochzinsphasen mit niedrigeren Beleihungswerten und höheren Auslaufklassen rechnen - mehr Eigenkapital einplanen.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2022/meldung_2022_10_07_Pfandbriefrechtliche_AenderungsVO.html",
+      "rechtsgrundlage": "BelWertV (Novelle in Kraft 08.10.2022), insb. § 24 (Kleindarlehensgrenze)",
+      "gueltigAb": "2022-10-08",
+      "letzteAenderung": "2022-10-08",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-8",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "belwertv-3",
+        "belwertv-24"
+      ]
+    },
+    {
+      "titel": "Immobilienwertermittlungsverordnung (ImmoWertV 2021): Verkehrswertbasis für Kaufpreisplausibilisierung und Eigenkapital",
+      "behoerde": "Gesetzgeber",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Die ImmoWertV 2021 gilt seit 01.01.2022 und vereinheitlicht bundesweit die Ermittlung von Verkehrs-/Marktwerten (Vergleichs-, Ertrags-, Sachwertverfahren, Bodenrichtwerte). Sie liefert die Marktwertgrundlage, aus der Banken - getrennt und vorsichtiger nach BelWertV - den Beleihungswert ableiten.",
+      "auswirkungKreditentscheidung": "Der nach ImmoWertV-Systematik plausibilisierte Verkehrswert entscheidet, ob der Kaufpreis marktgerecht ist: Liegt der Kaufpreis über dem ermittelten Marktwert, finanziert die Bank nur den niedrigeren Wert - der Kunde muss die Differenz zusätzlich als Eigenkapital aufbringen, und der Beleihungsauslauf (mit Wirkung auf Risikogewicht/Kondition nach CRR III) steigt. Schwache Vergleichs-/Ertragswerte führen zu Bewertungsabschlägen und höheren Eigenkapitalanforderungen.",
+      "praxisTipp": "Kaufpreis früh gegen Bodenrichtwert/Vergleichswerte spiegeln und bei Überzahlung den Eigenkapital-Mehrbedarf offen kommunizieren; Ertragsobjekte mit realistischer Miete rechnen. So vermeidet man die 'Wert unter Kaufpreis'-Ablehnung und plant den Beleihungsauslauf konditionsschonend.",
+      "rechtsgrundlage": "ImmoWertV 2021 (in Kraft seit 01.01.2022)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/immowertv_2022/",
+      "gueltigAb": "2022-01-01",
+      "letzteAenderung": "",
+      "korrekturNotiz": "Bestätigt: ImmoWertV 2021 (Verordnung über die Grundsätze für die Ermittlung der Verkehrswerte von Immobilien) in Kraft seit 01.01.2022; quelleUrl (gesetze-im-internet.de/immowertv_2022/) existiert und ist korrekt (Slug nach Inkrafttretensjahr).",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "gap-10",
+      "quellbereich": "luecken",
+      "normRefs": []
+    },
+    {
+      "titel": "Inflationsumfeld als Zinstreiber: Euroraum-Inflation über 3 %, EZB-Ziel 2 %",
+      "behoerde": "EZB",
+      "typ": "Geldpolitische Projektion",
+      "status": "in_kraft",
+      "kategorie": "Zinsumfeld & Geldpolitik",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Die HICP-Inflation im Euroraum lag im Mai 2026 bei rund 3,2 % und damit klar über dem mittelfristigen Ziel von 2,0 %. Die Eurosystem-Projektionen (Juni 2026) erwarten 3,0 % für 2026, 2,3 % für 2027 und 2,0 % für 2028. Treiber sind u. a. der Nahost-Konflikt und Energiepreise.",
+      "auswirkungKreditentscheidung": "Solange die Inflation über dem Ziel liegt, hat die EZB keinen Spielraum für Zinssenkungen – die Sollzinsen bleiben erhöht bzw. steigen. Für die Haushaltsrechnung relevant: höhere Lebenshaltungskosten mindern die frei verfügbare Kapitaldienstfähigkeit, was Banken bei der Tragfähigkeitsprüfung (Pauschalen, Stresssätze) berücksichtigen.",
+      "praxisTipp": "In der Beratung mit dauerhaft erhöhten Sollzinsen und höheren Lebenshaltungspauschalen rechnen. Realistische Budgets ansetzen, damit die banküblichen Haushalts- und Stressrechnungen tragen.",
+      "rechtsgrundlage": "EZB-Preisstabilitätsmandat (Art. 127 AEUV); Eurosystem-Projektionen 06/2026",
+      "quelleUrl": "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html",
+      "gueltigAb": "2026-06-11",
+      "letzteAenderung": "2026-06-11",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "HICP Mai 2026 = 3,2 % (Eurostat, höchster Stand seit 09/2023) und Eurosystem-Projektionen 3,0/2,3/2,0 % (Kern 2,5/2,5/2,2 %) gegen EZB/Eurostat bestätigt.",
+      "id": "ezb-5",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "CRR III: Gewerbeimmobilien, ertragsabhängige Kredite (IPRE) und ADC-Finanzierungen",
+      "behoerde": "EU",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "gewerbe"
+      ],
+      "gueltigAb": "2025-01-01",
+      "rechtsgrundlage": "Art. 124, 126, 126a CRR III (VO (EU) 2024/1623)",
+      "zusammenfassung": "Alle Immobilienkredite fallen künftig in die Positionsklasse 'durch Immobilien besicherte Positionen'. Ertragsabhängige Kredite (IPRE - Rückzahlung wesentlich aus den Objekterträgen, z.B. vermietete Objekte) erhalten höhere Risikogewichte über den Whole-Loan-Ansatz (30-105% je ETV). Grundstücks-, Erschließungs- und Baufinanzierungen (ADC) werden grundsätzlich mit 150% gewichtet (unter Bedingungen auf 100% für Wohnimmobilien reduzierbar). Der bisherige 'Hard Test' für Gewerbeimmobilien wurde in Deutschland und Österreich nicht verlängert.",
+      "auswirkungKreditentscheidung": "Für vermietete/ertragsorientierte Objekte (Kapitalanleger, Gewerbe) steigt die Eigenkapitalunterlegung - Folge: höhere Zinsen, strengere ETV-Grenzen und mehr Nachweise zu nachhaltigen Objekterträgen. Bauträger- und Projektfinanzierungen (ADC mit 150%) werden deutlich teurer und selektiver vergeben, oft nur gegen höheres Eigenkapital und Vorverkaufs-/Vorvermietungsquoten.",
+      "praxisTipp": "Bei Kapitalanlegern klar zwischen selbstgenutzt und vermietet trennen - vermietete Objekte lösen die teurere IPRE-Behandlung aus. Bauträger- und Projektfinanzierungen mit hohem Eigenkapital, belastbarer Vorvermarktung und plausibler Ertragsprognose einreichen und frühzeitig mehrere Banken ansprechen.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32024R1623",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "quelleUrl von nagler-company.com (Link-Pfad veraltet/tot) auf offizielle EUR-Lex-Fundstelle (VO 2024/1623) umgestellt. Positionsklasse, IPRE-Whole-Loan 30-105% und ADC 150% (auf 100% für Wohnimmobilien reduzierbar) bestätigt. Ergänzt, dass die ADC-150% unter Bedingungen reduzierbar sind. Aussage 'Hard Test in DE/AT nicht verlängert' beruht auf Fachkommentar, nicht direkt aus dem Verordnungstext belegbar.",
+      "id": "eu-3",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-crr3"
+      ]
+    },
+    {
+      "titel": "BaFin-Konsultation 04/2026: ADC-Risikopositionen Wohnimmobilien (Art. 126a CRR)",
+      "behoerde": "BaFin",
+      "typ": "Rundschreiben (Konsultation) / Leitlinienübernahme",
+      "status": "entwurf",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "Am 21.04.2026 konsultierte die BaFin ein Rundschreiben zur Konkretisierung der ADC-Risikopositionen (Acquisition, Development, Construction - Grunderwerb, Erschließung, Bau) gegenüber Wohnimmobilien nach Art. 126a CRR. Es übernimmt die EBA-Leitlinien EBA/GL/2025/03 in die Verwaltungspraxis. Stellungnahmefrist bis 05.05.2026; das Rundschreiben stellt keine zusätzlichen Anforderungen über die EBA-Leitlinien hinaus.",
+      "auswirkungKreditentscheidung": "ADC-Kredite (Bauträger/Projektentwicklung) tragen grundsätzlich ein Risikogewicht von 150 %. Für Wohnimmobilien-ADC ist eine Reduktion auf 100 % möglich, wenn solide Vergabe- und Überwachungsstandards eingehalten werden und ein angemessener Eigenkapitalanteil des Schuldners bzw. ein hoher Vorverkaufs-/Vorvermietungsstand vorliegt. Bauträger-/Neubaufinanzierungen mit viel Eigenkapital und Vorverkäufen werden dadurch kapitalgünstiger und leichter genehmigt.",
+      "praxisTipp": "Bei Bauträger- und Projektfinanzierungen früh auf Eigenkapitalquote und Vorvermarktungs-/Vorverkaufsquote achten - sie entscheiden über 100 % vs. 150 % Kapitalunterlegung und damit über Konditionen und Genehmigungsfähigkeit.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Konsultation/2026/kon_04_2026_rs_adc_risikopositionen_ba.html",
+      "rechtsgrundlage": "Art. 126a CRR; EBA/GL/2025/03; BaFin-Konsultation 04/2026",
+      "gueltigAb": "",
+      "letzteAenderung": "2026-04-21",
+      "korrekturNotiz": "Konsultationsdaten (21.04.2026, Frist 05.05.2026), Art. 126a CRR, EBA/GL/2025/03 und 'keine zusätzlichen Anforderungen' bestätigt. Per Juli 2026 noch kein finales Rundschreiben veröffentlicht - Status bleibt Entwurf; finalen Status weiter prüfen.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-11",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "eu-crr-konsolidiert"
+      ]
+    },
+    {
+      "titel": "CRR III: Output Floor (72,5%) mit Übergangsregelung bis 2030",
+      "behoerde": "EU",
+      "typ": "Verordnung",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "gueltigAb": "2025-01-01",
+      "rechtsgrundlage": "Art. 92 Abs. 3 i.V.m. Art. 465 CRR III (VO (EU) 2024/1623)",
+      "zusammenfassung": "Der Output Floor begrenzt den Vorteil interner Risikomodelle (IRBA): Die mit internen Modellen berechneten risikogewichteten Aktiva dürfen 72,5% der nach Standardansatz berechneten Werte nicht unterschreiten. Einführung 2025 bei 50%, danach jährlich +5 Prozentpunkte, Endstufe 72,5% ab 2030. Übergangsweise gilt im Output-Floor-Kontext für wohnwirtschaftliche Positionen bis 55% ETV ein reduziertes Risikogewicht von 10% (befristet bis 31.12.2032, danach 20% ab 2033) sowie bis 2029 eine Kappung auf 45% im Band 55-80% ETV (Art. 465 Abs. 4 CRR III).",
+      "auswirkungKreditentscheidung": "Große Banken mit internen Modellen konnten Immobilienkredite bisher mit sehr niedrigen Risikogewichten rechnen; der Floor hebt diese schrittweise an - höhere Eigenkapitalunterlegung besonders bei bislang günstig modellierten Baufi- und Gewerbeportfolios. Folge: tendenziell steigende Margen/Zinsen bei IRBA-Instituten über die Übergangsjahre und teils selektivere Vergabe gerade in den risikoärmeren, bisher besonders günstig kalkulierten Segmenten.",
+      "praxisTipp": "Bei sehr guten Bonitäten und niedrigem Auslauf können IRBA-Großbanken über die Jahre relativ teurer werden - Standardansatz-Institute (viele Sparkassen/Volksbanken) gegenrechnen. Die Konditionsentwicklung 2025-2030 als schrittweisen Aufwärtsdruck einplanen, nicht als einmaligen Sprung.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32024R1623",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Übergangs-Risikogewicht korrigiert: Für wohnwirtschaftliche Positionen bis 55% ETV gilt im Output Floor 10% bis Ende 2032 (danach 20% ab 2033), nicht umgekehrt; 45%-Kappung im Band 55-80% bis 2029 (Art. 465 Abs. 4 CRR III). quelleUrl von banking.vision auf offizielle EUR-Lex-Fundstelle (VO 2024/1623) umgestellt. Output-Floor-Stufenplan (50%→72,5%, 2025-2030) und 125%-IRBA-Kappung bis 2029 bestätigt.",
+      "id": "eu-2",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-crr3"
+      ]
+    },
+    {
+      "titel": "Antizyklischer Kapitalpuffer bleibt bei 0,75 % (bestätigt für Q1 2026)",
+      "behoerde": "BaFin",
+      "typ": "Allgemeinverfügung",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Der inländische antizyklische Kapitalpuffer (CCyB) nach § 10d KWG liegt seit dem 01.02.2023 bei 0,75 % der risikogewichteten inländischen Risikopositionen (angeordnet per Allgemeinverfügung vom 31.01.2022, mit 12-monatiger Aufbauphase). Die BaFin bestätigte die Beibehaltung am 30.04.2025 und quartalsweise fortlaufend, zuletzt für das erste Quartal 2026 (ab 01.02.2026). Kredit/BIP-Lücke national bei -1,09 Prozentpunkten (Q3 2025); die Risikolage bleibt angespannt und von hoher Unsicherheit geprägt.",
+      "auswirkungKreditentscheidung": "Der CCyB gilt auf ALLE inländischen Kredite (Baufinanzierung, Ratenkredit, Gewerbekredit) und bindet zusätzlich 0,75 % CET1 auf die gesamten inländischen risikogewichteten Aktiva. Anders als der Wohnimmobilien-Systemrisikopuffer wurde er NICHT gesenkt. Das begrenzt den Vergabespielraum leicht und kann Margen/Konditionen geringfügig verteuern; kein zusätzlicher Kapitalspielraum in Sicht.",
+      "praxisTipp": "Für Berater vor allem Hintergrund: erklärt, warum Banken trotz sinkender Zinsen keine aggressive Kreditausweitung fahren. In knappen Fällen Institute mit komfortablerem Kapitalpuffer bevorzugen.",
+      "quelleUrl": "https://www.bafin.de/DE/unternehmen-maerkte/aufsicht/alle-unternehmen/makroprudenzielle-aufsicht/antizyklischer-kapitalpuffer/aktuell/begruendung.html",
+      "rechtsgrundlage": "§ 10d KWG",
+      "gueltigAb": "2023-02-01",
+      "letzteAenderung": "2026-02-01",
+      "korrekturNotiz": "",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-2",
+      "quellbereich": "bafin",
+      "normRefs": []
+    },
+    {
+      "titel": "§ 48u KWG: LTV-Obergrenze und Amortisationsanforderung - vorhanden, aber nicht aktiviert",
+      "behoerde": "BaFin",
+      "typ": "Gesetz (Verordnungsermächtigung / Allgemeinverfügung)",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "§ 48u KWG ermächtigt die BaFin, bei Gefahr für die Finanzstabilität per Allgemeinverfügung Beschränkungen für die Neuvergabe von Wohnimmobilienkrediten anzuordnen: (1) eine Obergrenze für den Beleihungsauslauf/LTV (Verhältnis Darlehen zu Immobilienwert) und (2) eine Amortisationsanforderung (Mindesttilgung bzw. maximale Laufzeit). Einkommensbasierte Instrumente (DSTI/DTI) wurden bewusst NICHT ins Gesetz aufgenommen. Bis Juli 2026 ist KEINES dieser Instrumente aktiviert; zur Überwachung läuft die Wohnimmobilien-Finanzierungsstatistik (WIFSta).",
+      "auswirkungKreditentscheidung": "Derzeit gibt es KEINE aufsichtlich vorgeschriebene LTV-Obergrenze oder gesetzliche Mindesttilgung - Banken entscheiden nach ihren eigenen Standards, 100-%- und Vollfinanzierungen bleiben rechtlich möglich. Würden die Instrumente aktiviert, käme es zu harten Kappungsgrenzen (z.B. maximaler Beleihungsauslauf, Pflichttilgung), sodass viele Neukredite mit hohem Auslauf schlagartig abgelehnt werden müssten.",
+      "praxisTipp": "Vollfinanzierungen sind aktuell nicht gesetzlich gedeckelt, institutsintern aber häufig begrenzt. Die Aktivierungsdiskussion (AFS/BaFin) beobachten: eine Aktivierung würde hohe Beleihungsausläufe im Neugeschäft sofort erschweren.",
+      "quelleUrl": "https://www.gesetze-im-internet.de/kredwg/__48u.html",
+      "rechtsgrundlage": "§ 48u KWG (Finanzaufsichtsrechtergänzungsgesetz, in Kraft 10.06.2017)",
+      "gueltigAb": "2017-06-10",
+      "letzteAenderung": "",
+      "korrekturNotiz": "Aktivierungsstatus regelmäßig bei AFS und BaFin prüfen - per Juli 2026 bestätigt: weiterhin KEIN Instrument (LTV/Amortisation) aktiviert.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-9",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "kredwg-48u"
+      ]
+    },
+    {
+      "titel": "9. MaRisk-Novelle in Konsultation: Governance für automatisierte Kreditentscheidungen und Sicherheitenbewertung",
+      "behoerde": "BaFin",
+      "typ": "Rundschreiben (Konsultation 02/2026)",
+      "status": "entwurf",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "baufi",
+        "ratenkredit",
+        "gewerbe"
+      ],
+      "gueltigAb": "",
+      "rechtsgrundlage": "§ 25a KWG; MaRisk (Konsultationsfassung 02/2026 vom 01.04.2026)",
+      "zusammenfassung": "Die BaFin konsultiert seit dem 01.04.2026 die 9. MaRisk-Novelle (Frist 08.05.2026, Finalisierung geplant Q3/Q4 2026). Sie ist stärker prinzipienbasiert und entlastet kleine Institute. Neu verlangt werden u.a. Governance-Regeln für automatisierte Modelle/KI in der Kreditvergabe, Prozesse zur Minimierung von Betrugsrisiken sowie Kriterien für den Einsatz statistischer Bewertungsmodelle bei Sicherheiten. ESG-Risiken werden als Querschnittsthema mit konkreten Methoden verankert.",
+      "auswirkungKreditentscheidung": "Banken müssen automatisierte Kreditentscheidungen sauberer steuern und Immobilien-/Sicherheitenbewertungen über statistische Modelle strenger validieren - das führt zu einheitlicheren, teils konservativeren Kreditentscheidungen. Zusätzliche Betrugsprüfungen können Bearbeitung und Nachweispflichten erhöhen; statistische Objektwerte können vom Wunschwert abweichen und die Beleihung begrenzen.",
+      "praxisTipp": "Bei automatisierten Sofortzusagen mit Nachprüfungen rechnen und auf saubere, manipulationsfreie Unterlagen achten (Betrugsverdacht führt zu Ablehnung). Bewertungsgrundlage für das Objekt frühzeitig klären, da statistische Bewertungen den anrechenbaren Beleihungswert drücken können.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2026/meldung_2026_04_01_konsultation_02_2026_marisk-novelle.html",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-04-01",
+      "korrekturNotiz": "Bestätigt: Konsultation 02/2026 seit 01.04.2026, Frist 08.05.2026, Finalisierung Q3/Q4 2026; Governance für automatisierte/KI-Kreditmodelle, Betrugsprävention, statistische Sicherheitenbewertung, ESG-Resilienz; quelleUrl korrekt. Konkrete Bagatellschwelle (40 Mio. EUR/4 % der Bilanzsumme) nicht im Detail gegengeprüft.",
+      "id": "aktuell-11",
+      "quellbereich": "aktuell",
+      "normRefs": [
+        "eu-marisk"
+      ]
+    },
+    {
+      "titel": "8. MaRisk-Novelle (2024): Zinsänderungs- und Credit-Spread-Risiken, Immobiliengeschäft im Kreditprozess",
+      "behoerde": "BaFin",
+      "typ": "Rundschreiben",
+      "status": "in_kraft",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Am 29.05.2024 veröffentlichte die BaFin die 8. Novelle der MaRisk als Rundschreiben 06/2024 (BA), das das bisherige Rundschreiben 05/2023 (7. Novelle) ablöst. Schwerpunkt ist die Umsetzung der EBA-Leitlinien EBA/GL/2022/14: Management von Zinsänderungsrisiken (ertrags- und barwertorientierte Sicht) und erstmals Credit-Spread-Risiken im Anlagebuch (neues Modul BTR 5), daneben Präzisierungen zum risikorelevanten Kreditgeschäft und zum Immobiliengeschäft (u.a. Sicherheitenbewertung, BTO 1.2). Umsetzungsfrist für Credit-Spread-Risiken bis 31.12.2024.",
+      "auswirkungKreditentscheidung": "Die MaRisk sind das Regelwerk, nach dem Banken intern Kredite bearbeiten und bewerten. Anforderungen an Sicherheitenbewertung, Kapitaldienstfähigkeit und Dokumentation prägen, welche Unterlagen die Bank verlangt und wie streng geprüft wird. Sie beeinflussen Annahme/Ablehnung indirekt über den internen Kreditprozess und die Bewertung der Sicherheiten.",
+      "praxisTipp": "Vollständige, plausible Unterlagen (Einkommensnachweise, Objektunterlagen) reduzieren Rückfragen und Bearbeitungszeit. Da Banken Sicherheiten MaRisk-konform (vorsichtig) bewerten müssen, überzogene Beleihungswerterwartungen des Kunden früh dämpfen.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2024/meldung_2024_05_29_8_MaRiskNovelle.html",
+      "rechtsgrundlage": "§ 25a KWG i.V.m. MaRisk (Rundschreiben 06/2024, 8. Novelle 29.05.2024; ändert RS 05/2023), BTO 1.2",
+      "gueltigAb": "2024-05-29",
+      "letzteAenderung": "2024-05-29",
+      "korrekturNotiz": "Rundschreiben-Nummer präzisiert: Die 8. Novelle ist RS 06/2024 (BA) und löst das frühere RS 05/2023 (= 7. Novelle) ab. Kerntreiber ist EBA/GL/2022/14 (Zinsänderungs-/Credit-Spread-Risiken, neues Modul BTR 5); die ESG-Verankerung erfolgte bereits mit der 7. Novelle 2023 - der ursprüngliche Titelbezug auf 'ESG-Risiken' wurde daher korrigiert. Datum, § 25a KWG und BTO 1.2 bestätigt.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-3",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "eu-marisk"
+      ]
+    },
+    {
+      "titel": "EU AI Act: KI-Kreditscoring = Hochrisiko-KI; Pflichten durch Digital Omnibus auf 2.12.2027 verschoben (vormals 2.8.2026)",
+      "behoerde": "EU",
+      "typ": "Verordnung (KI-Verordnung)",
+      "status": "kommend",
+      "kategorie": "Scoring, Datenschutz & KI",
+      "betrifft": [
+        "baufi",
+        "ratenkredit",
+        "gewerbe"
+      ],
+      "gueltigAb": "2027-12-02",
+      "rechtsgrundlage": "Art. 6 Abs. 2 i.V.m. Anhang III Nr. 5 lit. b VO (EU) 2024/1689; Aenderung durch 'Digital Omnibus' (KI)",
+      "zusammenfassung": "KI-gestützte Kreditwürdigkeitsprüfung und Bonitäts-Scoring gelten als Hochrisiko-KI (Anhang III Nr. 5 lit. b VO (EU) 2024/1689). Die vollständigen Hochrisiko-Pflichten für eigenständige Anhang-III-Systeme sollten ursprünglich ab 02.08.2026 gelten; durch den 'Digital Omnibus' (vorläufige EU-Einigung) wird die Anwendung auf den 02.12.2027 verschoben. Anbieter und Betreiber müssen Risikomanagement, Datengovernance, technische Dokumentation, Transparenz, menschliche Aufsicht sowie Robustheit sicherstellen und das System in der EU-Datenbank registrieren. Bussgelder bis 15 Mio. EUR bzw. 3 % des weltweiten Jahresumsatzes.",
+      "auswirkungKreditentscheidung": "Banken und Kreditgeber müssen KI-Scoring erklärbar, robust und überprüfbar machen und menschliche Aufsicht garantieren - eine Ablehnung darf nicht allein aus einer Blackbox stammen. In der Praxis führt das zu konservativerer, besser dokumentierter Score-Nutzung und zu nachvollziehbareren Begründungen für Kunden bei Ablehnung oder Zinsaufschlag. Wegen der Verschiebung greifen die vollen Pflichten aber erst später (voraussichtlich 12/2027).",
+      "praxisTipp": "Bei abgelehnten oder verteuerten Anträgen eine erklärbare Score-Begründung einfordern und prüfen, ob die Scoring-Tools der Partnerbanken AI-Act-konform sind. Kunden auf ihr Recht auf menschliche Prüfung hinweisen - deckt sich mit CCD II und Art. 22 DSGVO, die unabhängig vom AI-Act-Zeitplan bereits gelten.",
+      "quelleUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-06-02",
+      "korrekturNotiz": "KORRIGIERT (wichtigste Aenderung der Liste): Der 'Digital Omnibus' (vorläufige EU-Einigung 2026) verschiebt die Hochrisiko-Pflichten für eigenständige Anhang-III-Systeme inkl. Kreditscoring vom 02.08.2026 auf 02.12.2027. Einstufung als Hochrisiko-KI (Anhang III Nr. 5 lit. b) und Bussgeldrahmen (15 Mio. EUR/3 %) bestätigt. Achtung: Verschiebung ist noch nicht final in Kraft (formale Verabschiedung erwartet); letzteAenderung 2026-06-02 ist Näherung.",
+      "id": "aktuell-7",
+      "quellbereich": "aktuell",
+      "normRefs": []
+    },
+    {
+      "titel": "MCD-Review: geplante Überarbeitung der Wohnimmobilienkreditrichtlinie",
+      "behoerde": "EU",
+      "typ": "Richtlinie",
+      "status": "entwurf",
+      "kategorie": "Verbraucherschutz & Kreditverträge",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "",
+      "rechtsgrundlage": "Review der RL 2014/17/EU (EU-Kommission)",
+      "zusammenfassung": "Die EU-Kommission prüft eine Überarbeitung der MCD. Untersuchte Themen sind u.a. vorvertragliche Information, Kreditregister/Bonitätsdaten, Kreditwürdigkeitsprüfung, Effektivzinsberechnung, Beratungsstandards, Digitalisierung sowie eine Angleichung an die verschärfte CCD II und an EU-Taxonomie/ESG. Ein finaler Rechtsakt liegt noch nicht vor.",
+      "auswirkungKreditentscheidung": "Perspektivisch ist mit einer Angleichung der Baufi-Regeln an die strengere CCD II und mit stärkerer ESG-/Energieeffizienz-Berücksichtigung zu rechnen - künftig also potenziell strengere Bonitäts- und Nachhaltigkeitsanforderungen auch bei Immobiliardarlehen. Aktuell noch keine unmittelbare Wirkung auf Kreditentscheidungen.",
+      "praxisTipp": "Entwicklung beobachten, aber noch keine Prozessänderung nötig. Datenqualität zu Energieeffizienz und Bonität schon jetzt hoch halten - beides wird bei einer MCD-Reform voraussichtlich an Gewicht gewinnen.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=celex:32014L0017",
+      "stand": "2026-07-08",
+      "verifiziert": false,
+      "korrekturNotiz": "Kein finaler Rechtsakt bekannt (Stand 08.07.2026); Zeitplan und konkreter Inhalt der MCD-Review noch offen - vor Veröffentlichung im Modul erneut prüfen. Status 'entwurf' beibehalten, verifiziert=false.",
+      "id": "eu-10",
+      "quellbereich": "eu",
+      "normRefs": [
+        "eu-mcd"
+      ]
+    },
+    {
+      "titel": "EZB Bank Lending Survey Q1 2026 (Euroraum): Kreditstandards weiter verschärft",
+      "behoerde": "EZB",
+      "typ": "Statistische Erhebung",
+      "status": "in_kraft",
+      "kategorie": "Kreditwürdigkeitsprüfung & Kreditvergabestandards",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Der Bank Lending Survey (April 2026, Q1-Ergebnisse) zeigt euroraumweit eine weitere Straffung der Kreditrichtlinien: Unternehmenskredite netto +10 % (stärkste Straffung seit Q3 2023), Wohnungsbaukredite +2 %, Konsumentenkredite +15 %. Die Nachfrage nach Wohnungsbaukrediten war netto weitgehend unverändert, nach Konsumkrediten rückläufig. Treiber: höhere Risikowahrnehmung, geringere Risikotoleranz, regulatorischer Druck, Geopolitik/Energie/Refinanzierungskosten.",
+      "auswirkungKreditentscheidung": "Der Trend erklärt, warum Kreditzusagen unter höheren Auflagen stehen: v. a. bei Konsumentenkrediten steigen Ablehnungsquoten und Bonitätsanforderungen; im Wohnungsbau ist die Straffung nur leicht, aber es gibt kein Lockerungssignal. Risikoaufschläge in den Konditionen nehmen zu.",
+      "praxisTipp": "Der BLS ist ein Frühindikator: Bei sich weiter verschärfenden Standards Kunden zeitnah einreichen und Bonität optimieren (Schulden zusammenfassen, Haushalt entlasten), bevor die Hürden weiter steigen.",
+      "rechtsgrundlage": "EZB Bank Lending Survey (vierteljährliche statistische Erhebung des Eurosystems)",
+      "quelleUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260428~6b156107c1.en.html",
+      "gueltigAb": "2026-04-28",
+      "letzteAenderung": "2026-04-28",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Kernzahlen (Unternehmen netto +10 % – stärkste Straffung seit Q3 2023, Wohnungsbau +2 %, Konsum +15 %; 161 Banken) und URL gegen EZB-PM vom 28.04.2026 bestätigt. Konkrete Nachfragezahl (-11 % Konsum) nicht einzeln geprüft, Richtung 'rückläufig' bestätigt – daher Formulierung leicht neutralisiert.",
+      "id": "ezb-9",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "SSM Targeted Reviews: Sicherheitenbewertung und Gewerbeimmobilien im Aufsichtsfokus",
+      "behoerde": "EZB",
+      "typ": "Aufsichtsmaßnahme (Targeted Review / Vor-Ort-Prüfung)",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "Im Rahmen der Prioritäten 2026–2028 hat die EZB-Aufsicht wesentliche Schwächen bei der Sicherheitenbewertung festgestellt. Geplant sind gezielte Prüfungen und Vor-Ort-Inspektionen von Gewerbeimmobilien-Portfolios (CRE) und der Bewertungspraxis. Der Gewerbeimmobilienmarkt (v. a. Büro) gilt weiterhin als schwach.",
+      "auswirkungKreditentscheidung": "Banken bewerten Immobiliensicherheiten konservativer: niedrigere Beleihungswerte, geringerer maximaler Beleihungsauslauf und damit höhere Eigenkapitalanforderung an den Kunden. Häufiger werden aktuelle Wertgutachten und Marktwertabschläge verlangt. Besonders betroffen sind Gewerbe-, Kapitalanlage- und Renditeobjekte sowie energetisch/lagebedingt kritische Objekte.",
+      "praxisTipp": "Bei Kapitalanlage- und Gewerbeobjekten mit konservativeren Beleihungswerten und höherem Eigenkapitaleinsatz rechnen. Aktuelle, belastbare Wertunterlagen (Mietaufstellungen, Gutachten) frühzeitig beibringen, um Wertabschläge zu begrenzen.",
+      "rechtsgrundlage": "Art. 208–229 CRR (Kreditsicherheiten/Bewertung); SSM-VO (VO (EU) Nr. 1024/2013)",
+      "quelleUrl": "https://www.bankingsupervision.europa.eu/framework/priorities/html/ssm.supervisory_priorities202511.en.html",
+      "gueltigAb": "2026-01-01",
+      "letzteAenderung": "2025-11-18",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Inhaltlich plausibel und aus den SSM-Prioritäten 2026–2028 sowie dem laufenden CRE-/OSI-Programm der EZB abgeleitet; es gibt hierzu keine separate Einzel-Pressemitteilung, daher stützt die verlinkte Prioritätenseite den Eintrag nur mittelbar. letzteAenderung auf 18.11.2025 präzisiert.",
+      "id": "ezb-7",
+      "quellbereich": "ezb",
+      "normRefs": [
+        "eu-crr-konsolidiert"
+      ]
+    },
+    {
+      "titel": "SSM-Aufsichtsprioritäten 2026–2028: Fokus auf solide Kreditvergabestandards und Kreditrisiko",
+      "behoerde": "EZB",
+      "typ": "Aufsichtsprioritäten",
+      "status": "in_kraft",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Die EZB-Bankenaufsicht (SSM) veröffentlichte am 18.11.2025 ihre Prioritäten 2026–2028 – erstmals seit fünf Jahren nur zwei statt drei: (1) Widerstandsfähigkeit gegen geopolitische und makrofinanzielle Risiken inkl. solider Kreditvergabe, (2) operationelle Resilienz/IKT. Geplant sind ein thematischer Review der Kreditvergabestandards im Neugeschäft, gezielte Prüfungen der Kreditbepreisung und Vor-Ort-Prüfungen zum Kreditrisiko.",
+      "auswirkungKreditentscheidung": "Beaufsichtigte Banken schärfen ihre Origination-Frameworks nach: konservativere Bonitäts- und Kapitaldienstprüfung, striktere Einkommens-/Nachweisdokumentation, risikoadäquate Bepreisung. Für Vermittler heißt das mehr angeforderte Unterlagen, engere Annahmekriterien und differenziertere Konditionen je Risikoprofil – schwächere Bonitäten werden häufiger abgelehnt oder teurer bepreist.",
+      "praxisTipp": "Cases sauber und vollständig aufbereiten (Einkommen, Kapitaldienstfähigkeit, Eigenmittelnachweise), da Banken die Underwriting-Tiefe erhöhen. Grenzfälle vorab mit dem Produktpartner klären.",
+      "rechtsgrundlage": "SSM-VO (VO (EU) Nr. 1024/2013); EBA-Leitlinien zur Kreditvergabe und -überwachung (EBA/GL/2020/06)",
+      "quelleUrl": "https://www.bankingsupervision.europa.eu/framework/priorities/html/ssm.supervisory_priorities202511.en.html",
+      "gueltigAb": "2026-01-01",
+      "letzteAenderung": "2025-11-18",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: zwei (statt drei) Prioritäten, Fokus solide Kreditvergabestandards/Kreditrisiko, URL korrekt. letzteAenderung präzisiert auf Veröffentlichungsdatum 18.11.2025 (zeitgleich mit SREP-2025-Ergebnissen).",
+      "id": "ezb-6",
+      "quellbereich": "ezb",
+      "normRefs": [
+        "eu-eba-gl-2020-06"
+      ]
+    },
+    {
+      "titel": "EPBD 2024: MEPS-Sanierungspflichten für Nichtwohngebäude - Stranded-Asset-Risiko",
+      "behoerde": "EU",
+      "typ": "Richtlinie",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "gewerbe"
+      ],
+      "gueltigAb": "2024-05-28",
+      "rechtsgrundlage": "Art. 9 RL (EU) 2024/1275 (Mindestenergieeffizienz-Standards, MEPS); Umsetzung bis 29.05.2026",
+      "zusammenfassung": "Für Nichtwohngebäude schreibt die EPBD Mindestenergieeffizienz-Standards (MEPS) vor: Die 16% energetisch schlechtesten Nichtwohngebäude müssen bis 2030, die 26% schlechtesten bis 2033 saniert bzw. über die Schwellenwerte gehoben werden. Ziel ist die schrittweise Aussortierung der ineffizientesten Bestände.",
+      "auswirkungKreditentscheidung": "Gewerbeobjekte mit schlechter Effizienzklasse drohen zu 'Stranded Assets' (Sanierungszwang, Vermietungs- und Wertverlust). Banken preisen dieses Risiko in Beleihungswert und Kondition ein - Folge: höhere Zinsen, niedrigere Auslaufgrenzen oder Ablehnung ohne belastbaren Sanierungsplan; Finanzierungen werden häufig an CapEx- bzw. Sanierungsauflagen geknüpft.",
+      "praxisTipp": "Bei Gewerbe- und Anlageobjekten die MEPS-Betroffenheit prüfen und Sanierungs-CapEx von Anfang an in die Finanzierung einplanen. Objekte mit Sanierungsfahrplan und Zeithorizont vor 2030/2033 präsentieren - das senkt das von der Bank angesetzte Transitionsrisiko und verbessert die Finanzierbarkeit.",
+      "quelleUrl": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ:L_202401275",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: MEPS für Nichtwohngebäude (Art. 9 RL (EU) 2024/1275), 16% schlechteste bis 2030, 26% bis 2033.",
+      "id": "eu-12",
+      "quellbereich": "eu",
+      "normRefs": []
+    },
+    {
+      "titel": "CRD VI / BRUBEG: ESG-Risikoplan der Banken (§ 26d KWG)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "alle"
+      ],
+      "gueltigAb": "2026-04-01",
+      "rechtsgrundlage": "§ 26d KWG (BRUBEG), Umsetzung CRD VI (RL (EU) 2024/1619)",
+      "zusammenfassung": "Das Bankenrichtlinienumsetzungs- und Bürokratieentlastungsgesetz (BRUBEG) setzt CRD VI in deutsches Recht um (BGBl. 30.03.2026, in Kraft 01.04.2026). Neu ist u.a. § 26d KWG: Jedes Institut muss einen institutsspezifischen ESG-Risikoplan mit konkreten Zielen, Kennzahlen und Maßnahmen zum Umgang mit ESG-Risiken über verschiedene Zeithorizonte aufstellen (physische Risiken und Transitionsrisiken). Kleine Institute dürfen rein qualitativ beschreiben; für LSI/kleine nicht-komplexe Institute gilt eine Übergangsfrist bis 11.01.2027.",
+      "auswirkungKreditentscheidung": "Banken müssen ESG-Risiken - vor allem Klima und Energieeffizienz von Immobilien - verbindlich in Strategie und Kreditvergabe steuern. Energetisch schlechte Objekte und CO2-intensive Branchen werden im Risikoappetit schlechter eingestuft. Folge: strengere Objektbewertung, mögliche Wertabschläge, höhere Margen oder Ablehnung für transitionsrisikobehaftete Finanzierungen sowie verstärkte Abfrage von Energiekennwerten und Sanierungsplänen.",
+      "praxisTipp": "Energieausweis, Sanierungsfahrplan und geplante energetische Maßnahmen von Anfang an mitliefern - das verbessert die ESG-Einstufung des Objekts bei der Bank. Bei Gewerbe- oder Branchenfinanzierungen mit Transitionsrisiko (fossile Heizung, schlechte Effizienzklasse) auf entsprechende Nachfragen vorbereitet sein.",
+      "quelleUrl": "https://www.bundesfinanzministerium.de/Content/DE/Gesetzestexte/Gesetze_Gesetzesvorhaben/Abteilungen/Abteilung_VII/21_Legislaturperiode/2025-10-10-BRUBEG/0-Gesetz.html",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: BRUBEG BGBl. 30.03.2026, in Kraft 01.04.2026, § 26c/§ 26d KWG (ESG-Risikoplan), LSI-Übergang bis 11.01.2027. Formulierung um LSI/kleine nicht-komplexe Institute präzisiert.",
+      "id": "eu-4",
+      "quellbereich": "eu",
+      "normRefs": []
+    },
+    {
+      "titel": "EBA-Leitlinien zum Management von ESG-Risiken (EBA/GL/2025/01)",
+      "behoerde": "EBA",
+      "typ": "Leitlinie",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "alle"
+      ],
+      "gueltigAb": "2026-01-11",
+      "rechtsgrundlage": "EBA/GL/2025/01 (i.V.m. CRD VI); Anwendung ab 11.01.2026, kleine/nicht-komplexe Institute ab 11.01.2027",
+      "zusammenfassung": "Die Leitlinien konkretisieren die CRD-VI-Vorgaben zum ESG-Risikomanagement: Institute müssen ESG-Risiken identifizieren, messen, steuern und überwachen, u.a. über Materialitätsbewertungen, Transitionspläne und die Einbindung in Kreditvergabe und Risikosteuerung. Sie ergänzen die Kreditvergabe-Leitlinien EBA/GL/2020/06 um die ESG-Dimension.",
+      "auswirkungKreditentscheidung": "ESG-Risiken werden verpflichtend in Bepreisung und Sicherheitenbewertung eingerechnet. Immobilien mit schlechter Energieeffizienz oder hohem physischem Risiko (z.B. Hochwasserlage) erhalten vorsichtigere Beleihungswerte, ggf. Risikoaufschläge oder niedrigere Auslaufgrenzen. Umgekehrt können effiziente/sanierte Objekte und grüne Vorhaben günstiger finanziert werden.",
+      "praxisTipp": "Bei Objekten in Risikolagen (Hochwasser, schlechte Effizienzklasse) mit Nachweisen zu Schutz- oder Sanierungsmaßnahmen gegensteuern. Grüne Finanzierungs- und KfW-Programme aktiv nutzen - sie verbessern die ESG-Einstufung und häufig die Kondition.",
+      "quelleUrl": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/sustainable-finance/guidelines-management-esg-risks",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: EBA/GL/2025/01, Anwendung ab 11.01.2026, kleine/nicht-komplexe Institute bis 11.01.2027; Final Report vom 08./09.01.2025.",
+      "id": "eu-6",
+      "quellbereich": "eu",
+      "normRefs": []
+    },
+    {
+      "titel": "ESG-/Nachhaltigkeitsrisiken in der Kreditvergabe (BaFin-Merkblatt, MaRisk)",
+      "behoerde": "BaFin",
+      "typ": "Merkblatt / Verwaltungspraxis",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Das BaFin-Merkblatt zum Umgang mit Nachhaltigkeitsrisiken (veröffentlicht Dezember 2019, Stand 13.01.2020) und seine Überführung in die MaRisk (7. Novelle 2023) verankern ESG- und Klimarisiken in Kreditvergabe, Sicherheitenbewertung und Bepreisung. 2026 prüft die BaFin (Risiken im Fokus) eine Aktualisierung des Merkblatts mit Schwerpunkt auf physischen Klimarisiken und Greenwashing-Prävention.",
+      "auswirkungKreditentscheidung": "Banken müssen Klima- und Umweltrisiken des Objekts (Energieeffizienz, Hochwasser-/physische Risiken) zunehmend in Beleihungswert und Konditionen einpreisen. Energetisch schlechte oder in Risikolagen gelegene Objekte können höhere Risikoabschläge, niedrigere Beleihungswerte oder Zinsaufschläge erhalten; energieeffiziente Objekte tendenziell bessere Konditionen (grüne Finanzierungen/Förderprodukte).",
+      "praxisTipp": "Energieausweis und Sanierungsstand früh einreichen; bei sanierungsbedürftigen Objekten mit Abschlägen rechnen und KfW-/Förderbausteine (z.B. energetische Sanierung) einbinden. Lage-/Hochwasserrisiko proaktiv adressieren, da es Bewertung und Kondition beeinflussen kann.",
+      "quelleUrl": "https://www.bafin.de/SharedDocs/Downloads/DE/Merkblatt/dl_mb_Nachhaltigkeitsrisiken.pdf",
+      "rechtsgrundlage": "BaFin-Merkblatt Nachhaltigkeitsrisiken (2019/2020); MaRisk i.V.m. § 25a KWG",
+      "gueltigAb": "2020-01-13",
+      "letzteAenderung": "",
+      "korrekturNotiz": "BaFin prüft 2026 (Risiken im Fokus 2026) eine Aktualisierung des Merkblatts mit Schwerpunkt physische Klimarisiken - bestätigt; auf Neufassung achten.",
+      "verifiziert": true,
+      "stand": "2026-07-08",
+      "id": "bafin-13",
+      "quellbereich": "bafin",
+      "normRefs": [
+        "eu-marisk"
+      ]
+    },
+    {
+      "titel": "EZB-Leitfaden Klima- und Naturrisiken: aktualisierte Good Practices (Mai 2026) im Kreditgeschäft",
+      "behoerde": "EZB",
+      "typ": "Leitfaden",
+      "status": "in_kraft",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "Auf Basis des EZB-Leitfadens zu klima- und umweltbezogenen Risiken (aufsichtliche Erwartungen) hat die EZB-Aufsicht am 08.05.2026 ihr Kompendium guter Praktiken für das Management von Klima- und Naturrisiken (sowie zum Klima-/Naturrisiko-Stresstest) aktualisiert. Banken müssen physische Risiken und Transitionsrisiken in Risikoappetit, ICAAP und Kreditprozesse einbetten; die Aufsicht spricht nun von 'Klima- und Naturrisiken'.",
+      "auswirkungKreditentscheidung": "Die Energieeffizienz und Lage der Immobilie fließen zunehmend in Bewertung und Kreditentscheidung ein: energetisch schlechte Objekte (drohende Sanierungspflichten nach EU-Gebäuderichtlinie) tragen ein höheres Transitionsrisiko und können schlechtere Konditionen oder niedrigere Beleihungswerte bekommen; Objekte in Hochwasser-/Physikrisikolagen führen zu Bewertungsabschlägen und Versicherungsauflagen. Energieeffiziente/sanierte Objekte werden tendenziell begünstigt.",
+      "praxisTipp": "Energieausweis, Baujahr/Sanierungsstand und Lage aktiv erfassen und mit der Finanzierung verzahnen. Bei unsanierten Objekten KfW-/Sanierungskomponenten und energetische Verbesserung mitdenken – das verbessert Bewertung und Konditionen.",
+      "rechtsgrundlage": "EZB-Leitfaden zu Klima- und Umweltrisiken (2020); Art. 73/74 CRD; ESG-Vorgaben CRR III",
+      "quelleUrl": "https://www.bankingsupervision.europa.eu/press/blog/2026/html/ssm.blog20260508~251184eabc.en.html",
+      "gueltigAb": "2026-05-08",
+      "letzteAenderung": "2026-05-08",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt gegen EZB-Blog vom 08.05.2026 (ssm.blog20260508): Aktualisierung des Kompendiums guter Praktiken für Klima- und Naturrisiken plus separater Report zum Klima-/Natur-Stresstest, Praktiken aus >60 Instituten. URL korrekt.",
+      "id": "ezb-11",
+      "quellbereich": "ezb",
+      "normRefs": [
+        "eu-crr3"
+      ]
+    },
+    {
+      "titel": "CRD VI: Prudenzielle Transitionsplan-Anforderungen ab 2026 – EZB startet Dialoge",
+      "behoerde": "EZB",
+      "typ": "Aufsichtserwartung / Leitfaden",
+      "status": "kommend",
+      "kategorie": "ESG & Nachhaltigkeit",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "Unter CRD VI müssen Banken prudenzielle Transitionspläne für Klima-/Umweltrisiken erstellen. Die EZB führt die Anforderungen schrittweise und zielgerichtet ein und startet dazu ab Ende 2025 und im Laufe 2026 informelle Dialoge mit den Instituten zu Fortschritten und Lücken; formelle Bewertungen sind ab 2027 vorgesehen.",
+      "auswirkungKreditentscheidung": "Mittelfristig fließen Transitionspläne in die Portfoliosteuerung ein: Banken steuern ihre Exposures gegenüber CO2-intensiven bzw. energetisch schlechten Immobilien und könnten Verfügbarkeit und Konditionen für unsanierte Objekte verschlechtern. Das schafft einen strukturellen Anreiz, energetische Sanierung und Förderdarlehen in die Finanzierung einzubauen.",
+      "praxisTipp": "Frühzeitig auf den Trend einstellen: Finanzierungen unsanierter Bestandsimmobilien mit Sanierungsfahrplan und KfW-Effizienzkomponenten kombinieren, um künftige Konditionsnachteile abzufedern.",
+      "rechtsgrundlage": "Art. 76 CRD VI (RL (EU) 2024/1619); umgesetzt über EZB-Aufsichtspraxis",
+      "quelleUrl": "https://www.ecb.europa.eu/press/blog/date/2025/html/ecb.blog20250711~f5c6a0259f.en.html",
+      "gueltigAb": "2026-01-01",
+      "letzteAenderung": "2026-05-08",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Blog vom 11.07.2025 (Elderson) existiert und bestätigt: informelle Transitionsplan-Dialoge ab 2026, formelle Bewertungen ab 2027; Rechtsgrundlage Art. 76 CRD VI / RL (EU) 2024/1619 korrekt. CRD-VI-Transposition Frist 10.01.2026, Anwendung ab 11.01.2026 (einzelne Vorgaben später) – Einführung schrittweise, genaue nationale Anwendungszeitpunkte noch in Konkretisierung.",
+      "id": "ezb-12",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "Bundesbank-Finanzstabilitätsbericht 2025: Einschätzung zu Wohnimmobilienkrediten",
+      "behoerde": "Bundesbank",
+      "typ": "Bericht / Einschätzung",
+      "status": "empfehlung",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2025-11",
+      "letzteAenderung": "2025-11 (Finanzstabilitätsbericht 2025)",
+      "rechtsgrundlage": "Finanzstabilitätsbericht der Deutschen Bundesbank 2025",
+      "zusammenfassung": "Die Bundesbank sieht die Überbewertungen am Wohnimmobilienmarkt weitgehend abgebaut; seit Anfang 2024 wird wieder mehr Neugeschäft vergeben, gestützt von gesunkenen Zinsen und gestiegenen Einkommen. Die Vergabestandards wurden zuletzt nicht maßgeblich gelockert; Banken legen überwiegend konservative Standards an. Restrisiko: Altkredite aus der Hochpreisphase (2021/22), teils auf überbewerteten Sicherheiten – hier könnten Ausfälle künftig steigen.",
+      "auswirkungKreditentscheidung": "Die Entwarnung bei Überbewertungen erleichtert Immobilienbewertung und Beleihungswertermittlung – Sicherheiten werden wieder als tragfähiger eingestuft, was Neugeschäft und moderate Beleihungsausläufe begünstigt. Gleichzeitig signalisiert die Bundesbank, dass Banken bei Anschlussfinanzierungen von 2021/22-Krediten (hohe Kaufpreise, jetzt evtl. gesunkene Werte) vorsichtig kalkulieren – hier drohen Nachbesicherung, schlechtere LTV-Klassen oder Ablehnung bei Prolongation.",
+      "praxisTipp": "Nutze die Marktentspannung offensiv: Kaufpreise sind fundamental fairer bewertet, Beleihungswerte stabiler – gute Zeit für Neufinanzierungen. Achtung bei Anschlussfinanzierungen von 2021/22-Hochpreiskäufen: Prüfe frühzeitig den aktuellen Objektwert, da ein gesunkener LTV-Auslauf zu Konditionsverschlechterung oder Eigenkapital-Nachforderung führen kann. Ratenkredit nicht direkt betroffen.",
+      "quelleUrl": "https://www.bundesbank.de/de/aufgaben/themen/finanzstabilitaetsbericht-969926",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: FSR 2025 (Nov. 2025), Aussage 'Überbewertungen am Wohnimmobilienmarkt weitgehend abgebaut, wieder steigende Preise/Neugeschäft' deckt sich mit der Bundesbank-Quelle.",
+      "id": "bundesbank-5",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "Bundesbank-Finanzstabilitätsbericht 2025: Gewerbeimmobilien und steigende Kreditausfälle",
+      "behoerde": "Bundesbank",
+      "typ": "Bericht / Einschätzung",
+      "status": "empfehlung",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "gewerbe"
+      ],
+      "gueltigAb": "2025-11",
+      "letzteAenderung": "2025-11 (Finanzstabilitätsbericht 2025)",
+      "rechtsgrundlage": "Finanzstabilitätsbericht der Deutschen Bundesbank 2025",
+      "zusammenfassung": "Die Bundesbank beschreibt den Gewerbeimmobiliensektor als weiterhin fragil: sinkende bzw. stagnierende Bewertungen, Leerstände, sinkende Mieten und teure Refinanzierung, bei sehr niedrigen Transaktionsvolumina und erhöhtem Risiko weiterer Preisrückgänge. Die Zahl notleidender Kredite (NPL) steigt seit Ende 2022 kontinuierlich – zunächst getrieben von Gewerbeimmobilien, inzwischen auch in anderen Sektoren. Die Ausfallwahrscheinlichkeit hat zugenommen, bleibt insgesamt aber in beherrschbarem Rahmen.",
+      "auswirkungKreditentscheidung": "Steigende NPL-Quoten zwingen Banken zu mehr Wertberichtigungen und belasten die Profitabilität – die Folge ist restriktivere Vergabe und höhere Risikoaufschläge im Gewerbeimmobilien- und teilweise im allgemeinen Firmenkreditgeschäft. Bei Gewerbeobjekten (Büro, Handel) verlangen Banken konservativere Bewertungen, mehr Eigenkapital und belastbare Miet-/Cashflow-Nachweise; Anschlussfinanzierungen auslaufender Gewerbekredite sind schwieriger.",
+      "praxisTipp": "Im Gewerbebereich: Rechne mit strengerer Objektbewertung, höheren Eigenkapitalquoten und Fokus auf nachhaltige Mieteinnahmen/Cashflow. Bereite bei auslaufenden Gewerbefinanzierungen frühzeitig Alternativen und aktuelle Wertgutachten vor. Für private Baufi/Ratenkredit ist der Sektor nur indirekt relevant (konjunkturelle Ausstrahlung, allgemeine Vorsicht der Banken).",
+      "quelleUrl": "https://www.bundesbank.de/de/aufgaben/themen/finanzstabilitaetsbericht-969926",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: FSR 2025 stuft Gewerbeimmobiliensektor weiter als fragil ein (erhöhtes Risiko weiterer Preisrückgänge, niedrige Transaktionsvolumina) und benennt seit Ende 2022 steigende NPL (Gewerbeimmobilien-NPL-Quote ~4,47 % Q3 2024); 'sinkende Bewertungen' zu 'sinkende bzw. stagnierende Bewertungen' präzisiert.",
+      "id": "bundesbank-12",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "Bundesbank-Indikatorensystem Wohnimmobilienmarkt (Überbewertung)",
+      "behoerde": "Bundesbank",
+      "typ": "Statistik / Indikatorensystem",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2026-03-06",
+      "letzteAenderung": "2026-03-06 (laufende Aktualisierung Indikatorensystem)",
+      "rechtsgrundlage": "Bundesbank-Statistik: Indikatorensystem zum deutschen Wohnimmobilienmarkt",
+      "zusammenfassung": "Die Bundesbank veröffentlicht laufend ein Indikatorensystem zur Preis-, Überbewertungs- und Kreditvergabe-Lage am Wohnimmobilienmarkt. Die zuvor festgestellten Überbewertungen in Städten (Spitze 2022: rund 25–30 %) haben sich deutlich zurückgebildet; nach jüngster Einschätzung sind Preise beim aktuellen Zinsniveau weitgehend fundamental gerechtfertigt, in wirtschaftsstarken Regionen (München, Hamburg, Stuttgart) steigen sie wieder leicht.",
+      "auswirkungKreditentscheidung": "Banken speisen diese Überbewertungs- und Preisindikatoren in ihre Risikopolitik und Beleihungswertermittlung ein: Bei sinkender Überbewertung akzeptieren sie Kaufpreise eher als nachhaltigen Wert (geringerer Sicherheitsabschlag), was höhere Beleihungsausläufe und leichtere Zusagen ermöglicht. In Regionen mit weiter erhöhten Werten bleiben vorsichtigere Beleihungswerte und Abschläge – dort größere Lücke zwischen Kaufpreis und beleihungsfähigem Wert.",
+      "praxisTipp": "Erkläre Kunden die mögliche Differenz zwischen Kaufpreis und Beleihungswert – gerade in noch leicht überbewerteten Top-Städten kalkulieren Banken konservativer, was mehr Eigenkapital erfordert. In Regionen mit abgebauten Überbewertungen sind höhere Ausläufe wieder realistischer. Beziehe die regionale Preisdynamik in die Objekt- und Bankauswahl ein.",
+      "quelleUrl": "https://www.bundesbank.de/de/statistiken/indikatorensaetze/indikatorensystem-wohnimmobilienmarkt/indikatorensystem-zum-wohnimmobilienmarkt-775496",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: Indikatorensystem existiert unter der angegebenen URL; Kernaussage (weitgehend abgebaute Überbewertungen, wieder leichte Preisanstiege in Ballungsräumen) konsistent mit FSR 2025. Der konkrete Aktualisierungsstichtag 06.03.2026 ist datenreihenspezifisch und nicht separat gegengeprüft.",
+      "id": "bundesbank-6",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "Bundesbank-Finanzstabilitätsbericht 2025: erhöhte Gesamtrisikolage des Finanzsystems",
+      "behoerde": "Bundesbank",
+      "typ": "Bericht / Einschätzung",
+      "status": "empfehlung",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "alle"
+      ],
+      "gueltigAb": "2025-11",
+      "letzteAenderung": "2025-11 (Finanzstabilitätsbericht 2025)",
+      "rechtsgrundlage": "Finanzstabilitätsbericht der Deutschen Bundesbank 2025",
+      "zusammenfassung": "Die Bundesbank stellt fest, dass die Risiken für das deutsche Finanzsystem gestiegen sind – Treiber sind geopolitische Spannungen, Handelskonflikte, hohe Staatsverschuldung und die Kombination aus Verschuldung, Zinsen und Bewertungen. Banken profitieren aktuell von hohem Zinsergebnis, müssen aber wegen steigender Ausfallrisiken mehr abschreiben. Der Bericht mahnt hohe Widerstandsfähigkeit und ausreichende Kapitalpuffer an.",
+      "auswirkungKreditentscheidung": "Eine als erhöht eingestufte Gesamtrisikolage wirkt als genereller Vorsichtsimpuls: Banken halten Kapitalpuffer, kalkulieren höhere Risikoprämien ein und selektieren Kreditnehmer strenger – über alle Segmente (Baufi, Ratenkredit, Gewerbe). In der Praxis bedeutet das tendenziell konservativere Bonitäts- und Haushaltsprüfungen und weniger Spielraum für grenzwertige Fälle, besonders bei einkommensschwächeren oder hoch verschuldeten Antragstellern.",
+      "praxisTipp": "In einem als riskant eingestuften Umfeld zählt saubere Bonität doppelt: Bei Baufi wie Ratenkredit möglichst vollständige Einkommens-, Ausgaben- und Verbindlichkeitsnachweise liefern und bestehende Konsumkredite vor einer Baufi bündeln/ablösen, um die Haushaltsrechnung zu verbessern. Grenzwertige Anträge breit streuen – die Risikoneigung der Banken variiert im vorsichtigen Umfeld stark.",
+      "quelleUrl": "https://www.bundesbank.de/de/aufgaben/themen/finanzstabilitaetsbericht-969926",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: FSR 2025 (Titel-Tenor 'Risiken für das deutsche Finanzsystem haben sich erhöht'), Treiber geopolitische Spannungen/Verschuldung/Bewertungen und Mahnung zu Widerstandsfähigkeit/Kapitalpuffern durch die Bundesbank-Quelle gedeckt.",
+      "id": "bundesbank-13",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "WIFSta – neue Bundesbank-Datenerhebung zu Wohnimmobilienfinanzierungen",
+      "behoerde": "Bundesbank",
+      "typ": "Datenerhebung / Statistik",
+      "status": "in_kraft",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2025-01-01",
+      "letzteAenderung": "2026-05-11 (erste Ergebnisauswertung Q4 2025)",
+      "rechtsgrundlage": "Datenerhebung der Deutschen Bundesbank zu Wohnimmobilienfinanzierungen (WIFSta); Grundlage FinStabG",
+      "zusammenfassung": "Die Bundesbank erhebt seit 2025 granular die Kreditvergabestandards im Wohnimmobilien-Neugeschäft (LTV, Schuldendienstquote, Verschuldung, Laufzeit). Erste Ergebnisse zum 4. Quartal 2025: durchschnittlicher Beleihungsauslauf (LTV) 83 %, Schuldendienstquote (DSTI) knapp 38 % des Einkommens, Verschuldung 6,3-faches Jahreseinkommen (DTI), durchschnittliche Laufzeit rund 29 Jahre; 14 % der Neukredite mit LTV über 100 %.",
+      "auswirkungKreditentscheidung": "WIFSta macht Vergabestandards für Aufseher erstmals transparent und erhöht den Druck auf Banken, hohe LTV/DSTI-Werte zu begründen und zu begrenzen. Kredite mit LTV > 100 % gelten als besonders verlustträchtig – Banken werden bei solchen Konstellationen (Vollfinanzierung, hohe Haushaltsbelastung) restriktiver, verlangen mehr Eigenkapital oder Zinsaufschläge. Die Daten sind Vorstufe möglicher künftiger einkommensbasierter Obergrenzen.",
+      "praxisTipp": "Rechne bei Baufi realistisch mit LTV- und Haushaltsgrenzen: Vollfinanzierungen (LTV > 90–100 %) und Schuldendienstquoten über ~40 % werden zunehmend schwer platzierbar. Dokumentiere Einkommen und tragbare Rate sauber. Für Ratenkredite kein direkter Bezug, aber die Gesamt-Haushaltsrechnung (inkl. bestehender Konsumkredite) fließt in die Baufi-Tragbarkeit ein – vorhandene Ratenkredite reduzieren den Baufi-Spielraum.",
+      "quelleUrl": "https://www.afs-bund.de/afs/Content/DE/Pressemitteilungen/AFS-Aktivitaeten/2026/2026_05_11_WiFSta.html",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Kernzahlen offiziell bestätigt (LTV Ø 83 %, DSTI knapp 38 %, DTI 6,3x, 14 % der Neukredite LTV>100 %; Veröffentlichung 11.05.2026, Q4 2025). Die Ø-Laufzeit von 29 Jahren war in den offiziellen Kurzmeldungen nicht separat belegbar – plausibel, aber als 'rund 29 Jahre' abgeschwächt.",
+      "id": "bundesbank-3",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "AnaCredit – granulares Kreditmeldewesen der Bundesbank",
+      "behoerde": "Bundesbank",
+      "typ": "Verordnung / Meldewesen",
+      "status": "in_kraft",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "gewerbe",
+        "baufi"
+      ],
+      "gueltigAb": "2018-09-01",
+      "letzteAenderung": "2026 (Ausbau als Ersatz für § 14-KWG-Meldewesen vorbereitet)",
+      "rechtsgrundlage": "VO (EU) 2016/867 (AnaCredit-Verordnung); AnaCredit-Ausführungsbestimmungen der Bundesbank",
+      "zusammenfassung": "AnaCredit erhebt Kreditdaten auf Einzelkredit- und Einzelkreditnehmerebene (aktuell v. a. Kredite an juristische Personen/Unternehmen ab 25.000 EUR je Schuldner). Banken melden granular Konditionen, Sicherheiten, Ausfall- und Risikodaten an die Bundesbank. AnaCredit soll perspektivisch das nationale Millionenkreditmeldewesen (§ 14 KWG) ersetzen und liefert deutlich detailliertere Informationen.",
+      "auswirkungKreditentscheidung": "AnaCredit erhöht Melde- und Datenqualitätsaufwand: Banken müssen für jeden meldepflichtigen Kredit vollständige, konsistente Daten (Sicherheiten, Ausfallstatus, Ratings) vorhalten. Das standardisiert und verschärft die Dokumentationsanforderungen im Firmen- und gewerblichen Immobilienkreditgeschäft – unvollständige Unterlagen verzögern Zusagen. Zudem verbessert die granulare Sicht der Aufsicht die Früherkennung riskanter Kreditportfolios, was auf konservativere Vergabe hinwirkt.",
+      "praxisTipp": "Im Gewerbe-/Firmenkundengeschäft: Vollständige, saubere Unterlagen (Jahresabschlüsse, Sicherheitenbewertung, wirtschaftliche Verhältnisse) beschleunigen die Zusage, weil die Bank die Daten ohnehin meldefähig aufbereiten muss. Für private Baufi/Ratenkredit derzeit meist unterhalb der AnaCredit-Schwelle bzw. nicht erfasst (natürliche Personen) – hier bleibt § 18 KWG maßgeblich.",
+      "quelleUrl": "https://www.bundesbank.de/de/service/meldewesen/bankenstatistik/kreditdatenstatistik-anacredit--611424",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: Rechtsgrundlage VO (EU) 2016/867, Meldebeginn (Referenzstichtag Sept. 2018), Schwelle 25.000 € je Schuldner, Fokus juristische Personen; Ersatz-/Ausbaufunktion gegenüber § 14 KWG durch die offizielle Bundesbank/BaFin-Mitteilung 25.08.2025 gedeckt.",
+      "id": "bundesbank-7",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "Einstellung des Millionenkreditmeldewesens (§ 14 KWG) zum 30.12.2026",
+      "behoerde": "Bundesbank",
+      "typ": "Gesetzesänderung / Meldewesen-Reform",
+      "status": "kommend",
+      "kategorie": "Aufsicht, Meldewesen & Geldwäsche",
+      "betrifft": [
+        "gewerbe",
+        "baufi"
+      ],
+      "gueltigAb": "2026-12-30",
+      "letzteAenderung": "2025-08-25 (Vorschlag Bundesbank/BaFin), Umsetzung über StoFöG",
+      "rechtsgrundlage": "§ 14 KWG (Aufhebung); Standortfördergesetz (StoFöG)",
+      "zusammenfassung": "Bundesbank und BaFin stellen das nationale Millionenkreditmeldewesen nach § 14 KWG (Meldung von Krediten ab 1 Mio. EUR je Kreditnehmer) zum 30.12.2026 ein. Die Datenfunktion wird durch die europäische Kreditdatenstatistik AnaCredit übernommen, die granularer ist. Ziel ist Bürokratieabbau für rund 3.200 meldepflichtige Institute. Letzter Meldestichtag ist der 30.09.2026.",
+      "auswirkungKreditentscheidung": "Der Wegfall des § 14-Meldewesens verändert die Prozesse zur Einheitenbildung, Groß- und Millionenkreditüberwachung. Übergangsweise müssen Banken ihre internen Kontroll- und Kreditrisikoprozesse anpassen und dürfen bestehende Verfahren nicht vorschnell abschalten. Für die Kreditvergabe an große/gewerbliche Kreditnehmer bleibt die Kreditnehmereinheiten-Betrachtung relevant, wird aber künftig über AnaCredit-Daten abgebildet – Datenqualität und -vollständigkeit gewinnen an Gewicht.",
+      "praxisTipp": "Relevant primär im gewerblichen/größeren Baufi-Geschäft: Bei Krediten in Millionenhöhe fragen Banken weiter nach der Gesamtverschuldung des Kreditnehmerverbunds (Kreditnehmereinheit). Rechne damit, dass Banken 2026/2027 Prozesse umstellen – kläre bei großvolumigen Vorhaben frühzeitig, welche Verbund-/Konzernangaben verlangt werden. Kein Bezug zum privaten Ratenkredit.",
+      "quelleUrl": "https://www.bundesbank.de/de/presse/pressenotizen/bundesbank-und-bafin-schlagen-einstellung-des-millionenkreditmeldewesens-vor-964412",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt: Einstellung zum 30.12.2026 via StoFöG, Vorschlag Bundesbank/BaFin 25.08.2025, ~3.200 Institute, Ersatz durch AnaCredit; Quell-URL live. Ergänzt: letzter Meldestichtag 30.09.2026.",
+      "id": "bundesbank-8",
+      "quellbereich": "bundesbank",
+      "normRefs": []
+    },
+    {
+      "titel": "EZB Reverse-Stresstest 2026: geopolitische Risiken (300 Bp CET1-Zehrung)",
+      "behoerde": "EZB",
+      "typ": "Stresstest",
+      "status": "in_kraft",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "2026 führt die EZB-Aufsicht bei rund 110 direkt beaufsichtigten Banken einen thematischen Reverse-Stresstest zu geopolitischen Risiken durch: Jede Bank definiert ein Szenario, das eine CET1-Zehrung von mindestens 300 Basispunkten auslöst, inkl. Wirkung auf Liquidität/Refinanzierung. Durchführung als Teil des ICAAP 2026, Ergebnisse im Sommer 2026, Einfluss auf den SREP.",
+      "auswirkungKreditentscheidung": "Banken mit dünneren Kapitalpuffern werden bei risikoreicheren Krediten (hoher Beleihungsauslauf, schwächere Bonität, konjunktursensible Branchen) vorsichtiger. SREP-Kapitalaufschläge infolge festgestellter Schwächen verteuern die Eigenkapitalunterlegung und können sich in restriktiveren Annahmekriterien oder höheren Margen niederschlagen.",
+      "praxisTipp": "Bei Anfragen an kapitalseitig angespannte Häuser mit selektiverer Annahmepolitik im 2. Halbjahr 2026 rechnen; Cases breiter streuen und Alternativbanken vorhalten.",
+      "rechtsgrundlage": "Art. 100 CRD (aufsichtliche Stresstests); SSM-VO; SREP",
+      "quelleUrl": "https://www.bankingsupervision.europa.eu/press/pr/date/2025/html/ssm.pr251212~69f656d4bf.en.html",
+      "gueltigAb": "2026-01-01",
+      "letzteAenderung": "2025-12-12",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Bestätigt gegen EZB-PM vom 12.12.2025: ~110 Banken, mind. 300 Bp CET1-Zehrung, Reverse-Stresstest im Rahmen des ICAAP 2026, Aggregatergebnisse Sommer 2026. Präzisiert: 'mindestens 300 Bp' und Einbettung in ICAAP.",
+      "id": "ezb-8",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "titel": "CRR III: FRTB-Marktrisikoregeln erneut verschoben auf 1.1.2027",
+      "behoerde": "EU",
+      "typ": "Delegierter Rechtsakt zur CRR",
+      "status": "kommend",
+      "kategorie": "Kapitalanforderungen & Makroprudenzielles",
+      "betrifft": [
+        "gewerbe",
+        "alle"
+      ],
+      "gueltigAb": "2027-01-01",
+      "rechtsgrundlage": "Delegierter Rechtsakt zur Aenderung der CRR (von der EU-Kommission angenommen am 04.06.2026)",
+      "zusammenfassung": "Die EU-Kommission hat die Anwendung der FRTB-Marktrisikoregeln (Fundamental Review of the Trading Book) der CRR III erneut verschoben; per delegiertem Rechtsakt (Entwurf 21.04.2026, Rückmeldefrist bis 19.05.2026, angenommen 04.06.2026) ist das Inkrafttreten auf den 01.01.2027 geplant, flankiert von befristeten Übergangsmassnahmen (bis zu drei Jahre, neutralisierende Skalierung). Grund ist die uneinheitliche Basel-Umsetzung in Drittländern; Parlament und Rat haben grundsätzlich drei Monate Prüfzeit.",
+      "auswirkungKreditentscheidung": "Primär für Handelsbuch-/Kapitalmarktbanken relevant. Fuer Baufi und Ratenkredit indirekt: Die Verschiebung vermeidet einen zusätzlichen Kapitalaufschlag aus Marktrisiken, der sonst über höhere Gesamtkapitalkosten in die Kreditmargen durchgeschlagen wäre. Das entlastet die Kapitalquoten der Institute vorübergehend und wirkt stabilisierend auf das Konditionsniveau.",
+      "praxisTipp": "Kein direkter Vermittler-Handlungsbedarf. Nur als Hintergrund nutzbar, dass sich die Kapitalbelastung grosser Banken 2026 nicht zusätzlich verschärft - ein Argument gegen die Erwartung stark steigender Kreditzinsen aus regulatorischen Gründen in diesem Jahr.",
+      "quelleUrl": "https://blogs.pwc.de/de/regulatory/article/255326/kommission-nimmt-frtb-rechtsakt-ohne-wesentliche-anpassungen-an-und-veroeffentlicht-qa-zu-auslegungsfragen",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "letzteAenderung": "2026-06-04",
+      "korrekturNotiz": "Bestätigt: FRTB-Verschiebung auf 01.01.2027 (Entwurf 21.04.2026, Frist 19.05.2026, Kommission angenommen 04.06.2026, Übergang 3 Jahre). Zeitplan und quelleUrl korrekt.",
+      "id": "aktuell-5",
+      "quellbereich": "aktuell",
+      "normRefs": [
+        "eu-crr-konsolidiert"
+      ]
+    },
+    {
+      "titel": "Zinssenkungszyklus 2024–2025 abgeschlossen: Einlagesatz von 4,00 % auf 2,00 % gesenkt",
+      "behoerde": "EZB",
+      "typ": "Leitzinsentscheid",
+      "status": "auslaufend",
+      "kategorie": "Zinsumfeld & Geldpolitik",
+      "betrifft": [
+        "alle"
+      ],
+      "zusammenfassung": "In acht Schritten zu je 25 Basispunkten senkte die EZB den Einlagesatz zwischen Juni 2024 und Juni 2025 vom Höchststand 4,00 % (seit September 2023) auf 2,00 %. Ab Juli 2025 folgte eine Zinspause. Mit der Anhebung im Juni 2026 ist dieser Lockerungszyklus beendet.",
+      "auswirkungKreditentscheidung": "Erklärt, warum die Bauzinsen im Verlauf 2025 deutlich sanken und die Immobilien-/Kreditnachfrage anzog. Für die Beratung wichtig: Kunden mit einer 2013–2015 abgeschlossenen 10-Jahres-Zinsbindung laufen jetzt in ein Umfeld aus, das nicht mehr weiter fällt, sondern sich dreht – die günstigen Konditionen der Senkungsphase sind Vergangenheit.",
+      "praxisTipp": "Bei auslaufenden Zinsbindungen nicht mit einer Rückkehr zu den Tiefstständen von 2025 kalkulieren. Historische Zinsverläufe zur Erwartungssteuerung des Kunden nutzen.",
+      "rechtsgrundlage": "Geldpolitische Beschlüsse des EZB-Rats 06/2024–06/2025 (ESZB-Satzung)",
+      "quelleUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "gueltigAb": "2025-06-11",
+      "letzteAenderung": "2026-06-11",
+      "stand": "2026-07-08",
+      "verifiziert": true,
+      "korrekturNotiz": "Acht Senkungsschritte 4,00%→2,00% (06/2024–06/2025) und Zinspause ab 07/2025 gegen die EZB-Leitzinshistorie bestätigt; letzte Senkung auf 2,00 % wirksam 11.06.2025.",
+      "id": "ezb-3",
+      "quellbereich": "ezb",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-1",
+      "titel": "ImmoWertV Anlagen 1 und 2: Modell zur Ermittlung der Restnutzungsdauer von Wohngebaeuden",
+      "behoerde": "Gesetzgeber",
+      "typ": "Rechtsverordnung",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "gueltigAb": "2022-01-01",
+      "letzteAenderung": "2021-07-14",
+      "zusammenfassung": "Anlage 1 zu § 12 Abs. 5 Satz 1 ImmoWertV legt die Gesamtnutzungsdauer (GND) je Gebäudeart fest – Ein-/Zweifamilien-, Mehrfamilien- und gemischt genutzte Wohnhäuser je 80 Jahre, Büro und Geschäftshäuser 60, Verbrauchermaerkte und landwirtschaftliche Betriebsgebaeude 30 Jahre. Anlage 2 enthält das verbindliche Modell für die Restnutzungsdauer (RND) von WOHNgebäuden bei Modernisierungen: Tabelle 1 vergibt bis zu 20 Modernisierungspunkte auf acht Bauteilgruppen (Dach 4, Fenster/Aussentueren 2, Leitungen 2, Heizung 2, Aussenwanddaemmung 4, Baeder 2, Innenausbau 2, Grundriss 2), Tabelle 2 ordnet die Punktzahl einem Modernisierungsgrad zu, Tabelle 3 liefert je Punktzahl die Koeffizienten a, b, c sowie das relative Alter, ab dem die Formel gilt. Gerechnet wird RND = a x Alter^2/GND - b x Alter + c x GND; unterhalb der Anwendungsschwelle gilt RND = GND - Alter. Die RND ist auf 70 % der GND gedeckelt, bei Kernsanierung auf 90 % (dann ist das Sanierungsjahr als Baujahr anzusetzen).",
+      "auswirkungKreditentscheidung": "Die RND steuert die Alterswertminderung im Sachwert- und die Kapitalisierung im Ertragswertverfahren und damit unmittelbar Verkehrs- und Beleihungswert. Eine niedrige RND verkuerzt zugleich die von Banken akzeptierte Darlehenslaufzeit und den Tilgungsplan – bei Altbauten ohne Modernisierung ist die RND haeufig der begrenzende Faktor, nicht die Bonitaet.",
+      "praxisTipp": "Punkte nur fuer Massnahmen vergeben, die zum Stichtag oder kurz davor durchgefuehrt wurden. Die Verordnung verlangt ausdruecklich zu pruefen, ob bei laenger zurueckliegenden Massnahmen weniger als die Maximalpunkte anzusetzen sind – eine Fenstererneuerung von 1980 traegt heute keinen modernisierenden Charakter mehr. Umgekehrt sind fuer nicht modernisierte, aber noch zeitgemaesse Bauteile vergleichbare Punkte zu vergeben. Das Modell ersetzt nie die sachverstaendige Wuerdigung des Einzelfalls.",
+      "rechtsgrundlage": "Anlagen 1 und 2 zu § 12 Absatz 5 Satz 1 ImmoWertV; § 4 Absatz 3 ImmoWertV (Begriff der Restnutzungsdauer)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/immowertv_2022/",
+      "stand": "2026-07-29",
+      "verifiziert": true,
+      "korrekturNotiz": "Tabelle 3 (alle 21 Zeilen a/b/c und Anwendungsschwellen) dreifach abgeglichen: buzer.de, lxgesetze.de und ein im Original vorliegendes Sachverstaendigengutachten. Das im easyValue-Modul umgesetzte Rechenmodell reproduziert zwei reale Gutachten exakt (18,0 bzw. 29,4 Jahre).",
+      "quellbereich": "recht",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-2",
+      "titel": "§ 7 Abs. 4 Satz 2 EStG: Gebaeude-AfA nach kuerzerer tatsaechlicher Nutzungsdauer",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "zusammenfassung": "Der typisierte AfA-Satz betraegt nach § 7 Abs. 4 Satz 1 Nr. 2 Buchst. a EStG 2 % pro Jahr fuer Wohngebaeude, die nach dem 31.12.1924 und vor dem 01.01.2023 fertiggestellt wurden; das unterstellt 50 Jahre Nutzungsdauer. Ist die tatsaechliche Nutzungsdauer kuerzer, darf nach § 7 Abs. 4 Satz 2 EStG stattdessen nach dieser bemessen werden. Nutzungsdauer ist nach § 11c Abs. 1 EStDV der Zeitraum, in dem das Gebaeude voraussichtlich seiner Zweckbestimmung entsprechend genutzt werden kann; massgebend sind technischer Verschleiss, wirtschaftliche Entwertung und rechtliche Nutzungsbeschraenkungen. Der AfA-Satz ergibt sich als 100 % geteilt durch die Restnutzungsdauer.",
+      "auswirkungKreditentscheidung": "Ein Nachweis hebt den AfA-Satz oft von 2 % auf 3 bis 6 % und verbessert den Nachsteuer-Cashflow einer vermieteten Immobilie erheblich – bei 18 Jahren RND sind es 5,56 % statt 2,00 %. Das wirkt direkt auf die Kapitaldienstfaehigkeit in der Haushaltsrechnung und macht energetisch schwache Altbauten als Kapitalanlage rechenbar. Bemessungsgrundlage ist nur der Gebaeudeanteil der Anschaffungskosten; die Kaufpreisaufteilung ist gesondert zu belegen.",
+      "praxisTipp": "Massgeblich ist der Gebaeudezustand im Zeitpunkt der Anschaffung, nicht heute – der Stichtag gehoert auf den Tag des Uebergangs von Besitz, Nutzen und Lasten. Auf § 6 Abs. 1 Nr. 1a EStG hinweisen: Instandsetzungen innerhalb von drei Jahren nach Anschaffung ueber 15 % der Gebaeudeanschaffungskosten werden zu anschaffungsnahen Herstellungskosten und erhoehen die Bemessungsgrundlage.",
+      "rechtsgrundlage": "§ 7 Abs. 4 Satz 1 Nr. 2 und Satz 2 EStG; § 11c Abs. 1 EStDV; § 6 Abs. 1 Nr. 1a EStG",
+      "quelleUrl": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "stand": "2026-07-29",
+      "verifiziert": true,
+      "quellbereich": "recht",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-3",
+      "titel": "BMF-Schreiben vom 22.02.2023 zur kuerzeren Nutzungsdauer zum 01.12.2025 aufgehoben – Gutachterzwang entfallen",
+      "behoerde": "BMF",
+      "typ": "Verwaltungsanweisung (aufgehoben)",
+      "status": "aufgehoben",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "letzteAenderung": "2025-12-01",
+      "zusammenfassung": "Das BMF-Schreiben vom 22.02.2023 (IV C 3 - S 2196/22/10006 :005, BStBl. I 2023, 332) hatte den Nachweis einer kuerzeren tatsaechlichen Nutzungsdauer an ein Gutachten eines oeffentlich bestellten und vereidigten oder nach DIN EN ISO/IEC 17024 zertifizierten Sachverstaendigen gebunden. Dieses Schreiben wurde zum 01.12.2025 aufgehoben. Damit gilt wieder unmittelbar die Rechtsprechung des BFH: Methodenfreiheit beim Nachweis, kein formal beschraenkter Gutachterkreis. Massgeblich sind Qualifikation, Unabhaengigkeit und eine nachvollziehbare, nachpruefbare Begruendung, die sich zu technischem Verschleiss, wirtschaftlicher Entwertung und rechtlichen Nutzungsbeschraenkungen verhaelt.",
+      "auswirkungKreditentscheidung": "Die formale Huerde fuer den AfA-Nachweis ist deutlich gesunken. Eine sauber hergeleitete Restnutzungsdauer nach dem Modell der Anlagen 1 und 2 ImmoWertV ist als Nachweismethode anerkannt und muss nicht mehr zwingend von einem zertifizierten Sachverstaendigen stammen. Fuer die Beratung heisst das: die steuerliche Optimierung vermieteter Bestandsimmobilien laesst sich frueher und guenstiger in die Finanzierungsrechnung einbauen.",
+      "praxisTipp": "Achtung bei aelteren Vorlagen und Mustertexten: viele Gutachten und Merkblaetter zitieren das BMF-Schreiben vom 22.02.2023 weiterhin als geltendes Recht. Beide im Haus vorliegenden Referenzgutachten tun das ebenfalls. Kapitel 'Rechtliche Grundlagen' vor Versand pruefen und auf die Aufhebung umstellen – sonst wird eine ueberholte, strengere Rechtslage behauptet.",
+      "rechtsgrundlage": "Aufhebung des BMF-Schreibens vom 22.02.2023 (IV C 3 - S 2196/22/10006 :005, BStBl. I 2023, 332) mit Wirkung zum 01.12.2025",
+      "quelleUrl": "https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/lohn-und-einkommensteuer/aufhebung-bmf-schreiben-gebaeude-afa-kuerzere-tatsaechliche-nutzungs/",
+      "stand": "2026-07-29",
+      "verifiziert": false,
+      "korrekturNotiz": "Aufhebung und Datum 01.12.2025 uebereinstimmend belegt durch ZDH und PKF Fasselt; das Aktenzeichen des Aufhebungsschreibens selbst und der BStBl-Fundort sind noch nicht gegen die Primaerquelle geprueft. Vor Verwendung in Kundentexten am BMF-Original verifizieren.",
+      "quellbereich": "recht",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-4",
+      "titel": "BFH IX R 25/19: jede geeignete Darlegungsmethode, kein Bausubstanzgutachten noetig",
+      "behoerde": "Rechtsprechung",
+      "typ": "Urteil",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi",
+        "gewerbe"
+      ],
+      "gueltigAb": "2021-07-28",
+      "zusammenfassung": "Der Bundesfinanzhof hat mit Urteil vom 28.07.2021 (IX R 25/19) entschieden, dass sich der Steuerpflichtige zur Darlegung einer verkuerzten tatsaechlichen Nutzungsdauer jeder Darlegungsmethode bedienen kann, die im Einzelfall zur Fuehrung des erforderlichen Nachweises geeignet erscheint. Erforderlich ist, dass der Zeitraum, in dem das Gebaeude voraussichtlich seiner Zweckbestimmung entsprechend genutzt werden kann, mit hinreichender Sicherheit geschaetzt werden kann. Die Vorlage eines Bausubstanzgutachtens ist keine Voraussetzung. Die Schaetzung des Steuerpflichtigen ist nur zu verwerfen, wenn sie eindeutig ausserhalb des angemessenen Schaetzungsrahmens liegt.",
+      "auswirkungKreditentscheidung": "Bildet nach Aufhebung des BMF-Schreibens wieder den unmittelbaren Massstab. Ein ImmoWertV-Modellgutachten mit nachvollziehbarem Rechenweg, Kontrollrechnung und sachverstaendiger Wuerdigung erfuellt diesen Massstab.",
+      "praxisTipp": "Das Urteil traegt die Methode, nicht die Schludrigkeit: Rechenweg, Eingangsgroessen und Wuerdigung muessen nachpruefbar dokumentiert sein. Kontrollrechnungen (rein linear sowie eine Punktzahl darueber und darunter) und eine Sensitivitaetsbetrachtung zum Stichtag zeigen dem Finanzamt den begruendbaren Korridor.",
+      "rechtsgrundlage": "BFH, Urteil vom 28.07.2021, IX R 25/19 zu § 7 Abs. 4 Satz 2 EStG",
+      "quelleUrl": "https://www.bundesfinanzhof.de/",
+      "stand": "2026-07-29",
+      "verifiziert": true,
+      "korrekturNotiz": "Aktenzeichen und Kernaussagen uebereinstimmend in zwei im Original vorliegenden Sachverstaendigengutachten sowie in der Fachliteratur belegt; ein Deep-Link auf die Entscheidung ist noch nicht hinterlegt.",
+      "quellbereich": "recht",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-5",
+      "titel": "Wohnflaechenverordnung: Anrechnung der Grundflaechen (§§ 2 bis 4 WoFlV)",
+      "behoerde": "Gesetzgeber",
+      "typ": "Rechtsverordnung",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi"
+      ],
+      "gueltigAb": "2004-01-01",
+      "zusammenfassung": "Nach § 4 WoFlV werden Grundflaechen von Raeumen und Raumteilen ab 2,00 m lichter Hoehe vollstaendig, von 1,00 m bis unter 2,00 m zur Haelfte angerechnet; unter 1,00 m gar nicht. Unbeheizbare Wintergaerten, Schwimmbaeder und aehnliche nach allen Seiten geschlossene Raeume zaehlen zur Haelfte, Balkone, Loggien, Dachgaerten und Terrassen in der Regel zu einem Viertel, hoechstens jedoch zur Haelfte. Nicht zur Wohnflaeche gehoeren nach § 2 Abs. 3 Zubehoerraeume (Keller, Abstellraeume ausserhalb der Wohnung, Waschkueche, Bodenraum, Trockenraum, Heizungsraum, Garage), Raeume, die den bauordnungsrechtlichen Anforderungen nicht genuegen, sowie Geschaeftsraeume. § 3 regelt die Ermittlung nach lichten Massen und die Abzuege (Schornsteine und freistehende Pfeiler ueber 1,50 m Hoehe und ueber 0,1 m2 Grundflaeche, Treppen mit mehr als drei Steigungen, Tuernischen).",
+      "auswirkungKreditentscheidung": "Die Wohnflaeche geht in Kaufpreis je Quadratmeter, Beleihungswert, Mietansatz und die Kennwerte des Energieausweises ein. Eine nach falscher Bezugsgroesse (DIN 277 oder Bruttogrundflaeche statt WoFlV) berechnete Flaeche verzerrt alle vier Groessen zugleich. Bei Dachgeschossen und Objekten mit grossen Balkonen liegen die Abweichungen regelmaessig im zweistelligen Prozentbereich.",
+      "praxisTipp": "Balkone im Regelfall mit 25 % ansetzen; die Anhebung auf bis zu 50 % ist begruendungsbeduerftig und nach oben gedeckelt. Bei Dachschraegen die drei Hoehenzonen getrennt aufmessen statt die Grundflaeche pauschal zu kuerzen. Immer benennen, nach welchem Massstab gerechnet wurde – WoFlV, DIN 277 und II. BV kommen zu unterschiedlichen Ergebnissen.",
+      "rechtsgrundlage": "§§ 1 bis 5 Wohnflaechenverordnung (WoFlV)",
+      "quelleUrl": "https://www.gesetze-im-internet.de/woflv/",
+      "stand": "2026-07-29",
+      "verifiziert": true,
+      "quellbereich": "recht",
+      "normRefs": []
+    },
+    {
+      "id": "rnd-6",
+      "titel": "Energieausweis nach GEG als Beleg der wirtschaftlichen Entwertung",
+      "behoerde": "Gesetzgeber",
+      "typ": "Gesetz",
+      "status": "in_kraft",
+      "kategorie": "Immobilienbewertung & Beleihungswert",
+      "betrifft": [
+        "baufi"
+      ],
+      "zusammenfassung": "Bei Verkauf oder Vermietung ist nach § 80 GEG ein Energieausweis vorzulegen; die Kennwerte und Anforderungen ergeben sich aus §§ 79 ff. GEG. Die Energieeffizienzklasse fuer Wohngebaeude folgt Anlage 10 GEG und bemisst sich am Endenergiekennwert in kWh je Quadratmeter und Jahr: A+ bis 30, A bis 50, B bis 75, C bis 100, D bis 130, E bis 160, F bis 200, G bis 250, H darueber. Fuer die Restnutzungsdauer ist der Ausweis nicht rechenrelevant – die Anlage 2 ImmoWertV kennt ihn nicht –, er traegt aber die Begruendung der wirtschaftlichen Entwertung und liefert Belege fuer die Punktevergabe.",
+      "auswirkungKreditentscheidung": "Klasse G oder H belegt eine erhebliche wirtschaftliche Entwertung und stuetzt eine kurze Restnutzungsdauer; zugleich signalisiert sie den Banken Sanierungsbedarf und beeinflusst ESG-Bepreisung und Foerderfaehigkeit. Ein Transmissionswaermeverlust weit ueber dem Anforderungswert schliesst faktisch aus, dass fuer die Aussenwanddaemmung Modernisierungspunkte vergeben werden.",
+      "praxisTipp": "Effizienzklasse und Endenergiekennwert gegeneinander pruefen – passen sie nicht zusammen, stimmt etwas am Ausweis nicht. Ebenso pruefen, ob Effizienzklasse und Modernisierungspunkte zueinander passen: Klasse H bei 15 Punkten oder Klasse A bei 2 Punkten ist erklaerungsbeduerftig. Die Modernisierungsempfehlungen des Ausstellers sind ein direkter Beleg dafuer, welche Bauteile gerade nicht modernisiert sind.",
+      "rechtsgrundlage": "§§ 79 ff. GEG, § 80 GEG, Anlage 10 GEG",
+      "quelleUrl": "https://www.gesetze-im-internet.de/geg/",
+      "stand": "2026-07-29",
+      "verifiziert": true,
+      "quellbereich": "recht",
+      "normRefs": []
+    }
+  ]
+}

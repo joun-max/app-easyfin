@@ -2152,3 +2152,12 @@ export function focusOnboardingTarget(target) {
     element.classList.remove('onboarding-highlight');
   }, 2800);
 }
+
+export function hrSchluessel(hr) {
+  const roh = text(hr).toUpperCase();
+  if (!roh) return '';
+  const m = /\b(HR\s*[AB]|GNR|PR|VR)\s*[:.]?\s*(\d[\d\s.]*)/.exec(roh);
+  if (m) return `${m[1].replace(/\s+/g, '')}${m[2].replace(/[^\d]/g, '')}`;
+
+  return roh.replace(/[^A-Z0-9]/g, '');
+}

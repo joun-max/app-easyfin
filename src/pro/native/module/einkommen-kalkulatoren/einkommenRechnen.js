@@ -21,7 +21,7 @@ import { altSlotDesHaushalts } from '../antragsteller-basis/atSlots.js';
 // test:kindergeldquelle unter Node-ESM).
 import { liesPfad } from '../../feldWerkzeuge.js';
 
-export const EK = 'proAnalyse.einkommen';
+export const EK = 'proAnalysis.income';
 export const ekPfadAt = (atSchluessel, rest) => `${EK}.${atSchluessel}${rest ? `.${rest}` : ''}`;
 
 // ── Rentensituation: EP2-first (Mapping-Audit Martin 18.08.2026) ────────────
@@ -635,21 +635,21 @@ export function elterngeldRestlaufzeit(bezugBis) {
 // ── Nebenbeschäftigungen: Normalisierung auf Monatswert ─────────────────────
 export function getNebenbeschMonatsbetrag(n) {
   if (!n) return 0;
-  if (n.monatsbrutto != null) return Number(n.monatsbrutto) || 0;
-  if (n.monatsbetrag != null) return Number(n.monatsbetrag) || 0;
-  if (n.monatsHonorar != null) return Number(n.monatsHonorar) || 0;
-  if (n.mieteMtl != null) return Number(n.mieteMtl) || 0;
-  if (n.jahresbetrag != null) return (Number(n.jahresbetrag) || 0) / 12;
-  if (n.jahresertrag != null) return (Number(n.jahresertrag) || 0) / 12;
-  if (n.gewinnVorjahr != null) {
+  if (n.monthlyGross != null) return Number(n.monthlyGross) || 0;
+  if (n.monthlyAmount != null) return Number(n.monthlyAmount) || 0;
+  if (n.averageMonthlyFee != null) return Number(n.averageMonthlyFee) || 0;
+  if (n.monthlyRent != null) return Number(n.monthlyRent) || 0;
+  if (n.annualAmount != null) return (Number(n.annualAmount) || 0) / 12;
+  if (n.annualYield != null) return (Number(n.annualYield) || 0) / 12;
+  if (n.previousYearProfit != null) {
     // Bankpraxis: Durchschnitt Vorjahr + Vorvorjahr (÷ 24), sonst nur Vorjahr (÷ 12).
-    const vj = Number(n.gewinnVorjahr) || 0;
-    const vvj = Number(n.gewinnVorvorjahr) || 0;
+    const vj = Number(n.previousYearProfit) || 0;
+    const vvj = Number(n.yearBeforePreviousProfit) || 0;
     return vvj > 0 ? (vj + vvj) / 24 : vj / 12;
   }
   // Kurzerfassung (Vermögensbilanz, Klassik-Nebeneinkünfte) ohne Katalog-Typ:
   // dort steht der Monatsbetrag in `betrag` (kein Katalogfeld heißt so).
-  if (!n.typ && n.betrag != null) return Number(n.betrag) || 0;
+  if (!n.jobType && n.monthlyAmount != null) return Number(n.monthlyAmount) || 0;
   return 0;
 }
 
@@ -692,13 +692,13 @@ export function getNebenbeschBruttoSumme(liste, atSchluessel) {
  */
 export function getNebenbeschAnrechenbar(n) {
   if (!n) return { betrag: 0, faktor: 0, hinweis: '', brutto: 0 };
-  if (!n.typ) return nebenbeschKurzerfassung(n);
+  if (!n.jobType) return nebenbeschKurzerfassung(n);
 
   const brutto = getNebenbeschMonatsbetrag(n);
   if (brutto === 0)
     return { betrag: 0, faktor: 0, hinweis: 'Kein Monatsbetrag erfassbar', brutto: 0 };
 
-  if (n.bankeingangNachweisbar === 'nein') {
+  if (n.bankDepositVerifiable === 'nein') {
     return {
       betrag: 0,
       faktor: 0,
@@ -706,7 +706,7 @@ export function getNebenbeschAnrechenbar(n) {
       brutto
     };
   }
-  if (!n.bankeingangNachweisbar) {
+  if (!n.bankDepositVerifiable) {
     return {
       betrag: 0,
       faktor: 0,
@@ -718,13 +718,13 @@ export function getNebenbeschAnrechenbar(n) {
   let faktor = 1.0;
   let hinweis = '';
 
-  switch (n.typ) {
+  switch (n.jobType) {
     case 'minijob':
-      faktor = nbMonateAktiv(n.beginnAm) >= 12 ? 1.0 : 0.5;
+      faktor = nbMonateAktiv(n.startDate) >= 12 ? 1.0 : 0.5;
       hinweis = faktor === 1.0 ? '100% (≥ 12 Monate Historie)' : '50% (< 12 Monate Historie)';
       break;
     case 'midijob':
-      if (n.unbefristet === 'nein') {
+      if (n.permanent === 'nein') {
         faktor = 0.7;
         hinweis = '70% (befristet — Bank antizipiert Auslaufen)';
       } else {
@@ -733,10 +733,10 @@ export function getNebenbeschAnrechenbar(n) {
       }
       break;
     case 'zweite_anstellung':
-      if (n.hauptgenehmigt === 'offen') {
+      if (n.mainEmployerApproval === 'offen') {
         faktor = 0;
         hinweis = '0% (Haupt-AG-Genehmigung fehlt)';
-      } else if (n.unbefristet === 'nein') {
+      } else if (n.permanent === 'nein') {
         faktor = 0.7;
         hinweis = '70% (befristet)';
       } else {
@@ -745,7 +745,7 @@ export function getNebenbeschAnrechenbar(n) {
       }
       break;
     case 'selbststaendig_neben': {
-      const monate = nbMonateAktiv(n.beginnAm);
+      const monate = nbMonateAktiv(n.startDate);
       if (monate < 24) {
         faktor = 0;
         hinweis = `0% (nur ${Math.round(monate)} Monate Historie, Bank verlangt ≥ 24)`;
@@ -756,20 +756,20 @@ export function getNebenbeschAnrechenbar(n) {
         faktor = 0.8;
         hinweis = '80% (Sicherheitsabschlag bei Selbständigen)';
       }
-      if (n.hauptauftraggeber && !n.hauptauftraggeber.match(/[,;]|\bund\b|\b&\b/)) {
+      if (n.mainClient && !n.mainClient.match(/[,;]|\bund\b|\b&\b/)) {
         faktor *= 0.5;
         hinweis += ' · weiter halbiert wegen 1-Auftraggeber-Risiko';
       }
       break;
     }
     case 'werkvertrag':
-      if (n.wiederkehrend === 'einmalig') {
+      if (n.recurring === 'einmalig') {
         faktor = 0;
         hinweis = '0% (einmaliger Auftrag)';
-      } else if (n.scheinselbst === 'risiko') {
+      } else if (n.falseSelfEmploymentRisk === 'risiko') {
         faktor = 0;
         hinweis = '0% (Scheinselbständigkeits-Risiko)';
-      } else if (nbMonateAktiv(n.beginnAm) < 12) {
+      } else if (nbMonateAktiv(n.startDate) < 12) {
         faktor = 0;
         hinweis = '0% (< 12 Monate Vertragshistorie)';
       } else {
@@ -786,13 +786,13 @@ export function getNebenbeschAnrechenbar(n) {
       hinweis = '0% (Ehrenamtspauschale, nicht bonitätsrelevant)';
       break;
     case 'miete_neben':
-      if (n.mietart === 'ferien') {
+      if (n.rentalType === 'ferien') {
         faktor = 0.5;
         hinweis = '50% (Ferienvermietung saisonal)';
-      } else if (n.mietart === 'untermiete') {
+      } else if (n.rentalType === 'untermiete') {
         faktor = 0.6;
         hinweis = '60% (Untermiete)';
-      } else if (n.mietart === 'stellplatz') {
+      } else if (n.rentalType === 'stellplatz') {
         faktor = 0.75;
         hinweis = '75% (Stellplatz, regelmäßig)';
       } else {
@@ -801,11 +801,12 @@ export function getNebenbeschAnrechenbar(n) {
       }
       break;
     case 'pv_eeg': {
-      const restJahre = n.inbetriebnahme
+      const restJahre = n.commissioningDate
         ? Math.max(
             0,
             20 -
-              (Date.now() - new Date(n.inbetriebnahme).getTime()) / (1000 * 60 * 60 * 24 * 365.25)
+              (Date.now() - new Date(n.commissioningDate).getTime()) /
+                (1000 * 60 * 60 * 24 * 365.25)
           )
         : 0;
       if (restJahre >= 15) {
@@ -824,7 +825,7 @@ export function getNebenbeschAnrechenbar(n) {
       break;
     }
     case 'nachhilfe':
-      if (n.modus === 'ueber_institut') {
+      if (n.teachingMode === 'ueber_institut') {
         const m = nbMonateAktiv(n.beginnAm);
         if (m < 24) {
           faktor = 0;
@@ -833,7 +834,7 @@ export function getNebenbeschAnrechenbar(n) {
           faktor = 0.7;
           hinweis = '70% (über Institut, ≥ 24 Mon.)';
         }
-      } else if (n.modus === 'uebungsleiter') {
+      } else if (n.teachingMode === 'uebungsleiter') {
         faktor = 0.5;
         hinweis = '50% (im Rahmen § 3 Nr. 26 EStG)';
       } else {
@@ -842,7 +843,7 @@ export function getNebenbeschAnrechenbar(n) {
       }
       break;
     case 'influencer': {
-      const mIn = nbMonateAktiv(n.beginnAm);
+      const mIn = nbMonateAktiv(n.startDate);
       if (mIn < 36) {
         faktor = 0;
         hinweis = `0% (nur ${Math.round(mIn)} Monate Historie, Bank verlangt ≥ 36)`;

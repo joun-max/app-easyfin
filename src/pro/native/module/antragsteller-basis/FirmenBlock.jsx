@@ -89,7 +89,7 @@ export default function FirmenBlock({
   const [uebernahme, setUebernahme] = React.useState(null);
   const autofillRef = React.useRef(false);
 
-  const firma = liesPfad(daten, `${proPfad}.firma`) ?? {};
+  const firma = liesPfad(daten, `${proPfad}.company`) ?? {};
   const register = firma.register ?? null;
   const beziehung = firma.beziehung ?? '';
   const beziehungQuelle = firma.beziehungQuelle ?? '';

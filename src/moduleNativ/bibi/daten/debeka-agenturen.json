@@ -1,0 +1,212 @@
+{
+  "thema": "Debeka Geschäftsstellen — Konditionsanfragen Blankodarlehen (Modernisierung)",
+  "anbieter": "Debeka Bausparkasse AG",
+  "anbieterDomain": "debeka.de",
+  "stand": "2026-07-29",
+  "recherchemethode": "Öffentliche Standortsuche debeka.de (Angular-App /cdn/ansprechpartnersuche). Kontaktdaten je Geschäftsstelle über den öffentlichen Backend-Endpunkt GET /api/ansprechpartnersuche/contacts/gs/<slug>, den die Seite https://www.debeka.de/gs/<slug>/ selbst rendert. Keine Formular-Absendung, kein Mailversand.",
+  "hinweis": "Debeka vertreibt über eine Ausschließlichkeitsorganisation. Die Geschäftsstellen sind Vertriebseinheiten der Debeka-Gruppe (inkl. Debeka Bausparkasse AG) — kein Maklerkanal. Vor einer Konditionsanfrage klären, ob Debeka Blankodarlehen an ungebundene Vermittler herausgibt.",
+  "quellenBasis": "https://www.debeka.de/cdn/ansprechpartnersuche/",
+  "anzahl": 10,
+  "agenturen": [
+    {
+      "slug": "kiel",
+      "name": "Geschäftsstelle Kiel",
+      "region": "Nord",
+      "bundesland": "Schleswig-Holstein",
+      "strasse": "Königsweg 28-34",
+      "plz": "24114",
+      "ort": "Kiel",
+      "telefon": "(0431) 3003480",
+      "fax": "(0431) 30034820",
+      "email": "Kiel@debeka.de",
+      "quelle": "https://www.debeka.de/gs/kiel/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/kiel",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=DSkI4r-bnUO7PdiFymcAaA==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 54.31557,
+        "lon": 10.12644
+      }
+    },
+    {
+      "slug": "hamburg-ost",
+      "name": "Geschäftsstelle Hamburg-Ost",
+      "region": "Nord",
+      "bundesland": "Hamburg",
+      "strasse": "Holzdamm 42",
+      "plz": "20099",
+      "ort": "Hamburg",
+      "telefon": "(040) 2482180",
+      "fax": "(040) 24821820",
+      "email": "Hamburg-Ost@debeka.de",
+      "quelle": "https://www.debeka.de/gs/hamburg-ost/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/hamburg-ost",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=5GZ0nwElz0pHs7FCtOll8g==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 53.55491,
+        "lon": 10.0063
+      }
+    },
+    {
+      "slug": "berlin-mitte",
+      "name": "Geschäftsstelle Berlin-Mitte",
+      "region": "Ost",
+      "bundesland": "Berlin",
+      "strasse": "Werdauer Weg 3a",
+      "plz": "10829",
+      "ort": "Berlin",
+      "telefon": "(030) 2262850",
+      "fax": "(030) 22628520",
+      "email": "Berlin-Mitte@debeka.de",
+      "quelle": "https://www.debeka.de/gs/berlin-mitte/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/berlin-mitte",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=a1l9XcIZotQL27-N7kxO6Q==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 52.47883,
+        "lon": 13.35361
+      }
+    },
+    {
+      "slug": "chemnitz",
+      "name": "Geschäftsstelle Chemnitz",
+      "region": "Ost",
+      "bundesland": "Sachsen",
+      "strasse": "Jakobikirchplatz 2/4",
+      "plz": "09111",
+      "ort": "Chemnitz",
+      "telefon": "(0371) 45930",
+      "fax": "(0371) 459320",
+      "email": "Chemnitz@debeka.de",
+      "quelle": "https://www.debeka.de/gs/chemnitz/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/chemnitz",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=e3bRJqh50DfzNoGqB5WLBA==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 50.83309,
+        "lon": 12.91888
+      }
+    },
+    {
+      "slug": "kassel-wilhelmshoehe",
+      "name": "Geschäftsstelle Kassel-Wilhelmshöhe",
+      "region": "Mitte",
+      "bundesland": "Hessen",
+      "strasse": "Goethestr. 47",
+      "plz": "34119",
+      "ort": "Kassel",
+      "telefon": "(0561) 2079130",
+      "fax": "(0561) 20791320",
+      "email": "Kassel-Wilhelmshoehe@debeka.de",
+      "quelle": "https://www.debeka.de/gs/kassel-wilhelmshoehe/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/kassel-wilhelmshoehe",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=DMbi_Et-U_oWVJrCzKSm3A==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 51.31461,
+        "lon": 9.46981
+      }
+    },
+    {
+      "slug": "erfurt",
+      "name": "Geschäftsstelle Erfurt",
+      "region": "Mitte",
+      "bundesland": "Thüringen",
+      "strasse": "Weimarische Str. 44",
+      "plz": "99099",
+      "ort": "Erfurt",
+      "telefon": "(0361) 565830",
+      "fax": "(0361) 5658319",
+      "email": "Erfurt@debeka.de",
+      "quelle": "https://www.debeka.de/gs/erfurt/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/erfurt",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=CaE-uDKZPViyn1-sMDEMHA==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 50.97327,
+        "lon": 11.04577
+      }
+    },
+    {
+      "slug": "dortmund",
+      "name": "Geschäftsstelle Dortmund",
+      "region": "West",
+      "bundesland": "Nordrhein-Westfalen",
+      "strasse": "Burgwall 15",
+      "plz": "44135",
+      "ort": "Dortmund",
+      "telefon": "(0231) 4257660",
+      "fax": "(0231) 42576620",
+      "email": "Dortmund@debeka.de",
+      "quelle": "https://www.debeka.de/gs/dortmund/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/dortmund",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=37cYKU9ASYVOKuGEwOIlUA==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 51.51788,
+        "lon": 7.46606
+      }
+    },
+    {
+      "slug": "mainz",
+      "name": "Geschäftsstelle Mainz",
+      "region": "West",
+      "bundesland": "Rheinland-Pfalz",
+      "strasse": "Große Bleiche 46",
+      "plz": "55116",
+      "ort": "Mainz",
+      "telefon": "(06131) 270760",
+      "fax": "(06131) 2707620",
+      "email": "Mainz@debeka.de",
+      "quelle": "https://www.debeka.de/gs/mainz/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/mainz",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=zd1PDBlIzV7EzlXQSrYorQ==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 50.00269,
+        "lon": 8.26707
+      }
+    },
+    {
+      "slug": "nuernberg",
+      "name": "Geschäftsstelle Nürnberg",
+      "region": "Süd",
+      "bundesland": "Bayern",
+      "strasse": "Marienstr. 27",
+      "plz": "90402",
+      "ort": "Nürnberg",
+      "telefon": "(0911) 2165020",
+      "fax": "(0911) 21650220",
+      "email": "Nuernberg@debeka.de",
+      "quelle": "https://www.debeka.de/gs/nuernberg/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/nuernberg",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=EKd0r_ExOobfpz_xyVxscw==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 49.4479,
+        "lon": 11.0889
+      }
+    },
+    {
+      "slug": "freiburg",
+      "name": "Geschäftsstelle Freiburg",
+      "region": "Süd",
+      "bundesland": "Baden-Württemberg",
+      "strasse": "Konrad-Goldmann-Str. 5b",
+      "plz": "79100",
+      "ort": "Freiburg im Breisgau",
+      "telefon": "(0761) 791780",
+      "fax": "(0761) 7917820",
+      "email": "Freiburg@debeka.de",
+      "quelle": "https://www.debeka.de/gs/freiburg/",
+      "belegApi": "https://www.debeka.de/api/ansprechpartnersuche/contacts/gs/freiburg",
+      "kontaktformular": "https://www.debeka.de/cdn/kontaktformular/#/?to=AOeHCysBlIT7kc3ugomp5w==",
+      "oeffnungszeiten": "Montag 08:00-17:00; Dienstag 08:00-17:00; Mittwoch 08:00-17:00; Donnerstag 08:00-17:00; Freitag 08:00-17:00",
+      "geo": {
+        "lat": 47.98798,
+        "lon": 7.83498
+      }
+    }
+  ]
+}

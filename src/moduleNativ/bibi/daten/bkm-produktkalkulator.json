@@ -1,0 +1,3624 @@
+{
+  "meta": {
+    "quelleDatei": "BKM1-produktkalkulator.xlsx",
+    "quellePfad": "C:/Users/marti/AppData/Local/Temp/claude/C--Users-marti-Baufi-Service-Kredithaus24-Intranet---Dokumente-Easyfin/ec8fe797-4423-4a22-b759-eefdba3cf965/scratchpad/bkm/BKM1-produktkalkulator.xlsx",
+    "extrahiertAm": "2026-07-29",
+    "extraktionsart": "openpyxl, zwei Durchgaenge (data_only=False fuer Formeln, data_only=True fuer berechnete Werte)",
+    "produkt": "BKM Bausparsofortdarlehen (Vorausdarlehen + Bausparvertrag), Tarifvarianten MDD 30 / MDD 48 / MDD 60",
+    "blaetter": [
+      "BKM MDD30",
+      "BKM MDD48",
+      "BKM MDD60",
+      "Datenfelder",
+      "Haushaltsprüfung"
+    ],
+    "hinweise": [
+      "Werte sind unveraendert aus der Datei uebernommen (volle Float-Praezision), es wurde nichts gerundet.",
+      "Die Blaetter 'BKM MDD48' und 'BKM MDD60' sind zellweise identische Kopien von 'BKM MDD30' und tragen dessen Zinssaetze - sie sind unfertig.",
+      "Verbindliche Tarifwerte fuer MDD 48 / MDD 60 stehen ausschliesslich im Blatt 'Datenfelder'.",
+      "Zellen 'BKM MDD30'!I3 und !N3 (bzw. F3/K3 in den Kopien) beziehen sich fest auf Zeile 4 (1.000 EUR) und sind Artefakte."
+    ]
+  },
+  "sheets": [
+    {
+      "name": "BKM MDD30",
+      "beschreibung": "Staffel Auszahlsumme 1.000-48.400 EUR fuer Tarif BKM MDD 30 (Wahlzuteilung nach 30 Monaten). Zeile 3 = Parameter, Zeilen 4-52 = Rechenstaffel in 1.000-EUR-Schritten plus Endwert 48.400.",
+      "parameter": [
+        {
+          "zelle": "A1",
+          "feld": "Blattbezeichnung",
+          "wert": "MDD 30"
+        },
+        {
+          "zelle": "B1",
+          "feld": "Phasenbezeichnung Spalten B-D",
+          "wert": "Vorfinanzierung"
+        },
+        {
+          "zelle": "F1",
+          "feld": "Phasenbezeichnung Spalten F-H",
+          "wert": "Zuteilung"
+        },
+        {
+          "zelle": "B3",
+          "feld": "Zinssatz Vorfinanzierung (Vorausdarlehen) p.a.",
+          "wert": 0.0136,
+          "format": "0.00%",
+          "prozent": "1,36 %"
+        },
+        {
+          "zelle": "C3",
+          "feld": "Sparbeitragssatz p.a., bezogen auf die Auszahlsumme",
+          "wert": 0.048265,
+          "format": "0.00%",
+          "prozent": "4,8265 %"
+        },
+        {
+          "zelle": "E3",
+          "feld": "Faktor Bauspardarlehen je EUR Auszahlsumme",
+          "wert": 0.9132640495867769,
+          "formel": "=(Datenfelder!B20/Datenfelder!B9)",
+          "herleitung": "Datenfelder!B20 (Bauspardarlehen 44201,98) / Datenfelder!B9 (Auszahlungsbetrag 48400)"
+        },
+        {
+          "zelle": "F3",
+          "feld": "Zinssatz Bauspardarlehen p.a.",
+          "wert": 0.0229,
+          "formel": "=Datenfelder!B21",
+          "herleitung": "= Datenfelder!B21",
+          "prozent": "2,29 %"
+        },
+        {
+          "zelle": "G3",
+          "feld": "Anfangstilgung Bauspardarlehen p.a.",
+          "wert": 0.0607,
+          "formel": "=Datenfelder!B35",
+          "herleitung": "= Datenfelder!B35",
+          "prozent": "6,07 %"
+        },
+        {
+          "zelle": "I3",
+          "feld": "Sonderzahlung (Einzelwert, fest auf Zeile 4 verdrahtet)",
+          "wert": 1933.884,
+          "formel": "=(A4*2-K3*A4*2)",
+          "hinweis": "Bezieht sich fix auf A4=1000; nicht als Parameter verwendbar, Artefakt der Kopfzeile."
+        },
+        {
+          "zelle": "J3",
+          "feld": "Provisionssatz (Vermittlerprovision) auf die Auszahlsumme",
+          "wert": 0.03,
+          "format": "0%",
+          "prozent": "3,00 %"
+        },
+        {
+          "zelle": "K3",
+          "feld": "Abschlussgebuehrsatz auf die Auszahlsumme",
+          "wert": 0.033058,
+          "format": "0.00%",
+          "prozent": "3,3058 %",
+          "hinweis": "3,3058 % x 48400 = 1600,0072 EUR = Abschlussgebuehr Bausparvertrag (Datenfelder!B4 = 1600)"
+        },
+        {
+          "zelle": "L3",
+          "feld": "Gesamtprovisionssatz",
+          "wert": 0.063058,
+          "formel": "=(K3+J3)",
+          "prozent": "6,3058 %"
+        },
+        {
+          "zelle": "N3",
+          "feld": "Annuitaet (Einzelwert, fest auf Zeile 4 verdrahtet)",
+          "wert": 0.11583583333333332,
+          "formel": "=(A4*F3*G3/12)",
+          "hinweis": "= A4 * F3 * G3 / 12 -> mathematisch Zins x Tilgung (Produkt statt Summe); Artefakt, nicht verwenden."
+        },
+        {
+          "zelle": "O5",
+          "feld": "Hilfszelle Auszahlungsbetrag",
+          "wert": 48400
+        },
+        {
+          "zelle": "P5",
+          "feld": "Hilfszelle Auszahlungskurs",
+          "wert": 0.984,
+          "prozent": "98,4 %"
+        },
+        {
+          "zelle": "O6",
+          "feld": "Hilfszelle Darlehensbetrag bei 98,4 % Auszahlungskurs",
+          "wert": 49186.9918699187,
+          "formel": "=(48400/P5)"
+        },
+        {
+          "zelle": "P6",
+          "feld": "Hilfszelle Auszahlungskurs (100 %)",
+          "wert": 1
+        }
+      ],
+      "formeln": [
+        {
+          "spalte": "B",
+          "kopf": "Zins",
+          "bereich": "B4:B52",
+          "formel_excel": "=($B$3*M{r})/12",
+          "lesbar": "zinsVorfinanzierungMonat = zinsVorfinanzierungPA * gesamtdarlehensbetrag / 12",
+          "hinweis": "Basis ist der GESAMTDARLEHENSBETRAG (Spalte M), nicht die Auszahlsumme."
+        },
+        {
+          "spalte": "C",
+          "kopf": "Sparen \npro Auszahlsumme",
+          "bereich": "C4:C52",
+          "formel_excel": "=($C$3*A{r})/12",
+          "lesbar": "sparbeitragMonat = sparbeitragssatzPA * auszahlsumme / 12"
+        },
+        {
+          "spalte": "D",
+          "kopf": "Rate",
+          "bereich": "D4:D52",
+          "formel_excel": "=(B{r}+C{r})",
+          "lesbar": "ratePhase1 = zinsVorfinanzierungMonat + sparbeitragMonat"
+        },
+        {
+          "spalte": "E",
+          "kopf": "Bauspardarlehen",
+          "bereich": "E4:E52",
+          "formel_excel": "=(A{r}*$E$3)",
+          "lesbar": "bauspardarlehen = auszahlsumme * 0.9132640495867769"
+        },
+        {
+          "spalte": "F",
+          "kopf": "Zins",
+          "bereich": "F4:F52",
+          "formel_excel": "=($F$3*E{r})/12",
+          "lesbar": "zinsBsdMonat = zinsBsdPA * bauspardarlehen / 12"
+        },
+        {
+          "spalte": "G",
+          "kopf": "Tilgung",
+          "bereich": "G4:G52",
+          "formel_excel": "=(E{r}*$G$3)/12",
+          "lesbar": "tilgungBsdMonat = anfangstilgungPA * bauspardarlehen / 12"
+        },
+        {
+          "spalte": "H",
+          "kopf": "Rate",
+          "bereich": "H4:H52",
+          "formel_excel": "=ROUND(F{r}+G{r},0)",
+          "lesbar": "ratePhase2 = round(zinsBsdMonat + tilgungBsdMonat, 0)  // kaufmaennisch auf volle EUR"
+        },
+        {
+          "spalte": "I",
+          "kopf": "Sonderzahlung",
+          "bereich": "I4:I52",
+          "formel_excel": "=(M{r}-A{r})",
+          "lesbar": "sonderzahlung = gesamtdarlehensbetrag - auszahlsumme",
+          "hinweis": "entspricht Datenfelder 'Umbuchung auf Bausparkonto' (51600 bei 48400 Auszahlung)"
+        },
+        {
+          "spalte": "J",
+          "kopf": "Provision",
+          "bereich": "J4:J52",
+          "formel_excel": "=(A{r}*$J$3)",
+          "lesbar": "provision = auszahlsumme * 0.03"
+        },
+        {
+          "spalte": "K",
+          "kopf": "Abschlussgebühr",
+          "bereich": "K4:K52",
+          "formel_excel": "=(A{r}*$K$3)",
+          "lesbar": "abschlussgebuehr = auszahlsumme * 0.033058"
+        },
+        {
+          "spalte": "L",
+          "kopf": "Gesamtprovision",
+          "bereich": "L4:L52",
+          "formel_excel": "=(J{r}+K{r})",
+          "lesbar": "gesamtprovision = provision + abschlussgebuehr"
+        },
+        {
+          "spalte": "M",
+          "kopf": "Gesamtdarlehnsbetrag",
+          "bereich": "M4:M52",
+          "formel_excel": "=ROUND(2*A{r}+$K$3*A{r}*2,0)",
+          "lesbar": "gesamtdarlehensbetrag = round(2 * auszahlsumme * (1 + 0.033058), 0) = round(2.066116 * auszahlsumme, 0)",
+          "hinweis": "= Bausparsumme. Bei 48400 -> 100000."
+        },
+        {
+          "zelle": "O6",
+          "formel_excel": "=(48400/P5)",
+          "lesbar": "hilfe: 48400 / 0.984 = 49186.9918699187"
+        }
+      ],
+      "tabellen": [
+        {
+          "titel": "Staffel MDD 30",
+          "bereich": "A4:M52",
+          "spalten": [
+            {
+              "excel": "A",
+              "kopfzeile": "Betrag",
+              "key": "betrag"
+            },
+            {
+              "excel": "B",
+              "kopfzeile": "Zins",
+              "key": "zinsVorfinanzierungMonat"
+            },
+            {
+              "excel": "C",
+              "kopfzeile": "Sparen \npro Auszahlsumme",
+              "key": "sparbeitragMonat"
+            },
+            {
+              "excel": "D",
+              "kopfzeile": "Rate",
+              "key": "ratePhase1"
+            },
+            {
+              "excel": "E",
+              "kopfzeile": "Bauspardarlehen",
+              "key": "bauspardarlehen"
+            },
+            {
+              "excel": "F",
+              "kopfzeile": "Zins",
+              "key": "zinsBsdMonat"
+            },
+            {
+              "excel": "G",
+              "kopfzeile": "Tilgung",
+              "key": "tilgungBsdMonat"
+            },
+            {
+              "excel": "H",
+              "kopfzeile": "Rate",
+              "key": "ratePhase2Gerundet"
+            },
+            {
+              "excel": "I",
+              "kopfzeile": "Sonderzahlung",
+              "key": "sonderzahlung"
+            },
+            {
+              "excel": "J",
+              "kopfzeile": "Provision",
+              "key": "provision"
+            },
+            {
+              "excel": "K",
+              "kopfzeile": "Abschlussgebühr",
+              "key": "abschlussgebuehr"
+            },
+            {
+              "excel": "L",
+              "kopfzeile": "Gesamtprovision",
+              "key": "gesamtprovision"
+            },
+            {
+              "excel": "M",
+              "kopfzeile": "Gesamtdarlehnsbetrag",
+              "key": "gesamtdarlehensbetrag"
+            }
+          ],
+          "zeilen": [
+            {
+              "betrag": 1000,
+              "zinsVorfinanzierungMonat": 2.341466666666667,
+              "sparbeitragMonat": 4.022083333333334,
+              "ratePhase1": 6.36355,
+              "bauspardarlehen": 913.2640495867769,
+              "zinsBsdMonat": 1.7428122279614326,
+              "tilgungBsdMonat": 4.6195939841597795,
+              "ratePhase2Gerundet": 6,
+              "sonderzahlung": 1066,
+              "provision": 30,
+              "abschlussgebuehr": 33.058,
+              "gesamtprovision": 63.058,
+              "gesamtdarlehensbetrag": 2066
+            },
+            {
+              "betrag": 2000,
+              "zinsVorfinanzierungMonat": 4.682933333333334,
+              "sparbeitragMonat": 8.044166666666667,
+              "ratePhase1": 12.7271,
+              "bauspardarlehen": 1826.5280991735538,
+              "zinsBsdMonat": 3.4856244559228653,
+              "tilgungBsdMonat": 9.239187968319559,
+              "ratePhase2Gerundet": 13,
+              "sonderzahlung": 2132,
+              "provision": 60,
+              "abschlussgebuehr": 66.116,
+              "gesamtprovision": 126.116,
+              "gesamtdarlehensbetrag": 4132
+            },
+            {
+              "betrag": 3000,
+              "zinsVorfinanzierungMonat": 7.0244,
+              "sparbeitragMonat": 12.066250000000002,
+              "ratePhase1": 19.090650000000004,
+              "bauspardarlehen": 2739.7921487603307,
+              "zinsBsdMonat": 5.228436683884298,
+              "tilgungBsdMonat": 13.858781952479339,
+              "ratePhase2Gerundet": 19,
+              "sonderzahlung": 3198,
+              "provision": 90,
+              "abschlussgebuehr": 99.17399999999999,
+              "gesamtprovision": 189.17399999999998,
+              "gesamtdarlehensbetrag": 6198
+            },
+            {
+              "betrag": 4000,
+              "zinsVorfinanzierungMonat": 9.365866666666667,
+              "sparbeitragMonat": 16.088333333333335,
+              "ratePhase1": 25.4542,
+              "bauspardarlehen": 3653.0561983471075,
+              "zinsBsdMonat": 6.971248911845731,
+              "tilgungBsdMonat": 18.478375936639118,
+              "ratePhase2Gerundet": 25,
+              "sonderzahlung": 4264,
+              "provision": 120,
+              "abschlussgebuehr": 132.232,
+              "gesamtprovision": 252.232,
+              "gesamtdarlehensbetrag": 8264
+            },
+            {
+              "betrag": 5000,
+              "zinsVorfinanzierungMonat": 11.708466666666666,
+              "sparbeitragMonat": 20.11041666666667,
+              "ratePhase1": 31.818883333333336,
+              "bauspardarlehen": 4566.320247933884,
+              "zinsBsdMonat": 8.714061139807162,
+              "tilgungBsdMonat": 23.0979699207989,
+              "ratePhase2Gerundet": 32,
+              "sonderzahlung": 5331,
+              "provision": 150,
+              "abschlussgebuehr": 165.29,
+              "gesamtprovision": 315.28999999999996,
+              "gesamtdarlehensbetrag": 10331
+            },
+            {
+              "betrag": 6000,
+              "zinsVorfinanzierungMonat": 14.049933333333334,
+              "sparbeitragMonat": 24.132500000000004,
+              "ratePhase1": 38.182433333333336,
+              "bauspardarlehen": 5479.5842975206615,
+              "zinsBsdMonat": 10.456873367768596,
+              "tilgungBsdMonat": 27.717563904958677,
+              "ratePhase2Gerundet": 38,
+              "sonderzahlung": 6397,
+              "provision": 180,
+              "abschlussgebuehr": 198.34799999999998,
+              "gesamtprovision": 378.34799999999996,
+              "gesamtdarlehensbetrag": 12397
+            },
+            {
+              "betrag": 7000,
+              "zinsVorfinanzierungMonat": 16.3914,
+              "sparbeitragMonat": 28.154583333333335,
+              "ratePhase1": 44.54598333333334,
+              "bauspardarlehen": 6392.848347107438,
+              "zinsBsdMonat": 12.199685595730026,
+              "tilgungBsdMonat": 32.33715788911845,
+              "ratePhase2Gerundet": 45,
+              "sonderzahlung": 7463,
+              "provision": 210,
+              "abschlussgebuehr": 231.40599999999998,
+              "gesamtprovision": 441.40599999999995,
+              "gesamtdarlehensbetrag": 14463
+            },
+            {
+              "betrag": 8000,
+              "zinsVorfinanzierungMonat": 18.732866666666666,
+              "sparbeitragMonat": 32.17666666666667,
+              "ratePhase1": 50.909533333333336,
+              "bauspardarlehen": 7306.112396694215,
+              "zinsBsdMonat": 13.942497823691461,
+              "tilgungBsdMonat": 36.956751873278236,
+              "ratePhase2Gerundet": 51,
+              "sonderzahlung": 8529,
+              "provision": 240,
+              "abschlussgebuehr": 264.464,
+              "gesamtprovision": 504.464,
+              "gesamtdarlehensbetrag": 16529
+            },
+            {
+              "betrag": 9000,
+              "zinsVorfinanzierungMonat": 21.074333333333332,
+              "sparbeitragMonat": 36.198750000000004,
+              "ratePhase1": 57.27308333333333,
+              "bauspardarlehen": 8219.376446280992,
+              "zinsBsdMonat": 15.685310051652893,
+              "tilgungBsdMonat": 41.57634585743802,
+              "ratePhase2Gerundet": 57,
+              "sonderzahlung": 9595,
+              "provision": 270,
+              "abschlussgebuehr": 297.522,
+              "gesamtprovision": 567.5219999999999,
+              "gesamtdarlehensbetrag": 18595
+            },
+            {
+              "betrag": 10000,
+              "zinsVorfinanzierungMonat": 23.4158,
+              "sparbeitragMonat": 40.22083333333334,
+              "ratePhase1": 63.636633333333336,
+              "bauspardarlehen": 9132.640495867769,
+              "zinsBsdMonat": 17.428122279614325,
+              "tilgungBsdMonat": 46.1959398415978,
+              "ratePhase2Gerundet": 64,
+              "sonderzahlung": 10661,
+              "provision": 300,
+              "abschlussgebuehr": 330.58,
+              "gesamtprovision": 630.5799999999999,
+              "gesamtdarlehensbetrag": 20661
+            },
+            {
+              "betrag": 11000,
+              "zinsVorfinanzierungMonat": 25.757266666666666,
+              "sparbeitragMonat": 44.24291666666667,
+              "ratePhase1": 70.00018333333334,
+              "bauspardarlehen": 10045.904545454545,
+              "zinsBsdMonat": 19.170934507575755,
+              "tilgungBsdMonat": 50.81553382575757,
+              "ratePhase2Gerundet": 70,
+              "sonderzahlung": 11727,
+              "provision": 330,
+              "abschlussgebuehr": 363.638,
+              "gesamtprovision": 693.6379999999999,
+              "gesamtdarlehensbetrag": 22727
+            },
+            {
+              "betrag": 12000,
+              "zinsVorfinanzierungMonat": 28.098733333333332,
+              "sparbeitragMonat": 48.26500000000001,
+              "ratePhase1": 76.36373333333334,
+              "bauspardarlehen": 10959.168595041323,
+              "zinsBsdMonat": 20.91374673553719,
+              "tilgungBsdMonat": 55.435127809917354,
+              "ratePhase2Gerundet": 76,
+              "sonderzahlung": 12793,
+              "provision": 360,
+              "abschlussgebuehr": 396.69599999999997,
+              "gesamtprovision": 756.6959999999999,
+              "gesamtdarlehensbetrag": 24793
+            },
+            {
+              "betrag": 13000,
+              "zinsVorfinanzierungMonat": 30.441333333333333,
+              "sparbeitragMonat": 52.287083333333335,
+              "ratePhase1": 82.72841666666667,
+              "bauspardarlehen": 11872.4326446281,
+              "zinsBsdMonat": 22.656558963498625,
+              "tilgungBsdMonat": 60.05472179407713,
+              "ratePhase2Gerundet": 83,
+              "sonderzahlung": 13860,
+              "provision": 390,
+              "abschlussgebuehr": 429.75399999999996,
+              "gesamtprovision": 819.7539999999999,
+              "gesamtdarlehensbetrag": 26860
+            },
+            {
+              "betrag": 14000,
+              "zinsVorfinanzierungMonat": 32.7828,
+              "sparbeitragMonat": 56.30916666666667,
+              "ratePhase1": 89.09196666666668,
+              "bauspardarlehen": 12785.696694214876,
+              "zinsBsdMonat": 24.39937119146005,
+              "tilgungBsdMonat": 64.6743157782369,
+              "ratePhase2Gerundet": 89,
+              "sonderzahlung": 14926,
+              "provision": 420,
+              "abschlussgebuehr": 462.81199999999995,
+              "gesamtprovision": 882.8119999999999,
+              "gesamtdarlehensbetrag": 28926
+            },
+            {
+              "betrag": 15000,
+              "zinsVorfinanzierungMonat": 35.124266666666664,
+              "sparbeitragMonat": 60.331250000000004,
+              "ratePhase1": 95.45551666666667,
+              "bauspardarlehen": 13698.960743801654,
+              "zinsBsdMonat": 26.14218341942149,
+              "tilgungBsdMonat": 69.2939097623967,
+              "ratePhase2Gerundet": 95,
+              "sonderzahlung": 15992,
+              "provision": 450,
+              "abschlussgebuehr": 495.86999999999995,
+              "gesamtprovision": 945.8699999999999,
+              "gesamtdarlehensbetrag": 30992
+            },
+            {
+              "betrag": 16000,
+              "zinsVorfinanzierungMonat": 37.46573333333333,
+              "sparbeitragMonat": 64.35333333333334,
+              "ratePhase1": 101.81906666666667,
+              "bauspardarlehen": 14612.22479338843,
+              "zinsBsdMonat": 27.884995647382922,
+              "tilgungBsdMonat": 73.91350374655647,
+              "ratePhase2Gerundet": 102,
+              "sonderzahlung": 17058,
+              "provision": 480,
+              "abschlussgebuehr": 528.928,
+              "gesamtprovision": 1008.928,
+              "gesamtdarlehensbetrag": 33058
+            },
+            {
+              "betrag": 17000,
+              "zinsVorfinanzierungMonat": 39.8072,
+              "sparbeitragMonat": 68.37541666666667,
+              "ratePhase1": 108.18261666666666,
+              "bauspardarlehen": 15525.488842975206,
+              "zinsBsdMonat": 29.627807875344356,
+              "tilgungBsdMonat": 78.53309773071625,
+              "ratePhase2Gerundet": 108,
+              "sonderzahlung": 18124,
+              "provision": 510,
+              "abschlussgebuehr": 561.986,
+              "gesamtprovision": 1071.9859999999999,
+              "gesamtdarlehensbetrag": 35124
+            },
+            {
+              "betrag": 18000,
+              "zinsVorfinanzierungMonat": 42.148666666666664,
+              "sparbeitragMonat": 72.39750000000001,
+              "ratePhase1": 114.54616666666666,
+              "bauspardarlehen": 16438.752892561984,
+              "zinsBsdMonat": 31.370620103305786,
+              "tilgungBsdMonat": 83.15269171487604,
+              "ratePhase2Gerundet": 115,
+              "sonderzahlung": 19190,
+              "provision": 540,
+              "abschlussgebuehr": 595.044,
+              "gesamtprovision": 1135.0439999999999,
+              "gesamtdarlehensbetrag": 37190
+            },
+            {
+              "betrag": 19000,
+              "zinsVorfinanzierungMonat": 44.490133333333326,
+              "sparbeitragMonat": 76.41958333333334,
+              "ratePhase1": 120.90971666666667,
+              "bauspardarlehen": 17352.01694214876,
+              "zinsBsdMonat": 33.11343233126721,
+              "tilgungBsdMonat": 87.7722856990358,
+              "ratePhase2Gerundet": 121,
+              "sonderzahlung": 20256,
+              "provision": 570,
+              "abschlussgebuehr": 628.102,
+              "gesamtprovision": 1198.1019999999999,
+              "gesamtdarlehensbetrag": 39256
+            },
+            {
+              "betrag": 20000,
+              "zinsVorfinanzierungMonat": 46.8316,
+              "sparbeitragMonat": 80.44166666666668,
+              "ratePhase1": 127.27326666666667,
+              "bauspardarlehen": 18265.280991735537,
+              "zinsBsdMonat": 34.85624455922865,
+              "tilgungBsdMonat": 92.3918796831956,
+              "ratePhase2Gerundet": 127,
+              "sonderzahlung": 21322,
+              "provision": 600,
+              "abschlussgebuehr": 661.16,
+              "gesamtprovision": 1261.1599999999999,
+              "gesamtdarlehensbetrag": 41322
+            },
+            {
+              "betrag": 21000,
+              "zinsVorfinanzierungMonat": 49.173066666666664,
+              "sparbeitragMonat": 84.46375,
+              "ratePhase1": 133.63681666666668,
+              "bauspardarlehen": 19178.545041322315,
+              "zinsBsdMonat": 36.59905678719009,
+              "tilgungBsdMonat": 97.01147366735536,
+              "ratePhase2Gerundet": 134,
+              "sonderzahlung": 22388,
+              "provision": 630,
+              "abschlussgebuehr": 694.218,
+              "gesamtprovision": 1324.2179999999998,
+              "gesamtdarlehensbetrag": 43388
+            },
+            {
+              "betrag": 22000,
+              "zinsVorfinanzierungMonat": 51.51566666666667,
+              "sparbeitragMonat": 88.48583333333335,
+              "ratePhase1": 140.00150000000002,
+              "bauspardarlehen": 20091.80909090909,
+              "zinsBsdMonat": 38.34186901515151,
+              "tilgungBsdMonat": 101.63106765151514,
+              "ratePhase2Gerundet": 140,
+              "sonderzahlung": 23455,
+              "provision": 660,
+              "abschlussgebuehr": 727.276,
+              "gesamtprovision": 1387.2759999999998,
+              "gesamtdarlehensbetrag": 45455
+            },
+            {
+              "betrag": 23000,
+              "zinsVorfinanzierungMonat": 53.85713333333333,
+              "sparbeitragMonat": 92.50791666666667,
+              "ratePhase1": 146.36505,
+              "bauspardarlehen": 21005.073140495868,
+              "zinsBsdMonat": 40.084681243112946,
+              "tilgungBsdMonat": 106.25066163567493,
+              "ratePhase2Gerundet": 146,
+              "sonderzahlung": 24521,
+              "provision": 690,
+              "abschlussgebuehr": 760.334,
+              "gesamtprovision": 1450.3339999999998,
+              "gesamtdarlehensbetrag": 47521
+            },
+            {
+              "betrag": 24000,
+              "zinsVorfinanzierungMonat": 56.1986,
+              "sparbeitragMonat": 96.53000000000002,
+              "ratePhase1": 152.72860000000003,
+              "bauspardarlehen": 21918.337190082646,
+              "zinsBsdMonat": 41.82749347107438,
+              "tilgungBsdMonat": 110.87025561983471,
+              "ratePhase2Gerundet": 153,
+              "sonderzahlung": 25587,
+              "provision": 720,
+              "abschlussgebuehr": 793.3919999999999,
+              "gesamtprovision": 1513.3919999999998,
+              "gesamtdarlehensbetrag": 49587
+            },
+            {
+              "betrag": 25000,
+              "zinsVorfinanzierungMonat": 58.54006666666666,
+              "sparbeitragMonat": 100.55208333333333,
+              "ratePhase1": 159.09215,
+              "bauspardarlehen": 22831.60123966942,
+              "zinsBsdMonat": 43.570305699035806,
+              "tilgungBsdMonat": 115.48984960399447,
+              "ratePhase2Gerundet": 159,
+              "sonderzahlung": 26653,
+              "provision": 750,
+              "abschlussgebuehr": 826.4499999999999,
+              "gesamtprovision": 1576.4499999999998,
+              "gesamtdarlehensbetrag": 51653
+            },
+            {
+              "betrag": 26000,
+              "zinsVorfinanzierungMonat": 60.88153333333333,
+              "sparbeitragMonat": 104.57416666666667,
+              "ratePhase1": 165.4557,
+              "bauspardarlehen": 23744.8652892562,
+              "zinsBsdMonat": 45.31311792699725,
+              "tilgungBsdMonat": 120.10944358815426,
+              "ratePhase2Gerundet": 165,
+              "sonderzahlung": 27719,
+              "provision": 780,
+              "abschlussgebuehr": 859.5079999999999,
+              "gesamtprovision": 1639.5079999999998,
+              "gesamtdarlehensbetrag": 53719
+            },
+            {
+              "betrag": 27000,
+              "zinsVorfinanzierungMonat": 63.22299999999999,
+              "sparbeitragMonat": 108.59625,
+              "ratePhase1": 171.81924999999998,
+              "bauspardarlehen": 24658.129338842977,
+              "zinsBsdMonat": 47.05593015495868,
+              "tilgungBsdMonat": 124.72903757231406,
+              "ratePhase2Gerundet": 172,
+              "sonderzahlung": 28785,
+              "provision": 810,
+              "abschlussgebuehr": 892.5659999999999,
+              "gesamtprovision": 1702.5659999999998,
+              "gesamtdarlehensbetrag": 55785
+            },
+            {
+              "betrag": 28000,
+              "zinsVorfinanzierungMonat": 65.56446666666666,
+              "sparbeitragMonat": 112.61833333333334,
+              "ratePhase1": 178.1828,
+              "bauspardarlehen": 25571.39338842975,
+              "zinsBsdMonat": 48.7987423829201,
+              "tilgungBsdMonat": 129.3486315564738,
+              "ratePhase2Gerundet": 178,
+              "sonderzahlung": 29851,
+              "provision": 840,
+              "abschlussgebuehr": 925.6239999999999,
+              "gesamtprovision": 1765.6239999999998,
+              "gesamtdarlehensbetrag": 57851
+            },
+            {
+              "betrag": 29000,
+              "zinsVorfinanzierungMonat": 67.90593333333332,
+              "sparbeitragMonat": 116.64041666666668,
+              "ratePhase1": 184.54635000000002,
+              "bauspardarlehen": 26484.65743801653,
+              "zinsBsdMonat": 50.54155461088155,
+              "tilgungBsdMonat": 133.9682255406336,
+              "ratePhase2Gerundet": 185,
+              "sonderzahlung": 30917,
+              "provision": 870,
+              "abschlussgebuehr": 958.6819999999999,
+              "gesamtprovision": 1828.6819999999998,
+              "gesamtdarlehensbetrag": 59917
+            },
+            {
+              "betrag": 30000,
+              "zinsVorfinanzierungMonat": 70.2474,
+              "sparbeitragMonat": 120.66250000000001,
+              "ratePhase1": 190.9099,
+              "bauspardarlehen": 27397.921487603307,
+              "zinsBsdMonat": 52.28436683884298,
+              "tilgungBsdMonat": 138.5878195247934,
+              "ratePhase2Gerundet": 191,
+              "sonderzahlung": 31983,
+              "provision": 900,
+              "abschlussgebuehr": 991.7399999999999,
+              "gesamtprovision": 1891.7399999999998,
+              "gesamtdarlehensbetrag": 61983
+            },
+            {
+              "betrag": 31000,
+              "zinsVorfinanzierungMonat": 72.58999999999999,
+              "sparbeitragMonat": 124.68458333333335,
+              "ratePhase1": 197.27458333333334,
+              "bauspardarlehen": 28311.185537190082,
+              "zinsBsdMonat": 54.0271790668044,
+              "tilgungBsdMonat": 143.20741350895315,
+              "ratePhase2Gerundet": 197,
+              "sonderzahlung": 33050,
+              "provision": 930,
+              "abschlussgebuehr": 1024.798,
+              "gesamtprovision": 1954.798,
+              "gesamtdarlehensbetrag": 64050
+            },
+            {
+              "betrag": 32000,
+              "zinsVorfinanzierungMonat": 74.93146666666667,
+              "sparbeitragMonat": 128.70666666666668,
+              "ratePhase1": 203.63813333333334,
+              "bauspardarlehen": 29224.44958677686,
+              "zinsBsdMonat": 55.769991294765845,
+              "tilgungBsdMonat": 147.82700749311294,
+              "ratePhase2Gerundet": 204,
+              "sonderzahlung": 34116,
+              "provision": 960,
+              "abschlussgebuehr": 1057.856,
+              "gesamtprovision": 2017.856,
+              "gesamtdarlehensbetrag": 66116
+            },
+            {
+              "betrag": 33000,
+              "zinsVorfinanzierungMonat": 77.27293333333333,
+              "sparbeitragMonat": 132.72875000000002,
+              "ratePhase1": 210.00168333333335,
+              "bauspardarlehen": 30137.71363636364,
+              "zinsBsdMonat": 57.512803522727275,
+              "tilgungBsdMonat": 152.44660147727274,
+              "ratePhase2Gerundet": 210,
+              "sonderzahlung": 35182,
+              "provision": 990,
+              "abschlussgebuehr": 1090.914,
+              "gesamtprovision": 2080.9139999999998,
+              "gesamtdarlehensbetrag": 68182
+            },
+            {
+              "betrag": 34000,
+              "zinsVorfinanzierungMonat": 79.6144,
+              "sparbeitragMonat": 136.75083333333333,
+              "ratePhase1": 216.36523333333332,
+              "bauspardarlehen": 31050.977685950413,
+              "zinsBsdMonat": 59.25561575068871,
+              "tilgungBsdMonat": 157.0661954614325,
+              "ratePhase2Gerundet": 216,
+              "sonderzahlung": 36248,
+              "provision": 1020,
+              "abschlussgebuehr": 1123.972,
+              "gesamtprovision": 2143.9719999999998,
+              "gesamtdarlehensbetrag": 70248
+            },
+            {
+              "betrag": 35000,
+              "zinsVorfinanzierungMonat": 81.95586666666667,
+              "sparbeitragMonat": 140.77291666666667,
+              "ratePhase1": 222.72878333333335,
+              "bauspardarlehen": 31964.24173553719,
+              "zinsBsdMonat": 60.99842797865014,
+              "tilgungBsdMonat": 161.6857894455923,
+              "ratePhase2Gerundet": 223,
+              "sonderzahlung": 37314,
+              "provision": 1050,
+              "abschlussgebuehr": 1157.03,
+              "gesamtprovision": 2207.0299999999997,
+              "gesamtdarlehensbetrag": 72314
+            },
+            {
+              "betrag": 36000,
+              "zinsVorfinanzierungMonat": 84.29733333333333,
+              "sparbeitragMonat": 144.79500000000002,
+              "ratePhase1": 229.09233333333333,
+              "bauspardarlehen": 32877.50578512397,
+              "zinsBsdMonat": 62.74124020661157,
+              "tilgungBsdMonat": 166.30538342975208,
+              "ratePhase2Gerundet": 229,
+              "sonderzahlung": 38380,
+              "provision": 1080,
+              "abschlussgebuehr": 1190.088,
+              "gesamtprovision": 2270.0879999999997,
+              "gesamtdarlehensbetrag": 74380
+            },
+            {
+              "betrag": 37000,
+              "zinsVorfinanzierungMonat": 86.6388,
+              "sparbeitragMonat": 148.81708333333333,
+              "ratePhase1": 235.45588333333333,
+              "bauspardarlehen": 33790.76983471074,
+              "zinsBsdMonat": 64.484052434573,
+              "tilgungBsdMonat": 170.92497741391185,
+              "ratePhase2Gerundet": 235,
+              "sonderzahlung": 39446,
+              "provision": 1110,
+              "abschlussgebuehr": 1223.146,
+              "gesamtprovision": 2333.1459999999997,
+              "gesamtdarlehensbetrag": 76446
+            },
+            {
+              "betrag": 38000,
+              "zinsVorfinanzierungMonat": 88.98026666666665,
+              "sparbeitragMonat": 152.83916666666667,
+              "ratePhase1": 241.81943333333334,
+              "bauspardarlehen": 34704.03388429752,
+              "zinsBsdMonat": 66.22686466253442,
+              "tilgungBsdMonat": 175.5445713980716,
+              "ratePhase2Gerundet": 242,
+              "sonderzahlung": 40512,
+              "provision": 1140,
+              "abschlussgebuehr": 1256.204,
+              "gesamtprovision": 2396.2039999999997,
+              "gesamtdarlehensbetrag": 78512
+            },
+            {
+              "betrag": 39000,
+              "zinsVorfinanzierungMonat": 91.32286666666666,
+              "sparbeitragMonat": 156.86125,
+              "ratePhase1": 248.18411666666668,
+              "bauspardarlehen": 35617.2979338843,
+              "zinsBsdMonat": 67.96967689049588,
+              "tilgungBsdMonat": 180.1641653822314,
+              "ratePhase2Gerundet": 248,
+              "sonderzahlung": 41579,
+              "provision": 1170,
+              "abschlussgebuehr": 1289.262,
+              "gesamtprovision": 2459.2619999999997,
+              "gesamtdarlehensbetrag": 80579
+            },
+            {
+              "betrag": 40000,
+              "zinsVorfinanzierungMonat": 93.66433333333333,
+              "sparbeitragMonat": 160.88333333333335,
+              "ratePhase1": 254.5476666666667,
+              "bauspardarlehen": 36530.561983471074,
+              "zinsBsdMonat": 69.7124891184573,
+              "tilgungBsdMonat": 184.7837593663912,
+              "ratePhase2Gerundet": 254,
+              "sonderzahlung": 42645,
+              "provision": 1200,
+              "abschlussgebuehr": 1322.32,
+              "gesamtprovision": 2522.3199999999997,
+              "gesamtdarlehensbetrag": 82645
+            },
+            {
+              "betrag": 41000,
+              "zinsVorfinanzierungMonat": 96.00580000000001,
+              "sparbeitragMonat": 164.90541666666667,
+              "ratePhase1": 260.9112166666667,
+              "bauspardarlehen": 37443.82603305785,
+              "zinsBsdMonat": 71.45530134641872,
+              "tilgungBsdMonat": 189.40335335055093,
+              "ratePhase2Gerundet": 261,
+              "sonderzahlung": 43711,
+              "provision": 1230,
+              "abschlussgebuehr": 1355.378,
+              "gesamtprovision": 2585.3779999999997,
+              "gesamtdarlehensbetrag": 84711
+            },
+            {
+              "betrag": 42000,
+              "zinsVorfinanzierungMonat": 98.34726666666666,
+              "sparbeitragMonat": 168.9275,
+              "ratePhase1": 267.27476666666666,
+              "bauspardarlehen": 38357.09008264463,
+              "zinsBsdMonat": 73.19811357438017,
+              "tilgungBsdMonat": 194.02294733471072,
+              "ratePhase2Gerundet": 267,
+              "sonderzahlung": 44777,
+              "provision": 1260,
+              "abschlussgebuehr": 1388.436,
+              "gesamtprovision": 2648.4359999999997,
+              "gesamtdarlehensbetrag": 86777
+            },
+            {
+              "betrag": 43000,
+              "zinsVorfinanzierungMonat": 100.68873333333333,
+              "sparbeitragMonat": 172.94958333333332,
+              "ratePhase1": 273.63831666666664,
+              "bauspardarlehen": 39270.354132231405,
+              "zinsBsdMonat": 74.9409258023416,
+              "tilgungBsdMonat": 198.6425413188705,
+              "ratePhase2Gerundet": 274,
+              "sonderzahlung": 45843,
+              "provision": 1290,
+              "abschlussgebuehr": 1421.494,
+              "gesamtprovision": 2711.4939999999997,
+              "gesamtdarlehensbetrag": 88843
+            },
+            {
+              "betrag": 44000,
+              "zinsVorfinanzierungMonat": 103.0302,
+              "sparbeitragMonat": 176.9716666666667,
+              "ratePhase1": 280.0018666666667,
+              "bauspardarlehen": 40183.61818181818,
+              "zinsBsdMonat": 76.68373803030302,
+              "tilgungBsdMonat": 203.26213530303028,
+              "ratePhase2Gerundet": 280,
+              "sonderzahlung": 46909,
+              "provision": 1320,
+              "abschlussgebuehr": 1454.552,
+              "gesamtprovision": 2774.5519999999997,
+              "gesamtdarlehensbetrag": 90909
+            },
+            {
+              "betrag": 45000,
+              "zinsVorfinanzierungMonat": 105.37166666666667,
+              "sparbeitragMonat": 180.99375,
+              "ratePhase1": 286.36541666666665,
+              "bauspardarlehen": 41096.88223140496,
+              "zinsBsdMonat": 78.42655025826447,
+              "tilgungBsdMonat": 207.88172928719007,
+              "ratePhase2Gerundet": 286,
+              "sonderzahlung": 47975,
+              "provision": 1350,
+              "abschlussgebuehr": 1487.61,
+              "gesamtprovision": 2837.6099999999997,
+              "gesamtdarlehensbetrag": 92975
+            },
+            {
+              "betrag": 46000,
+              "zinsVorfinanzierungMonat": 107.71313333333332,
+              "sparbeitragMonat": 185.01583333333335,
+              "ratePhase1": 292.7289666666667,
+              "bauspardarlehen": 42010.146280991736,
+              "zinsBsdMonat": 80.16936248622589,
+              "tilgungBsdMonat": 212.50132327134986,
+              "ratePhase2Gerundet": 293,
+              "sonderzahlung": 49041,
+              "provision": 1380,
+              "abschlussgebuehr": 1520.668,
+              "gesamtprovision": 2900.6679999999997,
+              "gesamtdarlehensbetrag": 95041
+            },
+            {
+              "betrag": 47000,
+              "zinsVorfinanzierungMonat": 110.0546,
+              "sparbeitragMonat": 189.03791666666666,
+              "ratePhase1": 299.09251666666665,
+              "bauspardarlehen": 42923.41033057851,
+              "zinsBsdMonat": 81.91217471418732,
+              "tilgungBsdMonat": 217.12091725550962,
+              "ratePhase2Gerundet": 299,
+              "sonderzahlung": 50107,
+              "provision": 1410,
+              "abschlussgebuehr": 1553.7259999999999,
+              "gesamtprovision": 2963.7259999999997,
+              "gesamtdarlehensbetrag": 97107
+            },
+            {
+              "betrag": 48000,
+              "zinsVorfinanzierungMonat": 112.3972,
+              "sparbeitragMonat": 193.06000000000003,
+              "ratePhase1": 305.45720000000006,
+              "bauspardarlehen": 43836.67438016529,
+              "zinsBsdMonat": 83.65498694214877,
+              "tilgungBsdMonat": 221.74051123966942,
+              "ratePhase2Gerundet": 305,
+              "sonderzahlung": 51174,
+              "provision": 1440,
+              "abschlussgebuehr": 1586.7839999999999,
+              "gesamtprovision": 3026.7839999999997,
+              "gesamtdarlehensbetrag": 99174
+            },
+            {
+              "betrag": 48400,
+              "zinsVorfinanzierungMonat": 113.33333333333333,
+              "sparbeitragMonat": 194.66883333333337,
+              "ratePhase1": 308.0021666666667,
+              "bauspardarlehen": 44201.98,
+              "zinsBsdMonat": 84.35211183333334,
+              "tilgungBsdMonat": 223.58834883333336,
+              "ratePhase2Gerundet": 308,
+              "sonderzahlung": 51600,
+              "provision": 1452,
+              "abschlussgebuehr": 1600.0071999999998,
+              "gesamtprovision": 3052.0072,
+              "gesamtdarlehensbetrag": 100000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BKM MDD48",
+      "beschreibung": "Unveraenderte Kopie von 'BKM MDD30' (Blatttitel steht weiterhin auf 'MDD 30'). Die Blaetter 'BKM MDD48' und 'BKM MDD60' sind zellweise identisch (Formeln UND Werte). Zinssaetze und Sparbeitraege entsprechen NICHT den Datenfelder-Werten dieses Tarifs. Fuer die Rechenlogik nur 'BKM MDD30' + 'Datenfelder' verwenden.",
+      "status": "unfertig / Platzhalter - nicht produktiv verwenden",
+      "parameter": [
+        {
+          "zelle": "A1",
+          "feld": "Blattbezeichnung (im Blatt)",
+          "wert": "MDD 30",
+          "hinweis": "steht auf 'MDD 30' - Blatt ist eine unveraenderte Kopie von BKM MDD30"
+        },
+        {
+          "zelle": "B3",
+          "feld": "Zinssatz Vorfinanzierung p.a.",
+          "wert": 0.0136,
+          "prozent": "1,36 %",
+          "hinweis": "Wert von MDD 30. Datenfelder nennt fuer diesen Tarif einen abweichenden Satz."
+        },
+        {
+          "zelle": "C3",
+          "feld": "Sparbeitragssatz p.a.",
+          "wert": 0.0483,
+          "prozent": "4,83 %",
+          "hinweis": "gerundeter MDD-30-Wert, fuer diesen Tarif nicht plausibel"
+        },
+        {
+          "zelle": "D3",
+          "feld": "Zinssatz Bauspardarlehen p.a.",
+          "wert": 0.0229,
+          "prozent": "2,29 %"
+        },
+        {
+          "zelle": "E3",
+          "feld": "Anfangstilgung Bauspardarlehen p.a.",
+          "wert": 0.0607,
+          "prozent": "6,07 %"
+        },
+        {
+          "zelle": "F3",
+          "feld": "Sonderzahlung (Einzelwert, fest auf Zeile 4)",
+          "wert": 1933.884,
+          "formel": "=(A4*2-H3*A4*2)"
+        },
+        {
+          "zelle": "G3",
+          "feld": "Provisionssatz",
+          "wert": 0.03,
+          "prozent": "3,00 %"
+        },
+        {
+          "zelle": "H3",
+          "feld": "Abschlussgebuehrsatz",
+          "wert": 0.033058,
+          "prozent": "3,3058 %"
+        },
+        {
+          "zelle": "I3",
+          "feld": "Gesamtprovisionssatz",
+          "wert": 0.063058,
+          "formel": "=(H3+G3)",
+          "prozent": "6,3058 %"
+        },
+        {
+          "zelle": "K3",
+          "feld": "Annuitaet (Artefakt, fest auf Zeile 4)",
+          "wert": 0.11583583333333332,
+          "formel": "=(A4*D3*E3/12)"
+        },
+        {
+          "zelle": "L5",
+          "feld": "Hilfszelle Auszahlungsbetrag",
+          "wert": 48400
+        },
+        {
+          "zelle": "M5",
+          "feld": "Hilfszelle Auszahlungskurs",
+          "wert": 0.984,
+          "prozent": "98,4 %"
+        },
+        {
+          "zelle": "L6",
+          "feld": "Hilfszelle Darlehensbetrag bei 98,4 %",
+          "wert": 49186.9918699187,
+          "formel": "=(48400/M5)"
+        },
+        {
+          "zelle": "M6",
+          "feld": "Hilfszelle Auszahlungskurs (100 %)",
+          "wert": 1
+        }
+      ],
+      "formeln": [
+        {
+          "spalte": "B",
+          "kopf": "Zins",
+          "bereich": "B4:B52",
+          "formel_excel": "=($B$3*A{r})",
+          "lesbar": "zinsVorfinanzierungJahr = 0.0136 * auszahlsumme",
+          "hinweis": "KEINE Division durch 12 und Basis ist die Auszahlsumme statt des Gesamtdarlehens - Blatt ist unfertig."
+        },
+        {
+          "spalte": "C",
+          "kopf": "Sparen",
+          "bereich": "C4:C52",
+          "formel_excel": "=($C$3*A{r})",
+          "lesbar": "sparbeitragJahr = 0.0483 * auszahlsumme"
+        },
+        {
+          "spalte": "D",
+          "kopf": "Zins",
+          "bereich": "D4:D52",
+          "formel_excel": "=($D$3*A{r})",
+          "lesbar": "zinsBsdJahr = 0.0229 * auszahlsumme",
+          "hinweis": "Basis auszahlsumme statt Bauspardarlehen"
+        },
+        {
+          "spalte": "E",
+          "kopf": "Tilgung",
+          "bereich": "E4:E52",
+          "formel_excel": "=(A{r}*$E$3)",
+          "lesbar": "tilgungBsdJahr = auszahlsumme * 0.0607"
+        },
+        {
+          "spalte": "F",
+          "kopf": "Sonderzahlung",
+          "bereich": "F4:F52",
+          "formel_excel": "=(J{r}-A{r})",
+          "lesbar": "sonderzahlung = gesamtdarlehensbetrag - auszahlsumme"
+        },
+        {
+          "spalte": "G",
+          "kopf": "Provision",
+          "bereich": "G4:G52",
+          "formel_excel": "=(A{r}*$G$3)",
+          "lesbar": "provision = auszahlsumme * 0.03"
+        },
+        {
+          "spalte": "H",
+          "kopf": "Abschlussgebühr",
+          "bereich": "H4:H52",
+          "formel_excel": "=(A{r}*$H$3)",
+          "lesbar": "abschlussgebuehr = auszahlsumme * 0.033058"
+        },
+        {
+          "spalte": "I",
+          "kopf": "Gesamtprovision",
+          "bereich": "I4:I52",
+          "formel_excel": "=(G{r}+H{r})",
+          "lesbar": "gesamtprovision = provision + abschlussgebuehr"
+        },
+        {
+          "spalte": "J",
+          "kopf": "Gesamtdarlehnsbetrag",
+          "bereich": "J4:J52",
+          "formel_excel": "=ROUND(2*A{r}+$H$3*A{r}*2,0)",
+          "lesbar": "gesamtdarlehensbetrag = round(2.066116 * auszahlsumme, 0)"
+        },
+        {
+          "zelle": "L6",
+          "formel_excel": "=(48400/M5)",
+          "lesbar": "hilfe: 48400 / 0.984"
+        }
+      ],
+      "tabellen": [
+        {
+          "titel": "Staffel (Kopie MDD 30)",
+          "bereich": "A4:J52",
+          "spalten": [
+            {
+              "excel": "A",
+              "kopfzeile": "Betrag",
+              "key": "betrag"
+            },
+            {
+              "excel": "B",
+              "kopfzeile": "Zins",
+              "key": "zinsVorfinanzierungJahr"
+            },
+            {
+              "excel": "C",
+              "kopfzeile": "Sparen",
+              "key": "sparbeitragJahr"
+            },
+            {
+              "excel": "D",
+              "kopfzeile": "Zins",
+              "key": "zinsBsdJahr"
+            },
+            {
+              "excel": "E",
+              "kopfzeile": "Tilgung",
+              "key": "tilgungBsdJahr"
+            },
+            {
+              "excel": "F",
+              "kopfzeile": "Sonderzahlung",
+              "key": "sonderzahlung"
+            },
+            {
+              "excel": "G",
+              "kopfzeile": "Provision",
+              "key": "provision"
+            },
+            {
+              "excel": "H",
+              "kopfzeile": "Abschlussgebühr",
+              "key": "abschlussgebuehr"
+            },
+            {
+              "excel": "I",
+              "kopfzeile": "Gesamtprovision",
+              "key": "gesamtprovision"
+            },
+            {
+              "excel": "J",
+              "kopfzeile": "Gesamtdarlehnsbetrag",
+              "key": "gesamtdarlehensbetrag"
+            }
+          ],
+          "zeilen": [
+            {
+              "betrag": 1000,
+              "zinsVorfinanzierungJahr": 13.6,
+              "sparbeitragJahr": 48.300000000000004,
+              "zinsBsdJahr": 22.9,
+              "tilgungBsdJahr": 60.699999999999996,
+              "sonderzahlung": 1066,
+              "provision": 30,
+              "abschlussgebuehr": 33.058,
+              "gesamtprovision": 63.058,
+              "gesamtdarlehensbetrag": 2066
+            },
+            {
+              "betrag": 2000,
+              "zinsVorfinanzierungJahr": 27.2,
+              "sparbeitragJahr": 96.60000000000001,
+              "zinsBsdJahr": 45.8,
+              "tilgungBsdJahr": 121.39999999999999,
+              "sonderzahlung": 2132,
+              "provision": 60,
+              "abschlussgebuehr": 66.116,
+              "gesamtprovision": 126.116,
+              "gesamtdarlehensbetrag": 4132
+            },
+            {
+              "betrag": 3000,
+              "zinsVorfinanzierungJahr": 40.8,
+              "sparbeitragJahr": 144.9,
+              "zinsBsdJahr": 68.7,
+              "tilgungBsdJahr": 182.1,
+              "sonderzahlung": 3198,
+              "provision": 90,
+              "abschlussgebuehr": 99.17399999999999,
+              "gesamtprovision": 189.17399999999998,
+              "gesamtdarlehensbetrag": 6198
+            },
+            {
+              "betrag": 4000,
+              "zinsVorfinanzierungJahr": 54.4,
+              "sparbeitragJahr": 193.20000000000002,
+              "zinsBsdJahr": 91.6,
+              "tilgungBsdJahr": 242.79999999999998,
+              "sonderzahlung": 4264,
+              "provision": 120,
+              "abschlussgebuehr": 132.232,
+              "gesamtprovision": 252.232,
+              "gesamtdarlehensbetrag": 8264
+            },
+            {
+              "betrag": 5000,
+              "zinsVorfinanzierungJahr": 68,
+              "sparbeitragJahr": 241.5,
+              "zinsBsdJahr": 114.5,
+              "tilgungBsdJahr": 303.5,
+              "sonderzahlung": 5331,
+              "provision": 150,
+              "abschlussgebuehr": 165.29,
+              "gesamtprovision": 315.28999999999996,
+              "gesamtdarlehensbetrag": 10331
+            },
+            {
+              "betrag": 6000,
+              "zinsVorfinanzierungJahr": 81.6,
+              "sparbeitragJahr": 289.8,
+              "zinsBsdJahr": 137.4,
+              "tilgungBsdJahr": 364.2,
+              "sonderzahlung": 6397,
+              "provision": 180,
+              "abschlussgebuehr": 198.34799999999998,
+              "gesamtprovision": 378.34799999999996,
+              "gesamtdarlehensbetrag": 12397
+            },
+            {
+              "betrag": 7000,
+              "zinsVorfinanzierungJahr": 95.19999999999999,
+              "sparbeitragJahr": 338.1,
+              "zinsBsdJahr": 160.3,
+              "tilgungBsdJahr": 424.9,
+              "sonderzahlung": 7463,
+              "provision": 210,
+              "abschlussgebuehr": 231.40599999999998,
+              "gesamtprovision": 441.40599999999995,
+              "gesamtdarlehensbetrag": 14463
+            },
+            {
+              "betrag": 8000,
+              "zinsVorfinanzierungJahr": 108.8,
+              "sparbeitragJahr": 386.40000000000003,
+              "zinsBsdJahr": 183.2,
+              "tilgungBsdJahr": 485.59999999999997,
+              "sonderzahlung": 8529,
+              "provision": 240,
+              "abschlussgebuehr": 264.464,
+              "gesamtprovision": 504.464,
+              "gesamtdarlehensbetrag": 16529
+            },
+            {
+              "betrag": 9000,
+              "zinsVorfinanzierungJahr": 122.39999999999999,
+              "sparbeitragJahr": 434.70000000000005,
+              "zinsBsdJahr": 206.1,
+              "tilgungBsdJahr": 546.3,
+              "sonderzahlung": 9595,
+              "provision": 270,
+              "abschlussgebuehr": 297.522,
+              "gesamtprovision": 567.5219999999999,
+              "gesamtdarlehensbetrag": 18595
+            },
+            {
+              "betrag": 10000,
+              "zinsVorfinanzierungJahr": 136,
+              "sparbeitragJahr": 483,
+              "zinsBsdJahr": 229,
+              "tilgungBsdJahr": 607,
+              "sonderzahlung": 10661,
+              "provision": 300,
+              "abschlussgebuehr": 330.58,
+              "gesamtprovision": 630.5799999999999,
+              "gesamtdarlehensbetrag": 20661
+            },
+            {
+              "betrag": 11000,
+              "zinsVorfinanzierungJahr": 149.6,
+              "sparbeitragJahr": 531.3000000000001,
+              "zinsBsdJahr": 251.9,
+              "tilgungBsdJahr": 667.6999999999999,
+              "sonderzahlung": 11727,
+              "provision": 330,
+              "abschlussgebuehr": 363.638,
+              "gesamtprovision": 693.6379999999999,
+              "gesamtdarlehensbetrag": 22727
+            },
+            {
+              "betrag": 12000,
+              "zinsVorfinanzierungJahr": 163.2,
+              "sparbeitragJahr": 579.6,
+              "zinsBsdJahr": 274.8,
+              "tilgungBsdJahr": 728.4,
+              "sonderzahlung": 12793,
+              "provision": 360,
+              "abschlussgebuehr": 396.69599999999997,
+              "gesamtprovision": 756.6959999999999,
+              "gesamtdarlehensbetrag": 24793
+            },
+            {
+              "betrag": 13000,
+              "zinsVorfinanzierungJahr": 176.79999999999998,
+              "sparbeitragJahr": 627.9000000000001,
+              "zinsBsdJahr": 297.7,
+              "tilgungBsdJahr": 789.0999999999999,
+              "sonderzahlung": 13860,
+              "provision": 390,
+              "abschlussgebuehr": 429.75399999999996,
+              "gesamtprovision": 819.7539999999999,
+              "gesamtdarlehensbetrag": 26860
+            },
+            {
+              "betrag": 14000,
+              "zinsVorfinanzierungJahr": 190.39999999999998,
+              "sparbeitragJahr": 676.2,
+              "zinsBsdJahr": 320.6,
+              "tilgungBsdJahr": 849.8,
+              "sonderzahlung": 14926,
+              "provision": 420,
+              "abschlussgebuehr": 462.81199999999995,
+              "gesamtprovision": 882.8119999999999,
+              "gesamtdarlehensbetrag": 28926
+            },
+            {
+              "betrag": 15000,
+              "zinsVorfinanzierungJahr": 204,
+              "sparbeitragJahr": 724.5,
+              "zinsBsdJahr": 343.5,
+              "tilgungBsdJahr": 910.5,
+              "sonderzahlung": 15992,
+              "provision": 450,
+              "abschlussgebuehr": 495.86999999999995,
+              "gesamtprovision": 945.8699999999999,
+              "gesamtdarlehensbetrag": 30992
+            },
+            {
+              "betrag": 16000,
+              "zinsVorfinanzierungJahr": 217.6,
+              "sparbeitragJahr": 772.8000000000001,
+              "zinsBsdJahr": 366.4,
+              "tilgungBsdJahr": 971.1999999999999,
+              "sonderzahlung": 17058,
+              "provision": 480,
+              "abschlussgebuehr": 528.928,
+              "gesamtprovision": 1008.928,
+              "gesamtdarlehensbetrag": 33058
+            },
+            {
+              "betrag": 17000,
+              "zinsVorfinanzierungJahr": 231.2,
+              "sparbeitragJahr": 821.1,
+              "zinsBsdJahr": 389.3,
+              "tilgungBsdJahr": 1031.8999999999999,
+              "sonderzahlung": 18124,
+              "provision": 510,
+              "abschlussgebuehr": 561.986,
+              "gesamtprovision": 1071.9859999999999,
+              "gesamtdarlehensbetrag": 35124
+            },
+            {
+              "betrag": 18000,
+              "zinsVorfinanzierungJahr": 244.79999999999998,
+              "sparbeitragJahr": 869.4000000000001,
+              "zinsBsdJahr": 412.2,
+              "tilgungBsdJahr": 1092.6,
+              "sonderzahlung": 19190,
+              "provision": 540,
+              "abschlussgebuehr": 595.044,
+              "gesamtprovision": 1135.0439999999999,
+              "gesamtdarlehensbetrag": 37190
+            },
+            {
+              "betrag": 19000,
+              "zinsVorfinanzierungJahr": 258.4,
+              "sparbeitragJahr": 917.7,
+              "zinsBsdJahr": 435.1,
+              "tilgungBsdJahr": 1153.3,
+              "sonderzahlung": 20256,
+              "provision": 570,
+              "abschlussgebuehr": 628.102,
+              "gesamtprovision": 1198.1019999999999,
+              "gesamtdarlehensbetrag": 39256
+            },
+            {
+              "betrag": 20000,
+              "zinsVorfinanzierungJahr": 272,
+              "sparbeitragJahr": 966,
+              "zinsBsdJahr": 458,
+              "tilgungBsdJahr": 1214,
+              "sonderzahlung": 21322,
+              "provision": 600,
+              "abschlussgebuehr": 661.16,
+              "gesamtprovision": 1261.1599999999999,
+              "gesamtdarlehensbetrag": 41322
+            },
+            {
+              "betrag": 21000,
+              "zinsVorfinanzierungJahr": 285.59999999999997,
+              "sparbeitragJahr": 1014.3000000000001,
+              "zinsBsdJahr": 480.9,
+              "tilgungBsdJahr": 1274.7,
+              "sonderzahlung": 22388,
+              "provision": 630,
+              "abschlussgebuehr": 694.218,
+              "gesamtprovision": 1324.2179999999998,
+              "gesamtdarlehensbetrag": 43388
+            },
+            {
+              "betrag": 22000,
+              "zinsVorfinanzierungJahr": 299.2,
+              "sparbeitragJahr": 1062.6000000000001,
+              "zinsBsdJahr": 503.8,
+              "tilgungBsdJahr": 1335.3999999999999,
+              "sonderzahlung": 23455,
+              "provision": 660,
+              "abschlussgebuehr": 727.276,
+              "gesamtprovision": 1387.2759999999998,
+              "gesamtdarlehensbetrag": 45455
+            },
+            {
+              "betrag": 23000,
+              "zinsVorfinanzierungJahr": 312.79999999999995,
+              "sparbeitragJahr": 1110.9,
+              "zinsBsdJahr": 526.7,
+              "tilgungBsdJahr": 1396.1,
+              "sonderzahlung": 24521,
+              "provision": 690,
+              "abschlussgebuehr": 760.334,
+              "gesamtprovision": 1450.3339999999998,
+              "gesamtdarlehensbetrag": 47521
+            },
+            {
+              "betrag": 24000,
+              "zinsVorfinanzierungJahr": 326.4,
+              "sparbeitragJahr": 1159.2,
+              "zinsBsdJahr": 549.6,
+              "tilgungBsdJahr": 1456.8,
+              "sonderzahlung": 25587,
+              "provision": 720,
+              "abschlussgebuehr": 793.3919999999999,
+              "gesamtprovision": 1513.3919999999998,
+              "gesamtdarlehensbetrag": 49587
+            },
+            {
+              "betrag": 25000,
+              "zinsVorfinanzierungJahr": 340,
+              "sparbeitragJahr": 1207.5,
+              "zinsBsdJahr": 572.5,
+              "tilgungBsdJahr": 1517.5,
+              "sonderzahlung": 26653,
+              "provision": 750,
+              "abschlussgebuehr": 826.4499999999999,
+              "gesamtprovision": 1576.4499999999998,
+              "gesamtdarlehensbetrag": 51653
+            },
+            {
+              "betrag": 26000,
+              "zinsVorfinanzierungJahr": 353.59999999999997,
+              "sparbeitragJahr": 1255.8000000000002,
+              "zinsBsdJahr": 595.4,
+              "tilgungBsdJahr": 1578.1999999999998,
+              "sonderzahlung": 27719,
+              "provision": 780,
+              "abschlussgebuehr": 859.5079999999999,
+              "gesamtprovision": 1639.5079999999998,
+              "gesamtdarlehensbetrag": 53719
+            },
+            {
+              "betrag": 27000,
+              "zinsVorfinanzierungJahr": 367.2,
+              "sparbeitragJahr": 1304.1000000000001,
+              "zinsBsdJahr": 618.3,
+              "tilgungBsdJahr": 1638.8999999999999,
+              "sonderzahlung": 28785,
+              "provision": 810,
+              "abschlussgebuehr": 892.5659999999999,
+              "gesamtprovision": 1702.5659999999998,
+              "gesamtdarlehensbetrag": 55785
+            },
+            {
+              "betrag": 28000,
+              "zinsVorfinanzierungJahr": 380.79999999999995,
+              "sparbeitragJahr": 1352.4,
+              "zinsBsdJahr": 641.2,
+              "tilgungBsdJahr": 1699.6,
+              "sonderzahlung": 29851,
+              "provision": 840,
+              "abschlussgebuehr": 925.6239999999999,
+              "gesamtprovision": 1765.6239999999998,
+              "gesamtdarlehensbetrag": 57851
+            },
+            {
+              "betrag": 29000,
+              "zinsVorfinanzierungJahr": 394.4,
+              "sparbeitragJahr": 1400.7,
+              "zinsBsdJahr": 664.1,
+              "tilgungBsdJahr": 1760.3,
+              "sonderzahlung": 30917,
+              "provision": 870,
+              "abschlussgebuehr": 958.6819999999999,
+              "gesamtprovision": 1828.6819999999998,
+              "gesamtdarlehensbetrag": 59917
+            },
+            {
+              "betrag": 30000,
+              "zinsVorfinanzierungJahr": 408,
+              "sparbeitragJahr": 1449,
+              "zinsBsdJahr": 687,
+              "tilgungBsdJahr": 1821,
+              "sonderzahlung": 31983,
+              "provision": 900,
+              "abschlussgebuehr": 991.7399999999999,
+              "gesamtprovision": 1891.7399999999998,
+              "gesamtdarlehensbetrag": 61983
+            },
+            {
+              "betrag": 31000,
+              "zinsVorfinanzierungJahr": 421.59999999999997,
+              "sparbeitragJahr": 1497.3000000000002,
+              "zinsBsdJahr": 709.9,
+              "tilgungBsdJahr": 1881.6999999999998,
+              "sonderzahlung": 33050,
+              "provision": 930,
+              "abschlussgebuehr": 1024.798,
+              "gesamtprovision": 1954.798,
+              "gesamtdarlehensbetrag": 64050
+            },
+            {
+              "betrag": 32000,
+              "zinsVorfinanzierungJahr": 435.2,
+              "sparbeitragJahr": 1545.6000000000001,
+              "zinsBsdJahr": 732.8,
+              "tilgungBsdJahr": 1942.3999999999999,
+              "sonderzahlung": 34116,
+              "provision": 960,
+              "abschlussgebuehr": 1057.856,
+              "gesamtprovision": 2017.856,
+              "gesamtdarlehensbetrag": 66116
+            },
+            {
+              "betrag": 33000,
+              "zinsVorfinanzierungJahr": 448.79999999999995,
+              "sparbeitragJahr": 1593.9,
+              "zinsBsdJahr": 755.7,
+              "tilgungBsdJahr": 2003.1,
+              "sonderzahlung": 35182,
+              "provision": 990,
+              "abschlussgebuehr": 1090.914,
+              "gesamtprovision": 2080.9139999999998,
+              "gesamtdarlehensbetrag": 68182
+            },
+            {
+              "betrag": 34000,
+              "zinsVorfinanzierungJahr": 462.4,
+              "sparbeitragJahr": 1642.2,
+              "zinsBsdJahr": 778.6,
+              "tilgungBsdJahr": 2063.7999999999997,
+              "sonderzahlung": 36248,
+              "provision": 1020,
+              "abschlussgebuehr": 1123.972,
+              "gesamtprovision": 2143.9719999999998,
+              "gesamtdarlehensbetrag": 70248
+            },
+            {
+              "betrag": 35000,
+              "zinsVorfinanzierungJahr": 476,
+              "sparbeitragJahr": 1690.5,
+              "zinsBsdJahr": 801.5,
+              "tilgungBsdJahr": 2124.5,
+              "sonderzahlung": 37314,
+              "provision": 1050,
+              "abschlussgebuehr": 1157.03,
+              "gesamtprovision": 2207.0299999999997,
+              "gesamtdarlehensbetrag": 72314
+            },
+            {
+              "betrag": 36000,
+              "zinsVorfinanzierungJahr": 489.59999999999997,
+              "sparbeitragJahr": 1738.8000000000002,
+              "zinsBsdJahr": 824.4,
+              "tilgungBsdJahr": 2185.2,
+              "sonderzahlung": 38380,
+              "provision": 1080,
+              "abschlussgebuehr": 1190.088,
+              "gesamtprovision": 2270.0879999999997,
+              "gesamtdarlehensbetrag": 74380
+            },
+            {
+              "betrag": 37000,
+              "zinsVorfinanzierungJahr": 503.2,
+              "sparbeitragJahr": 1787.1000000000001,
+              "zinsBsdJahr": 847.3,
+              "tilgungBsdJahr": 2245.9,
+              "sonderzahlung": 39446,
+              "provision": 1110,
+              "abschlussgebuehr": 1223.146,
+              "gesamtprovision": 2333.1459999999997,
+              "gesamtdarlehensbetrag": 76446
+            },
+            {
+              "betrag": 38000,
+              "zinsVorfinanzierungJahr": 516.8,
+              "sparbeitragJahr": 1835.4,
+              "zinsBsdJahr": 870.2,
+              "tilgungBsdJahr": 2306.6,
+              "sonderzahlung": 40512,
+              "provision": 1140,
+              "abschlussgebuehr": 1256.204,
+              "gesamtprovision": 2396.2039999999997,
+              "gesamtdarlehensbetrag": 78512
+            },
+            {
+              "betrag": 39000,
+              "zinsVorfinanzierungJahr": 530.4,
+              "sparbeitragJahr": 1883.7,
+              "zinsBsdJahr": 893.1,
+              "tilgungBsdJahr": 2367.2999999999997,
+              "sonderzahlung": 41579,
+              "provision": 1170,
+              "abschlussgebuehr": 1289.262,
+              "gesamtprovision": 2459.2619999999997,
+              "gesamtdarlehensbetrag": 80579
+            },
+            {
+              "betrag": 40000,
+              "zinsVorfinanzierungJahr": 544,
+              "sparbeitragJahr": 1932,
+              "zinsBsdJahr": 916,
+              "tilgungBsdJahr": 2428,
+              "sonderzahlung": 42645,
+              "provision": 1200,
+              "abschlussgebuehr": 1322.32,
+              "gesamtprovision": 2522.3199999999997,
+              "gesamtdarlehensbetrag": 82645
+            },
+            {
+              "betrag": 41000,
+              "zinsVorfinanzierungJahr": 557.6,
+              "sparbeitragJahr": 1980.3000000000002,
+              "zinsBsdJahr": 938.9,
+              "tilgungBsdJahr": 2488.7,
+              "sonderzahlung": 43711,
+              "provision": 1230,
+              "abschlussgebuehr": 1355.378,
+              "gesamtprovision": 2585.3779999999997,
+              "gesamtdarlehensbetrag": 84711
+            },
+            {
+              "betrag": 42000,
+              "zinsVorfinanzierungJahr": 571.1999999999999,
+              "sparbeitragJahr": 2028.6000000000001,
+              "zinsBsdJahr": 961.8,
+              "tilgungBsdJahr": 2549.4,
+              "sonderzahlung": 44777,
+              "provision": 1260,
+              "abschlussgebuehr": 1388.436,
+              "gesamtprovision": 2648.4359999999997,
+              "gesamtdarlehensbetrag": 86777
+            },
+            {
+              "betrag": 43000,
+              "zinsVorfinanzierungJahr": 584.8,
+              "sparbeitragJahr": 2076.9,
+              "zinsBsdJahr": 984.7,
+              "tilgungBsdJahr": 2610.1,
+              "sonderzahlung": 45843,
+              "provision": 1290,
+              "abschlussgebuehr": 1421.494,
+              "gesamtprovision": 2711.4939999999997,
+              "gesamtdarlehensbetrag": 88843
+            },
+            {
+              "betrag": 44000,
+              "zinsVorfinanzierungJahr": 598.4,
+              "sparbeitragJahr": 2125.2000000000003,
+              "zinsBsdJahr": 1007.6,
+              "tilgungBsdJahr": 2670.7999999999997,
+              "sonderzahlung": 46909,
+              "provision": 1320,
+              "abschlussgebuehr": 1454.552,
+              "gesamtprovision": 2774.5519999999997,
+              "gesamtdarlehensbetrag": 90909
+            },
+            {
+              "betrag": 45000,
+              "zinsVorfinanzierungJahr": 612,
+              "sparbeitragJahr": 2173.5,
+              "zinsBsdJahr": 1030.5,
+              "tilgungBsdJahr": 2731.5,
+              "sonderzahlung": 47975,
+              "provision": 1350,
+              "abschlussgebuehr": 1487.61,
+              "gesamtprovision": 2837.6099999999997,
+              "gesamtdarlehensbetrag": 92975
+            },
+            {
+              "betrag": 46000,
+              "zinsVorfinanzierungJahr": 625.5999999999999,
+              "sparbeitragJahr": 2221.8,
+              "zinsBsdJahr": 1053.4,
+              "tilgungBsdJahr": 2792.2,
+              "sonderzahlung": 49041,
+              "provision": 1380,
+              "abschlussgebuehr": 1520.668,
+              "gesamtprovision": 2900.6679999999997,
+              "gesamtdarlehensbetrag": 95041
+            },
+            {
+              "betrag": 47000,
+              "zinsVorfinanzierungJahr": 639.1999999999999,
+              "sparbeitragJahr": 2270.1,
+              "zinsBsdJahr": 1076.3,
+              "tilgungBsdJahr": 2852.8999999999996,
+              "sonderzahlung": 50107,
+              "provision": 1410,
+              "abschlussgebuehr": 1553.7259999999999,
+              "gesamtprovision": 2963.7259999999997,
+              "gesamtdarlehensbetrag": 97107
+            },
+            {
+              "betrag": 48000,
+              "zinsVorfinanzierungJahr": 652.8,
+              "sparbeitragJahr": 2318.4,
+              "zinsBsdJahr": 1099.2,
+              "tilgungBsdJahr": 2913.6,
+              "sonderzahlung": 51174,
+              "provision": 1440,
+              "abschlussgebuehr": 1586.7839999999999,
+              "gesamtprovision": 3026.7839999999997,
+              "gesamtdarlehensbetrag": 99174
+            },
+            {
+              "betrag": 48400,
+              "zinsVorfinanzierungJahr": 658.24,
+              "sparbeitragJahr": 2337.7200000000003,
+              "zinsBsdJahr": 1108.36,
+              "tilgungBsdJahr": 2937.8799999999997,
+              "sonderzahlung": 51600,
+              "provision": 1452,
+              "abschlussgebuehr": 1600.0071999999998,
+              "gesamtprovision": 3052.0072,
+              "gesamtdarlehensbetrag": 100000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BKM MDD60",
+      "beschreibung": "Unveraenderte Kopie von 'BKM MDD30' (Blatttitel steht weiterhin auf 'MDD 30'). Die Blaetter 'BKM MDD48' und 'BKM MDD60' sind zellweise identisch (Formeln UND Werte). Zinssaetze und Sparbeitraege entsprechen NICHT den Datenfelder-Werten dieses Tarifs. Fuer die Rechenlogik nur 'BKM MDD30' + 'Datenfelder' verwenden.",
+      "status": "unfertig / Platzhalter - nicht produktiv verwenden",
+      "parameter": [
+        {
+          "zelle": "A1",
+          "feld": "Blattbezeichnung (im Blatt)",
+          "wert": "MDD 30",
+          "hinweis": "steht auf 'MDD 30' - Blatt ist eine unveraenderte Kopie von BKM MDD30"
+        },
+        {
+          "zelle": "B3",
+          "feld": "Zinssatz Vorfinanzierung p.a.",
+          "wert": 0.0136,
+          "prozent": "1,36 %",
+          "hinweis": "Wert von MDD 30. Datenfelder nennt fuer diesen Tarif einen abweichenden Satz."
+        },
+        {
+          "zelle": "C3",
+          "feld": "Sparbeitragssatz p.a.",
+          "wert": 0.0483,
+          "prozent": "4,83 %",
+          "hinweis": "gerundeter MDD-30-Wert, fuer diesen Tarif nicht plausibel"
+        },
+        {
+          "zelle": "D3",
+          "feld": "Zinssatz Bauspardarlehen p.a.",
+          "wert": 0.0229,
+          "prozent": "2,29 %"
+        },
+        {
+          "zelle": "E3",
+          "feld": "Anfangstilgung Bauspardarlehen p.a.",
+          "wert": 0.0607,
+          "prozent": "6,07 %"
+        },
+        {
+          "zelle": "F3",
+          "feld": "Sonderzahlung (Einzelwert, fest auf Zeile 4)",
+          "wert": 1933.884,
+          "formel": "=(A4*2-H3*A4*2)"
+        },
+        {
+          "zelle": "G3",
+          "feld": "Provisionssatz",
+          "wert": 0.03,
+          "prozent": "3,00 %"
+        },
+        {
+          "zelle": "H3",
+          "feld": "Abschlussgebuehrsatz",
+          "wert": 0.033058,
+          "prozent": "3,3058 %"
+        },
+        {
+          "zelle": "I3",
+          "feld": "Gesamtprovisionssatz",
+          "wert": 0.063058,
+          "formel": "=(H3+G3)",
+          "prozent": "6,3058 %"
+        },
+        {
+          "zelle": "K3",
+          "feld": "Annuitaet (Artefakt, fest auf Zeile 4)",
+          "wert": 0.11583583333333332,
+          "formel": "=(A4*D3*E3/12)"
+        },
+        {
+          "zelle": "L5",
+          "feld": "Hilfszelle Auszahlungsbetrag",
+          "wert": 48400
+        },
+        {
+          "zelle": "M5",
+          "feld": "Hilfszelle Auszahlungskurs",
+          "wert": 0.984,
+          "prozent": "98,4 %"
+        },
+        {
+          "zelle": "L6",
+          "feld": "Hilfszelle Darlehensbetrag bei 98,4 %",
+          "wert": 49186.9918699187,
+          "formel": "=(48400/M5)"
+        },
+        {
+          "zelle": "M6",
+          "feld": "Hilfszelle Auszahlungskurs (100 %)",
+          "wert": 1
+        }
+      ],
+      "formeln": [
+        {
+          "spalte": "B",
+          "kopf": "Zins",
+          "bereich": "B4:B52",
+          "formel_excel": "=($B$3*A{r})",
+          "lesbar": "zinsVorfinanzierungJahr = 0.0136 * auszahlsumme",
+          "hinweis": "KEINE Division durch 12 und Basis ist die Auszahlsumme statt des Gesamtdarlehens - Blatt ist unfertig."
+        },
+        {
+          "spalte": "C",
+          "kopf": "Sparen",
+          "bereich": "C4:C52",
+          "formel_excel": "=($C$3*A{r})",
+          "lesbar": "sparbeitragJahr = 0.0483 * auszahlsumme"
+        },
+        {
+          "spalte": "D",
+          "kopf": "Zins",
+          "bereich": "D4:D52",
+          "formel_excel": "=($D$3*A{r})",
+          "lesbar": "zinsBsdJahr = 0.0229 * auszahlsumme",
+          "hinweis": "Basis auszahlsumme statt Bauspardarlehen"
+        },
+        {
+          "spalte": "E",
+          "kopf": "Tilgung",
+          "bereich": "E4:E52",
+          "formel_excel": "=(A{r}*$E$3)",
+          "lesbar": "tilgungBsdJahr = auszahlsumme * 0.0607"
+        },
+        {
+          "spalte": "F",
+          "kopf": "Sonderzahlung",
+          "bereich": "F4:F52",
+          "formel_excel": "=(J{r}-A{r})",
+          "lesbar": "sonderzahlung = gesamtdarlehensbetrag - auszahlsumme"
+        },
+        {
+          "spalte": "G",
+          "kopf": "Provision",
+          "bereich": "G4:G52",
+          "formel_excel": "=(A{r}*$G$3)",
+          "lesbar": "provision = auszahlsumme * 0.03"
+        },
+        {
+          "spalte": "H",
+          "kopf": "Abschlussgebühr",
+          "bereich": "H4:H52",
+          "formel_excel": "=(A{r}*$H$3)",
+          "lesbar": "abschlussgebuehr = auszahlsumme * 0.033058"
+        },
+        {
+          "spalte": "I",
+          "kopf": "Gesamtprovision",
+          "bereich": "I4:I52",
+          "formel_excel": "=(G{r}+H{r})",
+          "lesbar": "gesamtprovision = provision + abschlussgebuehr"
+        },
+        {
+          "spalte": "J",
+          "kopf": "Gesamtdarlehnsbetrag",
+          "bereich": "J4:J52",
+          "formel_excel": "=ROUND(2*A{r}+$H$3*A{r}*2,0)",
+          "lesbar": "gesamtdarlehensbetrag = round(2.066116 * auszahlsumme, 0)"
+        },
+        {
+          "zelle": "L6",
+          "formel_excel": "=(48400/M5)",
+          "lesbar": "hilfe: 48400 / 0.984"
+        }
+      ],
+      "tabellen": [
+        {
+          "titel": "Staffel (Kopie MDD 30)",
+          "bereich": "A4:J52",
+          "spalten": [
+            {
+              "excel": "A",
+              "kopfzeile": "Betrag",
+              "key": "betrag"
+            },
+            {
+              "excel": "B",
+              "kopfzeile": "Zins",
+              "key": "zinsVorfinanzierungJahr"
+            },
+            {
+              "excel": "C",
+              "kopfzeile": "Sparen",
+              "key": "sparbeitragJahr"
+            },
+            {
+              "excel": "D",
+              "kopfzeile": "Zins",
+              "key": "zinsBsdJahr"
+            },
+            {
+              "excel": "E",
+              "kopfzeile": "Tilgung",
+              "key": "tilgungBsdJahr"
+            },
+            {
+              "excel": "F",
+              "kopfzeile": "Sonderzahlung",
+              "key": "sonderzahlung"
+            },
+            {
+              "excel": "G",
+              "kopfzeile": "Provision",
+              "key": "provision"
+            },
+            {
+              "excel": "H",
+              "kopfzeile": "Abschlussgebühr",
+              "key": "abschlussgebuehr"
+            },
+            {
+              "excel": "I",
+              "kopfzeile": "Gesamtprovision",
+              "key": "gesamtprovision"
+            },
+            {
+              "excel": "J",
+              "kopfzeile": "Gesamtdarlehnsbetrag",
+              "key": "gesamtdarlehensbetrag"
+            }
+          ],
+          "zeilen": [
+            {
+              "betrag": 1000,
+              "zinsVorfinanzierungJahr": 13.6,
+              "sparbeitragJahr": 48.300000000000004,
+              "zinsBsdJahr": 22.9,
+              "tilgungBsdJahr": 60.699999999999996,
+              "sonderzahlung": 1066,
+              "provision": 30,
+              "abschlussgebuehr": 33.058,
+              "gesamtprovision": 63.058,
+              "gesamtdarlehensbetrag": 2066
+            },
+            {
+              "betrag": 2000,
+              "zinsVorfinanzierungJahr": 27.2,
+              "sparbeitragJahr": 96.60000000000001,
+              "zinsBsdJahr": 45.8,
+              "tilgungBsdJahr": 121.39999999999999,
+              "sonderzahlung": 2132,
+              "provision": 60,
+              "abschlussgebuehr": 66.116,
+              "gesamtprovision": 126.116,
+              "gesamtdarlehensbetrag": 4132
+            },
+            {
+              "betrag": 3000,
+              "zinsVorfinanzierungJahr": 40.8,
+              "sparbeitragJahr": 144.9,
+              "zinsBsdJahr": 68.7,
+              "tilgungBsdJahr": 182.1,
+              "sonderzahlung": 3198,
+              "provision": 90,
+              "abschlussgebuehr": 99.17399999999999,
+              "gesamtprovision": 189.17399999999998,
+              "gesamtdarlehensbetrag": 6198
+            },
+            {
+              "betrag": 4000,
+              "zinsVorfinanzierungJahr": 54.4,
+              "sparbeitragJahr": 193.20000000000002,
+              "zinsBsdJahr": 91.6,
+              "tilgungBsdJahr": 242.79999999999998,
+              "sonderzahlung": 4264,
+              "provision": 120,
+              "abschlussgebuehr": 132.232,
+              "gesamtprovision": 252.232,
+              "gesamtdarlehensbetrag": 8264
+            },
+            {
+              "betrag": 5000,
+              "zinsVorfinanzierungJahr": 68,
+              "sparbeitragJahr": 241.5,
+              "zinsBsdJahr": 114.5,
+              "tilgungBsdJahr": 303.5,
+              "sonderzahlung": 5331,
+              "provision": 150,
+              "abschlussgebuehr": 165.29,
+              "gesamtprovision": 315.28999999999996,
+              "gesamtdarlehensbetrag": 10331
+            },
+            {
+              "betrag": 6000,
+              "zinsVorfinanzierungJahr": 81.6,
+              "sparbeitragJahr": 289.8,
+              "zinsBsdJahr": 137.4,
+              "tilgungBsdJahr": 364.2,
+              "sonderzahlung": 6397,
+              "provision": 180,
+              "abschlussgebuehr": 198.34799999999998,
+              "gesamtprovision": 378.34799999999996,
+              "gesamtdarlehensbetrag": 12397
+            },
+            {
+              "betrag": 7000,
+              "zinsVorfinanzierungJahr": 95.19999999999999,
+              "sparbeitragJahr": 338.1,
+              "zinsBsdJahr": 160.3,
+              "tilgungBsdJahr": 424.9,
+              "sonderzahlung": 7463,
+              "provision": 210,
+              "abschlussgebuehr": 231.40599999999998,
+              "gesamtprovision": 441.40599999999995,
+              "gesamtdarlehensbetrag": 14463
+            },
+            {
+              "betrag": 8000,
+              "zinsVorfinanzierungJahr": 108.8,
+              "sparbeitragJahr": 386.40000000000003,
+              "zinsBsdJahr": 183.2,
+              "tilgungBsdJahr": 485.59999999999997,
+              "sonderzahlung": 8529,
+              "provision": 240,
+              "abschlussgebuehr": 264.464,
+              "gesamtprovision": 504.464,
+              "gesamtdarlehensbetrag": 16529
+            },
+            {
+              "betrag": 9000,
+              "zinsVorfinanzierungJahr": 122.39999999999999,
+              "sparbeitragJahr": 434.70000000000005,
+              "zinsBsdJahr": 206.1,
+              "tilgungBsdJahr": 546.3,
+              "sonderzahlung": 9595,
+              "provision": 270,
+              "abschlussgebuehr": 297.522,
+              "gesamtprovision": 567.5219999999999,
+              "gesamtdarlehensbetrag": 18595
+            },
+            {
+              "betrag": 10000,
+              "zinsVorfinanzierungJahr": 136,
+              "sparbeitragJahr": 483,
+              "zinsBsdJahr": 229,
+              "tilgungBsdJahr": 607,
+              "sonderzahlung": 10661,
+              "provision": 300,
+              "abschlussgebuehr": 330.58,
+              "gesamtprovision": 630.5799999999999,
+              "gesamtdarlehensbetrag": 20661
+            },
+            {
+              "betrag": 11000,
+              "zinsVorfinanzierungJahr": 149.6,
+              "sparbeitragJahr": 531.3000000000001,
+              "zinsBsdJahr": 251.9,
+              "tilgungBsdJahr": 667.6999999999999,
+              "sonderzahlung": 11727,
+              "provision": 330,
+              "abschlussgebuehr": 363.638,
+              "gesamtprovision": 693.6379999999999,
+              "gesamtdarlehensbetrag": 22727
+            },
+            {
+              "betrag": 12000,
+              "zinsVorfinanzierungJahr": 163.2,
+              "sparbeitragJahr": 579.6,
+              "zinsBsdJahr": 274.8,
+              "tilgungBsdJahr": 728.4,
+              "sonderzahlung": 12793,
+              "provision": 360,
+              "abschlussgebuehr": 396.69599999999997,
+              "gesamtprovision": 756.6959999999999,
+              "gesamtdarlehensbetrag": 24793
+            },
+            {
+              "betrag": 13000,
+              "zinsVorfinanzierungJahr": 176.79999999999998,
+              "sparbeitragJahr": 627.9000000000001,
+              "zinsBsdJahr": 297.7,
+              "tilgungBsdJahr": 789.0999999999999,
+              "sonderzahlung": 13860,
+              "provision": 390,
+              "abschlussgebuehr": 429.75399999999996,
+              "gesamtprovision": 819.7539999999999,
+              "gesamtdarlehensbetrag": 26860
+            },
+            {
+              "betrag": 14000,
+              "zinsVorfinanzierungJahr": 190.39999999999998,
+              "sparbeitragJahr": 676.2,
+              "zinsBsdJahr": 320.6,
+              "tilgungBsdJahr": 849.8,
+              "sonderzahlung": 14926,
+              "provision": 420,
+              "abschlussgebuehr": 462.81199999999995,
+              "gesamtprovision": 882.8119999999999,
+              "gesamtdarlehensbetrag": 28926
+            },
+            {
+              "betrag": 15000,
+              "zinsVorfinanzierungJahr": 204,
+              "sparbeitragJahr": 724.5,
+              "zinsBsdJahr": 343.5,
+              "tilgungBsdJahr": 910.5,
+              "sonderzahlung": 15992,
+              "provision": 450,
+              "abschlussgebuehr": 495.86999999999995,
+              "gesamtprovision": 945.8699999999999,
+              "gesamtdarlehensbetrag": 30992
+            },
+            {
+              "betrag": 16000,
+              "zinsVorfinanzierungJahr": 217.6,
+              "sparbeitragJahr": 772.8000000000001,
+              "zinsBsdJahr": 366.4,
+              "tilgungBsdJahr": 971.1999999999999,
+              "sonderzahlung": 17058,
+              "provision": 480,
+              "abschlussgebuehr": 528.928,
+              "gesamtprovision": 1008.928,
+              "gesamtdarlehensbetrag": 33058
+            },
+            {
+              "betrag": 17000,
+              "zinsVorfinanzierungJahr": 231.2,
+              "sparbeitragJahr": 821.1,
+              "zinsBsdJahr": 389.3,
+              "tilgungBsdJahr": 1031.8999999999999,
+              "sonderzahlung": 18124,
+              "provision": 510,
+              "abschlussgebuehr": 561.986,
+              "gesamtprovision": 1071.9859999999999,
+              "gesamtdarlehensbetrag": 35124
+            },
+            {
+              "betrag": 18000,
+              "zinsVorfinanzierungJahr": 244.79999999999998,
+              "sparbeitragJahr": 869.4000000000001,
+              "zinsBsdJahr": 412.2,
+              "tilgungBsdJahr": 1092.6,
+              "sonderzahlung": 19190,
+              "provision": 540,
+              "abschlussgebuehr": 595.044,
+              "gesamtprovision": 1135.0439999999999,
+              "gesamtdarlehensbetrag": 37190
+            },
+            {
+              "betrag": 19000,
+              "zinsVorfinanzierungJahr": 258.4,
+              "sparbeitragJahr": 917.7,
+              "zinsBsdJahr": 435.1,
+              "tilgungBsdJahr": 1153.3,
+              "sonderzahlung": 20256,
+              "provision": 570,
+              "abschlussgebuehr": 628.102,
+              "gesamtprovision": 1198.1019999999999,
+              "gesamtdarlehensbetrag": 39256
+            },
+            {
+              "betrag": 20000,
+              "zinsVorfinanzierungJahr": 272,
+              "sparbeitragJahr": 966,
+              "zinsBsdJahr": 458,
+              "tilgungBsdJahr": 1214,
+              "sonderzahlung": 21322,
+              "provision": 600,
+              "abschlussgebuehr": 661.16,
+              "gesamtprovision": 1261.1599999999999,
+              "gesamtdarlehensbetrag": 41322
+            },
+            {
+              "betrag": 21000,
+              "zinsVorfinanzierungJahr": 285.59999999999997,
+              "sparbeitragJahr": 1014.3000000000001,
+              "zinsBsdJahr": 480.9,
+              "tilgungBsdJahr": 1274.7,
+              "sonderzahlung": 22388,
+              "provision": 630,
+              "abschlussgebuehr": 694.218,
+              "gesamtprovision": 1324.2179999999998,
+              "gesamtdarlehensbetrag": 43388
+            },
+            {
+              "betrag": 22000,
+              "zinsVorfinanzierungJahr": 299.2,
+              "sparbeitragJahr": 1062.6000000000001,
+              "zinsBsdJahr": 503.8,
+              "tilgungBsdJahr": 1335.3999999999999,
+              "sonderzahlung": 23455,
+              "provision": 660,
+              "abschlussgebuehr": 727.276,
+              "gesamtprovision": 1387.2759999999998,
+              "gesamtdarlehensbetrag": 45455
+            },
+            {
+              "betrag": 23000,
+              "zinsVorfinanzierungJahr": 312.79999999999995,
+              "sparbeitragJahr": 1110.9,
+              "zinsBsdJahr": 526.7,
+              "tilgungBsdJahr": 1396.1,
+              "sonderzahlung": 24521,
+              "provision": 690,
+              "abschlussgebuehr": 760.334,
+              "gesamtprovision": 1450.3339999999998,
+              "gesamtdarlehensbetrag": 47521
+            },
+            {
+              "betrag": 24000,
+              "zinsVorfinanzierungJahr": 326.4,
+              "sparbeitragJahr": 1159.2,
+              "zinsBsdJahr": 549.6,
+              "tilgungBsdJahr": 1456.8,
+              "sonderzahlung": 25587,
+              "provision": 720,
+              "abschlussgebuehr": 793.3919999999999,
+              "gesamtprovision": 1513.3919999999998,
+              "gesamtdarlehensbetrag": 49587
+            },
+            {
+              "betrag": 25000,
+              "zinsVorfinanzierungJahr": 340,
+              "sparbeitragJahr": 1207.5,
+              "zinsBsdJahr": 572.5,
+              "tilgungBsdJahr": 1517.5,
+              "sonderzahlung": 26653,
+              "provision": 750,
+              "abschlussgebuehr": 826.4499999999999,
+              "gesamtprovision": 1576.4499999999998,
+              "gesamtdarlehensbetrag": 51653
+            },
+            {
+              "betrag": 26000,
+              "zinsVorfinanzierungJahr": 353.59999999999997,
+              "sparbeitragJahr": 1255.8000000000002,
+              "zinsBsdJahr": 595.4,
+              "tilgungBsdJahr": 1578.1999999999998,
+              "sonderzahlung": 27719,
+              "provision": 780,
+              "abschlussgebuehr": 859.5079999999999,
+              "gesamtprovision": 1639.5079999999998,
+              "gesamtdarlehensbetrag": 53719
+            },
+            {
+              "betrag": 27000,
+              "zinsVorfinanzierungJahr": 367.2,
+              "sparbeitragJahr": 1304.1000000000001,
+              "zinsBsdJahr": 618.3,
+              "tilgungBsdJahr": 1638.8999999999999,
+              "sonderzahlung": 28785,
+              "provision": 810,
+              "abschlussgebuehr": 892.5659999999999,
+              "gesamtprovision": 1702.5659999999998,
+              "gesamtdarlehensbetrag": 55785
+            },
+            {
+              "betrag": 28000,
+              "zinsVorfinanzierungJahr": 380.79999999999995,
+              "sparbeitragJahr": 1352.4,
+              "zinsBsdJahr": 641.2,
+              "tilgungBsdJahr": 1699.6,
+              "sonderzahlung": 29851,
+              "provision": 840,
+              "abschlussgebuehr": 925.6239999999999,
+              "gesamtprovision": 1765.6239999999998,
+              "gesamtdarlehensbetrag": 57851
+            },
+            {
+              "betrag": 29000,
+              "zinsVorfinanzierungJahr": 394.4,
+              "sparbeitragJahr": 1400.7,
+              "zinsBsdJahr": 664.1,
+              "tilgungBsdJahr": 1760.3,
+              "sonderzahlung": 30917,
+              "provision": 870,
+              "abschlussgebuehr": 958.6819999999999,
+              "gesamtprovision": 1828.6819999999998,
+              "gesamtdarlehensbetrag": 59917
+            },
+            {
+              "betrag": 30000,
+              "zinsVorfinanzierungJahr": 408,
+              "sparbeitragJahr": 1449,
+              "zinsBsdJahr": 687,
+              "tilgungBsdJahr": 1821,
+              "sonderzahlung": 31983,
+              "provision": 900,
+              "abschlussgebuehr": 991.7399999999999,
+              "gesamtprovision": 1891.7399999999998,
+              "gesamtdarlehensbetrag": 61983
+            },
+            {
+              "betrag": 31000,
+              "zinsVorfinanzierungJahr": 421.59999999999997,
+              "sparbeitragJahr": 1497.3000000000002,
+              "zinsBsdJahr": 709.9,
+              "tilgungBsdJahr": 1881.6999999999998,
+              "sonderzahlung": 33050,
+              "provision": 930,
+              "abschlussgebuehr": 1024.798,
+              "gesamtprovision": 1954.798,
+              "gesamtdarlehensbetrag": 64050
+            },
+            {
+              "betrag": 32000,
+              "zinsVorfinanzierungJahr": 435.2,
+              "sparbeitragJahr": 1545.6000000000001,
+              "zinsBsdJahr": 732.8,
+              "tilgungBsdJahr": 1942.3999999999999,
+              "sonderzahlung": 34116,
+              "provision": 960,
+              "abschlussgebuehr": 1057.856,
+              "gesamtprovision": 2017.856,
+              "gesamtdarlehensbetrag": 66116
+            },
+            {
+              "betrag": 33000,
+              "zinsVorfinanzierungJahr": 448.79999999999995,
+              "sparbeitragJahr": 1593.9,
+              "zinsBsdJahr": 755.7,
+              "tilgungBsdJahr": 2003.1,
+              "sonderzahlung": 35182,
+              "provision": 990,
+              "abschlussgebuehr": 1090.914,
+              "gesamtprovision": 2080.9139999999998,
+              "gesamtdarlehensbetrag": 68182
+            },
+            {
+              "betrag": 34000,
+              "zinsVorfinanzierungJahr": 462.4,
+              "sparbeitragJahr": 1642.2,
+              "zinsBsdJahr": 778.6,
+              "tilgungBsdJahr": 2063.7999999999997,
+              "sonderzahlung": 36248,
+              "provision": 1020,
+              "abschlussgebuehr": 1123.972,
+              "gesamtprovision": 2143.9719999999998,
+              "gesamtdarlehensbetrag": 70248
+            },
+            {
+              "betrag": 35000,
+              "zinsVorfinanzierungJahr": 476,
+              "sparbeitragJahr": 1690.5,
+              "zinsBsdJahr": 801.5,
+              "tilgungBsdJahr": 2124.5,
+              "sonderzahlung": 37314,
+              "provision": 1050,
+              "abschlussgebuehr": 1157.03,
+              "gesamtprovision": 2207.0299999999997,
+              "gesamtdarlehensbetrag": 72314
+            },
+            {
+              "betrag": 36000,
+              "zinsVorfinanzierungJahr": 489.59999999999997,
+              "sparbeitragJahr": 1738.8000000000002,
+              "zinsBsdJahr": 824.4,
+              "tilgungBsdJahr": 2185.2,
+              "sonderzahlung": 38380,
+              "provision": 1080,
+              "abschlussgebuehr": 1190.088,
+              "gesamtprovision": 2270.0879999999997,
+              "gesamtdarlehensbetrag": 74380
+            },
+            {
+              "betrag": 37000,
+              "zinsVorfinanzierungJahr": 503.2,
+              "sparbeitragJahr": 1787.1000000000001,
+              "zinsBsdJahr": 847.3,
+              "tilgungBsdJahr": 2245.9,
+              "sonderzahlung": 39446,
+              "provision": 1110,
+              "abschlussgebuehr": 1223.146,
+              "gesamtprovision": 2333.1459999999997,
+              "gesamtdarlehensbetrag": 76446
+            },
+            {
+              "betrag": 38000,
+              "zinsVorfinanzierungJahr": 516.8,
+              "sparbeitragJahr": 1835.4,
+              "zinsBsdJahr": 870.2,
+              "tilgungBsdJahr": 2306.6,
+              "sonderzahlung": 40512,
+              "provision": 1140,
+              "abschlussgebuehr": 1256.204,
+              "gesamtprovision": 2396.2039999999997,
+              "gesamtdarlehensbetrag": 78512
+            },
+            {
+              "betrag": 39000,
+              "zinsVorfinanzierungJahr": 530.4,
+              "sparbeitragJahr": 1883.7,
+              "zinsBsdJahr": 893.1,
+              "tilgungBsdJahr": 2367.2999999999997,
+              "sonderzahlung": 41579,
+              "provision": 1170,
+              "abschlussgebuehr": 1289.262,
+              "gesamtprovision": 2459.2619999999997,
+              "gesamtdarlehensbetrag": 80579
+            },
+            {
+              "betrag": 40000,
+              "zinsVorfinanzierungJahr": 544,
+              "sparbeitragJahr": 1932,
+              "zinsBsdJahr": 916,
+              "tilgungBsdJahr": 2428,
+              "sonderzahlung": 42645,
+              "provision": 1200,
+              "abschlussgebuehr": 1322.32,
+              "gesamtprovision": 2522.3199999999997,
+              "gesamtdarlehensbetrag": 82645
+            },
+            {
+              "betrag": 41000,
+              "zinsVorfinanzierungJahr": 557.6,
+              "sparbeitragJahr": 1980.3000000000002,
+              "zinsBsdJahr": 938.9,
+              "tilgungBsdJahr": 2488.7,
+              "sonderzahlung": 43711,
+              "provision": 1230,
+              "abschlussgebuehr": 1355.378,
+              "gesamtprovision": 2585.3779999999997,
+              "gesamtdarlehensbetrag": 84711
+            },
+            {
+              "betrag": 42000,
+              "zinsVorfinanzierungJahr": 571.1999999999999,
+              "sparbeitragJahr": 2028.6000000000001,
+              "zinsBsdJahr": 961.8,
+              "tilgungBsdJahr": 2549.4,
+              "sonderzahlung": 44777,
+              "provision": 1260,
+              "abschlussgebuehr": 1388.436,
+              "gesamtprovision": 2648.4359999999997,
+              "gesamtdarlehensbetrag": 86777
+            },
+            {
+              "betrag": 43000,
+              "zinsVorfinanzierungJahr": 584.8,
+              "sparbeitragJahr": 2076.9,
+              "zinsBsdJahr": 984.7,
+              "tilgungBsdJahr": 2610.1,
+              "sonderzahlung": 45843,
+              "provision": 1290,
+              "abschlussgebuehr": 1421.494,
+              "gesamtprovision": 2711.4939999999997,
+              "gesamtdarlehensbetrag": 88843
+            },
+            {
+              "betrag": 44000,
+              "zinsVorfinanzierungJahr": 598.4,
+              "sparbeitragJahr": 2125.2000000000003,
+              "zinsBsdJahr": 1007.6,
+              "tilgungBsdJahr": 2670.7999999999997,
+              "sonderzahlung": 46909,
+              "provision": 1320,
+              "abschlussgebuehr": 1454.552,
+              "gesamtprovision": 2774.5519999999997,
+              "gesamtdarlehensbetrag": 90909
+            },
+            {
+              "betrag": 45000,
+              "zinsVorfinanzierungJahr": 612,
+              "sparbeitragJahr": 2173.5,
+              "zinsBsdJahr": 1030.5,
+              "tilgungBsdJahr": 2731.5,
+              "sonderzahlung": 47975,
+              "provision": 1350,
+              "abschlussgebuehr": 1487.61,
+              "gesamtprovision": 2837.6099999999997,
+              "gesamtdarlehensbetrag": 92975
+            },
+            {
+              "betrag": 46000,
+              "zinsVorfinanzierungJahr": 625.5999999999999,
+              "sparbeitragJahr": 2221.8,
+              "zinsBsdJahr": 1053.4,
+              "tilgungBsdJahr": 2792.2,
+              "sonderzahlung": 49041,
+              "provision": 1380,
+              "abschlussgebuehr": 1520.668,
+              "gesamtprovision": 2900.6679999999997,
+              "gesamtdarlehensbetrag": 95041
+            },
+            {
+              "betrag": 47000,
+              "zinsVorfinanzierungJahr": 639.1999999999999,
+              "sparbeitragJahr": 2270.1,
+              "zinsBsdJahr": 1076.3,
+              "tilgungBsdJahr": 2852.8999999999996,
+              "sonderzahlung": 50107,
+              "provision": 1410,
+              "abschlussgebuehr": 1553.7259999999999,
+              "gesamtprovision": 2963.7259999999997,
+              "gesamtdarlehensbetrag": 97107
+            },
+            {
+              "betrag": 48000,
+              "zinsVorfinanzierungJahr": 652.8,
+              "sparbeitragJahr": 2318.4,
+              "zinsBsdJahr": 1099.2,
+              "tilgungBsdJahr": 2913.6,
+              "sonderzahlung": 51174,
+              "provision": 1440,
+              "abschlussgebuehr": 1586.7839999999999,
+              "gesamtprovision": 3026.7839999999997,
+              "gesamtdarlehensbetrag": 99174
+            },
+            {
+              "betrag": 48400,
+              "zinsVorfinanzierungJahr": 658.24,
+              "sparbeitragJahr": 2337.7200000000003,
+              "zinsBsdJahr": 1108.36,
+              "tilgungBsdJahr": 2937.8799999999997,
+              "sonderzahlung": 51600,
+              "provision": 1452,
+              "abschlussgebuehr": 1600.0071999999998,
+              "gesamtprovision": 3052.0072,
+              "gesamtdarlehensbetrag": 100000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Datenfelder",
+      "beschreibung": "Produktdatenblatt je Tarif (MDD 30 / MDD 48 / MDD 60) bei Musterfall Auszahlungsbetrag 48.400 EUR / Bausparsumme 100.000 EUR. Massgebliche Quelle fuer alle drei Tarife - die Blaetter BKM MDD48/60 sind Kopien.",
+      "parameter": [
+        {
+          "zeile": 1,
+          "feld": "Datenfelder",
+          "werte": {
+            "MDD30": "MDD 30",
+            "MDD48": "MDD 48",
+            "MDD60": "MDD 60"
+          }
+        },
+        {
+          "zeile": 2,
+          "feld": "Phase 1:",
+          "werte": {
+            "MDD30": "Wahlzuteilung nach 30 Monaten",
+            "MDD48": "Wahlzuteilung nach 48 Monaten",
+            "MDD60": "Wahlzuteilung nach 60 Monaten"
+          }
+        },
+        {
+          "zeile": 3,
+          "feld": "Gesamtdarlehensbetrag:",
+          "werte": {
+            "MDD30": 100000,
+            "MDD48": 100000,
+            "MDD60": 100000
+          }
+        },
+        {
+          "zeile": 4,
+          "feld": "Abschlussgebühr Bausparvertrag:",
+          "werte": {
+            "MDD30": 1600,
+            "MDD48": 1600,
+            "MDD60": 1600
+          }
+        },
+        {
+          "zeile": 5,
+          "feld": "Kontogebühren Bausparvertrag:",
+          "werte": {
+            "MDD30": 45,
+            "MDD48": 72,
+            "MDD60": 90
+          }
+        },
+        {
+          "zeile": 6,
+          "feld": "Nettodarlehensbetrag:",
+          "werte": {
+            "MDD30": 100000,
+            "MDD48": 100000,
+            "MDD60": 100000
+          }
+        },
+        {
+          "zeile": 7,
+          "feld": "Sicherstellungskosten:",
+          "werte": {
+            "MDD30": 165,
+            "MDD48": 165,
+            "MDD60": 165
+          }
+        },
+        {
+          "zeile": 8,
+          "feld": "Umbuchung auf Bausparkonto:",
+          "werte": {
+            "MDD30": 51600,
+            "MDD48": 51600,
+            "MDD60": 51600
+          }
+        },
+        {
+          "zeile": 9,
+          "feld": "Auszahlungsbetrag:",
+          "werte": {
+            "MDD30": 48400,
+            "MDD48": 48400,
+            "MDD60": 48400
+          }
+        },
+        {
+          "zeile": 10,
+          "feld": "Gebundener Sollzinssatz:",
+          "werte": {
+            "MDD30": "1,36 % p. a.",
+            "MDD48": "1,39 % p. a.",
+            "MDD60": "1,41 % p. a."
+          }
+        },
+        {
+          "zeile": 11,
+          "feld": "Monatlicher Sparbeitrag BSV:",
+          "werte": {
+            "MDD30": 194.67,
+            "MDD48": 106.17,
+            "MDD60": 76.5
+          }
+        },
+        {
+          "zeile": 12,
+          "feld": "Monatliche Gesamtrate:",
+          "werte": {
+            "MDD30": 308,
+            "MDD48": 222,
+            "MDD60": 194
+          }
+        },
+        {
+          "zeile": 13,
+          "feld": "Sollzinsbindung:",
+          "werte": {
+            "MDD30": "2 Jahre und 6 Monate",
+            "MDD48": "4 Jahre",
+            "MDD60": "5 Jahre"
+          }
+        },
+        {
+          "zeile": 14,
+          "feld": "Anzahl der Raten:",
+          "werte": {
+            "MDD30": 30,
+            "MDD48": 48,
+            "MDD60": 60
+          }
+        },
+        {
+          "zeile": 15,
+          "feld": "Zinsaufw. während Sollzinsbindung:",
+          "werte": {
+            "MDD30": 3399.9,
+            "MDD48": 5559.84,
+            "MDD60": 7050
+          }
+        },
+        {
+          "zeile": 16,
+          "feld": "Gesamtkosten:",
+          "werte": {
+            "MDD30": 5209.9,
+            "MDD48": 7396.84,
+            "MDD60": 8905
+          }
+        },
+        {
+          "zeile": 19,
+          "feld": "Phase 2:",
+          "werte": {
+            "MDD30": null,
+            "MDD48": null,
+            "MDD60": null
+          }
+        },
+        {
+          "zeile": 20,
+          "feld": "Bauspardarlehen (BSD):",
+          "werte": {
+            "MDD30": 44201.98,
+            "MDD48": 44953.35,
+            "MDD60": 45472.41
+          }
+        },
+        {
+          "zeile": 21,
+          "feld": "Gebundener Sollzinssatz:",
+          "werte": {
+            "MDD30": 0.0229,
+            "MDD48": 0.0229,
+            "MDD60": 0.0229
+          },
+          "einheit": "p. a."
+        },
+        {
+          "zeile": 22,
+          "feld": "Zins- und Tilgungsrate BSD:",
+          "werte": {
+            "MDD30": 308,
+            "MDD48": 222,
+            "MDD60": 194
+          }
+        },
+        {
+          "zeile": 23,
+          "feld": "Laufzeit Bauspardarlehen:",
+          "werte": {
+            "MDD30": "14 Jahre",
+            "MDD48": "21 Jahre und 5 Monate",
+            "MDD60": "25 Jahre und 11 Monate"
+          }
+        },
+        {
+          "zeile": 24,
+          "feld": "Anzahl der Raten:",
+          "werte": {
+            "MDD30": 168,
+            "MDD48": 257,
+            "MDD60": 311
+          }
+        },
+        {
+          "zeile": 25,
+          "feld": "Zinsaufwand während der Laufzeit:",
+          "werte": {
+            "MDD30": 7495.7,
+            "MDD48": 11920.88,
+            "MDD60": 14860.88
+          }
+        },
+        {
+          "zeile": 26,
+          "feld": "Gesamtkosten:",
+          "werte": {
+            "MDD30": 7495.7,
+            "MDD48": 11920.88,
+            "MDD60": 14860.88
+          }
+        },
+        {
+          "zeile": 28,
+          "feld": "Gesamt:",
+          "werte": {
+            "MDD30": null,
+            "MDD48": null,
+            "MDD60": null
+          }
+        },
+        {
+          "zeile": 29,
+          "feld": "Laufzeit (Phase 1 und 2):",
+          "werte": {
+            "MDD30": "16 Jahre und 6 Monate",
+            "MDD48": "25 Jahre und 5 Monate",
+            "MDD60": "30 Jahre und 11 Monate"
+          }
+        },
+        {
+          "zeile": 30,
+          "feld": "Anzahl der Raten:",
+          "werte": {
+            "MDD30": 198,
+            "MDD48": 305,
+            "MDD60": 371
+          }
+        },
+        {
+          "zeile": 31,
+          "feld": "Zinsaufwand gesamt:",
+          "werte": {
+            "MDD30": 10895.6,
+            "MDD48": 17480.72,
+            "MDD60": 21910.88
+          }
+        },
+        {
+          "zeile": 32,
+          "feld": "Gesamteffektivzins:",
+          "werte": {
+            "MDD30": 0.0298,
+            "MDD48": 0.0285,
+            "MDD60": 0.0282
+          }
+        },
+        {
+          "zeile": 33,
+          "feld": "Gesamtkosten",
+          "werte": {
+            "MDD30": 12705.6,
+            "MDD48": 19317.72,
+            "MDD60": 23765.88
+          }
+        },
+        {
+          "zeile": 35,
+          "feld": "Anfangstilgung",
+          "werte": {
+            "MDD30": 0.0607,
+            "MDD48": null,
+            "MDD60": null
+          }
+        }
+      ],
+      "formeln": [
+        {
+          "hinweis": "Blatt enthaelt ausschliesslich Konstanten, keine Formeln."
+        }
+      ],
+      "tabellen": [
+        {
+          "titel": "Musterfall je Tarif",
+          "bereich": "A1:E35",
+          "spalten": [
+            {
+              "excel": "A",
+              "kopfzeile": "Datenfelder",
+              "key": "feld"
+            },
+            {
+              "excel": "B",
+              "kopfzeile": "MDD 30",
+              "key": "MDD30"
+            },
+            {
+              "excel": "C",
+              "kopfzeile": "MDD 48",
+              "key": "MDD48"
+            },
+            {
+              "excel": "D",
+              "kopfzeile": "MDD 60",
+              "key": "MDD60"
+            }
+          ],
+          "zeilen": [
+            {
+              "feld": "Datenfelder",
+              "MDD30": "MDD 30",
+              "MDD48": "MDD 48",
+              "MDD60": "MDD 60"
+            },
+            {
+              "feld": "Phase 1:",
+              "MDD30": "Wahlzuteilung nach 30 Monaten",
+              "MDD48": "Wahlzuteilung nach 48 Monaten",
+              "MDD60": "Wahlzuteilung nach 60 Monaten"
+            },
+            {
+              "feld": "Gesamtdarlehensbetrag:",
+              "MDD30": 100000,
+              "MDD48": 100000,
+              "MDD60": 100000
+            },
+            {
+              "feld": "Abschlussgebühr Bausparvertrag:",
+              "MDD30": 1600,
+              "MDD48": 1600,
+              "MDD60": 1600
+            },
+            {
+              "feld": "Kontogebühren Bausparvertrag:",
+              "MDD30": 45,
+              "MDD48": 72,
+              "MDD60": 90
+            },
+            {
+              "feld": "Nettodarlehensbetrag:",
+              "MDD30": 100000,
+              "MDD48": 100000,
+              "MDD60": 100000
+            },
+            {
+              "feld": "Sicherstellungskosten:",
+              "MDD30": 165,
+              "MDD48": 165,
+              "MDD60": 165
+            },
+            {
+              "feld": "Umbuchung auf Bausparkonto:",
+              "MDD30": 51600,
+              "MDD48": 51600,
+              "MDD60": 51600
+            },
+            {
+              "feld": "Auszahlungsbetrag:",
+              "MDD30": 48400,
+              "MDD48": 48400,
+              "MDD60": 48400
+            },
+            {
+              "feld": "Gebundener Sollzinssatz:",
+              "MDD30": "1,36 % p. a.",
+              "MDD48": "1,39 % p. a.",
+              "MDD60": "1,41 % p. a."
+            },
+            {
+              "feld": "Monatlicher Sparbeitrag BSV:",
+              "MDD30": 194.67,
+              "MDD48": 106.17,
+              "MDD60": 76.5
+            },
+            {
+              "feld": "Monatliche Gesamtrate:",
+              "MDD30": 308,
+              "MDD48": 222,
+              "MDD60": 194
+            },
+            {
+              "feld": "Sollzinsbindung:",
+              "MDD30": "2 Jahre und 6 Monate",
+              "MDD48": "4 Jahre",
+              "MDD60": "5 Jahre"
+            },
+            {
+              "feld": "Anzahl der Raten:",
+              "MDD30": 30,
+              "MDD48": 48,
+              "MDD60": 60
+            },
+            {
+              "feld": "Zinsaufw. während Sollzinsbindung:",
+              "MDD30": 3399.9,
+              "MDD48": 5559.84,
+              "MDD60": 7050
+            },
+            {
+              "feld": "Gesamtkosten:",
+              "MDD30": 5209.9,
+              "MDD48": 7396.84,
+              "MDD60": 8905
+            },
+            {
+              "feld": "Phase 2:",
+              "MDD30": null,
+              "MDD48": null,
+              "MDD60": null
+            },
+            {
+              "feld": "Bauspardarlehen (BSD):",
+              "MDD30": 44201.98,
+              "MDD48": 44953.35,
+              "MDD60": 45472.41
+            },
+            {
+              "feld": "Gebundener Sollzinssatz:",
+              "MDD30": 0.0229,
+              "MDD48": 0.0229,
+              "MDD60": 0.0229
+            },
+            {
+              "feld": "Zins- und Tilgungsrate BSD:",
+              "MDD30": 308,
+              "MDD48": 222,
+              "MDD60": 194
+            },
+            {
+              "feld": "Laufzeit Bauspardarlehen:",
+              "MDD30": "14 Jahre",
+              "MDD48": "21 Jahre und 5 Monate",
+              "MDD60": "25 Jahre und 11 Monate"
+            },
+            {
+              "feld": "Anzahl der Raten:",
+              "MDD30": 168,
+              "MDD48": 257,
+              "MDD60": 311
+            },
+            {
+              "feld": "Zinsaufwand während der Laufzeit:",
+              "MDD30": 7495.7,
+              "MDD48": 11920.88,
+              "MDD60": 14860.88
+            },
+            {
+              "feld": "Gesamtkosten:",
+              "MDD30": 7495.7,
+              "MDD48": 11920.88,
+              "MDD60": 14860.88
+            },
+            {
+              "feld": "Gesamt:",
+              "MDD30": null,
+              "MDD48": null,
+              "MDD60": null
+            },
+            {
+              "feld": "Laufzeit (Phase 1 und 2):",
+              "MDD30": "16 Jahre und 6 Monate",
+              "MDD48": "25 Jahre und 5 Monate",
+              "MDD60": "30 Jahre und 11 Monate"
+            },
+            {
+              "feld": "Anzahl der Raten:",
+              "MDD30": 198,
+              "MDD48": 305,
+              "MDD60": 371
+            },
+            {
+              "feld": "Zinsaufwand gesamt:",
+              "MDD30": 10895.6,
+              "MDD48": 17480.72,
+              "MDD60": 21910.88
+            },
+            {
+              "feld": "Gesamteffektivzins:",
+              "MDD30": 0.0298,
+              "MDD48": 0.0285,
+              "MDD60": 0.0282
+            },
+            {
+              "feld": "Gesamtkosten",
+              "MDD30": 12705.6,
+              "MDD48": 19317.72,
+              "MDD60": 23765.88
+            },
+            {
+              "feld": "Anfangstilgung",
+              "MDD30": 0.0607,
+              "MDD48": null,
+              "MDD60": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Haushaltspruefung",
+      "nameOriginal": "Haushaltsprüfung",
+      "beschreibung": "Annahmerichtlinien: zulaessige Sofortdarlehensbetraege, Zielgruppen, Bonitaetspauschalen, Verwendungszweck.",
+      "parameter": [
+        {
+          "feld": "Mindest-Sofortdarlehen (Spalte A, erster Wert)",
+          "wert": 5000
+        },
+        {
+          "feld": "Hoechst-Sofortdarlehen (Spalte A, letzter Wert)",
+          "wert": 48400
+        },
+        {
+          "feld": "Schrittweite Spalte A",
+          "wert": 1000,
+          "hinweis": "1.000-EUR-Schritte von 5.000 bis 48.000, danach Endwert 48.400"
+        },
+        {
+          "zelle": "B3",
+          "feld": "Zielgruppe",
+          "wert": "Immobilieneigentümer"
+        },
+        {
+          "zelle": "B4",
+          "feld": "Zielgruppe",
+          "wert": "Mieter"
+        },
+        {
+          "zelle": "B6",
+          "feld": "Zielgruppe (Berufsgruppe)",
+          "wert": "Angestellter / Arbeiter"
+        },
+        {
+          "zelle": "B7",
+          "feld": "Zielgruppe (Berufsgruppe)",
+          "wert": "Selbstständige"
+        },
+        {
+          "zelle": "B8",
+          "feld": "Zielgruppe (Berufsgruppe)",
+          "wert": "Rentner"
+        },
+        {
+          "zelle": "C3",
+          "feld": "Bonitaetspruefung Pauschale",
+          "wert": "Alleinstehende: 1.100 €",
+          "betragEur": 1100
+        },
+        {
+          "zelle": "C4",
+          "feld": "Bonitaetspruefung Pauschale",
+          "wert": "Verheiratete: 1.300 €",
+          "betragEur": 1300
+        },
+        {
+          "zelle": "C5",
+          "feld": "Bonitaetspruefung Pauschale",
+          "wert": "pro Kind: 200 €",
+          "betragEur": 200
+        },
+        {
+          "zelle": "C6",
+          "feld": "Bonitaetspruefung Regel (Teil 1)",
+          "wert": "Belastungen aus sonstigen Kreditverpflichtungen /"
+        },
+        {
+          "zelle": "C7",
+          "feld": "Bonitaetspruefung Regel (Teil 2)",
+          "wert": " Leasing und Miete dürfen 50 % der nachgewiesenen Nettoeinkünfte nicht überschreiten.",
+          "quoteMax": 0.5
+        },
+        {
+          "zelle": "D3",
+          "feld": "Verwendungszweck",
+          "wert": "Renovierung / Modernisierung,"
+        },
+        {
+          "zelle": "D4",
+          "feld": "Verwendungszweck",
+          "wert": "Finanzierung und Ablösung von Darlehen mit wohnwirtschaftlichen Zwecken möglich,"
+        },
+        {
+          "zelle": "D5",
+          "feld": "Verwendungszweck (Ausschluss)",
+          "wert": "keine Finanzierungsspitzen"
+        }
+      ],
+      "formeln": [
+        {
+          "hinweis": "Blatt enthaelt ausschliesslich Konstanten, keine Formeln."
+        }
+      ],
+      "tabellen": [
+        {
+          "titel": "Zulaessige Sofortdarlehensbetraege",
+          "bereich": "A3:A47",
+          "spalten": [
+            {
+              "excel": "A",
+              "kopfzeile": "Sofortdarlehen",
+              "key": "sofortdarlehen"
+            }
+          ],
+          "zeilen": [
+            {
+              "sofortdarlehen": 5000
+            },
+            {
+              "sofortdarlehen": 6000
+            },
+            {
+              "sofortdarlehen": 7000
+            },
+            {
+              "sofortdarlehen": 8000
+            },
+            {
+              "sofortdarlehen": 9000
+            },
+            {
+              "sofortdarlehen": 10000
+            },
+            {
+              "sofortdarlehen": 11000
+            },
+            {
+              "sofortdarlehen": 12000
+            },
+            {
+              "sofortdarlehen": 13000
+            },
+            {
+              "sofortdarlehen": 14000
+            },
+            {
+              "sofortdarlehen": 15000
+            },
+            {
+              "sofortdarlehen": 16000
+            },
+            {
+              "sofortdarlehen": 17000
+            },
+            {
+              "sofortdarlehen": 18000
+            },
+            {
+              "sofortdarlehen": 19000
+            },
+            {
+              "sofortdarlehen": 20000
+            },
+            {
+              "sofortdarlehen": 21000
+            },
+            {
+              "sofortdarlehen": 22000
+            },
+            {
+              "sofortdarlehen": 23000
+            },
+            {
+              "sofortdarlehen": 24000
+            },
+            {
+              "sofortdarlehen": 25000
+            },
+            {
+              "sofortdarlehen": 26000
+            },
+            {
+              "sofortdarlehen": 27000
+            },
+            {
+              "sofortdarlehen": 28000
+            },
+            {
+              "sofortdarlehen": 29000
+            },
+            {
+              "sofortdarlehen": 30000
+            },
+            {
+              "sofortdarlehen": 31000
+            },
+            {
+              "sofortdarlehen": 32000
+            },
+            {
+              "sofortdarlehen": 33000
+            },
+            {
+              "sofortdarlehen": 34000
+            },
+            {
+              "sofortdarlehen": 35000
+            },
+            {
+              "sofortdarlehen": 36000
+            },
+            {
+              "sofortdarlehen": 37000
+            },
+            {
+              "sofortdarlehen": 38000
+            },
+            {
+              "sofortdarlehen": 39000
+            },
+            {
+              "sofortdarlehen": 40000
+            },
+            {
+              "sofortdarlehen": 41000
+            },
+            {
+              "sofortdarlehen": 42000
+            },
+            {
+              "sofortdarlehen": 43000
+            },
+            {
+              "sofortdarlehen": 44000
+            },
+            {
+              "sofortdarlehen": 45000
+            },
+            {
+              "sofortdarlehen": 46000
+            },
+            {
+              "sofortdarlehen": 47000
+            },
+            {
+              "sofortdarlehen": 48000
+            },
+            {
+              "sofortdarlehen": 48400
+            }
+          ]
+        },
+        {
+          "titel": "Zielgruppe",
+          "bereich": "B3:B8",
+          "spalten": [
+            {
+              "excel": "B",
+              "kopfzeile": "Zielgruppe",
+              "key": "zielgruppe"
+            }
+          ],
+          "zeilen": [
+            {
+              "zielgruppe": "Immobilieneigentümer"
+            },
+            {
+              "zielgruppe": "Mieter"
+            },
+            {
+              "zielgruppe": "Angestellter / Arbeiter"
+            },
+            {
+              "zielgruppe": "Selbstständige"
+            },
+            {
+              "zielgruppe": "Rentner"
+            }
+          ]
+        },
+        {
+          "titel": "Bonitaetspruefung",
+          "bereich": "C3:C7",
+          "spalten": [
+            {
+              "excel": "C",
+              "kopfzeile": "Bonitätsprüfung",
+              "key": "regel"
+            }
+          ],
+          "zeilen": [
+            {
+              "regel": "Alleinstehende: 1.100 €"
+            },
+            {
+              "regel": "Verheiratete: 1.300 €"
+            },
+            {
+              "regel": "pro Kind: 200 €"
+            },
+            {
+              "regel": "Belastungen aus sonstigen Kreditverpflichtungen /"
+            },
+            {
+              "regel": " Leasing und Miete dürfen 50 % der nachgewiesenen Nettoeinkünfte nicht überschreiten."
+            }
+          ]
+        },
+        {
+          "titel": "Verwendungszweck",
+          "bereich": "D3:D5",
+          "spalten": [
+            {
+              "excel": "D",
+              "kopfzeile": "Verwendungszweck",
+              "key": "verwendungszweck"
+            }
+          ],
+          "zeilen": [
+            {
+              "verwendungszweck": "Renovierung / Modernisierung,"
+            },
+            {
+              "verwendungszweck": "Finanzierung und Ablösung von Darlehen mit wohnwirtschaftlichen Zwecken möglich,"
+            },
+            {
+              "verwendungszweck": "keine Finanzierungsspitzen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rechenlogik": {
+    "produktaufbau": "Zweiphasiges Bausparsofortdarlehen: Phase 1 = tilgungsfreies Vorausdarlehen (nur Zins) + paralleles Ansparen im Bausparvertrag; Phase 2 = nach Zuteilung Ablösung des Vorausdarlehens durch Bausparguthaben + Bauspardarlehen, das annuitätisch getilgt wird.",
+    "eingabe": {
+      "auszahlsumme": "Kundenwunsch A in EUR; Kalkulationsstaffel 1.000-48.400 EUR in 1.000er-Schritten, Annahmerichtlinie Haushaltsprüfung erlaubt jedoch erst ab 5.000 EUR",
+      "tarif": "MDD30 | MDD48 | MDD60"
+    },
+    "schritt1_bausparsumme": {
+      "formel": "gesamtdarlehensbetrag = bausparsumme = round(2 * A * (1 + 0.033058), 0)",
+      "faktor": 2.066116,
+      "beispiel": "A=48400 -> 100000",
+      "herkunft": "'BKM MDD30'!M4:M52"
+    },
+    "schritt2_sonderzahlung": {
+      "formel": "sonderzahlung (Umbuchung auf Bausparkonto) = gesamtdarlehensbetrag - A",
+      "beispiel": "100000 - 48400 = 51600",
+      "herkunft": "'BKM MDD30'!I4:I52"
+    },
+    "schritt3_phase1_rate": {
+      "zinsMonat": "zinsVorfinanzierungMonat = zinsVorfinanzierungPA * gesamtdarlehensbetrag / 12",
+      "sparbeitragMonat_MDD30": "= 0.048265 * A / 12",
+      "rate": "ratePhase1 = zinsVorfinanzierungMonat + sparbeitragMonat",
+      "zinssaetzePA": {
+        "MDD30": 0.0136,
+        "MDD48": 0.0139,
+        "MDD60": 0.0141
+      },
+      "sparbeitragMusterfall48400": {
+        "MDD30": 194.67,
+        "MDD48": 106.17,
+        "MDD60": 76.5
+      },
+      "sparbeitragssatzPA_abgeleitet": {
+        "MDD30": 0.04826528925619834,
+        "MDD48": 0.02632314049586777,
+        "MDD60": 0.01896694214876033
+      },
+      "hinweis": "Nur der MDD-30-Satz 4,8265 % steht als Konstante in der Datei; die Sätze für MDD 48/60 sind aus Datenfelder!C11/D11 zurückgerechnet (sparbeitrag*12/48400) und daher nur so genau wie die dort auf Cent gerundeten Monatsbeträge.",
+      "probe": "MDD30: 0.0136*100000/12 = 113.3333 + 194.6688 = 308.00",
+      "sparbeitragssatzPA_konstanteInDatei": {
+        "MDD30": 0.048265,
+        "MDD48": null,
+        "MDD60": null
+      }
+    },
+    "schritt4_zuteilung": {
+      "anzahlRatenPhase1": {
+        "MDD30": 30,
+        "MDD48": 48,
+        "MDD60": 60
+      },
+      "bauspardarlehenMusterfall48400": {
+        "MDD30": 44201.98,
+        "MDD48": 44953.35,
+        "MDD60": 45472.41
+      },
+      "skalierung": "bauspardarlehen = A * (bauspardarlehenMusterfall / 48400); für MDD30 ist der Faktor als Konstante hinterlegt: 0.9132640495867769",
+      "faktoren_abgeleitet": {
+        "MDD30": 0.9132640495867769,
+        "MDD48": 0.9287882231404958,
+        "MDD60": 0.9395126033057852
+      },
+      "kontrollrechnung": "bausparguthaben bei Zuteilung ≈ sonderzahlung + n * sparbeitrag - abschlussgebuehr(1600) - kontogebuehr(1,50 EUR/Monat); ergibt für MDD30 44204.90 statt 44201.98 (Rest 2.92 EUR = Guthabenzins/Rundung), MDD48 44975.84 statt 44953.35, MDD60 45500.00 statt 45472.41. Die tarifgenauen Zuteilungswerte kommen aus dem Bausparkassen-System, nicht aus dieser Datei."
+    },
+    "schritt5_phase2_rate": {
+      "zinsBsdMonat": "= 0.0229 * bauspardarlehen / 12",
+      "tilgungBsdMonat": "= 0.0607 * bauspardarlehen / 12 (Anfangstilgung)",
+      "rate": "ratePhase2 = round(zinsBsdMonat + tilgungBsdMonat, 0)",
+      "annuitaetssatzPA": 0.0836,
+      "kurzform": "ratePhase2 = round(bauspardarlehen * 0.0836 / 12, 0)",
+      "hinweis": "Rate Phase 2 entspricht im Musterfall exakt der Rate aus Phase 1 (308 / 222 / 194 EUR) - durchgehend gleiche Belastung."
+    },
+    "schritt6_kosten": {
+      "provision": "= A * 0.03",
+      "abschlussgebuehr": "= A * 0.033058 (entspricht 1,6 % der Bausparsumme; 48400*0.033058 = 1600.0072)",
+      "gesamtprovision": "= provision + abschlussgebuehr (6,3058 % von A)",
+      "kontogebuehr": "1,50 EUR/Monat (Datenfelder: 45 / 72 / 90 EUR bei 30 / 48 / 60 Monaten)",
+      "sicherstellungskosten": 165
+    },
+    "schritt7_ergebnisgroessen_musterfall": {
+      "quelle": "Datenfelder",
+      "gesamteffektivzins": {
+        "MDD30": 0.0298,
+        "MDD48": 0.0285,
+        "MDD60": 0.0282
+      },
+      "gesamtlaufzeitRaten": {
+        "MDD30": 198,
+        "MDD48": 305,
+        "MDD60": 371
+      },
+      "gesamtkosten": {
+        "MDD30": 12705.6,
+        "MDD48": 19317.72,
+        "MDD60": 23765.88
+      },
+      "zinsaufwandGesamt": {
+        "MDD30": 10895.6,
+        "MDD48": 17480.72,
+        "MDD60": 21910.88
+      }
+    },
+    "annahmerichtlinien": {
+      "betragVon": 5000,
+      "betragBis": 48400,
+      "zielgruppen": [
+        "Immobilieneigentümer",
+        "Mieter",
+        "Angestellter / Arbeiter",
+        "Selbstständige",
+        "Rentner"
+      ],
+      "haushaltspauschalen": {
+        "alleinstehend": 1100,
+        "verheiratet": 1300,
+        "jeKind": 200
+      },
+      "kreditbelastungsquoteMax": 0.5,
+      "quotenBasis": "Belastungen aus sonstigen Kreditverpflichtungen / Leasing und Miete dürfen 50 % der nachgewiesenen Nettoeinkünfte nicht überschreiten",
+      "verwendungszweck": [
+        "Renovierung / Modernisierung",
+        "Finanzierung und Ablösung von Darlehen mit wohnwirtschaftlichen Zwecken"
+      ],
+      "ausgeschlossen": [
+        "Finanzierungsspitzen"
+      ]
+    }
+  }
+}

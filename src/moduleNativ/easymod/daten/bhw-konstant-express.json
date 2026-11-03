@@ -1,0 +1,54 @@
+{
+  "produkt": "BHW Konstant Express — Blankodarlehen ohne dingliche Sicherheit (AVD)",
+  "anbieter": "BHW Bausparkasse AG",
+  "quelle": "BHW-Schulungsunterlage 'Konstant Express' (Scan, Folien vom 02.08.2018, Produkt ab 08.08.2018) — Finanzierungslösungen/BHW/Produktdetails Konstant Express Blankodarlehen.pdf",
+  "stand": "2018-08-08",
+  "vorbehalt": "Dokumentstand 08/2018 — Sollzins im Scan geschwärzt (x,xx %). Rechenstruktur gilt, KONDITIONEN zwingend tagesaktuell über BaufiSmart (Concordia-Zugang) abrufen, bevor gerechnet/beraten wird.",
+  "rechenkern": {
+    "prinzip": "Keine Annuität: feste Monatsrate als Promillesatz der Darlehenssumme über die Gesamtlaufzeit; Darlehen tilgungsausgesetzt, Tilgungsersatz über Bauspartarif BHW WohnBausparen (FI2/FI2N); Bausparsumme = Darlehenssumme.",
+    "formeln": [
+      "gesamtrateMonat = darlehenssumme * promille(variante) / 1000",
+      "zinsanteilMonat = darlehenssumme * sollzinsNominal / 100 / 12",
+      "sparbeitragMonat = gesamtrateMonat - zinsanteilMonat"
+    ],
+    "promilleProVariante": { "express10": 10.0, "express15": 7.5, "express20": 6.5 },
+    "variantenSteuerung": "Variante wird in BaufiSmart über das Feld Zinsbindung gewählt: 10 / 15 / 20 Jahre",
+    "musterfall": {
+      "darlehenssumme": 30000,
+      "variante": "express20",
+      "gesamtrate": 195.0,
+      "davonDarlehensrate": 106.0,
+      "davonSparbeitrag": 89.0,
+      "rueckgerechneterSollzinsNominal": 4.24,
+      "hinweis": "Sollzins nur rückgerechnet aus dem Musterfall 2018 — NICHT als Kondition verwenden"
+    }
+  },
+  "grenzen": {
+    "minBetrag": 10000,
+    "maxBetrag": 30000,
+    "stueckelung": "nur volle 1.000 €",
+    "maxAlterAntragsteller": 70,
+    "abschlussgebuehrMusterfall": { "betrag": 480.0, "beiBausparsumme": 30000, "entsprichtProzent": 1.6 },
+    "abschlussgebuehrZahlung": "bei 30.000 € sofort fällig; unter 30.000 € Verrechnung/Einbehalt vom Auszahlungsbetrag möglich",
+    "bereitstellungszinsfreiProduktseitig": "4 Monate (Ergebnisanzeige)",
+    "abloese": "ab Zuteilung jederzeit kostenfrei"
+  },
+  "annahmerichtlinien": [
+    "Antragsteller muss Immobilieneigentümer sein (keine Mieter)",
+    "Neukunden: kein grundpfandrechtlich gesichertes Fremddarlehen in den letzten 24 Monaten (Bestandskunden: 12 Monate)",
+    "Keine Selbständigen und keine Freiberufler",
+    "Nicht älter als 70 Jahre (Stichtag 70. Geburtstag)",
+    "Ehepartner grundsätzlich Antragsteller 2 (außer bei Gütertrennung)",
+    "Ausschluss: Kettenumschuldung (≥3 Darlehen, ≥2× steigende Höhe, ≥2× vorzeitige Rückzahlung; Schufa-Zusammenhang ±3 Monate)",
+    "Ausschluss: Schufa-Negativmerkmale, Probezeit, befristetes Arbeitsverhältnis",
+    "§ 34c GewO (Darlehensvermittlung) ist stets mit einzureichen"
+  ],
+  "abrufweg": [
+    "BaufiSmart (über Concordia-Zugang / STARPOOL Plus)",
+    "Antragsteller erfassen (ohne AT-Erfassung kein Konstant-Express-Ergebnis)",
+    "Finanzbedarf: Verwendungszweck 'Modernisierung (Umbau/Anbau)' — schaltet das Produkt frei",
+    "Finanzierungswunsch: Betrag, Zinsbindung 10/15/20 (=Variante), Tilgung 2 %, Provision-Empfehlung BHW: 10 %",
+    "Aktualisieren → Ergebnis 'BHW Konstant Express' (Annuitätendarlehen + neuer Bausparvertrag)",
+    "Dokumente: 'Alle herunterladen' (Checkliste), Upload per Drag&Drop, nur 1× freigeben; keine Statuspflege in BaufiSmart — Status über Servicetelefon 05151-18-4343"
+  ]
+}
