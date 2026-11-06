@@ -289,7 +289,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       (item, i) => i !== index
                     )
                   )
-                }>
+                }
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <path
                     fill="none"
@@ -297,7 +298,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                  ></path>
                 </svg>
               </IconButton>
             </Grid>
@@ -345,7 +347,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       (item, i) => i !== index
                     )
                   )
-                }>
+                }
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <path
                     fill="none"
@@ -353,7 +356,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                  ></path>
                 </svg>
               </IconButton>
             </Grid>
@@ -401,7 +405,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       (item, i) => i !== index
                     )
                   )
-                }>
+                }
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <path
                     fill="none"
@@ -409,7 +414,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                  ></path>
                 </svg>
               </IconButton>
             </Grid>
@@ -457,7 +463,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       (item, i) => i !== index
                     )
                   )
-                }>
+                }
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <path
                     fill="none"
@@ -465,7 +472,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                  ></path>
                 </svg>
               </IconButton>
             </Grid>
@@ -513,7 +521,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       (item, i) => i !== index
                     )
                   )
-                }>
+                }
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <path
                     fill="none"
@@ -521,7 +530,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                  ></path>
                 </svg>
               </IconButton>
             </Grid>
@@ -542,7 +552,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
           value={props.value ?? ''}
           onChange={props.onChange}
           disabled
-          name={props.name}>
+          name={props.name}
+        >
           <option value="0">Automatischer Vorschlag</option>
           {BuildingSavingOption.map((option) => (
             <option value={option.value} key={option?.value}>
@@ -685,7 +696,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                 name="loanAmount"
                 label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />}
                 serverData={formik.values?.loanAmount}
-                thirdPartyData={fmodule?.thirdPartyData?.loanAmount}>
+                thirdPartyData={fmodule?.thirdPartyData?.loanAmount}
+              >
                 <CsTextField
                   fullWidth
                   type="number"
@@ -699,26 +711,26 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-          <Grid item xs={12}>
-            <FormControl sx={{ minWidth: '300px' }}>
+          {/* Zinsbindung und Tilgungswunsch stehen nebeneinander (Martin
+              18.08.2026) — sie werden gemeinsam entschieden. Auf schmalen
+              Bildschirmen (xs) bleibt es untereinander. */}
+          <Grid item xs={12} md={6}>
+            <FormControl sx={{ minWidth: '300px', width: '100%' }}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name="annuityDetails.fixedInterestInyears"
                 label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />}
                 serverData={formik.values?.annuityDetails?.fixedInterestInyears}
-                thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.fixedInterestInyears}>
+                thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.fixedInterestInyears}
+              >
+                {/* Dropdown statt Freitext (Martin 31.07.2026) — gleiche
+                    Werteliste wie die Inline-Karte (bausteinKatalog); ein
+                    Bestandswert außerhalb der Liste bleibt wählbar. */}
                 <CsTextField
+                  select
                   fullWidth
-                  type="number"
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <Translations text="COMMON.YEARS" />
-                      </InputAdornment>
-                    )
-                  }}
                   name="annuityDetails.fixedInterestInyears"
-                  value={formik.values?.annuityDetails?.fixedInterestInyears}
+                  value={formik.values?.annuityDetails?.fixedInterestInyears ?? ''}
                   onChange={formik.handleChange}
                   error={
                     formik.touched['annuityDetails']?.['fixedInterestInyears'] &&
@@ -728,15 +740,33 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     formik.touched['annuityDetails']?.['fixedInterestInyears'] &&
                     formik.errors['annuityDetails']?.['fixedInterestInyears']
                   }
-                />
+                >
+                  {(() => {
+                    const werte = [5, 8, 10, 12, 15, 20, 25, 30];
+                    const bestand = formik.values?.annuityDetails?.fixedInterestInyears;
+                    const extra =
+                      bestand !== undefined &&
+                      bestand !== null &&
+                      bestand !== '' &&
+                      !werte.some((w) => String(w) === String(bestand))
+                        ? [bestand]
+                        : [];
+
+                    return [...extra, ...werte].map((j) => (
+                      <MenuItem key={String(j)} value={j}>
+                        {j} Jahre
+                      </MenuItem>
+                    ));
+                  })()}
+                </CsTextField>
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-          <Grid item xs={12}>
+          <Grid item xs={12} md={6}>
             <Typography as="p" variant="label4">
               Tilgungswunsch
             </Typography>
-            <FormControl sx={{ minWidth: '300px' }}>
+            <FormControl sx={{ minWidth: '300px', width: '100%' }}>
               <Select
                 native
                 size="small"
@@ -800,7 +830,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     );
                     formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
                   }
-                }}>
+                }}
+              >
                 <optgroup label="Anfängliche Tilgung">
                   <option value={1}>1%</option>
                   <option value={2}>2%</option>
@@ -907,7 +938,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
               name="annuityDetails.specialRepaymentAnnual"
               label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />}
               serverData={formik.values?.annuityDetails?.specialRepaymentAnnual}
-              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.specialRepaymentAnnual}>
+              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.specialRepaymentAnnual}
+            >
               <FormControl sx={{ minWidth: '300px' }}>
                 <CsTextField
                   fullWidth
@@ -928,7 +960,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
               name="annuityDetails.payoutDate"
               label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />}
               serverData={formik.values?.annuityDetails?.payoutDate}
-              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.payoutDate}>
+              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.payoutDate}
+            >
               <FormControl sx={{ minWidth: '300px' }}>
                 <CsTextField
                   fullWidth
@@ -949,7 +982,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
                 }
                 serverData={formik.values?.interestFreePeriodInmonths}
-                thirdPartyData={fmodule?.thirdPartyData?.interestFreePeriodInmonths}>
+                thirdPartyData={fmodule?.thirdPartyData?.interestFreePeriodInmonths}
+              >
                 <CsTextField
                   fullWidth
                   type="number"
@@ -975,7 +1009,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   name="provision"
                   label={'Provision'}
                   serverData={formik.values?.provision}
-                  thirdPartyData={fmodule?.thirdPartyData?.provision}>
+                  thirdPartyData={fmodule?.thirdPartyData?.provision}
+                >
                   <CsTextField
                     fullWidth
                     type="number"
@@ -1016,7 +1051,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       color="secondary"
                       onClick={terifhandleClick}
                       sx={{ justifyContent: 'start', padding: '0.375rem .6rem' }}
-                      fullWidth>
+                      fullWidth
+                    >
                       {formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList &&
                       formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList
                         .length === 1
@@ -1054,7 +1090,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                         ?.desiredParameter &&
                       formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish
                         ?.desiredParameter.length === 4
-                    }>
+                    }
+                  >
                     <option value="0">Automatischer Vorschlag</option>
                     {availableOptions.map((option) => (
                       <option value={option.value} key={`${option.value}_Vorschlag`}>
@@ -1077,11 +1114,13 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     value={
                       formik?.values?.annuityDetails?.repaymentRequest?.homeSavingsWish
                         ?.customerreferenceIdsTheContractualPartner || []
-                    }>
+                    }
+                  >
                     <MenuItem
                       value={
                         applicantData?.households?.['0']?.applicants?.firstApplicant?.referenceId
-                      }>
+                      }
+                    >
                       {
                         applicantData?.households?.['0']?.applicants?.firstApplicant?.personData
                           ?.person?.firstName
@@ -1092,7 +1131,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       <MenuItem
                         value={
                           applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId
-                        }>
+                        }
+                      >
                         {
                           applicantData?.households?.['0']?.applicants?.secondApplicant?.personData
                             ?.person?.firstName
@@ -1115,7 +1155,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish
                         ?.closingFeeMode
                     }
-                    onChange={formik.handleChange}>
+                    onChange={formik.handleChange}
+                  >
                     <FormControlLabel
                       value={BuildingSocietyClosingFeeModeEnum.SOFORTZAHLUNG}
                       control={<Radio />}
@@ -1142,7 +1183,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   variant="label1"
                   color={'primary.main'}
                   sx={{ cursor: 'pointer', mt: 1 }}
-                  onClick={addspecialPayments}>
+                  onClick={addspecialPayments}
+                >
                   <Icon icon="icons8:plus" width="24" height="24" style={{ marginRight: '10px' }} />
                   Sonderzahlungen hinzufügen
                 </Typography>
@@ -1154,15 +1196,18 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                       <Accordion
                         key={`specialPayments_${index}`}
                         expanded={expanded === `specialPayments${index}`}
-                        onChange={handleAccordianChange(`specialPayments${index}`)}>
+                        onChange={handleAccordianChange(`specialPayments${index}`)}
+                      >
                         <AccordionSummary
                           aria-controls={`specialPayments${index}d-content`}
-                          id={`specialPayments${index}d-header`}>
+                          id={`specialPayments${index}d-header`}
+                        >
                           <Stack
                             direction="row"
                             justifyContent={'space-between'}
                             alignItems={'center'}
-                            sx={{ flex: 1 }}>
+                            sx={{ flex: 1 }}
+                          >
                             <Box>
                               <Icon
                                 icon="tabler:chevron-down"
@@ -1178,19 +1223,22 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                             <Box>
                               <IconButton
                                 size="small"
-                                onClick={(e) => removeSpecialPayment(e, index)}>
+                                onClick={(e) => removeSpecialPayment(e, index)}
+                              >
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
                                   width={20}
                                   height={20}
-                                  viewBox="0 0 24 24">
+                                  viewBox="0 0 24 24"
+                                >
                                   <path
                                     fill="none"
                                     stroke="#f00"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                     strokeWidth={2}
-                                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                                  ></path>
                                 </svg>
                               </IconButton>
                             </Box>
@@ -1220,7 +1268,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                                   fullWidth
                                   name={`annuityDetails.repaymentRequest.homeSavingsWish.specialPayments[${index}].payable`}
                                   value={specialPayment?.payable}
-                                  onChange={formik.handleChange}>
+                                  onChange={formik.handleChange}
+                                >
                                   <option value={SpecialPaymentsEnum.EINMALIG}>einmalig</option>
                                   <option value={SpecialPaymentsEnum.MONATLICH}>monatlich</option>
                                   <option value={SpecialPaymentsEnum.HALBJAEHRLICH}>
@@ -1298,7 +1347,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                         ...prev,
                         buildingSociety: e.target.value
                       }))
-                    }>
+                    }
+                  >
                     <option value="">Wähle bitte ...</option>
                     <option value={ExtraBuildingSavingsBank.AACHENER_BAUSPARKASSE}>
                       Aachener Bausparkasse
@@ -1460,7 +1510,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                         ...prev,
                         closingFeesSettlement: e.target.value
                       }))
-                    }>
+                    }
+                  >
                     <FormControlLabel
                       value={BuildingSocietyClosingFeeModeEnum.SOFORTZAHLUNG}
                       control={<Radio />}
@@ -1522,7 +1573,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   variant="label1"
                   color={'primary.main'}
                   sx={{ cursor: 'pointer', mt: 1 }}
-                  onClick={addSpecialPaymentsExtra}>
+                  onClick={addSpecialPaymentsExtra}
+                >
                   <Icon icon="icons8:plus" width="24" height="24" style={{ marginRight: '10px' }} />
                   Sonderzahlungen hinzufügen
                 </Typography>
@@ -1533,15 +1585,18 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     <Accordion
                       key={`specialPayments_k_${index}`}
                       expanded={expanded === `specialPayments${index}`}
-                      onChange={handleAccordianChange(`specialPayments${index}`)}>
+                      onChange={handleAccordianChange(`specialPayments${index}`)}
+                    >
                       <AccordionSummary
                         aria-controls={`specialPayments${index}d-content`}
-                        id={`specialPayments${index}d-header`}>
+                        id={`specialPayments${index}d-header`}
+                      >
                         <Stack
                           direction="row"
                           justifyContent={'space-between'}
                           alignItems={'center'}
-                          sx={{ flex: 1 }}>
+                          sx={{ flex: 1 }}
+                        >
                           <Box>
                             <Icon
                               icon="tabler:chevron-down"
@@ -1557,19 +1612,22 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                           <Box>
                             <IconButton
                               size="small"
-                              onClick={(e) => removeExtraSpecialPayment(e, index)}>
+                              onClick={(e) => removeExtraSpecialPayment(e, index)}
+                            >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width={20}
                                 height={20}
-                                viewBox="0 0 24 24">
+                                viewBox="0 0 24 24"
+                              >
                                 <path
                                   fill="none"
                                   stroke="#f00"
                                   strokeLinecap="round"
                                   strokeLinejoin="round"
                                   strokeWidth={2}
-                                  d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                                  d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                                ></path>
                               </svg>
                             </IconButton>
                           </Box>
@@ -1601,7 +1659,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                                 value={specialPayment?.payable}
                                 onChange={(e) =>
                                   handleSpecialPaymentChange(index, 'payable', e.target.value)
-                                }>
+                                }
+                              >
                                 <option value={SpecialPaymentsEnum.EINMALIG}>einmalig</option>
                                 <option value={SpecialPaymentsEnum.MONATLICH}>monatlich</option>
                                 <option value={SpecialPaymentsEnum.HALBJAEHRLICH}>
@@ -1710,7 +1769,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                 right: 0,
                 textAlign: 'right',
                 marginTop: '1rem'
-              }}>
+              }}
+            >
               <Button variant="contained" type="submit">
                 <Translations text="COMMON.SAVE" />
               </Button>
@@ -1723,7 +1783,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
           id={terifid}
           open={terifopen}
           anchorEl={terifPoper}
-          sx={{ zIndex: 9999999 }}>
+          sx={{ zIndex: 9999999 }}
+        >
           <Box
             sx={{
               border: 1,
@@ -1733,7 +1794,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
               bgcolor: 'background.paper',
               maxHeight: '50vh',
               overflowY: 'auto'
-            }}>
+            }}
+          >
             <Typography as="p" color="primary.main" sx={{ cursor: 'pointer' }} mb={3}>
               Alle automatisch vorschlagen
             </Typography>

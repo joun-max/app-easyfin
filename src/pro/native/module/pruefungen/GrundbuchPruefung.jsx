@@ -23,10 +23,10 @@ import { Alert, Box, MenuItem, Stack, TextField, Typography } from '@mui/materia
 import { Icon } from '@iconify/react';
 
 import ErrorBoundary from '@/services/ErrorBoundary';
-import { liesPfad } from '@/pro/nativ/feldWerkzeuge';
-import Abt2Grundbuch from '@/pro/nativ/module/bilanz-vollausbau/Abt2Grundbuch';
-import { FINANZIERUNGSOBJEKT_ZUSATZ } from '@/pro/nativ/module/bilanz-vollausbau/objektSicherheiten';
-import { finanzierungsobjektAlsImmobilie } from '@/pro/nativ/module/bilanz-vollausbau/finanzierungsobjektSicherheiten';
+import { liesPfad } from '../../feldWerkzeuge';
+import Abt2Grundbuch from '../../module/bilanz-vollausbau/Abt2Grundbuch';
+import { FINANZIERUNGSOBJEKT_ZUSATZ } from '../../module/bilanz-vollausbau/objektSicherheiten';
+import { finanzierungsobjektAlsImmobilie } from '../../module/bilanz-vollausbau/finanzierungsobjektSicherheiten';
 
 const EP2_BESTAND = 'households.0.financialSituation.existingImmobilienCapture.existingImmobilien';
 

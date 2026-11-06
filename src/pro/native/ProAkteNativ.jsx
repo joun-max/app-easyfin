@@ -41,6 +41,15 @@ import AntragstellerBasis from './module/antragsteller-basis/AntragstellerBasis'
 import KlappAbschnitt from './KlappAbschnitt';
 import { EinkommenBereich, ElterngeldBlock, KindergeldBlock } from './module/einkommen-kalkulatoren';
 import BilanzVollausbau from './module/bilanz-vollausbau/BilanzVollausbau';
+import SozialleistungenBlock from './module/einkommen-kalkulatoren/SozialleistungenBlock';
+import ImmoKreditAnalyse from './ImmoKreditAnalyse';
+import ZusatzangabenKatalog from './module/zusatzangaben/ZusatzangabenKatalog';
+import PlakettenChip from '@/moduleNativ/vertraege/PlakettenChip';
+import { fallAdresse } from '@/views/pages/customers/projekte/projektGruppierung';
+import ExposeImportBlock from '@/moduleNativ/easyimmo/ExposeImportBlock';
+import GrundbuchPruefung from './module/pruefungen/GrundbuchPruefung';
+import ObjektSicherheiten from './module/bilanz-vollausbau/ObjektSicherheitenAbschnitt';
+import { FINANZIERUNGSOBJEKT_ID } from './module/bilanz-vollausbau/objektSicherheiten';
 
 const AT1_BASIS = 'households.0.applicants.firstApplicant';
 const AT2_BASIS = 'households.0.applicants.secondApplicant';
@@ -50,11 +59,11 @@ const BEREICHE = [
   { wert: 'antragsteller', label: 'Antragsteller', icon: 'carbon:user' },
   { wert: 'immobilie', label: 'Immobilie', icon: 'carbon:home' },
   { wert: 'vorhaben', label: 'Vorhaben', icon: 'tabler:stack-2' },
-  { wert: 'pruefungen', label: 'Prüfungen', icon: 'tabler:shield-check' },
-  { wert: 'gesamt', label: 'Gesamtbetrachtung der Haushalte', icon: 'tabler:chart-line' },
-  { wert: 'abschluss', label: 'Dokumente & Abschluss', icon: 'tabler:file-check' },
+  // { wert: 'pruefungen', label: 'Prüfungen', icon: 'tabler:shield-check' },
+  // { wert: 'gesamt', label: 'Gesamtbetrachtung der Haushalte', icon: 'tabler:chart-line' },
+  // { wert: 'abschluss', label: 'Dokumente & Abschluss', icon: 'tabler:file-check' },
   // Aftersales schliesst hinten an: der Bereich greift erst nach der Zusage.
-  { wert: 'auszahlung', label: 'Auszahlung & Aftersales', icon: 'tabler:cash' }
+  // { wert: 'auszahlung', label: 'Auszahlung & Aftersales', icon: 'tabler:cash' }
 ];
 
 // Kernpfade für die Vollständigkeits-Anzeige (AT1 + Objekt + Zweck).
@@ -342,7 +351,6 @@ export default function ProAkteNativ({
               offen={klapp.kinder}
               onToggle={() => klappe('kinder')}>
               <ErrorBoundary>
-               
                 <ChildrenBlock
                   collectData={collectData}
                   submitForms={submitForms}
@@ -365,7 +373,7 @@ export default function ProAkteNativ({
               (Martin 18.08.2026: „organisiere das nochmal übersichtlicher
               ggf. eigene module") — vorher hing der Katalog mit im
               Kinder-Modul und machte es unlesbar lang. */}
-            {/* <KlappAbschnitt
+            <KlappAbschnitt
               icon="tabler:heart-handshake"
               titel="Sozialleistungen"
               offen={klapp.sozial}
@@ -373,9 +381,8 @@ export default function ProAkteNativ({
               <ErrorBoundary>
                 <SozialleistungenBlock daten={applicantData} aendere={aendere} />
               </ErrorBoundary>
-            </KlappAbschnitt> */}
+            </KlappAbschnitt>
 
-            
             <KlappAbschnitt
               icon="tabler:scale"
               titel="Vermögensbilanz"
@@ -394,7 +401,7 @@ export default function ProAkteNativ({
               </ErrorBoundary>
             </KlappAbschnitt>
 
-            {/* {(liesPfad(applicantData, 'proAnalyse.beteiligungen') ?? []).some((b) =>
+            {(liesPfad(applicantData, 'proAnalyse.beteiligungen') ?? []).some((b) =>
               String(b?.firma ?? '').trim()
             ) ? (
               <KlappAbschnitt
@@ -432,13 +439,12 @@ export default function ProAkteNativ({
                   collectData={collectData}
                   submitForms={submitForms}
                   setSubmitForms={setSubmitForms}
-                 
+
                   proSicherheiten={{ daten: applicantData, aendere, caseId: fallId }}
                 />
               </ErrorBoundary>
             </KlappAbschnitt>
 
-          
             <KlappAbschnitt
               icon="tabler:shield-lock"
               titel="Gesamt-Immobiliensituation — Zusammenfassung Sicherheiten & Kreditanalyse"
@@ -447,14 +453,14 @@ export default function ProAkteNativ({
               <ErrorBoundary>
                 <ImmoKreditAnalyse daten={applicantData} aendere={aendere} />
               </ErrorBoundary>
-            </KlappAbschnitt> */}
+            </KlappAbschnitt>
 
             {/* Bankindividuelle Zusatzangaben (plattformübergreifender Katalog,
               module/zusatzangaben) — ersetzt die fünf Klassisch-Akkordeons
               „Zusätzliche Informationen": gleiche EP2-Pfade, aber EIN
               Schreibweg (aendere) statt Formik-Doppelerfassung; die
               Klassik-Ansicht behält ihre Formulare unverändert. */}
-            {/* <KlappAbschnitt
+            <KlappAbschnitt
               icon="tabler:building-bank"
               titel="Zusatzangaben · bankindividuelle Abfragen"
               offen={klapp.zusatzangaben}
@@ -474,7 +480,7 @@ export default function ProAkteNativ({
               <ErrorBoundary>
                 <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
               </ErrorBoundary>
-            </KlappAbschnitt> */}
+            </KlappAbschnitt>
           </Box>
 
           {/* „Weitere Antragsteller-Haushalte" — auf Martins Ansage ganz unten
@@ -493,8 +499,148 @@ export default function ProAkteNativ({
         </Box>
       )}
 
-      
+      {/* ── IMMOBILIE: Zweck + Objektdaten + Zusatzangaben (wie iframe) ────── */}
+      {bereich === 'immobilie' && (
+        <Box>
+          {/* Immobilienplakette (Kundenobjekt-Zentrale, lesend): erscheint nur,
+              wenn die Objektadresse auf ein KundenObjekt matcht — d. h. das
+              Objekt ist andernorts als Bestandsobjekt/Projekt erfasst. */}
+          <Box mb={2}>
+            <PlakettenChip {...fallAdresse(applicantData)} />
+          </Box>
+          {/* Exposé-Import (Martin 18.08.2026): ScoutID/Immowelt/Kleinanzeigen
+              oder Link → leere Objektfelder werden befüllt und es entsteht
+              automatisch ein EasyImmo-Objekt mit Exposé. */}
+          <ErrorBoundary>
+            <ExposeImportBlock daten={applicantData} aendere={aendere} />
+          </ErrorBoundary>
 
+          <Box className="bg_main" mb={3}>
+            <Typography as="label" variant="label1" mb={1} display="block">
+              Wofür wird die Finanzierung verwendet?
+            </Typography>
+            <CsSelectSM
+              className="border_0"
+              sx={{ minWidth: '300px' }}
+              value={zweck}
+              onChange={(e) => aendere('financeRequirement.finPurpose.@type', e.target.value)}>
+              <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">Kauf Neubau vom Bauträger</MenuItem>
+              <MenuItem value="KAUF">Kauf einer Bestandsimmobilie</MenuItem>
+              <MenuItem value="NEUBAU">Eigenes Bauvorhaben</MenuItem>
+              <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">Modernisierung / Umbau</MenuItem>
+              <MenuItem value="ANSCHLUSSFINANZIERUNG">Anschlussfinanzierung</MenuItem>
+              <MenuItem value="KAPITALBESCHAFFUNG">Kapitalbeschaffung</MenuItem>
+            </CsSelectSM>
+          </Box>
+          {/* Objektdaten als Klappmodul (Martin 03.08.: „Bitte auch die Module
+              für Immobilie einklappbar wie in klassik"). Feinere Zerlegung
+              (Basisangaben/Nutzung/Wertangabe/Energieausweis einzeln) bräuchte
+              einen Umbau der Klassik-geteilten Immobile.jsx — bewusst nicht. */}
+          <KlappAbschnitt
+            icon="carbon:home"
+            titel="Immobilie — Objektdaten, Nutzung & Energieausweis"
+            offen={klapp.objekt}
+            onToggle={() => klappe('objekt')}>
+            <ErrorBoundary>
+              <Immobile
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+              />
+            </ErrorBoundary>
+          </KlappAbschnitt>
+
+          {/* Grundbuch direkt im Immobilien-Reiter (Martin 18.08.2026: „hier
+              muss es auch eine grundbuchuploadfunktion geben, sodass die rechte
+              direkt erkannt werden und analysiert werden"). Es ist DIESELBE
+              Komponente wie unten in „Sicherheiten & Grundbuch" und im
+              Prüfungen-Reiter — gleiche Ablage
+              (proAnalyse.finanzierungsobjektZusatz.abt2), also ein Datenstand
+              an drei Zugängen, kein zweiter Erfassungsweg. */}
+          <KlappAbschnitt
+            icon="tabler:book-2"
+            titel="Grundbuch — Rechte erkennen & Auswirkung prüfen"
+            offen={klapp.grundbuch}
+            onToggle={() => klappe('grundbuch')}>
+            <ErrorBoundary>
+              <GrundbuchPruefung daten={applicantData} aendere={aendere} />
+            </ErrorBoundary>
+          </KlappAbschnitt>
+
+          {/* Sicherheiten & Grundbuch des FINANZIERUNGSOBJEKTS — dieselbe
+              Pro-Logik wie im Antragsteller-Reiter je Bestandsimmobilie
+              (ObjektSicherheitenAbschnitt: Grundschulden Abt. III mit Rang/SZE,
+              Abt.-II-Rechte mit KI-Auslese, DarlehenEditor mit Zinsdifferenz,
+              Amortisationsplan, abgetretenen Verträgen und Refi-Profil,
+              Kreditvertrag-/SZE-Upload). Ablage: immoId 'finanzierungsobjekt'
+              in proAnalyse.immoDarlehen/.grundschulden plus der eigene Zweig
+              proAnalyse.finanzierungsobjektZusatz — die Vermögensbilanz rechnet
+              nur Bestandsobjekte, hier entsteht KEINE Doppelrechnung. */}
+          <KlappAbschnitt
+            icon="tabler:shield-lock"
+            titel="Sicherheiten & Grundbuch — Finanzierungsobjekt"
+            offen={klapp.objektSicherheiten}
+            onToggle={() => klappe('objektSicherheiten')}>
+            {/* Erwerbsjahr (Martin 04.08.: „das Erwerbsjahr des Objektes fehlt
+                in der Immobilienansicht.") — der EP2-Vorgang kennt kein
+                Erwerbsjahr (nur das Baujahr financeObject.immobilie.typ.
+                building.constructionYear), deshalb Suite-Zusatzpfad
+                proAnalyse.objekt.erwerbsjahr statt einer erfundenen
+                EP2-Struktur. */}
+            <TextField
+              size="small"
+              type="number"
+              label="Erwerbsjahr"
+              sx={{ maxWidth: 300, mb: 2 }}
+              InputLabelProps={{ shrink: true }}
+              inputProps={{ min: 1900, max: new Date().getFullYear(), step: 1 }}
+              value={liesPfad(applicantData, 'proAnalyse.objekt.erwerbsjahr') ?? ''}
+              onChange={(e) => {
+                const roh = e.target.value;
+                aendere('proAnalyse.objekt.erwerbsjahr', roh === '' ? undefined : Number(roh));
+              }}
+              helperText="Suite-Zusatz — relevant u. a. für § 489 BGB (10-Jahres-Kündigungsrecht) und Haltefristen; kein EP2-Feld"
+            />
+            <ErrorBoundary>
+              <ObjektSicherheiten
+                daten={applicantData}
+                aendere={aendere}
+                caseId={fallId}
+                objektSchluessel={FINANZIERUNGSOBJEKT_ID}
+              />
+            </ErrorBoundary>
+          </KlappAbschnitt>
+
+          <Divider sx={{ my: 3 }} />
+          {/* Bankindividuelle Zusatzangaben zum Vorhaben-Objekt
+              (financeObject.immobilie.*) — Katalog ersetzt das Klassisch-Paket
+              ImmobileAdditionalInfo (gleiche Pfade, ein Schreibweg). */}
+          <ZusatzangabenKatalog bereich="immobilie" daten={applicantData} aendere={aendere} />
+        </Box>
+      )}
+
+      {/* ── VORHABEN (wie iframe) ──────────────────────────────────────────── */}
+      {bereich === 'vorhaben' && (
+        <Box>
+          <ErrorBoundary>
+            <Vorhaban
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+              // Schaltet die Pro-Zusätze im Finanzbedarf frei (Kaufpreis nach
+              // Wertansatz mit Begründungs-Auswahl) — in Klassik bleibt es beim
+              // Familienverkauf-Button.
+              proAnsicht
+            />
+          </ErrorBoundary>
+          {/* Vorhaben-Zusatzangaben: heute nur Offen-Zeilen (im Original und
+              in Klassisch existiert kein bankindividueller Vorhaben-Block) —
+              füllt sich über die Bibi-Ernte des Konditionslaufs. */}
+          <ZusatzangabenKatalog bereich="vorhaben" daten={applicantData} aendere={aendere} />
+          {/* Angebote: seit 01.10.2026 EIN Abschnitt am Seitenende der Fallseite
+              (AngeboteAbschnitt) — in jedem Reiter, nicht mehr nur hier. */}
+        </Box>
+      )}
     </Box>
   );
 }

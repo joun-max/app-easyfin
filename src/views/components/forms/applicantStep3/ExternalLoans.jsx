@@ -1,4 +1,4 @@
-import { Button, Stack, Box, Divider, Typography, IconButton, InputAdornment } from '@mui/material';
+import { Button, Stack, Box, Divider, Typography, IconButton } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useFormik } from 'formik';
@@ -8,7 +8,8 @@ import Translations from '@/layouts/components/Translations';
 import { externalLoansMerge, mergeArraysWithDiffrences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import moment from '@/utils/momentWithLocale';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
 
 function ExternalLoans({ submitForms, setSubmitForms }) {
   const [showCapture, setShowCapture] = useState(false);
@@ -160,10 +161,10 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
         </Box>
         <Box marginLeft="auto">
           <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN" />:{' '}
-          {FormatNumber(calculationResults?.externalLoanTotal)} €
+          {euroDe(calculationResults?.externalLoanTotal)}
         </Box>
       </Stack>
-      <Box className="bg_main applicant_form" sx={{ background: '#fff' }}>
+      <Box className="bg_main applicant_form" sx={{ background: 'var(--ef-karte)' }}>
         <Stack direction="row" justifyContent="space-between">
           <Box>
             {!showCapture && (
@@ -325,17 +326,13 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                     serverData={p.amount}
                     thirdPartyData={p?.thirdPartyData?.amount}>
                     <Box position="relative">
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
+                      <ZahlFeldSM
                         name={`unsecuredExternalLoans[${i}].amount`}
                         value={p.amount}
-                        onChange={formik.handleChange}
+                        onValueChange={(zahl) =>
+                          formik.setFieldValue(`unsecuredExternalLoans[${i}].amount`, zahl)
+                        }
                         onBlur={() => unSecuredLoanCalculation(formik)}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">€</InputAdornment>
-                        }}
                       />
                     </Box>
                   </FieldWithTooltip>
@@ -351,16 +348,12 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                     serverData={p.rateMonthly}
                     thirdPartyData={p?.thirdPartyData?.rateMonthly}>
                     <Box position="relative">
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
+                      <ZahlFeldSM
                         name={`unsecuredExternalLoans[${i}].rateMonthly`}
                         value={p.rateMonthly}
-                        onChange={formik.handleChange}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">€</InputAdornment>
-                        }}
+                        onValueChange={(zahl) =>
+                          formik.setFieldValue(`unsecuredExternalLoans[${i}].rateMonthly`, zahl)
+                        }
                       />
                     </Box>
                   </FieldWithTooltip>

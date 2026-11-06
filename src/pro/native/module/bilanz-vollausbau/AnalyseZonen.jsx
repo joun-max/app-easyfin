@@ -7,7 +7,7 @@
 import React from 'react';
 import { Box, Button, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { euro2 } from '@/pro/nativ/proAnalyseRechnen';
+import { euro2 } from '../../proAnalyseRechnen';
 import { InfoTip } from './BilanzBausteine';
 import { FELDHERKUNFT, HerkunftMarke } from './feldHerkunft';
 

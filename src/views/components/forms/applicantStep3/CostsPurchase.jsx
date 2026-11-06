@@ -5,23 +5,24 @@ import {
   Grid,
   Stack,
   Typography,
-  InputAdornment,
   FormControl,
   RadioGroup,
   Radio,
   FormControlLabel,
   Tooltip
 } from '@mui/material';
-import { CsTextFieldSM, CustomeToolTip } from '@/@core/components/styledComponents';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
 import { ModernizationCaptureEnum, ModernizationCostRecordEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import RateList from '../../RateList';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
 import FieldWithTooltip from '../../FieldWithTooltip';
+import FamilienverkaufBlock from './FamilienverkaufBlock';
 
-function CostsPurchase({ formik }) {
+function CostsPurchase({ formik, proAnsicht }) {
   const { calculationResults, financialNeedsCalculation, getPrice, importData } = useAuth();
   const thirdParty = importData?.financeRequirement?.finPurpose;
   const switchValueAction = (name, value) => {
@@ -67,7 +68,7 @@ function CostsPurchase({ formik }) {
         <Box>
           <Typography as="p">
             <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />:{' '}
-            {FormatNumber(calculationResults.cTotal)} €
+            {euroDe(calculationResults.cTotal)}
           </Typography>
         </Box>
       </Stack>
@@ -81,17 +82,11 @@ function CostsPurchase({ formik }) {
               serverData={formik.values?.finPurpose?.purchasePrice}
               thirdPartyData={thirdParty?.purchasePrice}>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="finPurpose.purchasePrice"
                   value={formik.values?.finPurpose?.purchasePrice}
-                  onChange={formik.handleChange}
+                  onValueChange={(zahl) => formik.setFieldValue('finPurpose.purchasePrice', zahl)}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -124,22 +119,20 @@ function CostsPurchase({ formik }) {
                   : ''
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="real_estate_tax_percentage"
+                  einheit="%"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit ===
                     'PROZENT'
                       ? formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
                       : ''
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('real_estate_tax_euro', undefined);
                     formik.setFieldValue(
                       'finPurpose.incidentalCosts.realEstateTransferTax.worth',
-                      e.target.value
+                      zahl
                     );
                     formik.setFieldValue(
                       'finPurpose.incidentalCosts.realEstateTransferTax.unit',
@@ -147,9 +140,6 @@ function CostsPurchase({ formik }) {
                     );
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">%</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -170,10 +160,7 @@ function CostsPurchase({ formik }) {
                   : getPrice('realEstateTransferTax_worthEuro', formik)
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="real_estate_tax_euro"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit ===
@@ -181,11 +168,11 @@ function CostsPurchase({ formik }) {
                       ? formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
                       : getPrice('realEstateTransferTax_worthEuro', formik)
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('real_estate_tax_percentage', undefined);
                     formik.setFieldValue(
                       'finPurpose.incidentalCosts.realEstateTransferTax.worth',
-                      e.target.value
+                      zahl
                     );
                     formik.setFieldValue(
                       'finPurpose.incidentalCosts.realEstateTransferTax.unit',
@@ -193,12 +180,19 @@ function CostsPurchase({ formik }) {
                     );
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
+          </Grid>
+          {/* Familienverkauf & Kaufpreis-Besonderheiten — schreiben in dieselben
+              Felder wie die Handeingabe darüber (Grunderwerbsteuer, Kaufpreis,
+              bereits beglichene Kosten). */}
+          <Grid item xs={12}>
+            <FamilienverkaufBlock
+              formik={formik}
+              kaufpreisPfad="finPurpose.purchasePrice"
+              proAnsicht={proAnsicht}
+            />
           </Grid>
           <Grid item xs={12} sm={4}>
             <FieldWithTooltip
@@ -208,13 +202,12 @@ function CostsPurchase({ formik }) {
               serverData={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
               thirdPartyData={thirdParty?.otherCosts?.furnitureCosts}>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="finPurpose.otherCosts.furnitureCosts"
                   value={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
-                  onChange={formik.handleChange}
+                  onValueChange={(zahl) =>
+                    formik.setFieldValue('finPurpose.otherCosts.furnitureCosts', zahl)
+                  }
                   onBlur={() => financialNeedsCalculation(formik)}
                 />
               </Box>
@@ -236,28 +229,20 @@ function CostsPurchase({ formik }) {
                   : ''
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="notary_percentage"
+                  einheit="%"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'PROZENT'
                       ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
                       : ''
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('notary_euro', undefined);
-                    formik.setFieldValue(
-                      'finPurpose.incidentalCosts.notaryFee.worth',
-                      e.target.value
-                    );
+                    formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', zahl);
                     formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">%</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -278,28 +263,19 @@ function CostsPurchase({ formik }) {
                   : getPrice('notaryFee_euro', formik)
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="notary_euro"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
                       ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
                       : getPrice('notaryFee_euro', formik)
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('notary_percentage', undefined);
-                    formik.setFieldValue(
-                      'finPurpose.incidentalCosts.notaryFee.worth',
-                      e.target.value
-                    );
+                    formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', zahl);
                     formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'EURO');
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -312,17 +288,13 @@ function CostsPurchase({ formik }) {
               serverData={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
               thirdPartyData={thirdParty?.otherCosts?.otherCosts?.amount}>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="finPurpose.otherCosts.otherCosts.amount"
                   value={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
-                  onChange={formik.handleChange}
+                  onValueChange={(zahl) =>
+                    formik.setFieldValue('finPurpose.otherCosts.otherCosts.amount', zahl)
+                  }
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -343,28 +315,20 @@ function CostsPurchase({ formik }) {
                   : ''
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="brokrage_percentage"
+                  einheit="%"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'PROZENT'
                       ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
                       : ''
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('brokrage_euro', undefined);
-                    formik.setFieldValue(
-                      'finPurpose.incidentalCosts.brokerageFee.worth',
-                      e.target.value
-                    );
+                    formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.worth', zahl);
                     formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'PROZENT');
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">%</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -385,28 +349,19 @@ function CostsPurchase({ formik }) {
                   : getPrice('brokerageFee_EURO', formik)
               }>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="brokrage_euro"
                   value={
                     formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
                       ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
                       : getPrice('brokerageFee_EURO', formik)
                   }
-                  onChange={(e) => {
+                  onValueChange={(zahl) => {
                     formik.setFieldValue('brokrage_percentage', undefined);
-                    formik.setFieldValue(
-                      'finPurpose.incidentalCosts.brokerageFee.worth',
-                      e.target.value
-                    );
+                    formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.worth', zahl);
                     formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'EURO');
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>
@@ -459,19 +414,23 @@ function CostsPurchase({ formik }) {
                     thirdParty?.modernizationCostsCapture?.modernizationCostsIncludingOwnServices
                   }>
                   <Box position="relative">
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="w_100 c_input border_0"
+                    <ZahlFeldSM
                       name="finPurpose.modernizationCostsCapture.modernizationCostsIncludingOwnServices"
                       value={
                         formik.values?.finPurpose?.modernizationCostsCapture
                           ?.modernizationCostsIncludingOwnServices
                       }
-                      onChange={formik.handleChange}
-                      InputProps={{
-                        endAdornment: <InputAdornment position="end">€</InputAdornment>
-                      }}
+                      onValueChange={(zahl) =>
+                        formik.setFieldValue(
+                          'finPurpose.modernizationCostsCapture.modernizationCostsIncludingOwnServices',
+                          zahl
+                        )
+                      }
+                      // Fehlte als einzige Kostenzeile (Martin 17.08.: „die 30.000
+                      // modernisierungskosten werden nicht auf den Gesamtkapital-
+                      // bedarf gerechnet") — ohne Recalc floss der Betrag erst ein,
+                      // wenn irgendein anderes Feld verlassen wurde.
+                      onBlur={() => financialNeedsCalculation(formik)}
                     />
                   </Box>
                 </FieldWithTooltip>
@@ -484,16 +443,16 @@ function CostsPurchase({ formik }) {
                   serverData={formik.values?.finPurpose?.modernizationCostsCapture?.renovationCosts}
                   thirdPartyData={thirdParty?.modernizationCostsCapture?.renovationCosts}>
                   <Box position="relative">
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="w_100 c_input border_0"
+                    <ZahlFeldSM
                       name="finPurpose.modernizationCostsCapture.renovationCosts"
                       value={formik.values?.finPurpose?.modernizationCostsCapture?.renovationCosts}
-                      onChange={formik.handleChange}
-                      InputProps={{
-                        endAdornment: <InputAdornment position="end">€</InputAdornment>
-                      }}
+                      onValueChange={(zahl) =>
+                        formik.setFieldValue(
+                          'finPurpose.modernizationCostsCapture.renovationCosts',
+                          zahl
+                        )
+                      }
+                      onBlur={() => financialNeedsCalculation(formik)}
                     />
                   </Box>
                 </FieldWithTooltip>
@@ -506,20 +465,20 @@ function CostsPurchase({ formik }) {
                   serverData={formik.values?.finPurpose?.modernizationCostsCapture?.endEneryPlant}
                   thirdPartyData={thirdParty?.modernizationCostsCapture?.endEneryPlant}>
                   <Box position="relative">
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="w_100 c_input border_0"
+                    <ZahlFeldSM
                       name="finPurpose.modernizationCostsCapture.endEneryPlant"
+                      einheit={
+                        <>
+                          kWh/m<sup>2</sup>a
+                        </>
+                      }
                       value={formik.values?.finPurpose?.modernizationCostsCapture?.endEneryPlant}
-                      onChange={formik.handleChange}
-                      InputProps={{
-                        endAdornment: (
-                          <InputAdornment position="end">
-                            kWh/m<sup>2</sup>a
-                          </InputAdornment>
+                      onValueChange={(zahl) =>
+                        formik.setFieldValue(
+                          'finPurpose.modernizationCostsCapture.endEneryPlant',
+                          zahl
                         )
-                      }}
+                      }
                     />
                   </Box>
                 </FieldWithTooltip>
@@ -536,7 +495,7 @@ function CostsPurchase({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              {FormatNumber(calculationResults.financialNeeds)} €
+              {euroDe(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -547,17 +506,13 @@ function CostsPurchase({ formik }) {
               serverData={formik.values?.finPurpose?.otherCosts?.settledCosts}
               thirdPartyData={thirdParty?.otherCosts?.settledCosts}>
               <Box position="relative">
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="w_100 c_input border_0"
+                <ZahlFeldSM
                   name="finPurpose.otherCosts.settledCosts"
                   value={formik.values?.finPurpose?.otherCosts?.settledCosts}
-                  onChange={formik.handleChange}
+                  onValueChange={(zahl) =>
+                    formik.setFieldValue('finPurpose.otherCosts.settledCosts', zahl)
+                  }
                   onBlur={() => financialNeedsCalculation(formik)}
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">€</InputAdornment>
-                  }}
                 />
               </Box>
             </FieldWithTooltip>

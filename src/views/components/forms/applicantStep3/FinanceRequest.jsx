@@ -11,7 +11,8 @@ import {
   Stack,
   IconButton,
   Divider,
-  Grid
+  Grid,
+  Tooltip
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import AnnuityLoan from './financing-modules/annuity-loan';
@@ -19,14 +20,10 @@ import ForwardLoan from './financing-modules/forward-loan';
 import PersonalLoan from './financing-modules/personal-loan';
 import VariableLoan from './financing-modules/variable-loan';
 import { useAuth } from '@/hooks/useAuth';
-import {
-  BridgeFinancingIntendedUseName,
-  BuildingSocietyClosingFeeModeEnum,
-  BuildingSocietyUseEnum,
-  FinancingModulesEnum,
-  KfwProgramEnum,
-  RepaymentRequestEnum
-} from '@/utils/LoanAppEnums';
+// BridgeFinancingIntendedUseName / BuildingSocietyClosingFeeModeEnum /
+// BuildingSocietyUseEnum werden nicht mehr gebraucht: diese Werte stehen jetzt
+// als Inline-Selects in der Karte (Optionen im bausteinKatalog.js).
+import { FinancingModulesEnum, KfwProgramEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums';
 import KfwHomeOwnership from './financing-modules/kfw-home-ownership';
 import KfwEnergy from './financing-modules/kfw-energy';
 import Kfw297 from './financing-modules/kfw-297';
@@ -40,7 +37,14 @@ import { useRouter } from 'next/router';
 import BuildingSocityLoan from './financing-modules/building-socity-loan';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import BridgeFinancing from './financing-modules/bridgeFinancing';
-import { FormatNumber } from '@/utils/Formator';
+import BausteinInlineFelder from './financing-modules/BausteinInlineFelder';
+import TilgungswunschPopover from './financing-modules/TilgungswunschPopover';
+import {
+  BAUSTEIN_KATALOG,
+  MAX_BAUSTEINE,
+  bausteinFelder
+} from './financing-modules/bausteinKatalog';
+import { schreibePfad } from '../../../../pro/native/feldWerkzeuge';
 
 function FinanceRequest({ finAmount }) {
   const {
@@ -50,7 +54,8 @@ function FinanceRequest({ finAmount }) {
     setCaculationResults,
     importData,
     provisionState,
-    setProvisionState
+    setProvisionState,
+    setFormDirty
   } = useAuth();
   const route = useRouter();
   let { caseid } = route.query;
@@ -113,18 +118,115 @@ function FinanceRequest({ finAmount }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined, modul = undefined) => {
+    // Das Limit (Schema: maxItems 5, identisch in EP2) gilt nur beim ANLEGEN.
+    // Vorher blockierte der Guard auch das Bearbeiten, sobald 5 Bausteine
+    // existierten — der Stift war dann tot.
     if (
+      mode === 'edit' ||
       !applicantData?.financeRequirement?.financingModules ||
-      applicantData.financeRequirement.financingModules.length < 5
+      applicantData.financeRequirement.financingModules.length < MAX_BAUSTEINE
     ) {
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
       setFinance(modul);
     } else {
-      toast.info('Only five item can be added');
+      toast.info(`Es können maximal ${MAX_BAUSTEINE} Finanzierungsbausteine erfasst werden`);
       setOpen(false);
     }
+  };
+
+  /**
+   * Inline-Commit eines Baustein-Feldes. Nutzt exakt denselben Speicherweg wie
+   * der Stift-Dialog (setApplicantData auf
+   * financeRequirement.financingModules[index]), aber immutabel über
+   * schreibePfad — die Dialoge mutieren das State-Array in-place, wodurch React
+   * keine neue Referenz sieht.
+   *
+   * setFormDirty(true) ist zwingend: es löst das 1500-ms-Autosave in
+   * src/pages/easybaufi/[id]/index.jsx aus. Ohne das gingen Inline-Eingaben
+   * beim Tab-Wechsel verloren (die Baustein-Werte laufen nicht durch das
+   * formik von Vorhaban.jsx).
+   */
+  const aendereBaustein = (index, relativerPfad, wert) => {
+    setApplicantData((prev) =>
+      schreibePfad(prev, `financeRequirement.financingModules.${index}.${relativerPfad}`, wert)
+    );
+    setFormDirty(true);
+  };
+
+  /**
+   * Ein Eintrag im „+"-Menü. Backend-offene EP2-Typen (KONSTANTDARLEHEN,
+   * REGIONAL_FOERDER_DARLEHEN, 10 der 16 KfW-Programme) werden ausgegraut mit
+   * Hinweis angezeigt statt weggelassen — anlegen lassen wir sie NICHT, weil sie
+   * beim PATCH /loan-applications/{id}/save still verloren gehen bzw. 400 werfen
+   * würden. Freischalten, sobald Shiv die Schemas nachzieht (Liste im Katalog).
+   */
+  const bausteinMenuEintrag = (eintrag) => {
+    const gesperrt = eintrag.backendOffen || !eintrag.editorKey;
+    const knopf = (
+      <Button
+        variant="text"
+        fullWidth
+        disabled={gesperrt}
+        sx={{
+          justifyContent: 'start',
+          textAlign: 'left',
+          color: gesperrt ? '#9e9e9e' : '#222',
+          padding: '2px 8px'
+        }}
+        onClick={gesperrt ? undefined : () => handleSideBar(eintrag.editorKey)}>
+        <Icon
+          icon={gesperrt ? 'carbon:information' : 'typcn:plus'}
+          className="plus_icon"
+          width={13}
+          height={13}
+          color={gesperrt ? '#9e9e9e' : '#222'}
+          style={{ marginRight: '8px', flexShrink: 0 }}
+        />
+        {eintrag.label}
+      </Button>
+    );
+
+    if (!gesperrt) return knopf;
+
+    return (
+      <Tooltip
+        placement="right"
+        title="backend-offen: In Europace 2 vorhanden, vom easyfin-Backend noch nicht akzeptiert — kann daher nicht gespeichert und nicht exportiert werden.">
+        <span style={{ display: 'block' }}>{knopf}</span>
+      </Tooltip>
+    );
+  };
+
+  /** true, wenn der Tilgungswunsch als Prozentsatz erfasst wird (oder leer ist). */
+  const istTilgungInProzent = (modul) => {
+    const rr = modul?.annuityDetails?.repaymentRequest ?? modul?.repaymentRequest;
+    const typ = rr?.['@type'];
+
+    return !typ || typ === RepaymentRequestEnum.TILGUNG_IN_PROZENT;
+  };
+
+  /**
+   * Inline editierbare Felder eines Bausteins. Der Tilgungssatz wird
+   * ausgeblendet, wenn der Tilgungswunsch ein anderer Subtyp ist (Volltilger /
+   * Rate / ausgesetzt) — dafür bleibt die Lese-Anzeige stehen und der
+   * Stift-Dialog ist der Weg zur Änderung.
+   */
+  const inlineFelder = (modul) => {
+    const felder = bausteinFelder(modul, { provision: !!provisionState });
+
+    // Annuitätendarlehen: Der nackte Tilgungssatz weicht dem vollen
+    // „Tilgungswunsch"-Popover (TilgungswunschPopover.jsx, Martin 18.08.) —
+    // 1/2/3 %/Andere, Volltilger, Rate, Ausgesetzt ×2 und Tilgungsbeginn
+    // direkt an der Zeile, ohne Umweg über den Stift-Dialog.
+    if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
+      return felder.filter((f) => !f.pfad.endsWith('RepaymentRateInPercent'));
+    }
+
+    return istTilgungInProzent(modul)
+      ? felder
+      : felder.filter((f) => !f.pfad.endsWith('RepaymentRateInPercent'));
   };
 
   const closeSideBar = () => {
@@ -408,194 +510,58 @@ function FinanceRequest({ finAmount }) {
                           <Grid item xs={11}>
                             <Stack
                               direction="row"
-                              gap={8}
-                              justifyContent={'space-between'}
+                              gap={3}
+                              justifyContent={'flex-start'}
                               flexWrap={'wrap'}
                               className={financingModule?.isNew ? 'diffrence' : ''}>
-                              {financingModule?.['@type'] !==
-                                FinancingModulesEnum.BAUSPARDARLEHEN && (
-                                <Box>
-                                  <WithoutToolTip
-                                    isDiffrence={financingModule?.isDifferent}
-                                    label={
-                                      <Typography as="label" variant="label4" mb={1}>
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-                                      </Typography>
-                                    }
-                                    serverData={financingModule?.loanAmount}
-                                    thirdPartyData={financingModule?.thirdPartyData?.loanAmount}>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {FormatNumber(financingModule?.loanAmount)}
-                                    </Typography>
-                                  </WithoutToolTip>
-                                </Box>
-                              )}
+                              {/* Inline-Eingabe: Darlehensbetrag, Zinsbindung, Tilgungssatz,
+                                  Sondertilgung, Auszahlungszeitpunkt, bereitstellungszinsfreie
+                                  Zeit, Laufzeit, Provision — je Typ aus bausteinKatalog.js.
+                                  Commit beim Verlassen des Feldes. */}
+                              <BausteinInlineFelder
+                                modul={financingModule}
+                                felder={inlineFelder(financingModule)}
+                                aendere={(pfad, wert) => aendereBaustein(index, pfad, wert)}
+                              />
 
+                              {/* Tilgungswunsch-Popover ersetzt beim Annuitäten-
+                                  darlehen Inline-Satz UND Lese-Anzeige. */}
                               {financingModule?.['@type'] ===
-                                FinancingModulesEnum.PRIVATDARLEHEN && (
-                                <Box>
-                                  <WithoutToolTip
-                                    isDiffrence={financingModule?.isDifferent}
-                                    label={
-                                      <Typography as="label" variant="label4" mb={1}>
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.DURATION" />
-                                      </Typography>
-                                    }
-                                    serverData={financingModule?.termInMonths}
-                                    thirdPartyData={financingModule?.thirdPartyData?.termInMonths}>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.termInMonths}
-                                    </Typography>
-                                  </WithoutToolTip>
-                                </Box>
-                              )}
-                              {(financingModule?.['@type'] ===
-                                FinancingModulesEnum.ANNUITAETENDARLEHEN ||
-                                financingModule?.['@type'] ===
-                                  FinancingModulesEnum.FORWARDDARLEHEN) && (
-                                <Box>
-                                  <WithoutToolTip
-                                    isDiffrence={financingModule?.isDifferent}
-                                    label={
-                                      <Typography as="label" variant="label4" mb={1}>
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
-                                      </Typography>
-                                    }
-                                    serverData={
-                                      financingModule?.annuityDetails?.fixedInterestInyears
-                                    }
-                                    thirdPartyData={
-                                      financingModule?.thirdPartyData?.annuityDetails
-                                        ?.fixedInterestInyears
-                                    }>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.annuityDetails?.fixedInterestInyears}
-                                      <Translations text="COMMON.YEARS" />
-                                    </Typography>
-                                  </WithoutToolTip>
-                                </Box>
-                              )}
-                              {(financingModule?.['@type'] ===
-                                FinancingModulesEnum.ANNUITAETENDARLEHEN ||
-                                financingModule?.['@type'] ===
-                                  FinancingModulesEnum.FORWARDDARLEHEN ||
-                                financingModule?.['@type'] ===
-                                  FinancingModulesEnum.VARIABLES_DARLEHEN) && (
-                                <Box>
-                                  <WithoutToolTip
-                                    isDiffrence={financingModule?.isDifferent}
-                                    label={
-                                      <Typography as="label" variant="label4" mb={1}>
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
-                                      </Typography>
-                                    }
-                                    serverData={
-                                      financingModule?.annuityDetails?.fixedInterestInyears
-                                    }
-                                    thirdPartyData={
-                                      financingModule?.thirdPartyData?.annuityDetails
-                                        ?.fixedInterestInyears
-                                    }>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {showRepaymentRequestValue(financingModule)}
-                                    </Typography>
-                                  </WithoutToolTip>
-                                </Box>
-                              )}
-                              {(financingModule?.['@type'] ===
-                                FinancingModulesEnum.ANNUITAETENDARLEHEN ||
-                                financingModule?.['@type'] ===
-                                  FinancingModulesEnum.FORWARDDARLEHEN) && (
-                                <Box>
-                                  <WithoutToolTip
-                                    isDiffrence={financingModule?.isDifferent}
-                                    label={
-                                      <Typography as="label" variant="label4" mb={1}>
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />
-                                      </Typography>
-                                    }
-                                    serverData={
-                                      financingModule?.annuityDetails?.specialRepaymentAnnual
-                                    }
-                                    thirdPartyData={
-                                      financingModule?.thirdPartyData?.annuityDetails
-                                        ?.specialRepaymentAnnual
-                                    }>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.annuityDetails?.specialRepaymentAnnual} %
-                                    </Typography>
-                                  </WithoutToolTip>
-                                </Box>
-                              )}
-                              {(financingModule?.['@type'] ===
-                                FinancingModulesEnum.ANNUITAETENDARLEHEN ||
-                                financingModule?.['@type'] ===
-                                  FinancingModulesEnum.FORWARDDARLEHEN) && (
-                                <>
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.annuityDetails?.payoutDate}
-                                      thirdPartyData={
-                                        financingModule?.thirdPartyData?.annuityDetails?.payoutDate
-                                      }>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.annuityDetails?.payoutDate}
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.interestFreePeriodInmonths}
-                                      thirdPartyData={
-                                        financingModule?.thirdPartyData?.interestFreePeriodInmonths
-                                      }>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.interestFreePeriodInmonths}{' '}
-                                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
-                                </>
+                                FinancingModulesEnum.ANNUITAETENDARLEHEN && (
+                                <TilgungswunschPopover
+                                  modul={financingModule}
+                                  aendere={(pfad, wert) => aendereBaustein(index, pfad, wert)}
+                                />
                               )}
 
+                              {!istTilgungInProzent(financingModule) &&
+                                (financingModule?.['@type'] ===
+                                  FinancingModulesEnum.FORWARDDARLEHEN ||
+                                  financingModule?.['@type'] ===
+                                    FinancingModulesEnum.VARIABLES_DARLEHEN) && (
+                                  <Box>
+                                    <WithoutToolTip
+                                      isDiffrence={financingModule?.isDifferent}
+                                      label={
+                                        <Typography as="label" variant="label4" mb={1}>
+                                          <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
+                                        </Typography>
+                                      }
+                                      serverData={
+                                        financingModule?.annuityDetails?.fixedInterestInyears
+                                      }
+                                      thirdPartyData={
+                                        financingModule?.thirdPartyData?.annuityDetails
+                                          ?.fixedInterestInyears
+                                      }>
+                                      <Typography as="p" variant="label2" mb={1}>
+                                        {showRepaymentRequestValue(financingModule)}
+                                      </Typography>
+                                    </WithoutToolTip>
+                                  </Box>
+                                )}
                               {financingModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN && (
                                 <>
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          <Translations text="PLAN_OBJECT_DATA.KFW.TERM_RATE_FIXATION" />
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.provision}
-                                      thirdPartyData={financingModule?.thirdPartyData?.provision}>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.program?.termInyears
-                                          ? financingModule?.program?.termInyears + 'LZ /'
-                                          : ''}
-                                        {financingModule?.program?.fixedInterestInyears
-                                          ? financingModule?.program?.fixedInterestInyears + 'ZB /'
-                                          : ''}
-                                        {financingModule?.program?.repaymentFreeStartupYears
-                                          ? financingModule?.program?.repaymentFreeStartupYears +
-                                            'TA'
-                                          : ''}
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
                                   {financingModule?.program?.['@type'] ===
                                     KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG && (
                                     <>
@@ -663,44 +629,8 @@ function FinanceRequest({ finAmount }) {
                                       </Typography>
                                     </WithoutToolTip>
                                   </Box>
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          Abschlussgebühr
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.closingFeeMode}
-                                      thirdPartyData={
-                                        financingModule?.thirdPartyData?.closingFeeMode
-                                      }>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.closingFeeMode
-                                          ? BuildingSocietyClosingFeeModeEnum[
-                                              financingModule?.closingFeeMode
-                                            ]
-                                          : ''}
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          Abschlussgebühr
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.use}
-                                      thirdPartyData={financingModule?.thirdPartyData?.use}>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.use
-                                          ? BuildingSocietyUseEnum[financingModule?.use]
-                                          : ''}
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
+                                  {/* Abschlussgebührmodus und Verwendung stehen als
+                                      Inline-Selects oben in der Karte (bausteinKatalog.js). */}
                                   <Box>
                                     <WithoutToolTip
                                       isDiffrence={financingModule?.isDifferent}
@@ -752,64 +682,13 @@ function FinanceRequest({ finAmount }) {
                                 </>
                               )}
 
-                              {financingModule?.['@type'] ===
-                                FinancingModulesEnum.ZWISCHENFINANZIERUNG && (
-                                <>
-                                  <Box>
-                                    <Typography as="label" variant="label4" mb={1}>
-                                      Verwendungszweck
-                                    </Typography>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.IntendedUse
-                                        ? BridgeFinancingIntendedUseName[
-                                            financingModule?.IntendedUse
-                                          ]
-                                        : ''}
-                                    </Typography>
-                                  </Box>
-                                  <Box>
-                                    <Typography as="label" variant="label4" mb={1}>
-                                      Maximale Laufzeit
-                                    </Typography>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.maximumRunningTimeinMonths
-                                        ? financingModule?.maximumRunningTimeinMonths
-                                        : ''}
-                                    </Typography>
-                                  </Box>
-                                  <Box>
-                                    <Typography as="label" variant="label4" mb={1}>
-                                      Details zur Verwendung
-                                    </Typography>
-                                    <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.detailsUse
-                                        ? financingModule?.detailsUse
-                                        : ''}
-                                    </Typography>
-                                  </Box>
-                                </>
-                              )}
+                              {/* Zwischenfinanzierung: Verwendungszweck, maximale Laufzeit und
+                                  Details zur Verwendung stehen als Inline-Felder oben in der
+                                  Karte (bausteinKatalog.js). */}
 
-                              {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN &&
-                                financingModule?.['@type'] !==
-                                  FinancingModulesEnum.BAUSPARDARLEHEN &&
-                                provisionState && (
-                                  <Box>
-                                    <WithoutToolTip
-                                      isDiffrence={financingModule?.isDifferent}
-                                      label={
-                                        <Typography as="label" variant="label4" mb={1}>
-                                          Provision
-                                        </Typography>
-                                      }
-                                      serverData={financingModule?.provision}
-                                      thirdPartyData={financingModule?.thirdPartyData?.provision}>
-                                      <Typography as="p" variant="label2" mb={1}>
-                                        {financingModule?.provision} %
-                                      </Typography>
-                                    </WithoutToolTip>
-                                  </Box>
-                                )}
+                              {/* Provision steht als Inline-Feld oben in der Karte
+                                  (nur bei aktivem Provisions-Schalter, nicht bei KfW/Bauspar
+                                  — siehe bausteinFelder() in bausteinKatalog.js). */}
                             </Stack>
                           </Grid>
                           <Grid item xs={1}>
@@ -858,223 +737,25 @@ function FinanceRequest({ finAmount }) {
                   <ul
                     className="no_styles"
                     style={{ listStyle: 'none', margin: '4px', padding: 0 }}>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[0])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />
-                      </Button>
-                    </li>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[1])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.FORWARD_LOAN" />
-                      </Button>
-                    </li>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[2])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.PERSONAL_LOAN" />
-                      </Button>
-                    </li>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[3])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
-                      </Button>
-                    </li>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[10])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.BUILDING_SOCITY_LOAN" />
-                      </Button>
-                    </li>
-                    <li style={{ marginBottom: '8px' }}>
-                      <Button
-                        variant="text"
-                        fullWidth
-                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[11])}>
-                        <Icon
-                          icon="typcn:plus"
-                          className="plus_icon"
-                          width={13}
-                          height={13}
-                          color="#222"
-                          style={{ marginRight: '8px' }}
-                        />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.BRIDGE_FINANCE" />
-                      </Button>
-                    </li>
+                    {BAUSTEIN_KATALOG.filter((eintrag) => eintrag.gruppe !== 'KfW').map(
+                      (eintrag) => (
+                        <li key={eintrag.id} style={{ marginBottom: '8px' }}>
+                          {bausteinMenuEintrag(eintrag)}
+                        </li>
+                      )
+                    )}
                     <li style={{ marginBottom: '8px' }}>
                       <Typography as="p" variant="subtitle2">
-                        KWF
+                        KfW
                       </Typography>
                       <ul
                         className="no_styles"
                         style={{ listStyle: 'none', margin: '4px', padding: 0 }}>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[4])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_PROGRAM" />
-                          </Button>
-                        </li>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[5])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_PROGRAM" />
-                          </Button>
-                        </li>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[6])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_297" />
-                          </Button>
-                        </li>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[7])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_298" />
-                          </Button>
-                        </li>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[8])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_300" />
-                          </Button>
-                        </li>
-                        <li>
-                          <Button
-                            variant="text"
-                            fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                            onClick={() => handleSideBar(components[9])}>
-                            <Icon
-                              icon="typcn:plus"
-                              className="plus_icon"
-                              width={13}
-                              height={13}
-                              color="#222"
-                              style={{ marginRight: '8px' }}
-                            />
-
-                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_159" />
-                          </Button>
-                        </li>
+                        {BAUSTEIN_KATALOG.filter((eintrag) => eintrag.gruppe === 'KfW').map(
+                          (eintrag) => (
+                            <li key={eintrag.id}>{bausteinMenuEintrag(eintrag)}</li>
+                          )
+                        )}
                       </ul>
                     </li>
                   </ul>

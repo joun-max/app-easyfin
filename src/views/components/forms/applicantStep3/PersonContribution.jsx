@@ -1,7 +1,7 @@
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
 import { FinancePurposeEnum, PersonalContributionEnum } from '@/utils/LoanAppEnums';
 import {
   Stack,
@@ -10,8 +10,7 @@ import {
   Radio,
   FormControl,
   FormControlLabel,
-  RadioGroup,
-  InputAdornment
+  RadioGroup
 } from '@mui/material';
 import React, { useEffect } from 'react';
 
@@ -172,9 +171,8 @@ function PersonContribution({ finPurposeType, formik }) {
     }
   };
 
-  const handleAmount = (e) => {
-    let val = e.target.value;
-
+  /** @param {number|''} val Arbeitsleistung als ZAHL (kommt aus ZahlFeldSM). */
+  const handleAmount = (val) => {
     let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
     if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
       formik.setFieldValue('finPurpose.modernizationCosts.ownWorkCapture.ownContribution', val);
@@ -242,14 +240,13 @@ function PersonContribution({ finPurposeType, formik }) {
 
   return (
     <>
-     
       <Stack direction="row" justifyContent="space-between">
         <Typography as="p">Eigenleistungen</Typography>
         <Typography as="p">
-          Geplante Eigenleistungen: {FormatNumber(calculationResults.personalContribution)} €
+          Geplante Eigenleistungen: {euroDe(calculationResults.personalContribution)}
         </Typography>
       </Stack>
-      <Box sx={{ background: '#fff' }} mt={1} mb={3} p={3}>
+      <Box sx={{ background: 'var(--ef-karte)' }} mt={1} mb={3} p={3}>
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
             <Typography as="label" variant="label4" mt={1}>
@@ -282,12 +279,9 @@ function PersonContribution({ finPurposeType, formik }) {
               <Typography as="label" variant="label4" mt={1}>
                 Arbeitsleistung
               </Typography>
-              <CsTextFieldSM
+              <ZahlFeldSM
                 value={getValues('amount')}
-                onChange={(e) => handleAmount(e)}
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
+                onValueChange={(zahl) => handleAmount(zahl)}
               />
             </Box>
           )}

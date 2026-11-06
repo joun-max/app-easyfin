@@ -2,7 +2,6 @@ import {
   Stack,
   Box,
   Typography,
-  InputAdornment,
   FormControl,
   RadioGroup,
   Radio,
@@ -12,9 +11,11 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { useFormik } from 'formik';
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import { klassikGrundschuldSumme } from '../../../../pro/native/module/bilanz-vollausbau/grundschuldZuordnung';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
+import WertindikationFeld from '../../../../moduleNativ/wertindikation/WertindikationFeld';
 
 function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   const {
@@ -79,17 +80,22 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
     }
   };
 
+  /**
+   * Summe der Grundschulden als ZAHL.
+   *
+   * Vorher gab diese Funktion einen formatierten String zurück und wurde
+   * gleichzeitig in einer Rechnung verwendet („marketValue - getTotalMortgae()")
+   * — das ergab NaN, sobald die Summe vierstellig war („14.000,00").
+   * Anzeige-Formatierung passiert jetzt erst an der Ausgabestelle via euroDe().
+   *
+   * Jede Grundschuld zählt EINMAL (Martin 30.09.2026): steht derselbe Betrag
+   * desselben Gläubigers an mehreren Darlehen, ist das eine gemeinsame
+   * Grundschuld — sonst wurde „Marktwert − Grundschuld" negativ.
+   */
   const getTotalMortgae = (loans) => {
-    if (loans) {
-      const totalMortgage = loans.reduce((sum, item) => {
-        // Check if rentCapture and rentMonthly exist, if not return sum unchanged
-        return sum + (item.mortgage || 0);
-      }, 0);
+    if (!loans) return 0;
 
-      return totalMortgage ? FormatNumber(totalMortgage) : 0;
-    } else {
-      return 0;
-    }
+    return klassikGrundschuldSumme(loans);
   };
 
   return (
@@ -107,13 +113,16 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
               </Typography>
             </Box>
             <Box marginLeft="auto">
-              Immobilienverkauf: {FormatNumber(calculationResults.propertySell)} €
+              Immobilienverkauf: {euroDe(calculationResults.propertySell)}
             </Box>
-            <Box>Zusatzsicherheit: {FormatNumber(calculationResults.additional)} €</Box>
+            <Box>Zusatzsicherheit: {euroDe(calculationResults.additional)}</Box>
           </Stack>
           {formik.values?.ExistingImmobilien?.map((property, indx) => (
             <>
-              <Box className="bg_main applicant_form" key={indx} sx={{ background: '#fff' }}>
+              <Box
+                className="bg_main applicant_form"
+                key={indx}
+                sx={{ background: 'var(--ef-karte)' }}>
                 <Stack
                   direction="row"
                   alignItems="start"
@@ -126,12 +135,13 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                     </Typography>
                     <Typography as="p" variant="label1" fontWeight={600}>
                       Grundschuld:{' '}
-                      {getTotalMortgae(
-                        property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
-                          ? property?.loanListCapture?.loanList
-                          : []
-                      )}{' '}
-                      €
+                      {euroDe(
+                        getTotalMortgae(
+                          property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
+                            ? property?.loanListCapture?.loanList
+                            : []
+                        )
+                      )}
                     </Typography>
                   </Box>
 
@@ -140,16 +150,12 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                       Marktwert
                     </Typography>
                     <Box position="relative">
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
+                      <ZahlFeldSM
                         name={`ExistingImmobilien[${indx}].marketValue`}
                         value={property?.marketValue}
-                        onChange={formik.handleChange}
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">€</InputAdornment>
-                        }}
+                        onValueChange={(zahl) =>
+                          formik.setFieldValue(`ExistingImmobilien[${indx}].marketValue`, zahl)
+                        }
                       />
                     </Box>
                   </Box>
@@ -194,10 +200,7 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                         <Typography as="label" mb={1}>
                           Maximal einzusetzender Betrag
                         </Typography>
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
+                        <ZahlFeldSM
                           name={`ExistingImmobilien[${indx}].maxAmountToBePaidOnSale`}
                           value={
                             property?.maxAmountToBePaidOnSale
@@ -210,16 +213,64 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                                     : []
                                 )
                           }
-                          onChange={formik.handleChange}
+                          onValueChange={(zahl) =>
+                            formik.setFieldValue(
+                              `ExistingImmobilien[${indx}].maxAmountToBePaidOnSale`,
+                              zahl
+                            )
+                          }
                           onBlur={() => propertyUseCalculation(formik)}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
                         />
                       </>
                     )}
                   </Box>
                 </Stack>
+                {/* Wertindikation je Bestandsimmobilie (Muster „Europace
+                    Objektwert"). Marktwert wird in BEIDE Pfade gespiegelt:
+                    Klassik ExistingImmobilien[i].marketValue (formik) UND
+                    proAnalyse.objektZusatz[i].marktwert — Pro übersteuert
+                    Klassik (proAnalyseRechnen.js Z. 402), wer nur eine Seite
+                    schreibt, lässt die Akten auseinanderdriften. */}
+                <Box mt={3}>
+                  <WertindikationFeld
+                    kompakt
+                    wert={{
+                      marktwert: property?.marketValue,
+                      spanneMin: applicantData?.proAnalyse?.objektZusatz?.[indx]?.wertSpanneMin,
+                      spanneMax: applicantData?.proAnalyse?.objektZusatz?.[indx]?.wertSpanneMax,
+                      beleihungswert:
+                        applicantData?.proAnalyse?.objektZusatz?.[indx]?.beleihungswert,
+                      quelle: applicantData?.proAnalyse?.objektZusatz?.[indx]?.marktwertQuelle,
+                      stand: applicantData?.proAnalyse?.objektZusatz?.[indx]?.marktwertStand
+                    }}
+                    onAendern={(neu) => {
+                      formik.setFieldValue(
+                        `ExistingImmobilien[${indx}].marketValue`,
+                        neu?.marktwert
+                      );
+                      setApplicantData((prev) => {
+                        const zusatz = Array.isArray(prev?.proAnalyse?.objektZusatz)
+                          ? [...prev.proAnalyse.objektZusatz]
+                          : [];
+                        while (zusatz.length <= indx) zusatz.push({});
+                        zusatz[indx] = {
+                          ...zusatz[indx],
+                          marktwert: neu?.marktwert,
+                          wertSpanneMin: neu?.spanneMin,
+                          wertSpanneMax: neu?.spanneMax,
+                          beleihungswert: neu?.beleihungswert,
+                          marktwertQuelle: neu?.quelle,
+                          marktwertStand: neu?.stand
+                        };
+
+                        return {
+                          ...prev,
+                          proAnalyse: { ...(prev.proAnalyse ?? {}), objektZusatz: zusatz }
+                        };
+                      });
+                    }}
+                  />
+                </Box>
               </Box>
             </>
           ))}

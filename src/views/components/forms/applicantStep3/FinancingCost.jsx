@@ -1,9 +1,9 @@
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { Stack, Box, Typography, InputAdornment } from '@mui/material';
+import { Stack, Box, Typography } from '@mui/material';
 import React from 'react';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
 
 function FinancingCost({ formik }) {
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
@@ -18,8 +18,7 @@ function FinancingCost({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="EASYBAUFI.CONSULTING_FEE" />: {FormatNumber(formik.values.agentFee)}{' '}
-            €
+            <Translations text="EASYBAUFI.CONSULTING_FEE" />: {euroDe(formik.values.agentFee)}
           </Typography>
         </Box>
       </Stack>
@@ -30,17 +29,11 @@ function FinancingCost({ formik }) {
               <Translations text="EASYBAUFI.CONSULTING_FEE" />
             </Typography>
             <Box position="relative">
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="w_100 c_input border_0"
+              <ZahlFeldSM
                 name="agentFee"
                 value={formik.values.agentFee}
-                onChange={formik.handleChange}
+                onValueChange={(zahl) => formik.setFieldValue('agentFee', zahl)}
                 onBlur={() => financialNeedsCalculation(formik)}
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
               />
             </Box>
           </Box>

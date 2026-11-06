@@ -28,20 +28,25 @@ import PersonContribution from '@/views/components/forms/applicantStep3/PersonCo
 import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
 import {
   FinancePurposeEnum,
   ModernizationCaptureEnum,
   ModernizationCostRecordEnum
 } from '@/utils/LoanAppEnums';
 import { newMerge } from '@/utils/hepler';
+import { feldDiff, strukturKopie } from '@/utils/feldDiff';
+import { schreibePfad } from '../../../../../pro/native/feldWerkzeuge';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { useRouter } from 'next/router';
 import Offers from '@/views/components/offer/Offers';
 import OffersData from '@/data/offer';
-import BridgeFianacing from '@/views/components/forms/applicantStep3/BridgeFinancing';
 
-function Vorhaban({ submitForms, setSubmitForms }) {
+// `proAnsicht` = true nur aus ProAkteNativ (EasyBaufi Pro). Steuert die
+// Pro-exklusiven Zusätze im Finanzbedarf — heute die Kaufpreis-Erfassung nach
+// Wertansatz samt Begründungs-Auswahl (FamilienverkaufBlock.jsx). Der
+// Familienverkauf-Button selbst läuft in BEIDEN Ansichten.
+function Vorhaban({ submitForms, setSubmitForms, proAnsicht = false }) {
   const {
     applicantData,
     setApplicantData,
@@ -195,19 +200,34 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     //   validationSchema: Schema,
     onSubmit: (values) => {
       if (submitForms) {
-        setApplicantData((prevState) => ({
-          ...prevState,
-          financeRequirement: {
-            ...prevState.financeRequirement,
-            finPurpose: {
-              ...prevState.financeRequirement?.finPurpose,
-              ...values.finPurpose
-            }
-          }
-        }));
+        // Klassik↔Pro-Regel „der letzte Änderungseintrag gilt" (Martin
+        // 18.08.2026): NICHT mehr das ganze finPurpose aus dem Formik-Stand
+        // zurückspreaden — der ist eine Kopie vom Mount und überschrieb jede
+        // zwischenzeitliche Pro-Änderung am selben Feld. Stattdessen nur die
+        // Blätter übernehmen, die sich im Formular seit dem letzten Submit
+        // WIRKLICH geändert haben; alles Unberührte behält den (ggf. neueren)
+        // Stand aus der Akte.
+        const aenderungen = feldDiff(values.finPurpose ?? {}, finPurposeStandRef.current ?? {});
+        finPurposeStandRef.current = strukturKopie(values.finPurpose ?? {});
+        // AUCH bei leerem Diff die Referenz wechseln: die Speicher-Pipeline der
+        // Fallseite wartet nach submitForms auf eine applicantData-Änderung —
+        // ohne den Ping bliebe „Speichern" hängen (gleiches Muster wie
+        // ProAkteNativ bei reinen Katalog-Bereichen).
+        setApplicantData((prevState) => {
+          if (!aenderungen.length) return { ...prevState };
+          let fr = prevState.financeRequirement ?? {};
+          aenderungen.forEach(([pfad, wert]) => {
+            fr = schreibePfad(fr, `finPurpose.${pfad}`, wert);
+          });
+          return { ...prevState, financeRequirement: fr };
+        });
       }
     }
   });
+
+  // Stand des letzten Submits — Diff-Basis der Regel oben. Start = Mount-Stand
+  // des Formulars (identisch mit initialValues.finPurpose).
+  const finPurposeStandRef = React.useRef(strukturKopie(formik.initialValues?.finPurpose ?? {}));
 
   useEffect(() => {
     let financingModules = applicantData?.financeRequirement?.financingModules;
@@ -253,18 +273,17 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   const getLoanTypeForm = () => {
     switch (loanType) {
       case 'NEUBAU':
-        return <CostsNewBuilding formik={formik} />;
+        return <CostsNewBuilding formik={formik} proAnsicht={proAnsicht} />;
       case 'KAUF':
-        return <CostsPurchase formik={formik} />;
+        return <CostsPurchase formik={formik} proAnsicht={proAnsicht} />;
       case 'KAUF_NEUBAU_VOM_BAUTRAEGER':
-        return <CostsPurchaseDeveloper formik={formik} />;
+        return <CostsPurchaseDeveloper formik={formik} proAnsicht={proAnsicht} />;
       case 'MODERNISIERUNG_UMBAU_ANBAU':
         return <CostsModernization formik={formik} />;
       case 'ANSCHLUSSFINANZIERUNG':
-        return <BridgeFianacing formik={formik} />;
+        return <></>;
       case 'KAPITALBESCHAFFUNG':
-        return <></>
-        // return <BridgeFianacing formik={formik} />;
+        return <></>;
 
       default:
         break;
@@ -339,20 +358,19 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               <Typography as="p" color="#fff">
                 <ErrorBoundary>
                   <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />:{' '}
-                  {calculationResults.total
-                    ? FormatNumber(
-                        calculationResults.total +
+                  {euroDe(
+                    calculationResults.total
+                      ? calculationResults.total +
                           calculationResults.immobileCost +
                           calculationResults.liabilityCost
-                      )
-                    : 0}{' '}
-                  €
+                      : 0
+                  )}
                 </ErrorBoundary>
               </Typography>
             </Box>
           </Stack>
           <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
-            <Box sx={{ background: '#fff', p: 3 }}>
+            <Box sx={{ background: 'var(--ef-karte)', p: 3 }}>
               <ErrorBoundary>
                 <FieldWithTooltip
                   maction={() =>
@@ -397,11 +415,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
             <Box my={4}>
               <ErrorBoundary>
-                <ImmobileBlocks
-                  ubmitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  formik={formik}
-                />
+                <ImmobileBlocks ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
               </ErrorBoundary>
             </Box>
             <Box my={5}>
@@ -458,8 +472,8 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           <Box marginLeft="auto">
             <ErrorBoundary>
               <Typography as="p" color="#fff">
-                <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €
-                {FormatNumber(
+                <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />:{' '}
+                {euroDe(
                   calculationResults.assetUsed +
                     calculationResults.externalLoanTotal +
                     calculationResults.propertySell +
@@ -542,9 +556,15 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
 
           <Box>
-            <Translations text="PREFERENCE.PREFERENCE" />
+            <Typography as="p" color="#fff">
+              <Translations text="PREFERENCE.PREFERENCE" />
+            </Typography>
           </Box>
-          <Box marginLeft="auto">0 of 10 </Box>
+          <Box marginLeft="auto">
+            <Typography as="p" color="#fff">
+              0 von 10
+            </Typography>
+          </Box>
         </Stack>
         <Box
           marginLeft="auto"
@@ -580,20 +600,27 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               />
             </Box>
             <Box>
-              <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
+              <Typography as="p" color="#fff">
+                <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
+              </Typography>
             </Box>
             <Box marginLeft="auto">
-              {finAmount > 0 ? (
-                <>
-                  <Typography color="error.main">
-                    <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €
-                    {finAmount ? FormatNumber(finAmount) : 0}
-                  </Typography>
-                </>
+              {/* Unterfinanzierung rot, Überfinanzierung grün, exakt 0 = „Passend
+                  finanziert" (Martin 17./18.08.) — helle Töne für den blauen
+                  Balken. finAmount ist ein toFixed(2)-String, daher Number(). */}
+              {Number(finAmount) > 0 ? (
+                <Typography sx={{ color: '#ffcdd2', fontWeight: 700 }}>
+                  <Translations text="PLAN_OBJECT_DATA.UNDERFINANCING" /> —{' '}
+                  <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: {euroDe(finAmount)}
+                </Typography>
+              ) : Number(finAmount) < 0 ? (
+                <Typography sx={{ color: '#b9f6ca', fontWeight: 700 }}>
+                  <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />:{' '}
+                  {euroDe(Math.abs(finAmount))}
+                </Typography>
               ) : (
-                <Typography color="#fff">
-                  <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €
-                  {FormatNumber(Math.abs(finAmount ? finAmount : 0))}
+                <Typography sx={{ color: '#b9f6ca', fontWeight: 700 }}>
+                  ✓ <Translations text="PLAN_OBJECT_DATA.FULLY_FINANCED" />
                 </Typography>
               )}
             </Box>

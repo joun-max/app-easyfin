@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Tab,
   Tabs,
@@ -18,18 +18,14 @@ import {
   IconButton,
   Menu,
   Button,
-  Checkbox,
-  Paper,
-  Chip,
-  ToggleButtonGroup,
-  ToggleButton
+  Checkbox
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
 import Applicant2 from '@/views/components/forms/Applicant2';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import NoRecord from '@/images/NoRecord.jpg';
-import { aktenKnopfSx, aktenToggleSx } from '@/views/components/templates/aktenLeisteStil';
+
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
 import FixedFooter from '@/views/includes/FixedFooter';
@@ -42,7 +38,6 @@ import {
   deleteLoanApp,
   exportToEuropaceApi,
   fetchOffers,
-  getCaseDocumentEP2Api,
   savedOffer,
   saveLoanApplicationApi,
   saveOffer,
@@ -59,45 +54,125 @@ import {
   getDiffrenceLoanAppApi,
   replaceExportToEuropaceApi
 } from '@/services/api/private/Intigrations';
-import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
+import ZusatzangabenKlassik from '@/views/pages/dashboard/partner/applicant/ZusatzangabenKlassik';
 import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
+import { ChildRegEnum } from '@/utils/LoanAppEnums';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Link from 'next/link';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+// import ExportToProhyp from '@/views/components/forms/ExportToProhyp';
 import SideBarHeader from '@/views/components/SideBarHeader';
 import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import DialogAlert from '@/views/components/DialogAlert';
 import StageChange from '@/views/components/forms/StageChange';
 import configs from '@/configs/config';
-import AdditionInfoNoLiving from '@/views/pages/dashboard/partner/applicant/AdditionInfoNoLiving';
-import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/AdditionlInfoCar';
 import Offers from '@/views/components/offer/Offers';
 import { offerData } from '@/data/offer';
-import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
-import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
 import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
 import SavedOffers from '@/views/components/offer/SavedOffers';
 import { AclSubjectEnum } from '@/configs/acl';
 import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMoreInfo';
+import VollstaendigkeitKachel from '@/views/components/VollstaendigkeitKachel';
+import { profileIdsAusFall, stosseVermoegensLaufAn } from '@/moduleNativ/kunden/vermoegenAnstoss';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
+// Kontext für den Pro-Angebotszweig: Haushaltszahlen speisen den
+// Lebensphasen-Block des Angebotsdetails, der AT1-Kontakt den Angebotsversand.
+import { liesPfad } from '../../../pro/native/feldWerkzeuge';
+import { at1Kontakt } from '../../../pro/native/module/dokumente-abschluss/signaturLink';
+import {
+  atName,
+  haushalteBilanzDaten
+} from '../../../pro/native/module/dokumente-abschluss/selbstauskunftDaten';
 import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
 import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
 import Image from 'next/image';
 import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
-import CaseDocuments from '@/views/pages/easybaufi/documents';
-import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
-import ImportDocumentWithTab from '@/views/pages/easybaufi/ImportWithTab';
-import Completeness from '@/views/components/Completeness';
-import { FieldHighlightProvider } from '@/pro/native/fieldHighlightProvider';
-import ProAkteNativ from '@/pro/native/ProAkteNativ';
+import Ep2SprungMenue from '@/views/components/templates/Ep2SprungMenue';
+import FallDropZone from '@/views/components/easydocs/FallDropZone';
+import { aktenKnopfSx, aktenToggleSx } from '@/views/components/templates/aktenLeisteStil';
+// Angebote als EIN Abschnitt am Seitenende — in jedem Reiter, Klassisch und Pro
+// (Martin 01.10.2026: „in allen reitern unten immer rechenbar und anzeigbar").
+import AngeboteAbschnitt from '../../../pro/native/module/angebote/AngeboteAbschnitt';
+import {
+  ANGEBOTE_START_OFFEN,
+  erstelleAbrufWarteschlange,
+  speicherLage
+} from '../../../pro/native/module/angebote/angeboteAbschnittLogik';
+/**
+ * Absprung — Knopf in der Aktenleiste, der aus der Fallakte in ein
+ * verknüpftes Modul führt (EasyDocs, Antragsarena). Gespiegelter Pfeil zum
+ * EasyDocs-Pendant: dort zurück (links), hier hin (rechts).
+ */
+// Einheitliche Aktenleisten-Form (Martin 01.10.2026: „diese ansicht
+// einheitlicher designen"): MUI outlined in Primärblau, Tabler-Icon links,
+// 34 px hoch, 14 px — gleiche Form wie EP2-Menü und Angebote-Sprung.
+function Absprung({ href, titel, icon, children }) {
+  return (
+    <Tooltip arrow placement="top" title={titel}>
+      <Button
+        component={Link}
+        href={href}
+        variant="outlined"
+        startIcon={<Icon icon={icon} width={18} />}
+        sx={aktenKnopfSx}>
+        {children}
+      </Button>
+    </Tooltip>
+  );
+}
+
+// ── Klassisch/Pro-Umschalter (nur in der Fallakte, nicht in der Übersicht) ──
+import { Chip, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import ProAkteNativ from '../../../pro/native/ProAkteNativ';
+import AbschlussMenue from '../../../pro/native/module/dokumente-abschluss/AbschlussMenue';
+import SignaturModal from '../../../pro/native/module/dokumente-abschluss/SignaturModal';
+import SeitenPanel from '../../../pro/native/SeitenPanel';
+import FallChat from '../../../pro/native/module/fallchat/FallChat';
+import { MarkierungProvider } from '../../../pro/native/markierung';
+// EINE vollständige Selbstauskunft für Klassik- und Pro-Einstiege (01.10.2026).
+import { druckeSelbstauskunft } from '../../../pro/native/module/dokumente-abschluss/selbstauskunftDrucken';
 
 function LoanApplication({ id }) {
+  // ── Klassisch/Pro-Ansicht dieses Falls ────────────────────────────────────
+  // 'pro' bettet easyhypo über den Auto-Einstieg /easybaufi/easyfin/<nummer>
+  // ein: existiert dort noch kein Fall, übernimmt easyhypo den Vorgang
+  // AUTOMATISCH (fall-auto + idempotenter import-commit) — kein manueller
+  // Import nötig. Die Vorgangsnummer kommt aus loanBasicInfo.caseId.
+  const [ansicht, setAnsicht] = useState('klassisch');
+  // Ziel eines Ansichtswechsels bei ungespeicherten Änderungen: erst speichern,
+  // DANN wechseln (Martin 18.08.: „der letzte Änderungseintrag gilt" — der
+  // Toggle unmountete die Formulare vor dem 1,5-s-Autosave und verlor damit
+  // frische Eingaben; gleiches Muster wie wechselBereich in ProAkteNativ).
+  const [ansichtZiel, setAnsichtZiel] = useState(null);
+
+  // ── Verlauf (Undo/Redo) — Phase 0 der Nativ-Migration ─────────────────────
+  // Jeder erfolgreiche Speicherstand wird als Schnappschuss gemerkt;
+  // Rückgängig/Wiederholen stellt einen Stand wieder her (die Formulare
+  // werden über `epoche` neu aufgebaut) und speichert ihn direkt.
+  const verlaufRef = React.useRef({ stapel: [], pos: -1 });
+  const autosavePauseRef = React.useRef(false);
+  const [verlaufStand, setVerlaufStand] = useState({ pos: -1, laenge: 0 });
+  const [epoche, setEpoche] = useState(0);
+
+  const merkeSchnappschuss = (app) => {
+    if (!app) return;
+    const v = verlaufRef.current;
+    const json = JSON.stringify(app);
+    if (v.stapel[v.pos] === json) return;
+    v.stapel = v.stapel.slice(0, v.pos + 1);
+    v.stapel.push(json);
+    if (v.stapel.length > 50) v.stapel.shift();
+    v.pos = v.stapel.length - 1;
+    setVerlaufStand({ pos: v.pos, laenge: v.stapel.length });
+  };
+
   const [accordian, setAccordian] = useState({
     household: true,
     banking: true,
-    offers: true
+    offers: true,
+    additional: true
   });
   const [saving, setSaving] = useState(false);
   const [isOfferSaved, setisOfferSaved] = useState(false);
@@ -109,15 +184,51 @@ function LoanApplication({ id }) {
   const [goToTab, setGoToTab] = useState(undefined);
   const route = useRouter();
   const { caseid, integrationid } = route.query;
-  const [offerModal, setOfferModal] = useState(false);
+
+  // ── Direktsprung aus dem Dashboard: ?ansicht=pro&bereich=auszahlung ────────
+  // Der Aftersales-Hinweis auf dem Dashboard (Auftrag Martin 17.08.26) führt
+  // nicht nur „in den Fall", sondern in den BEREICH. Dafür muss die Seite die
+  // Pro-Ansicht selbst einschalten — sie startet sonst in Klassisch, wo es den
+  // Aftersales-Reiter gar nicht gibt.
+  //
+  // Warum ein Effekt und kein Anfangswert von useState: `router.query` ist beim
+  // ersten Rendern noch leer und füllt sich erst mit `router.isReady`. Und warum
+  // nur EINMAL (Wächter `ansichtAusAdresse`): sonst würde die Adresse den
+  // Umschalter Klassisch/Pro dauerhaft überstimmen.
+  const ansichtAusAdresse = React.useRef(false);
+  useEffect(() => {
+    if (ansichtAusAdresse.current || !route.isReady) return;
+    ansichtAusAdresse.current = true;
+    if (route.query?.ansicht === 'pro') setAnsicht('pro');
+  }, [route.isReady, route.query?.ansicht]);
+
+  /** Bereich, in dem die Pro-Akte aufspringen soll (leer = Standardreiter). */
+  const startBereich = route.isReady ? String(route.query?.bereich ?? '') : '';
+  // Dialog, der im Zielbereich direkt aufgehen soll (?aktion=objektunterlagen).
+  // Gegenstueck: die Beschaffungswege der Dokumentbeschaffung im Antragsturbo
+  // (moduleNativ/antragsturbo/beschaffungsWege.js) springen so ohne Zwischenklick
+  // in die Notarbestellung.
+  const startAktion = route.isReady ? String(route.query?.aktion ?? '') : '';
+  // Angebote-Abschnitt am Seitenende (Martin 01.10.2026: „in allen reitern
+  // unten immer rechenbar und anzeigbar"): EIN Abschnitt außerhalb der Reiter,
+  // mit festem Schlüssel in Klassisch UND Pro gerendert — Reiter- und
+  // Ansichtswechsel bauen ihn nicht neu auf. Einklappbar, Startzustand zu;
+  // einmal geöffnet bleibt der Inhalt montiert (Pools, Abruf, Filter).
+  // Vorher (19.08.2026) immer offen und nur in Klassisch unter jedem Reiter.
+  const [offerModal, setOfferModal] = useState(ANGEBOTE_START_OFFEN);
   const [eventLogModal, setEventLogModal] = useState(false);
-  const handleOfferModalOpen = () => setOfferModal(true);
-  const handleOfferModalClose = () => setOfferModal(false);
+  // Sprung-Knopf „Angebote" in der Aktenleiste: aufklappen + hinscrollen.
+  const handleOfferModalOpen = () => {
+    setOfferModal(true);
+    setTimeout(() => {
+      document
+        .getElementById('angebote-inline')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+  };
   const handleEventLogModalOpen = () => setEventLogModal(true);
   const handleEventLogModalClose = () => setEventLogModal(false);
   const [reload, setReload] = useState(false);
-  const [documents, setDocuments] = useState([]);
-  const [docLoading, setDocLoading] = useState(true);
   const {
     applicantData,
     setApplicantData,
@@ -126,14 +237,18 @@ function LoanApplication({ id }) {
     importData,
     setImportData,
     submitForms,
-    setSubmitForms,
-    setCaseDocTabReload,
-    caseDocTabReload
+    setSubmitForms
   } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [offerLoading, setOfferLoading] = useState(false);
   const [childNumber, setChildNumber] = useState({});
+  const [h2Loeschen, setH2Loeschen] = useState(false);
+  const [accordianH2, setAccordianH2] = useState({
+    household: true,
+    additional: false,
+    banking: false
+  });
   const [tabValue, setTabValue] = React.useState(0);
   const [diffrenceData, setDiffrenceData] = useState(null);
   const [caseId, setCaseId] = useState(null);
@@ -141,29 +256,132 @@ function LoanApplication({ id }) {
   const [anchorElAtion, setAnchorElAction] = React.useState(null);
   const actionOpen = Boolean(anchorElAtion);
   const [exportDrawer, setExportDrawer] = useState(false);
+  const [prohypDrawer, setProhypDrawer] = useState(false);
   const [agentSwitch, setAgentSwitch] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
+  // Online-Selbstauskunft zur Signatur (Fall-Menü Klassik + Pro-Kebab, 01.10.2026)
+  const [saSignatur, setSaSignatur] = useState(false);
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
   const [notes, setNotes] = useState(null);
   const [appError, setAppError] = useState({});
-  const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
-  // Verion toggler
-  const [ansicht, setAnsicht] = useState('klassisch');
-  const [ansichtZiel, setAnsichtZiel] = useState(null);
-  const verlaufRef = React.useRef({ stapel: [], pos: -1 });
-  const autosavePauseRef = React.useRef(false);
-  const [verlaufStand, setVerlaufStand] = useState({ pos: -1, laenge: 0 });
-  const [epoche, setEpoche] = useState(0);
+  // Angebotszweig (Pro): dieselbe Ableitung wie im Abschlusspanel, damit das
+  // Angebots-Detailmodal die Belastungsquoten auf den echten Haushaltszahlen
+  // rechnet statt auf seinen Standardannahmen — und der Angebotsversand den
+  // ersten Antragsteller adressiert (AT1 = höheres Einkommen).
+  const proAngebotsKontext = useMemo(() => {
+    const bilanz = haushalteBilanzDaten(applicantData)?.[0]?.bilanz;
+    const at1 = 'households.0.applicants.firstApplicant';
 
+    return {
+      haushalt: {
+        nettoeinkommen: Math.round((bilanz?.einnahmen ?? 0) - (bilanz?.mietSum ?? 0)) || 0,
+        miete: Math.round(bilanz?.mietSum ?? 0),
+        sonstigeRaten: Math.round(bilanz?.schuldendienst ?? 0),
+        lhk: Number(liesPfad(applicantData, 'proAnalyse.lebenshaltung')) || 0
+      },
+      kunde: {
+        name: atName(applicantData, at1),
+        email: at1Kontakt(applicantData).email
+      }
+    };
+  }, [applicantData]);
+
+  // Rückgängig/Wiederholen: gemerkten Speicherstand wiederherstellen und
+  // direkt persistieren (ohne dabei einen neuen Schnappschuss anzulegen).
+  const springeImVerlauf = (delta) => {
+    const v = verlaufRef.current;
+    const ziel = v.pos + delta;
+    if (ziel < 0 || ziel >= v.stapel.length) return;
+    v.pos = ziel;
+    setVerlaufStand({ pos: v.pos, laenge: v.stapel.length });
+    const wiederhergestellt = JSON.parse(v.stapel[ziel]);
+    setApplicantData(wiederhergestellt);
+    setFormDirty(false);
+    setEpoche((e) => e + 1);
+    setSaving(true);
+    saveLoanApplicationApi(id, wiederhergestellt)
+      .then((res) => {
+        if (!res?.success) {
+          toast.error('Stand konnte nicht gespeichert werden');
+
+          return;
+        }
+        // Vermögensstand der Fallkunden nachziehen (entprellt, fire-and-forget).
+        stosseVermoegensLaufAn(profileIdsAusFall(wiederhergestellt, LoanCustmerId), {
+          anlass: 'fall'
+        });
+      })
+      .catch(() => toast.error('Stand konnte nicht gespeichert werden'))
+      .finally(() => setSaving(false));
+  };
+
+  // ── Autosave (Klassisch UND Pro nativ): meldet ein Formular „dirty",
+  // wird nach kurzer Tipp-Pause automatisch über die bestehende
+  // Speicherpipeline gesichert. Nach einem Speicherfehler pausiert das
+  // Autosave bis zur nächsten inhaltlichen Änderung (kein Toast-Dauerfeuer). 1208870374072094 447658
   useEffect(() => {
     if (!formDirty || saving || autosavePauseRef.current) return undefined;
     const t = setTimeout(() => handleSave(), 1500);
     return () => clearTimeout(t);
   }, [formDirty, saving]);
+
+  // Neue inhaltliche Änderung hebt eine Autosave-Pause (nach Fehler) auf.
+  useEffect(() => {
+    if (!submitForms && !saving) autosavePauseRef.current = false;
+  }, [applicantData]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Angebotsabruf auf dem gespeicherten Stand ────────────────────────────
+  // „Aktualisieren" im Angebote-Abschnitt rechnet serverseitig auf der
+  // gespeicherten Akte. Ungesicherte Eingaben des aktiven Reiters laufen
+  // deshalb vorher durch DIESELBE Pipeline wie Reiterwechsel und Autosave
+  // (handleSave → submitForms → collectData → saveLoanApplicationApi); der
+  // Abruf wartet darauf. Scheitert das Speichern, unterbleibt der Abruf.
+  const abrufWarteschlange = React.useRef(null);
+  if (!abrufWarteschlange.current) abrufWarteschlange.current = erstelleAbrufWarteschlange();
+  const speicherStandRef = React.useRef({});
+  speicherStandRef.current = { formDirty, saving, submitForms };
+  useEffect(() => {
+    abrufWarteschlange.current.melde(speicherLage({ formDirty, saving, submitForms }));
+  }, [formDirty, saving, submitForms]);
+
+  const sichereVorAngebotsabruf = () => {
+    const lage = speicherLage(speicherStandRef.current);
+    if (lage === 'gesichert') return Promise.resolve(true);
+
+    return new Promise((freigabe) => {
+      let erledigt = false;
+      const einmal = (ok) => {
+        if (erledigt) return;
+        erledigt = true;
+        clearTimeout(notbremse);
+        if (!ok)
+          toast.error(
+            'Änderungen konnten nicht gespeichert werden — Angebote wurden nicht neu berechnet.'
+          );
+        freigabe(ok);
+      };
+      // Notbremse: der Knopf darf nie dauerhaft hängen.
+      const notbremse = setTimeout(() => einmal(false), 30000);
+      abrufWarteschlange.current.anmelden(einmal);
+      // Nur anstoßen, wenn nicht schon gespeichert wird (auch nach einem
+      // Speicherfehler mit pausiertem Autosave — der Klick ist ein neuer Versuch).
+      if (lage === 'ungesichert') handleSave();
+    });
+  };
+
+  // Aufgeschobener Ansichtswechsel: sobald gespeichert ist, umschalten.
+  // Scheitert der Save (formDirty bleibt true, Autosave pausiert), bleibt die
+  // Ansicht stehen — nichts geht verloren.
+  useEffect(() => {
+    if (ansichtZiel && !formDirty && !saving && !submitForms) {
+      setAnsicht(ansichtZiel);
+      setAnsichtZiel(null);
+    }
+  }, [ansichtZiel, formDirty, saving, submitForms]);
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -287,6 +505,7 @@ function LoanApplication({ id }) {
             // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setLoanCustomerId(res?.data?.customerId);
             setApplicantData(res.data.application);
+            merkeSchnappschuss(res.data.application);
             setLoanBasicInfo(res.data.basicInfo);
             setisOfferSaved(res?.data?.isOfferSaved ?? false);
             setChildren(res.data.application);
@@ -411,55 +630,77 @@ function LoanApplication({ id }) {
     );
   };
 
-  const collectData = (type, values) => {
+  const collectData = (type, values, hhIdx = 0) => {
     if (type === 'firstApplicant') {
       setApplicantData((prevState) => ({
         ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          applicants: {
-            ...household.applicants,
-            firstApplicant: values
-          }
-        }))
+        households: prevState.households.map((household, hhMapIdx) =>
+          hhMapIdx !== hhIdx
+            ? household
+            : {
+                ...household,
+                applicants: {
+                  ...household.applicants,
+                  firstApplicant: values
+                }
+              }
+        )
       }));
     }
     if (type === 'secondApplicant') {
       if (values?.personData?.person?.firstName) {
         setApplicantData((prevState) => ({
           ...prevState,
-          households: prevState.households.map((household) => ({
-            ...household,
-            applicants: {
-              ...household.applicants,
-              secondApplicant: values
-            }
-          }))
+          households: prevState.households.map((household, hhMapIdx) =>
+            hhMapIdx !== hhIdx
+              ? household
+              : {
+                  ...household,
+                  applicants: {
+                    ...household.applicants,
+                    secondApplicant: values
+                  }
+                }
+          )
         }));
       } else {
         setApplicantData((prevState) => ({
           ...prevState,
-          households: prevState.households.map((household) => ({
-            ...household,
-            applicants: {
-              ...household.applicants,
-              secondApplicant: null
-            }
-          }))
+          households: prevState.households.map((household, hhMapIdx) =>
+            hhMapIdx !== hhIdx
+              ? household
+              : {
+                  ...household,
+                  applicants: {
+                    ...household.applicants,
+                    secondApplicant: null
+                  }
+                }
+          )
         }));
       }
     }
 
     if (type === 'children') {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          childCapture: {
-            '@type': 'VORHANDENE_KINDER',
+      // EP2-Diskriminator wie in ChildrenBlock.jsx: leere Liste = KEINE_KINDER
+      // (EP2-Soll src/server/konditionen/musterfall.js:138), sonst
+      // VORHANDENE_KINDER. Werte aus ChildRegEnum (loanAppKataloge.js:101-104).
+      const childCapture = values?.length
+        ? {
+            '@type': ChildRegEnum.VORHANDENE_KINDER,
             children: removeKeys(values, ['isDifferent', 'isNew', 'thirdPartyData'])
           }
-        }))
+        : { '@type': ChildRegEnum.KEINE_KINDER };
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household, hhMapIdx) =>
+          hhMapIdx !== hhIdx
+            ? household
+            : {
+                ...household,
+                childCapture
+              }
+        )
       }));
     }
     // if (isChild) {
@@ -509,14 +750,18 @@ function LoanApplication({ id }) {
     // }
   };
 
-  const changeExpReactEstate = (e) => {
-    let val = e.target.value;
+  const changeExpReactEstate = (e, hhIdx = 0) => {
+    // EP2 erwartet hier einen BOOLEAN (Soll: musterfall.js:137
+    // `expRealEstateFin: true`). Die MUI-RadioGroup gibt über das DOM immer den
+    // String 'true'/'false' zurück — roh geschrieben landete bisher ein String
+    // in households[].expRealEstateFin. Die Pro-Seite castet bereits
+    // (ProAkteNativ.jsx:273); Klassik zieht nach. Datenpfad unverändert.
+    let val = e.target.value === true || e.target.value === 'true';
     setApplicantData((prevData) => ({
       ...prevData,
-      households: prevData.households.map((household) => ({
-        ...household,
-        expRealEstateFin: val
-      }))
+      households: prevData.households.map((household, hhMapIdx) =>
+        hhMapIdx !== hhIdx ? household : { ...household, expRealEstateFin: val }
+      )
     }));
   };
 
@@ -555,7 +800,15 @@ function LoanApplication({ id }) {
                 })
                 .catch((err) => toast.error('Failed to export'));
             }
-            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            merkeSchnappschuss(res.data.application);
+            // Martin 30.09.2026: Vermögen „nach vollständiger Dateneingabe immer
+            // automatisch ermitteln" — entprellt (Autosave ~1,5 s), blockiert nie.
+            stosseVermoegensLaufAn(
+              profileIdsAusFall(res.data?.application ?? changesData, LoanCustmerId),
+              { anlass: 'fall' }
+            );
+            autosavePauseRef.current = false;
             setSaving(false);
             setSubmitForms(false);
             if (goToTab !== undefined) {
@@ -564,12 +817,14 @@ function LoanApplication({ id }) {
             setFormDirty(false);
           } else {
             // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            autosavePauseRef.current = true;
             setSaving(false);
             setSubmitForms(false);
             toast.error('Failed to save the changed data. Please try again');
           }
         })
         .catch(() => {
+          autosavePauseRef.current = true;
           setSaving(false);
           setSubmitForms(false);
           toast.error('Failed to save the changed data. Please try again');
@@ -613,7 +868,7 @@ function LoanApplication({ id }) {
       }
     } catch (error) {
       setLoading(false);
-      toast.error(error);
+      toast.error(error?.message || String(error));
     }
   };
 
@@ -629,30 +884,9 @@ function LoanApplication({ id }) {
         toast.error('Failed to archive loan application');
       }
     } catch (error) {
-      toast.error(error);
+      toast.error(error?.message || String(error));
     }
   };
-
-  const getDocuments = async (id) => {
-    setDocLoading(true);
-    try {
-      const res = await getCaseDocumentEP2Api(id);
-
-      if (res?.success) {
-        setDocuments(res?.data?.data?.documents || []);
-      } else {
-        setError(true);
-      }
-    } catch (error) {
-      console.log('ERROR', error);
-    } finally {
-      setDocLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    getDocuments(id);
-  }, [caseDocTabReload]);
 
   if (loading) {
     return (
@@ -730,25 +964,34 @@ function LoanApplication({ id }) {
         flexWrap="wrap"
         gap="8px"
         ml="auto">
-        {/* <Ep2SprungMenue
+        {/* EP2-Sprungmenü: den Fall im Europace-Account der jeweiligen Plakette
+            öffnen (Martin 10.09.2026, „dropdownmenü ordner neben Easydocs"). Je
+            Export eine Zeile, Silent-Sign-In je Integration; ohne Export führt
+            das Menü in den Export-Dialog. */}
+        <Ep2SprungMenue
           fallId={id}
           onExportieren={() => setExportDrawer(true)}
           exportListePfad={`/easybaufi/${id}/export/list`}
         />
-        
+        {/* Absprünge (Martins Begriff, 12.09.2026): Quicklinks aus der Akte in
+            die verknüpften Module. EasyDocs = Gegenstück zum „EasyBaufi-Fall"-
+            Button im EasyDocs-Header (06.08.2026); Antragsarena = Antragsturbo-
+            Modul mit Arena-Check zu diesem Fall (12.09.2026). Stehen in der
+            Aktenleiste, damit sie in Klassisch UND Pro sichtbar sind; gleiche
+            Fall-Id, daher kein Lookup nötig. */}
         <Absprung
           href={`/easydocs/${id}`}
           icon="tabler:files"
           titel="Absprung zur verknüpften Unterlagenliste in EasyDocs">
           EasyDocs
         </Absprung>
-        <Absprung
+        {/* <Absprung
           href={`/pro/antragsturbo?caseId=${id}`}
           icon="tabler:swords"
           titel="Absprung in die Antragsarena: Antragsreife, Varianten und Arena-Check zu diesem Fall">
           Antragsarena
-        </Absprung>
-        
+        </Absprung> */}
+        {/* Sprung zum Angebote-Abschnitt am Seitenende (klappt ihn auf). */}
         <Tooltip arrow placement="top" title="Zu den Angeboten am Seitenende springen">
           <Button
             variant="outlined"
@@ -757,14 +1000,18 @@ function LoanApplication({ id }) {
             sx={aktenKnopfSx}>
             Angebote
           </Button>
-        </Tooltip> */}
-
+        </Tooltip>
+        {/* Ansicht Klassisch/Pro — der frühere zusätzliche „Pro"-Chip im
+            Pro-Knopf war reine Beschriftung (keine Lizenzlogik) und doppelte
+            das Wort; er entfällt. */}
         <ToggleButtonGroup
           value={ansicht}
           exclusive
           onChange={(_e, neu) => {
             if (neu !== 'klassisch' && neu !== 'pro') return;
             if (formDirty || saving) {
+              // Ungespeichertes erst durch die normale Pipeline bringen —
+              // der Wechsel folgt im Effect, sobald gesichert ist.
               setAnsichtZiel(neu);
               if (!saving) handleSave();
             } else {
@@ -784,13 +1031,61 @@ function LoanApplication({ id }) {
       </Stack>
     </Stack>
   );
+
+  // ── Angebote-Abschnitt (Seitenende, jeder Reiter, Klassisch UND Pro) ──────
+  // Fester `key`: beide Returns unten sind unverschlüsselte Fragmente, React
+  // gleicht ihre Kinder über den Schlüssel ab — der Abschnitt (und mit ihm
+  // ApplicationOffers samt Pools, Abruf und Filtern) bleibt beim Reiter- UND
+  // beim Ansichtswechsel montiert. Datenpfade/API-Aufrufe unverändert.
+  const angeboteAbschnitt = (
+    <AngeboteAbschnitt
+      key="angebote-abschnitt"
+      offen={offerModal}
+      onUmschalten={() => setOfferModal((o) => !o)}
+      gespeichert={Array.isArray(ep2SavedOffers) ? ep2SavedOffers.flat().length : 0}>
+      <ErrorBoundary>
+        <ApplicationOffers
+          id={id}
+          ep2SavedOffers={ep2SavedOffers}
+          ep2SavedFilteredOffers={ep2SavedFilteredOffers}
+          setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
+          setEp2SavedOffers={setEp2SavedOffers}
+          vorAbruf={sichereVorAngebotsabruf}
+          pro={{
+            fallNummer: loanBasicInfo?.applicationNumber || id,
+            darlehensSumme: Number(loanBasicInfo?.loanAmount) || 0,
+            caseId: id,
+            haushalt: proAngebotsKontext.haushalt,
+            kunde: proAngebotsKontext.kunde,
+            // volle Falldaten für die Signaturstrecke des
+            // Versanddialogs (Selbstauskunft per SMS)
+            daten: applicantData
+          }}
+        />
+      </ErrorBoundary>
+    </AngeboteAbschnitt>
+  );
+
+  // ── Pro-Ansicht: NATIVE Vollfelder-Akte (kein iframe, Phase 1) ────────────
+  // Gleiche Datenbasis (applicantData) und Speicherpipeline wie Klassisch —
+  // identische Fall-ID, kein Import, kein Sync.
+  // Pro erst mit geladener Akte — dieselbe Bedingung wie der Klassik-Inhalt
+  // (Z. „!loading && Object.keys(applicantData).length > 0"). Vorher rannte
+  // ProAkteNativ mit applicantData = {} an, und ChildrenBlock schrieb beim
+  // Einhängen in eine leere Akte → Absturz oberhalb der ErrorBoundary
+  // (Wettlauf zwischen API-Antwort und dem 500-ms-Ladetimer, 30.09.2026).
+  // Solange nichts geladen ist, zeigt der Klassik-Rahmen seinen Lade-Spinner.
+
+  // Dateien auf den Fall ziehen → EasyDocs-Eingangskorb (Martin 30.09.2026),
+  // samt Meldungs-Container. In BEIDEN Returns gerendert — vorher hing die
+  // Zone nur am Klassik-Return, im Pro-Zweig mountete sie nie (02.10.2026).
   const fallAblage = (
     <>
-      {/* <FallDropZone
-         modul="baufi"
-         fallId={id}
-         fallNummer={loanBasicInfo?.applicationNumber || loanBasicInfo?.caseId || id}
-       /> */}
+      <FallDropZone
+        modul="baufi"
+        fallId={id}
+        fallNummer={loanBasicInfo?.applicationNumber || loanBasicInfo?.caseId || id}
+      />
       <ToastContainer
         position="bottom-left"
         autoClose={5000}
@@ -812,8 +1107,48 @@ function LoanApplication({ id }) {
 
         {/* Drawer/Dialoge der Menü-Aktionen — im Pro-Return eigens gerendert,
             weil der Klassik-Zweig (wo sie sonst leben) hier nie mountet. */}
-
-        <FieldHighlightProvider>
+        <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
+          <ExportToEuropace
+            application={{
+              id,
+              caseId: loanBasicInfo?.caseId,
+              email: applicantData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email,
+              firstName:
+                applicantData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                  ?.firstName,
+              secondName:
+                applicantData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                  ?.lastName
+            }}
+            close={() => setExportDrawer(false)}
+          />
+        </MuiDrawer>
+        {/* <MuiDrawer open={prohypDrawer} onClose={() => setProhypDrawer(false)}>
+          <SideBarHeader title="Export zu Prohyp" close={() => setProhypDrawer(false)} />
+          <ExportToProhyp
+            application={{ id, caseId: loanBasicInfo?.caseId }}
+            close={() => setProhypDrawer(false)}
+          />
+        </MuiDrawer> */}
+        <MuiDrawer open={stageChange} onClose={() => setStageChange(false)}>
+          <SideBarHeader title="Status ändern" close={() => setStageChange(false)} />
+          <StageChange
+            application={{ id: id, stage: loanBasicInfo?.stage }}
+            close={() => setStageChange(false)}
+            reload={setReload}
+          />
+        </MuiDrawer>
+        <DialogAlert
+          title="Sind Sie sicher, dass Sie dies löschen wollen?"
+          description={
+            'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+          }
+          open={deleteConfermation}
+          close={() => handleOpenDeleteConfirmation(false)}
+          primaryBtnText={'WEITER'}
+          action={() => deleteApp(id)}
+        />
+        <MarkierungProvider>
           <Grid container spacing={4} key={`pro-${epoche}`}>
             <Grid item xs={12} lg={9} xl={9}>
               <ProAkteNativ
@@ -824,11 +1159,39 @@ function LoanApplication({ id }) {
                 fallId={id}
                 ep2Nr={loanBasicInfo?.caseId}
                 ep2Angebote={ep2SavedOffers ?? ep2Offers}
-                // startBereich={startBereich}
-                // startAktion={startAktion}
+                startBereich={startBereich}
+                startAktion={startAktion}
+                aktionsMenue={
+                  /* Vollständige Übernahme des Klassik-Kebabs (Martin 06.08.2026:
+                   „das aktionsmenü vollständig aus der Klassik ansicht
+                   übernehmen und oben neben vollständigkeit immer anzeigen").
+                   Gleiche Handler wie Klassik; Ereignisse/Signatur & Co. sind
+                   Pro-eigene Wege über den Reiter „Dokumente & Abschluss". */
+                  <AbschlussMenue
+                    onExportEuropace={() => setExportDrawer(true)}
+                    onExportProhyp={() => setProhypDrawer(true)}
+                    onExportListe={() => route.push(`/easybaufi/${id}/export/list`)}
+                    onStageWechsel={() => setStageChange(true)}
+                    onSelbstauskunft={() => {
+                      // Fenster SOFORT öffnen (Popup-Blocker), wie im Klassik-Eintrag.
+                      const fenster = window.open('about:blank', '_blank');
+                      druckeSelbstauskunft({
+                        daten: applicantData,
+                        loanBasicInfo,
+                        caseId: id,
+                        fenster
+                      });
+                    }}
+                    onSelbstauskunftSignatur={() => setSaSignatur(true)}
+                    onUnterlagenliste={() => window.open(`/easydocs/${id}`, '_blank', 'noopener')}
+                    onArchivieren={() => archiveApp(id)}
+                    onLoeschen={() => handleOpenDeleteConfirmation(true)}
+                  />
+                }
               />
             </Grid>
-
+            {/* Rechte Übersichts-Spalte (Vorgangsnummer, Rollen, Notizen) —
+              wie im Original der Pro-Akte */}
             <Grid item xs={12} lg={3} xl={3} sx={{ display: { xs: 'none', lg: 'block' } }}>
               <Box
                 sx={{
@@ -840,7 +1203,7 @@ function LoanApplication({ id }) {
                 }}>
                 {/* Vollständigkeitsanalyse + EP2-Rückmeldung + KI-Kreditvotum */}
                 {/* Bibi-Fallchat: gefuehrte Vervollstaendigung, Felder blau markiert (Martin 06.09.2026) */}
-                {/* <FallChat
+                <FallChat
                   fallId={id}
                   fallnummer={String(loanBasicInfo?.caseId ?? '')}
                   gemerkteAngebote={ep2SavedOffers ?? []}
@@ -849,21 +1212,24 @@ function LoanApplication({ id }) {
                   fallId={id}
                   ep2Angebote={ep2SavedOffers ?? ep2Offers}
                   gemerkteAngebote={ep2SavedOffers}
-                /> */}
+                />
                 <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
                 <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
               </Box>
             </Grid>
           </Grid>
-        </FieldHighlightProvider>
+        </MarkierungProvider>
+        {/* Angebote am Seitenende — in jedem Pro-Reiter (vorher nur Vorhaben). */}
+        {angeboteAbschnitt}
       </>
     );
   }
 
+  // Classic version
   return (
     <>
       {aktenLeiste}
-      <Grid container spacing={4}>
+      <Grid container spacing={4} key={`klassisch-${epoche}`}>
         <Grid item xs={12} sm={12} md={12} lg={9} xl={9}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
             <Box
@@ -873,7 +1239,7 @@ function LoanApplication({ id }) {
                 position: 'sticky',
                 top: '0',
                 zIndex: 1,
-                background: '#fff',
+                background: 'var(--ef-karte)',
                 display: 'flex',
                 flexDirection: 'row'
               }}>
@@ -923,34 +1289,6 @@ function LoanApplication({ id }) {
                         }
                       }}
                     />
-                    {documents && Array.isArray(documents) && documents.length > 0 && (
-                      <Tab
-                        label={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.TITLE" />}
-                        icon={
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1em"
-                            height="1em"
-                            viewBox="0 0 32 32">
-                            <path d="M0 0h32v32H0z" fill="none" />
-                            <path
-                              fill="currentColor"
-                              d="m25.7 9.3l-7-7c-.2-.2-.4-.3-.7-.3H8c-1.1 0-2 .9-2 2v24c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V10c0-.3-.1-.5-.3-.7M18 4.4l5.6 5.6H18zM24 28H8V4h8v6c0 1.1.9 2 2 2h6z"
-                            />
-                            <path fill="currentColor" d="M10 22h12v2H10zm0-6h12v2H10z" />
-                          </svg>
-                        }
-                        iconPosition="start"
-                        {...a11yProps(3)}
-                        sx={{
-                          padding: {
-                            xs: '0.375rem .325rem',
-                            sm: '0.375rem .625rem',
-                            md: "'0.375rem 1.25rem'"
-                          }
-                        }}
-                      />
-                    )}
                   </Tabs>
                 </ErrorBoundary>
               </Box>
@@ -973,6 +1311,17 @@ function LoanApplication({ id }) {
                     <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
                     europace
                   </MenuItem>
+                  {/* Prohyp/eHyp — zweiter Baufi-Weg neben EP2. Die Fachdaten
+                      zieht die Route aus der Pro-Akte (Martin 06.08.2026:
+                      „easybaufi pro zu matchen"), nicht aus dieser Ansicht. */}
+                  {/* <MenuItem
+                    onClick={(e) => {
+                      setProhypDrawer(true);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export zu
+                    Prohyp
+                  </MenuItem> */}
                   <Link href={`/easybaufi/${id}/export/list`} style={{ display: 'block' }}>
                     <MenuItem
                       onClick={(e) => {
@@ -1064,21 +1413,38 @@ function LoanApplication({ id }) {
                       handleActionClose(id, e);
                     }}>
                     <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
-                    Stage change
+                    Status ändern
                   </MenuItem>
-                  <Link
-                    style={{ display: 'block' }}
-                    href={`${configs.api}/customers/${id}/generate-pdf`}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <MenuItem
-                      onClick={(e) => {
-                        handleActionClose(id, e);
-                      }}>
-                      <Icon icon="teenyicons:pdf-outline" style={{ marginRight: '8px' }} />
-                      Neue Selbstauskunft
-                    </MenuItem>
-                  </Link>
+                  {/* Neue Suite-Selbstauskunft im KH24-Design — ersetzt den
+                      Backend-Endpunkt generate-pdf (dessen geteilte output.pdf
+                      bei Parallel-Abrufen den Server crashte, 29.07.). Seit
+                      01.10.2026 die VOLLSTÄNDIGE Fassung mit allen Pro-Angaben,
+                      Vermögensaufstellung und Grafiken (selbstauskunftVoll.js). */}
+                  <MenuItem
+                    onClick={(e) => {
+                      // Fenster MUSS in der User-Geste geöffnet werden (Popup-Blocker).
+                      const fenster = window.open('', '_blank', 'width=1000,height=1100');
+                      druckeSelbstauskunft({
+                        daten: applicantData,
+                        loanBasicInfo,
+                        caseId: id,
+                        fenster
+                      });
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="teenyicons:pdf-outline" style={{ marginRight: '8px' }} />
+                    Neue Selbstauskunft
+                  </MenuItem>
+                  {/* Online-Selbstauskunft zur Signatur (01.10.2026): PDF serverseitig,
+                      Unterschrift per Link (SignaturModal), Ablage in EasyDocs. */}
+                  <MenuItem
+                    onClick={(e) => {
+                      setSaSignatur(true);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="tabler:signature" style={{ marginRight: '8px' }} />
+                    Online-Selbstauskunft zur Signatur
+                  </MenuItem>
                   <Link
                     href={`/easydocs/${id}`}
                     target="_blank"
@@ -1116,217 +1482,518 @@ function LoanApplication({ id }) {
               <>
                 <CustomTabPanel value={tabValue} index={0}>
                   <Box>
-                    <Box>
-                      <ErrorBoundary>
-                        <Stack
-                          direction="row"
-                          className="acc-head"
-                          mb={3}
-                          borderRadius={0.5}
-                          alignItems="center"
-                          color="#fff"
-                          p={2}
-                          sx={{
-                            backgroundColor: 'primary.main',
-                            cursor: 'pointer'
-                          }}
-                          onClick={() =>
-                            setAccordian((prevState) => ({
-                              ...prevState,
-                              household: !prevState.household
-                            }))
-                          }>
-                          <Icon
-                            icon="tabler:chevron-down"
-                            width={22}
-                            style={
-                              !accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }
-                            }
-                          />
-                          <Typography as="h4" color="inherit">
-                            <Translations text="HOUSEHOLD.HOUSEHOLD" />
-                          </Typography>
-                        </Stack>
-                      </ErrorBoundary>
-                    </Box>
-                    <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
-                      <Grid container columnSpacing={2} rowSpacing={2}>
-                        <Grid item xs={12} sm={6}>
-                          <ErrorBoundary>
-                            <Applicant1
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                              LoanCustmerId={LoanCustmerId}
+                    {/* „1. Haushalt"-Karte (Martin 18.08.2026: „das muss nach
+                        der Bankverbindung erscheinen, alles andere vorher ist
+                        ein Haushalt") — der beschriftete Rahmen umfasst den
+                        KOMPLETTEN Haushalt inkl. Zusatzangaben und
+                        Bankverbindung; die weiteren Haushalte folgen darunter. */}
+                    <Box
+                      sx={{
+                        backgroundColor: 'var(--ef-karte)',
+                        border: '1px solid var(--ef-rahmen-stark)',
+                        borderRadius: '6px',
+                        padding: '10px 20px 14px',
+                        marginTop: '10px',
+                        // Clippt die Negativraender der inneren Grid-Container —
+                        // ohne das ueberdeckten Item-Hintergruende die linke
+                        // Rahmenlinie und die Hinweisbox lief in die Ueberbreite
+                        // (Martin 18.08.: Grafikproblem Umrandung/Hinweisfeld).
+                        overflow: 'hidden'
+                      }}>
+                      <Typography
+                        sx={{
+                          display: 'inline-block',
+                          mb: 1.5,
+                          px: 1,
+                          fontSize: 12,
+                          fontWeight: 800,
+                          lineHeight: '20px',
+                          color: 'var(--ef-text-leise)',
+                          backgroundColor: 'var(--ef-flaeche-stark)',
+                          borderRadius: '3px'
+                        }}>
+                        1. Haushalt
+                      </Typography>
+                      <Box>
+                        <ErrorBoundary>
+                          <Stack
+                            direction="row"
+                            className="acc-head"
+                            mb={3}
+                            borderRadius={0.5}
+                            alignItems="center"
+                            color="#fff"
+                            p={2}
+                            sx={{
+                              backgroundColor: 'primary.main',
+                              cursor: 'pointer'
+                            }}
+                            onClick={() =>
+                              setAccordian((prevState) => ({
+                                ...prevState,
+                                household: !prevState.household
+                              }))
+                            }>
+                            <Icon
+                              icon="tabler:chevron-down"
+                              width={22}
+                              style={
+                                !accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }
+                              }
                             />
-                          </ErrorBoundary>
-                        </Grid>
-                        <Grid item xs={12} sm={6}>
-                          <ErrorBoundary>
-                            <Applicant2
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                              LoanCustmerId={LoanCustmerId}
-                            />
-                          </ErrorBoundary>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <ErrorBoundary>
-                            <ChildrenBlock
-                              collectData={collectData}
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                            />
-                          </ErrorBoundary>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <Box mt={2}>
-                            <Typography as="h4" fontSize={'15px'}>
-                              <span style={{ fontWeight: 600 }}>
-                                <Translations text="HOUSEHOLD.EXPERIENCE" />:
-                              </span>
-                              <Typography as="span" ml={2}>
-                                <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
-                              </Typography>
+                            <Typography as="h4" color="inherit">
+                              <Translations text="HOUSEHOLD.HOUSEHOLD" />
                             </Typography>
-                          </Box>
-                          <Box className="bg_main">
+                          </Stack>
+                        </ErrorBoundary>
+                      </Box>
+                      <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
+                        <Grid container columnSpacing={2} rowSpacing={2}>
+                          <Grid item xs={12} sm={6}>
                             <ErrorBoundary>
-                              <FormControl>
-                                <RadioGroup
-                                  row
-                                  aria-labelledby="demo-row-radio-buttons-group-label"
-                                  value={applicantData?.households?.['0']?.expRealEstateFin}
-                                  onChange={changeExpReactEstate}>
-                                  <FormControlLabel
-                                    sx={{ fontSize: '14px' }}
-                                    value={true}
-                                    control={<Radio />}
-                                    label={<Translations text="COMMON.YES" />}
-                                  />
-                                  <FormControlLabel
-                                    sx={{ fontSize: '14px' }}
-                                    value={false}
-                                    control={<Radio />}
-                                    label={<Translations text="COMMON.NO" />}
-                                  />
-                                </RadioGroup>
-                              </FormControl>
+                              <Applicant1
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                collectData={collectData}
+                                LoanCustmerId={LoanCustmerId}
+                              />
                             </ErrorBoundary>
-                          </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <Box mt={2}>
-                            {/* <Typography as="h4" fontSize={'15px'}>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <ErrorBoundary>
+                              <Applicant2
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                collectData={collectData}
+                                LoanCustmerId={LoanCustmerId}
+                              />
+                            </ErrorBoundary>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <ErrorBoundary>
+                              <ChildrenBlock
+                                collectData={collectData}
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                              />
+                            </ErrorBoundary>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box mt={2}>
+                              <Typography as="h4" fontSize={'15px'}>
+                                <span style={{ fontWeight: 600 }}>
+                                  <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                                </span>
+                                <Typography as="span" ml={2}>
+                                  <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                                </Typography>
+                              </Typography>
+                            </Box>
+                            <Box className="bg_main">
+                              <ErrorBoundary>
+                                <FormControl>
+                                  <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    value={applicantData?.households?.['0']?.expRealEstateFin}
+                                    onChange={changeExpReactEstate}>
+                                    <FormControlLabel
+                                      sx={{ fontSize: '14px' }}
+                                      value={true}
+                                      control={<Radio />}
+                                      label={<Translations text="COMMON.YES" />}
+                                    />
+                                    <FormControlLabel
+                                      sx={{ fontSize: '14px' }}
+                                      value={false}
+                                      control={<Radio />}
+                                      label={<Translations text="COMMON.NO" />}
+                                    />
+                                  </RadioGroup>
+                                </FormControl>
+                              </ErrorBoundary>
+                            </Box>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box mt={2}>
+                              {/* <Typography as="h4" fontSize={'15px'}>
                               <span style={{ fontWeight: 600 }}>
                                 <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
                               </span>
                             </Typography> */}
-                            <Box>
+                              <Box>
+                                <ErrorBoundary>
+                                  <FinancialGroups />
+                                </ErrorBoundary>
+                              </Box>
+                            </Box>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box mt={4}>
                               <ErrorBoundary>
-                                <FinancialGroups />
+                                <PropertyBlock
+                                  submitForms={submitForms}
+                                  setSubmitForms={setSubmitForms}
+                                  collectData={collectData}
+                                />
                               </ErrorBoundary>
                             </Box>
-                          </Box>
+                          </Grid>
                         </Grid>
-                        <Grid item xs={12}>
-                          <Box mt={4}>
+                      </Box>
+                    </Box>
+                    <Box>
+                      {/* Zusatzangaben als EIGENES Klappmodul wie im
+                          2. Haushalt (Martin 18.08.2026: "klassik bitte auch
+                          die module identisch gestalten") - vorher steckten
+                          die fuenf Sektionen IM Haushalt-Modul. */}
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{
+                          backgroundColor: 'primary.main',
+                          cursor: 'pointer'
+                        }}
+                        onClick={() =>
+                          setAccordian((prevState) => ({
+                            ...prevState,
+                            additional: !prevState.additional
+                          }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={
+                            !accordian.additional ? { rotate: '360deg' } : { rotate: '180deg' }
+                          }
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="ADDITIONAL_INFORMATION" />
+                        </Typography>
+                      </Stack>
+                      <Box sx={accordian.additional ? { display: 'block' } : { display: 'none' }}>
+                        {/* Zusatzangaben 1:1 wie EP2 (Martin 02.09.2026):
+                            eine Zeile je Bank/Bankgruppe, Felder nach der
+                            Europace Kundenangaben-API — ersetzt die fünf
+                            Einzelsektionen ING/Ausweis/MHB/KFZ/LHK. */}
+                        <ErrorBoundary>
+                          <ZusatzangabenKlassik
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            haushaltIndex={0}
+                          />
+                        </ErrorBoundary>
+                      </Box>
+                    </Box>
+                    <Box>
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{
+                          backgroundColor: 'primary.main',
+                          cursor: 'pointer'
+                        }}
+                        onClick={() =>
+                          setAccordian((prevState) => ({
+                            ...prevState,
+                            banking: !prevState.banking
+                          }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="BANK_DETAILS" />
+                        </Typography>
+                      </Stack>
+                      <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
+                        <ErrorBoundary>
+                          <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                        </ErrorBoundary>
+                      </Box>
+                    </Box>
+                  </Box>
+                  {/* 2. Haushalt in KLASSIK-Optik (Martin 18.08.2026: „der Haushalt2
+                      muss jeweils die darstellung von klassisch haben …
+                      ebenso wie Zusatzangaben … auch wieder als Modul
+                      einklappbar mit separatem Modul Bankverbindung") —
+                      VOLLSTAENDIGE Spiegelung der Haushalt-1-Strecke, alle
+                      Module auf households[1] parametrisiert. */}
+                  {applicantData?.households?.[1] ? (
+                    <Box
+                      sx={{
+                        backgroundColor: 'var(--ef-karte)',
+                        border: '1px solid var(--ef-rahmen-stark)',
+                        borderRadius: '6px',
+                        padding: '10px 20px 14px',
+                        marginTop: '24px',
+                        overflow: 'hidden'
+                      }}>
+                      <Stack direction="row" alignItems="center" justifyContent="space-between">
+                        <Typography
+                          sx={{
+                            display: 'inline-block',
+                            mb: 1.5,
+                            px: 1,
+                            fontSize: 12,
+                            fontWeight: 800,
+                            lineHeight: '20px',
+                            color: 'var(--ef-text-leise)',
+                            backgroundColor: 'var(--ef-flaeche-stark)',
+                            borderRadius: '3px'
+                          }}>
+                          2. Haushalt
+                        </Typography>
+                        <Button
+                          size="small"
+                          color="error"
+                          sx={{ textTransform: 'none' }}
+                          onClick={() => setH2Loeschen(true)}>
+                          2. Haushalt entfernen
+                        </Button>
+                      </Stack>
+
+                      {/* Modul Haushalt (einklappbar wie in Haushalt 1) */}
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+                        onClick={() =>
+                          setAccordianH2((prev) => ({ ...prev, household: !prev.household }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={
+                            !accordianH2.household ? { rotate: '360deg' } : { rotate: '180deg' }
+                          }
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="HOUSEHOLD.HOUSEHOLD" />
+                        </Typography>
+                      </Stack>
+                      <Box sx={accordianH2.household ? { display: 'block' } : { display: 'none' }}>
+                        <Grid container columnSpacing={2} rowSpacing={2}>
+                          <Grid item xs={12} sm={6}>
                             <ErrorBoundary>
-                              <PropertyBlock
+                              <Applicant1
                                 submitForms={submitForms}
                                 setSubmitForms={setSubmitForms}
                                 collectData={collectData}
+                                LoanCustmerId={LoanCustmerId}
+                                haushaltIndex={1}
                               />
                             </ErrorBoundary>
-                          </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <Box mt={2}>
-                            <Typography as="h4" fontSize={'15px'} fontWeight={600} mb={4}>
-                              <Translations text="ADDITIONAL_INFORMATION" />
-                            </Typography>
-                            <Box>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <ErrorBoundary>
+                              <Applicant2
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                collectData={collectData}
+                                LoanCustmerId={LoanCustmerId}
+                                haushaltIndex={1}
+                              />
+                            </ErrorBoundary>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <ErrorBoundary>
+                              <ChildrenBlock
+                                collectData={collectData}
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                haushaltIndex={1}
+                              />
+                            </ErrorBoundary>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box mt={2}>
+                              <Typography as="h4" fontSize={'15px'}>
+                                <span style={{ fontWeight: 600 }}>
+                                  <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                                </span>
+                                <Typography as="span" ml={2}>
+                                  <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                                </Typography>
+                              </Typography>
+                            </Box>
+                            <Box className="bg_main">
                               <ErrorBoundary>
-                                <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionalInfoING
-                                    submitForms={submitForms}
-                                    setSubmitForms={setSubmitForms}
-                                  />
-                                </Box>
-                              </ErrorBoundary>
-                              <ErrorBoundary>
-                                <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionalInformation
-                                    submitForms={submitForms}
-                                    setSubmitForms={setSubmitForms}
-                                  />
-                                </Box>
-                              </ErrorBoundary>
-                              <ErrorBoundary>
-                                <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionalInfoMHB
-                                    submitForms={submitForms}
-                                    setSubmitForms={setSubmitForms}
-                                  />
-                                </Box>
-                              </ErrorBoundary>
-                              <ErrorBoundary>
-                                <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionlInfoCar
-                                    submitForms={submitForms}
-                                    setSubmitForms={setSubmitForms}
-                                  />
-                                </Box>
-                              </ErrorBoundary>
-                              <ErrorBoundary>
-                                <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionInfoNoLiving
-                                    submitForms={submitForms}
-                                    setSubmitForms={setSubmitForms}
-                                  />
-                                </Box>
+                                <FormControl>
+                                  <RadioGroup
+                                    row
+                                    value={applicantData?.households?.[1]?.expRealEstateFin}
+                                    onChange={(e) => changeExpReactEstate(e, 1)}>
+                                    <FormControlLabel
+                                      sx={{ fontSize: '14px' }}
+                                      value
+                                      control={<Radio />}
+                                      label={<Translations text="COMMON.YES" />}
+                                    />
+                                    <FormControlLabel
+                                      sx={{ fontSize: '14px' }}
+                                      value={false}
+                                      control={<Radio />}
+                                      label={<Translations text="COMMON.NO" />}
+                                    />
+                                  </RadioGroup>
+                                </FormControl>
                               </ErrorBoundary>
                             </Box>
-                          </Box>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box>
+                              <ErrorBoundary>
+                                <FinancialGroups haushaltIndex={1} />
+                              </ErrorBoundary>
+                            </Box>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Box mt={4}>
+                              <ErrorBoundary>
+                                <PropertyBlock
+                                  submitForms={submitForms}
+                                  setSubmitForms={setSubmitForms}
+                                  collectData={collectData}
+                                  haushaltIndex={1}
+                                />
+                              </ErrorBoundary>
+                            </Box>
+                          </Grid>
                         </Grid>
-                      </Grid>
+                      </Box>
+
+                      {/* Modul Zusatzangaben (2. Haushalt) */}
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        mt={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+                        onClick={() =>
+                          setAccordianH2((prev) => ({ ...prev, additional: !prev.additional }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={
+                            !accordianH2.additional ? { rotate: '360deg' } : { rotate: '180deg' }
+                          }
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="ADDITIONAL_INFORMATION" />
+                        </Typography>
+                      </Stack>
+                      <Box sx={accordianH2.additional ? { display: 'block' } : { display: 'none' }}>
+                        {/* Gleiche EP2-Zeilen wie in Haushalt 1, auf
+                            households[1] parametrisiert (die alten Sektionen
+                            schrieben trotz haushaltIndex nach households[0]). */}
+                        <ErrorBoundary>
+                          <ZusatzangabenKlassik
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            haushaltIndex={1}
+                          />
+                        </ErrorBoundary>
+                      </Box>
+
+                      {/* Modul Bankverbindung (2. Haushalt, separat) */}
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        mt={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+                        onClick={() =>
+                          setAccordianH2((prev) => ({ ...prev, banking: !prev.banking }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={!accordianH2.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="BANK_DETAILS" />
+                        </Typography>
+                      </Stack>
+                      <Box sx={accordianH2.banking ? { display: 'block' } : { display: 'none' }}>
+                        <ErrorBoundary>
+                          <BankDetails
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            haushaltIndex={1}
+                          />
+                        </ErrorBoundary>
+                      </Box>
                     </Box>
-                  </Box>
-                  <Box>
-                    <Stack
-                      direction="row"
-                      className="acc-head"
-                      mb={3}
-                      borderRadius={0.5}
-                      alignItems="center"
-                      color="#fff"
-                      p={2}
-                      sx={{
-                        backgroundColor: 'primary.main',
-                        cursor: 'pointer'
-                      }}
-                      onClick={() =>
-                        setAccordian((prevState) => ({
-                          ...prevState,
-                          banking: !prevState.banking
-                        }))
-                      }>
-                      <Icon
-                        icon="tabler:chevron-down"
-                        width={22}
-                        style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
-                      />
-                      <Typography as="h4" color="inherit">
-                        <Translations text="BANK_DETAILS" />
-                      </Typography>
+                  ) : (
+                    <Box mt={3}>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        sx={{ textTransform: 'none' }}
+                        startIcon={<Icon icon="tabler:home-plus" width={16} />}
+                        onClick={() =>
+                          setApplicantData((prev) => ({
+                            ...prev,
+                            households: [...(prev.households ?? []), { applicants: {} }]
+                          }))
+                        }>
+                        2. Haushalt erfassen (EP2: genau 2 Antragsteller je Haushalt)
+                      </Button>
+                    </Box>
+                  )}
+                  <MuiModal
+                    open={h2Loeschen}
+                    close={() => setH2Loeschen(false)}
+                    title="2. Haushalt entfernen">
+                    <Typography mb={3}>
+                      Den kompletten 2. Haushalt mit beiden Antragstellern aus dem Fall entfernen?
+                    </Typography>
+                    <Stack direction="row" gap={2} justifyContent="flex-end">
+                      <Button size="small" onClick={() => setH2Loeschen(false)}>
+                        Abbrechen
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        color="error"
+                        onClick={() => {
+                          setApplicantData((prev) => ({
+                            ...prev,
+                            households: (prev.households ?? []).slice(0, 1)
+                          }));
+                          setH2Loeschen(false);
+                        }}>
+                        Entfernen
+                      </Button>
                     </Stack>
-                    <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
-                      <ErrorBoundary>
-                        <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
-                      </ErrorBoundary>
-                    </Box>
-                  </Box>
+                  </MuiModal>
                 </CustomTabPanel>
 
                 <CustomTabPanel value={tabValue} index={1}>
@@ -1425,20 +2092,20 @@ function LoanApplication({ id }) {
                     </Box>
                   </Box>
                 </CustomTabPanel>
-                <CustomTabPanel value={tabValue} index={3}>
-                  <CaseDocuments />
-                </CustomTabPanel>
-                <ErrorBoundary>
-                  {tabValue < 3 && (
-                    <FixedFooter
-                      cancel={cancel}
-                      save={handleSave}
-                      saving={saving}
-                      caseId={caseid}
-                      integration={integrationid}
-                    />
-                  )}
 
+                <ErrorBoundary>
+                  {/* autoSpeichern: die Seite speichert 1,5 s nach der letzten
+                      Eingabe selbst (handleSave-Timer weiter oben), der
+                      Speichern-Knopf war damit überflüssig. Bei aktiver
+                      Integration bleibt er als „Speichern & Export" stehen. */}
+                  <FixedFooter
+                    cancel={cancel}
+                    save={handleSave}
+                    saving={saving}
+                    caseId={caseid}
+                    integration={integrationid}
+                    autoSpeichern
+                  />
                   <Stack
                     direction={'row'}
                     alignItems={'center'}
@@ -1459,36 +2126,11 @@ function LoanApplication({ id }) {
                       </svg>
                       Ereignisse
                     </Button>
-                    <Button
-                      variant="contained"
-                      //  onClick={getOffers}
-                      onClick={handleOfferModalOpen}>
-                      {offerLoading ? (
-                        <CircularProgress
-                          size={18}
-                          style={{ marginRight: '10px' }}
-                          sx={{ color: '#fff' }}
-                        />
-                      ) : (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={18}
-                          height={18}
-                          viewBox="0 0 24 24"
-                          style={{ marginRight: '10px' }}>
-                          <path
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="m15.167 1l.598 1.118c.404.755.606 1.133.472 1.295c-.133.162-.573.031-1.454-.23A9.8 9.8 0 0 0 12 2.78c-5.247 0-9.5 4.128-9.5 9.22a8.97 8.97 0 0 0 1.27 4.61M8.834 23l-.598-1.118c-.404-.756-.606-1.134-.472-1.295c.133-.162.573-.032 1.454.23c.88.261 1.815.402 2.783.402c5.247 0 9.5-4.128 9.5-9.22a8.97 8.97 0 0 0-1.27-4.609"></path>
-                        </svg>
-                      )}
-                      Aktualisieren
-                    </Button>
                   </Stack>
                 </ErrorBoundary>
+
+                {/* Angebote: eigener Abschnitt am Seitenende (angeboteAbschnitt),
+                    in jedem Reiter sichtbar — Sprung-Knopf „Angebote" in der Aktenleiste. */}
               </>
             ) : (
               <Stack
@@ -1506,7 +2148,7 @@ function LoanApplication({ id }) {
                 position: 'sticky',
                 top: '0',
                 zIndex: 1,
-                background: '#fff',
+                background: 'var(--ef-karte)',
                 marginTop: '1rem'
               }}>
               <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
@@ -1541,73 +2183,36 @@ function LoanApplication({ id }) {
           margin="0 auto"
           sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
           <Box sx={{ position: 'sticky', top: 0, zIndex: 1 }}>
-            <Stack
-              direction={'row'}
-              gap={2}
-              alignItems={'center'}
-              // mb={1}
-              sx={{ py: 1, mb: 1, background: '#fff' }}>
-              <Typography as="h4" variant="h6" pl={2}>
-                <Translations text="MORE_INFO" />
-              </Typography>
-              <Box ml="auto">
-                <IconButton sx={{ opacity: 0 }}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={25}
-                    height={25}
-                    viewBox="0 0 24 24">
-                    <path
-                      fill="currentColor"
-                      d="M14 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0m0-6a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-2-4a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
-                  </svg>
-                </IconButton>
-              </Box>
-            </Stack>
-            <Paper>
-              <Completeness gemerkteAngebote={ep2SavedOffers} />
-            </Paper>
+            {/* Spaltenkopf (Design 01.10.2026): ruhige Überschrift auf der
+                Seitenfläche statt weißem Balken mit unsichtbarem Platzhalter-Knopf. */}
+            <Typography
+              component="h4"
+              sx={{
+                py: 1.25,
+                mb: 0.5,
+                px: 0.5,
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: '.06em',
+                textTransform: 'uppercase',
+                color: 'var(--ef-text-leise)',
+                background: 'var(--ef-flaeche)'
+              }}>
+              <Translations text="MORE_INFO" />
+            </Typography>
+            {/* Haushaltsvollständigkeit auch in KLASSIK (Martin 18.08.2026) —
+                gleiche Rechenquelle wie das Pro-SeitenPanel. */}
+            <VollstaendigkeitKachel gemerkteAngebote={ep2SavedOffers} />
             <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
 
             <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
-
-            <Box>
-              <Button
-                fullWidth
-                variant="contained"
-                sx={{ padding: '0.6rem' }}
-                onClick={() => setOpenDocumentFetch(true)}>
-                <Translations text="EASYBAUFI.IMPORT_DOCUMENT" />
-              </Button>
-            </Box>
           </Box>
         </Grid>
       </Grid>
 
-      <MuiDrawer open={openDocumentFetch}>
-        {/* <ImportDocument
-          close={() => setOpenDocumentFetch(false)}
-          applicationId={id}
-          reload={setReload}
-        /> */}
-        <ImportDocumentWithTab close={() => setOpenDocumentFetch(false)} applicationId={id} />
-      </MuiDrawer>
-
-      <MuiModal
-        open={offerModal}
-        close={handleOfferModalClose}
-        title={'Angebote'}
-        styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
-        <ErrorBoundary>
-          <ApplicationOffers
-            id={id}
-            ep2SavedOffers={ep2SavedOffers}
-            ep2SavedFilteredOffers={ep2SavedFilteredOffers}
-            setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
-            setEp2SavedOffers={setEp2SavedOffers}
-          />
-        </ErrorBoundary>
-      </MuiModal>
+      {/* Angebote am Seitenende — derselbe Abschnitt (gleicher Schlüssel) wie in
+          Pro, damit der Ansichtswechsel ihn nicht neu aufbaut (01.10.2026). */}
+      {angeboteAbschnitt}
 
       <MuiModal
         open={eventLogModal}
@@ -1623,6 +2228,7 @@ function LoanApplication({ id }) {
         <ExportToEuropace
           application={{
             id: id,
+            caseId: loanBasicInfo?.caseId,
             email: applicantData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email,
             firstName:
               applicantData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
@@ -1635,6 +2241,15 @@ function LoanApplication({ id }) {
         />
       </MuiDrawer>
 
+      {/* <MuiDrawer open={prohypDrawer} onClose={() => setProhypDrawer(false)}>
+        <SideBarHeader title="Export zu Prohyp" close={() => setProhypDrawer(false)} />
+     
+        <ExportToProhyp
+          application={{ id, caseId: loanBasicInfo?.caseId }}
+          close={() => setProhypDrawer(false)}
+        />
+      </MuiDrawer> */}
+
       <MuiDrawer open={reassignAgent} onClose={() => setReassignAgent(false)}>
         <SideBarHeader title="Bearbeiter neu zuordnen" close={() => setReassignAgent(false)} />
         {/* <ReAssignAgent
@@ -1645,11 +2260,30 @@ function LoanApplication({ id }) {
         /> */}
       </MuiDrawer>
 
-      {/* Stage change  */}
+      {/* Status ändern — die aktuelle Stage muss mitgegeben werden, sonst kann
+          der Wechsler den Backend-Guard SAME_STAGE (HTTP 400) nicht vorwegnehmen
+          und zeigt keinen Ist-Zustand an. */}
       <MuiDrawer open={stageChange} onClose={() => setStageChange(false)}>
-        <SideBarHeader title="Stage change" close={() => setStageChange(false)} />
-        <StageChange application={{ id: id }} close={() => setStageChange(false)} />
+        <SideBarHeader title="Status ändern" close={() => setStageChange(false)} />
+        <StageChange
+          application={{ id: id, stage: loanBasicInfo?.stage }}
+          close={() => setStageChange(false)}
+          reload={setReload}
+        />
       </MuiDrawer>
+
+      {/* Online-Selbstauskunft zur Signatur — derselbe SignaturModal wie im
+          Pro-Abschluss, Dokument fest „Selbstauskunft", Erzeugung serverseitig. */}
+      <SignaturModal
+        offen={saSignatur}
+        onSchliessen={() => setSaSignatur(false)}
+        daten={applicantData}
+        caseId={id}
+        ep2Nr={loanBasicInfo?.caseId}
+        dokumentVorwahl="Selbstauskunft"
+        kanalVorwahl="sms"
+        onlineSelbstauskunft
+      />
 
       <DialogAlert
         title="Sind Sie sicher, dass Sie dies löschen wollen?"
@@ -1662,16 +2296,7 @@ function LoanApplication({ id }) {
         action={() => deleteApp(id)}
       />
 
-      <ToastContainer
-        position="bottom-left"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        pauseOnHover
-      />
+      {fallAblage}
     </>
   );
 }

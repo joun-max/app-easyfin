@@ -1,7 +1,7 @@
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { FormatNumber } from '@/utils/Formator';
+import { euroDe } from '@/utils/zahlFormat';
+import ZahlFeldSM from '../../molecules/ZahlFeldSM';
 import { externalLoansMerge, mergeArraysWithDiffrences, newMerge } from '@/utils/hepler';
 import { ExisitingLoanEnum } from '@/utils/LoanAppEnums';
 import {
@@ -208,15 +208,18 @@ function LiabilitiesBlock() {
       {(applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities) && (
-        <Box sx={{ background: '#fff' }} p={3} mt={1} mb={3}>
+        <Box sx={{ background: 'var(--ef-karte)' }} p={3} mt={1} mb={3}>
           {(applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
             applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan ||
             applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities) && (
             <>
               <Stack direction="row" justifyContent="space-between">
-                <Typography as="p">Verbindlichkeiten Haushalt: </Typography>
                 <Typography as="p">
-                  Abzulösende Restschulden:{FormatNumber(calculationResults.liabilityCost)} €
+                  <Translations text="HOUSEHOLD.LIABILITIES.LIABILITIES_HOUSEHOLD" />:{' '}
+                </Typography>
+                <Typography as="p">
+                  <Translations text="HOUSEHOLD.LIABILITIES.RESIDUAL_DEBT_TO_REDEEM" />:{' '}
+                  {euroDe(calculationResults.liabilityCost)}
                 </Typography>
               </Stack>
             </>
@@ -253,7 +256,7 @@ function LiabilitiesBlock() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
-                          {item.rateMonthly} €
+                          {euroDe(item.rateMonthly)}
                         </Typography>
                       </Grid>
                       <Grid item xs={4} sm={4} md={2}>
@@ -267,7 +270,7 @@ function LiabilitiesBlock() {
                       <Grid item xs={4} sm={4} md={3}>
                         <FieldWithTooltip
                           isDifference={item.isNew || item.isDifferent ? true : false}
-                          label="Ablösen?"
+                          label={<Translations text="HOUSEHOLD.LIABILITIES.REDEEM_QUESTION" />}
                           maction={() =>
                             detachHandler(
                               item?.thirdPartyData?.isRemoved,
@@ -336,11 +339,9 @@ function LiabilitiesBlock() {
                           }
                           serverData={item.residualDebt}
                           thirdPartyData={item?.thirdPartyData?.residualDebt}>
-                          <CsTextFieldSM
+                          <ZahlFeldSM
                             value={item.residualDebt}
-                            onChange={(e) =>
-                              handlechange(e.target.value, index, 'installmentLoans')
-                            }
+                            onValueChange={(zahl) => handlechange(zahl, index, 'installmentLoans')}
                           />
                         </FieldWithTooltip>
                       </Grid>
@@ -384,7 +385,7 @@ function LiabilitiesBlock() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
-                            {item.rateMonthly} €
+                            {euroDe(item.rateMonthly)}
                           </Typography>
                         </Grid>
                         <Grid item xs={4} sm={4} md={2}>
@@ -397,9 +398,9 @@ function LiabilitiesBlock() {
                         </Grid>
                         <Grid item xs={4} sm={4} md={3}>
                           <Typography as="label" variant="label4" mb={1}>
-                            Ablösen?
+                            <Translations text="HOUSEHOLD.LIABILITIES.REDEEM_QUESTION" />
                           </Typography>
-                        
+
                           <RadioGroup
                             size="small"
                             row
@@ -437,9 +438,9 @@ function LiabilitiesBlock() {
                           <Typography as="label" variant="label4" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                           </Typography>
-                          <CsTextFieldSM
+                          <ZahlFeldSM
                             value={item.residualDebt}
-                            onChange={(e) => handlechange(e.target.value, index, 'personalLoan')}
+                            onValueChange={(zahl) => handlechange(zahl, index, 'personalLoan')}
                           />
                         </Grid>
                       </Grid>
@@ -466,11 +467,10 @@ function LiabilitiesBlock() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                     </Typography>
                     <Typography as="p" variant="label2" mb={1}>
-                      {
+                      {euroDe(
                         applicantData.households?.['0']?.financialSituation?.liabilities
                           ?.otherLiabilities.rateMonthly
-                      }{' '}
-                      €
+                      )}
                     </Typography>
                   </Grid>
                   <Grid item xs={4} sm={4} md={2}>
@@ -486,7 +486,7 @@ function LiabilitiesBlock() {
                   </Grid>
                   <Grid item xs={4} sm={4} md={3}>
                     <Typography as="label" variant="label4" mb={1}>
-                      Ablösen?
+                      <Translations text="HOUSEHOLD.LIABILITIES.REDEEM_QUESTION" />
                     </Typography>
                     <RadioGroup
                       size="small"
@@ -523,12 +523,12 @@ function LiabilitiesBlock() {
                     <Typography as="label" variant="label4" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                     </Typography>
-                    <CsTextFieldSM
+                    <ZahlFeldSM
                       value={
                         applicantData.households?.['0']?.financialSituation?.liabilities
                           ?.otherLiabilities.residualDebt
                       }
-                      onChange={(e) => handlechange(e.target.value, 0, 'otherLiabilities')}
+                      onValueChange={(zahl) => handlechange(zahl, 0, 'otherLiabilities')}
                     />
                   </Grid>
                 </Grid>

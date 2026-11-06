@@ -20,7 +20,7 @@ import React, { useRef } from 'react';
 import { Box, Chip, Collapse, Paper, Stack, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 
-import { FARBE } from '@/pro/nativ/module/bilanz-vollausbau/bilanzKonstanten';
+import { FARBE } from '../bilanz-vollausbau/bilanzKonstanten';
 import { abschnittMontage } from './angeboteAbschnittLogik';
 
 /**
