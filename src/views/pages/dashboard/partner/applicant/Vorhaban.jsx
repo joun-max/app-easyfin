@@ -289,9 +289,18 @@ function Vorhaban({ submitForms, setSubmitForms, proAnsicht = false }) {
         break;
     }
   };
+  // useEffect(() => {
+  //   setFormDirty(!!formik.dirty);
+  // }, [formik.dirty]);
+
+  const previousValuesRef = React.useRef(formik.values);
+
   useEffect(() => {
-    setFormDirty(!!formik.dirty);
-  }, [formik.dirty]);
+    if (previousValuesRef.current === formik.values) return;
+
+    previousValuesRef.current = formik.values;
+    setFormDirty(true);
+  }, [formik.values, setFormDirty]);
 
   React.useEffect(() => {
     if (submitForms) {

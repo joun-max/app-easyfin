@@ -835,7 +835,8 @@
       "BRIDGE_FINANCE": "Bridge financing"
     },
     "FINANCING_REQUEST": "Financing request",
-    "OVERFINANCING": "Overfinancing",
+    "UNDERFINANCING": "Overfinancing",
+    "UNDERFINANCE": "Underfinancing",
     "LOAN_STILL_NEEDED": "Loans still needed",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Loan amount",

@@ -62,7 +62,7 @@ import { useAuth } from '@/hooks/useAuth';
 // Dasselbe Detailmodal, das auch das Abschlusspanel bedient (sechs Reiter).
 // Es bleibt unverändert — die Pro-Zeile wird über zeileAlsAngebot() in seine
 // Angebotsform gebracht.
-import AngebotDetailModal from '@/pro/nativ/module/dokumente-abschluss/AngebotDetailModal';
+import AngebotDetailModal from '../dokumente-abschluss/AngebotDetailModal';
 import ProduktOptionenBlock from './ProduktOptionenBlock';
 
 import {
@@ -88,12 +88,12 @@ import {
 // Die Blankozeilen rechnen aus den EasyMod-Tarifen des Mandanten (Martin
 // 06.08.2026: „nicht verlinken auf den Blankorechner"). Derselbe Datenzugang,
 // den auch das EasyMod-Modul benutzt — keine zweite Route.
-import { ladeTarife } from '@/moduleNativ/easymod/datenquelle';
+import { ladeTarife } from '../../../../moduleNativ/easymod/datenquelle';
 // „Unterschrift auf der Selbstauskunft per SMS einholen" (Martin 19.08.2026):
 // dieselbe Signaturstrecke wie im Abschlusspanel (SCHUFA), hier mit
 // Selbstauskunft und SMS vorgewählt.
-import SignaturModal from '@/pro/nativ/module/dokumente-abschluss/SignaturModal';
-import { FARBE } from '@/pro/nativ/module/bilanz-vollausbau/bilanzKonstanten';
+import SignaturModal from '../dokumente-abschluss/SignaturModal';
+import { FARBE } from '../bilanz-vollausbau/bilanzKonstanten';
 
 // EasyFin-Design (Martin 01.10.2026: „die grafische anpassung an das easyfin
 // design für die angebote ist noch nicht vorgenommen"; Vorgabe

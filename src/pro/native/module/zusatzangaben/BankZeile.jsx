@@ -49,7 +49,9 @@ function BankLogo({ bank }) {
       }`}>
       <Box
         component="img"
-        src={url}
+        src={
+          'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgNDggNDgiPgoJPHBhdGggZD0iTTAgMGg0OHY0OEgweiIgZmlsbD0ibm9uZSIgLz4KCTxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01LjUgMzcuMzgyaDM3VjQyLjVoLTM3em0zNy0yMi44MTdMMjQgNS41TDUuNSAxNC41NjV2NC42ODNoMzd6bS0zNyAwaDExLjY1NW0xMy42OSAwSDQyLjUiIC8+Cgk8Y2lyY2xlIGN4PSIyNCIgY3k9IjEyLjYxNSIgcj0iMi42OTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+Cgk8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTguMTYyIDE5LjI0OHYxOC4xMzRNMTMuOTUgMTkuMjQ4djE4LjEzNE05LjczOSAxOS4yNDh2MTguMTM0bTIwLjA5OSAwVjE5LjI0OG00LjIxMiAxOC4xMzRWMTkuMjQ4bTQuMjExIDE4LjEzNFYxOS4yNDgiIC8+Cjwvc3ZnPgo='
+        } // url
         alt={bank.name}
         onError={logoFehler(bank.name)}
         sx={{

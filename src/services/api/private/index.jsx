@@ -1870,3 +1870,30 @@ function getFileNameFromDisposition(header) {
 
   return match ? match[1] : 'download.pdf';
 }
+
+
+/**
+ * EP2-Anträge der Vorgänge dieses Falls (Status beider Seiten, Sachbearbeiter
+ * und die Angebotsnummer des Antrags) — Next-Route /api/ep2/antraege/{caseId},
+ * Quelle src/server/ep2/antraege.js.
+ */
+export const getEp2AntraegeApi = (id) => {
+  return api
+    .get(`${window.location.origin}/api/ep2/antraege/${id}`)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/**
+ * Gelernte Bank-Ansprechpartner aus der Bibi-Wissensdatenbank (typ 'kontakt',
+ * z. B. Kreditsachbearbeiter aus EP2-Anträgen) — nur der jeweils aktuelle
+ * Stand je Schlüssel. Speist die Kontaktauswahl der Direkteinreichung.
+ */
+export const getBibiKontakteApi = () => {
+  return api
+    .get(
+      `${window.location.origin}/api/bibi/wissen?typ=kontakt&tags=ansprechpartner&nurAktuell=1&limit=500`
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

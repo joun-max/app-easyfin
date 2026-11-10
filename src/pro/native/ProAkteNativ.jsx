@@ -506,7 +506,10 @@ export default function ProAkteNativ({
               wenn die Objektadresse auf ein KundenObjekt matcht — d. h. das
               Objekt ist andernorts als Bestandsobjekt/Projekt erfasst. */}
           <Box mb={2}>
+            <ErrorBoundary>
+
             <PlakettenChip {...fallAdresse(applicantData)} />
+            </ErrorBoundary>
           </Box>
           {/* Exposé-Import (Martin 18.08.2026): ScoutID/Immowelt/Kleinanzeigen
               oder Link → leere Objektfelder werden befüllt und es entsteht
