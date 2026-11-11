@@ -130,6 +130,13 @@ const Page = ({ titleSection = true, more = true, company = false, partnerId, cl
       )}
       {!loading && activities && (
         <>
+          <Stack direction="row" justifyContent={'flex-end'}>
+            {typeof window !== 'undefined' && window.history.length > 1 && (
+              <Button variant="outlined" color="secondary" onClick={() => router.back()}>
+                <Translations text="COMMON.BACK"/>
+              </Button>
+            )}
+          </Stack>
           {activities && activities?.today && activities?.today.length > 0 && (
             <>
               <Typography mb={3} variant="body2" paddingLeft={'1.2rem'}>

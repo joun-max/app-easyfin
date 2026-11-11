@@ -128,6 +128,7 @@ const CustomerList = () => {
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedTelephone, setCopiedTelephone] = useState(false);
+  const [copiedWebsite, setCopiedWebsite] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [filters, setFilters] = useState({});
@@ -453,6 +454,13 @@ const CustomerList = () => {
       setCopiedTelephone(true);
       setTimeout(() => {
         setCopiedTelephone(false);
+      }, 1500);
+    }
+    if (val && type === 'website') {
+      navigator.clipboard.writeText(val);
+      setCopiedWebsite(true);
+      setTimeout(() => {
+        setCopiedWebsite(false);
       }, 1500);
     }
   };
@@ -1099,7 +1107,13 @@ const CustomerList = () => {
                                       href={`${checkContactType(row?.profileId?.data?.contacts, 'WEBSITE')?.value}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      style={{ display: 'block' }}>
+                                      style={{
+                                        display: 'block',
+                                        maxWidth: '300px',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis',
+                                        whiteSpace: 'nowrap'
+                                      }}>
                                       <Icon
                                         icon="solar:link-outline"
                                         width="18"
@@ -1112,6 +1126,7 @@ const CustomerList = () => {
                                           ?.value
                                       }
                                     </Link>
+                                    
                                     <IconButton
                                       onClick={() =>
                                         handleCopy(
@@ -1125,7 +1140,7 @@ const CustomerList = () => {
                                       size="small"
                                       style={{ marginLeft: '15px' }}>
                                       <Icon
-                                        icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                                        icon={copiedWebsite ? 'mdi:check' : 'mdi:content-copy'}
                                         width="18"
                                         height="18"
                                       />

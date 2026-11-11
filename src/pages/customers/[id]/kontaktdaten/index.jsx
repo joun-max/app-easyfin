@@ -84,15 +84,17 @@ function Kontaktdaten(props) {
   const iconSwitch = (type) => {
     switch (type) {
       case 'EMAIL':
-        return <Icon icon="carbon:email" width={25} />;
+        return <Icon icon="carbon:email" width={25} style={{ flexShrink: 0 }} />;
       case 'MOBILE':
-        return <Icon icon="ant-design:mobile-outlined" width={25} />;
+        return <Icon icon="ant-design:mobile-outlined" width={25} style={{ flexShrink: 0 }} />;
       case 'TELEPHONE':
-        return <Icon icon="tabler:phone" width={25} />;
+        return <Icon icon="tabler:phone" width={25} style={{ flexShrink: 0 }} />;
       case 'FAX':
-        return <Icon icon="material-symbols-light:fax-outline" width={25} />;
+        return (
+          <Icon icon="material-symbols-light:fax-outline" width={25} style={{ flexShrink: 0 }} />
+        );
       case 'WEBSITE':
-        return <Icon icon="fluent-mdl2:website" width={25} />;
+        return <Icon icon="fluent-mdl2:website" width={25} style={{ flexShrink: 0 }} />;
       default:
         break;
     }
@@ -147,15 +149,40 @@ function Kontaktdaten(props) {
   const valueSwitch = (type, value) => {
     switch (type) {
       case 'EMAIL':
-        return <Typography variant="h6"> {value}</Typography>;
+        return (
+          <Typography variant="h6" sx={{ wordBreak: 'break-all' }}>
+            {' '}
+            {value}
+          </Typography>
+        );
       case 'MOBILE':
-        return <Typography variant="h6"> {formatPhoneNumber(value)}</Typography>;
+        return (
+          <Typography variant="h6" sx={{ wordBreak: 'break-all' }}>
+            {' '}
+            {formatPhoneNumber(value)}
+          </Typography>
+        );
       case 'TELEPHONE':
-        return <Typography variant="h6"> {formatPhoneNumber(value)}</Typography>;
+        return (
+          <Typography variant="h6" sx={{ wordBreak: 'break-all' }}>
+            {' '}
+            {formatPhoneNumber(value)}
+          </Typography>
+        );
       case 'FAX':
-        return <Typography variant="h6"> {value}</Typography>;
+        return (
+          <Typography variant="h6" sx={{ wordBreak: 'break-all' }}>
+            {' '}
+            {value}
+          </Typography>
+        );
       case 'WEBSITE':
-        return <Typography variant="h6"> {value}</Typography>;
+        return (
+          <Typography variant="h6" sx={{ wordBreak: 'break-all' }}>
+            {' '}
+            {value}
+          </Typography>
+        );
       default:
         break;
     }
