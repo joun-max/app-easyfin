@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import { getPartnerApprovedProfile, getPartnerProfile } from '@/services/api/private/profile';
 import ErrorBoundary from '@/services/ErrorBoundary';
-import { CircularProgress, Stack, Box, Typography } from '@mui/material';
+import { CircularProgress, Stack, Box, Typography, Button } from '@mui/material';
 
 import { useRouter } from 'next/router';
 import ProfileDetails from '@/views/pages/profile/profileDetails';
 import { useAuth } from '@/hooks/useAuth';
 import { AclSubjectEnum } from '@/configs/acl';
+import Translations from '@/layouts/components/Translations';
 
 function ApprovedProfile() {
   const [loading, setLoading] = useState(true);
@@ -46,6 +47,13 @@ function ApprovedProfile() {
             Vom Partner genehmigtes Profil
           </Typography>
         </Box>
+        <Stack direction="row" justifyContent={'flex-end'}>
+          {typeof window !== 'undefined' && window.history.length > 1 && (
+            <Button variant="outlined" color="secondary" onClick={() => router.back()}>
+              <Translations text="COMMON.BACK" />
+            </Button>
+          )}
+        </Stack>
       </Stack>
       <ErrorBoundary>
         <ProfileDetails
