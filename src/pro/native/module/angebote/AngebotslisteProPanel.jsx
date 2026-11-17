@@ -327,8 +327,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
               fullWidth
               value={kontaktIdx}
               onChange={(e) => setKontaktIdx(Number(e.target.value))}
-              sx={{ mb: 2 }}
-            >
+              sx={{ mb: 2 }}>
               {kontakte.map((k, i) => (
                 <MenuItem key={k.email || i} value={i}>
                   {`${k.name} — ${k.email}`}
@@ -370,8 +369,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
                 <Icon icon="tabler:package" width={16} />
               )
             }
-            sx={{ textTransform: 'none', bgcolor: KH24.sekundaer, fontWeight: 700, mb: 2 }}
-          >
+            sx={{ textTransform: 'none', bgcolor: KH24.sekundaer, fontWeight: 700, mb: 2 }}>
             {paketLaeuft
               ? 'Selbstauskunft, VVI und Angebot werden erzeugt …'
               : 'Vollständiges Paket erzeugen (Anlagen + Bank-EasyDocs-Link)'}
@@ -393,8 +391,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
             whiteSpace: 'pre-wrap',
             fontSize: 14,
             mb: 2
-          }}
-        >
+          }}>
           <Typography fontSize={13.5} fontWeight={700} mb={0.5}>
             {`Betreff: ${mail.betreff}`}
           </Typography>
@@ -433,8 +430,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
                 direction="row"
                 alignItems="center"
                 gap={1}
-                sx={{ border: `1px solid ${KH24.rahmen}`, borderRadius: 1.5, px: 1.25, py: 0.75 }}
-              >
+                sx={{ border: `1px solid ${KH24.rahmen}`, borderRadius: 1.5, px: 1.25, py: 0.75 }}>
                 <Icon icon="tabler:link" width={15} color={KH24.primaer} />
                 <Typography fontSize={14} flex={1} noWrap title={paket.portal.url}>
                   {paket.portal.url}
@@ -452,8 +448,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
                   startIcon={
                     <Icon icon={linkKopiert ? 'tabler:check' : 'tabler:copy'} width={13} />
                   }
-                  sx={{ textTransform: 'none', fontSize: 14, color: KH24.dunkel, flexShrink: 0 }}
-                >
+                  sx={{ textTransform: 'none', fontSize: 14, color: KH24.dunkel, flexShrink: 0 }}>
                   {linkKopiert ? 'Kopiert' : 'Link'}
                 </Button>
               </Stack>
@@ -477,8 +472,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
                 )
               }
               startIcon={<Icon icon="tabler:mail-down" width={16} />}
-              sx={{ textTransform: 'none', bgcolor: KH24.primaer }}
-            >
+              sx={{ textTransform: 'none', bgcolor: KH24.primaer }}>
               Entwurf mit Anhängen öffnen (.eml)
             </Button>
           )}
@@ -491,8 +485,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
               paket
                 ? { textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }
                 : { textTransform: 'none', bgcolor: KH24.primaer }
-            }
-          >
+            }>
             {paket ? 'Nur Text (ohne Anhänge)' : 'Im Mailprogramm öffnen'}
           </Button>
           <Button
@@ -506,8 +499,7 @@ function EinreichungModal({ zeile, offen, onSchliessen, caseId, fallNummer, verm
               }
             }}
             startIcon={<Icon icon={kopiert ? 'tabler:check' : 'tabler:copy'} width={16} />}
-            sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}
-          >
+            sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}>
             {kopiert ? 'Kopiert' : 'Entwurf kopieren'}
           </Button>
         </Stack>
@@ -818,8 +810,7 @@ function VersandModal({
       // Martin 19.08.2026: „dieses fenster kann ruhig breiter und größer sein"
       // — fast volle Höhe, damit Anschreiben, Anlagen und Entwurf ohne langes
       // Scrollen nebeneinander sichtbar sind.
-      PaperProps={{ sx: { minHeight: '92vh' } }}
-    >
+      PaperProps={{ sx: { minHeight: '92vh' } }}>
       <DialogTitle
         sx={{
           fontSize: 16,
@@ -830,8 +821,7 @@ function VersandModal({
           justifyContent: 'space-between',
           gap: 2,
           flexWrap: 'wrap'
-        }}
-      >
+        }}>
         {`Angebotspräsentation — ${anzahl} ${anzahl === 1 ? 'Angebot' : 'Angebote'} an den Kunden`}
         {/* Versand oben rechts (Ticket „Versendungsbutton", 01.09.2026): exakt der
             Zweistufen-Fluss des Buttons in der Aktionsleiste unten — beide teilen
@@ -853,8 +843,7 @@ function VersandModal({
               textTransform: 'none',
               fontWeight: 700,
               bgcolor: sendenNachfrage ? 'var(--ef-ton-text-gelb, #b45309)' : KH24.sekundaer
-            }}
-          >
+            }}>
             {sendenLaeuft
               ? 'Wird versendet …'
               : sendenNachfrage
@@ -874,8 +863,7 @@ function VersandModal({
         <Abschnitt
           nummer="1"
           titel="Empfänger (Antragsteller)"
-          zusatz="mehrere Adressen mit Komma trennen"
-        >
+          zusatz="mehrere Adressen mit Komma trennen">
           <TextField
             size="small"
             fullWidth
@@ -898,8 +886,7 @@ function VersandModal({
               value={vorlage}
               onChange={(e) => vorlageWaehlen(e.target.value)}
               displayEmpty
-              sx={{ fontSize: 14, minWidth: 190 }}
-            >
+              sx={{ fontSize: 14, minWidth: 190 }}>
               {(katalog?.vorlagen ?? []).map((v) => (
                 <MenuItem key={v.key} value={v.key} sx={{ fontSize: 14 }}>
                   {v.label}
@@ -910,8 +897,7 @@ function VersandModal({
               size="small"
               value={stil}
               onChange={(e) => setStil(e.target.value)}
-              sx={{ fontSize: 14, minWidth: 130 }}
-            >
+              sx={{ fontSize: 14, minWidth: 130 }}>
               <MenuItem value="sachlich" sx={{ fontSize: 14 }}>
                 Ton: sachlich
               </MenuItem>
@@ -934,8 +920,7 @@ function VersandModal({
                   <Icon icon="tabler:sparkles" width={14} />
                 )
               }
-              sx={{ textTransform: 'none', fontSize: 14, bgcolor: KH24.sekundaer }}
-            >
+              sx={{ textTransform: 'none', fontSize: 14, bgcolor: KH24.sekundaer }}>
               {kiLaeuft ? 'Bibi schreibt …' : 'Mit KI individualisieren'}
             </Button>
           </Stack>
@@ -983,8 +968,7 @@ function VersandModal({
               borderRadius: 1.5,
               p: 1.25,
               bgcolor: '#fff'
-            }}
-          >
+            }}>
             <Typography fontSize={14} fontWeight={800} color={KH24.dunkel} mb={0.25}>
               Von EasyFin erzeugt
             </Typography>
@@ -1078,8 +1062,7 @@ function VersandModal({
                 <Icon icon="tabler:file-text" width={16} />
               )
             }
-            sx={{ textTransform: 'none', bgcolor: KH24.primaer, fontWeight: 700, mb: 2 }}
-          >
+            sx={{ textTransform: 'none', bgcolor: KH24.primaer, fontWeight: 700, mb: 2 }}>
             {paketLaeuft
               ? 'Grafische Angebotspräsentation wird erzeugt …'
               : 'Präsentation mit den Änderungen neu erzeugen'}
@@ -1102,8 +1085,7 @@ function VersandModal({
             fontSize: 14,
             mb: 2,
             overflow: 'hidden'
-          }}
-        >
+          }}>
           <Box sx={{ px: 1.5, py: 1, bgcolor: '#fff', borderBottom: `1px solid ${KH24.rahmen}` }}>
             <Typography fontSize={14}>
               <b>Von:</b> {paket?.von ?? 'EasyFin <noreply@easyfin.io>'}
@@ -1149,15 +1131,13 @@ function VersandModal({
                           '&:hover': { bgcolor: KH24.flaeche }
                         }
                       : { px: 0.5 }
-                  }
-                >
+                  }>
                   <Icon icon="tabler:paperclip" width={13} color={KH24.primaer} />
                   <Typography
                     fontSize={14}
                     flex={1}
                     noWrap
-                    sx={a.vorschauUrl ? { color: KH24.primaer } : null}
-                  >
+                    sx={a.vorschauUrl ? { color: KH24.primaer } : null}>
                     {a.label || a.name}
                   </Typography>
                   {a.vorschauUrl ? <Icon icon="tabler:eye" width={13} /> : null}
@@ -1212,8 +1192,7 @@ function VersandModal({
                 textTransform: 'none',
                 fontWeight: 700,
                 bgcolor: sendenNachfrage ? 'var(--ef-ton-text-gelb, #b45309)' : KH24.sekundaer
-              }}
-            >
+              }}>
               {sendenLaeuft
                 ? 'Wird versendet …'
                 : sendenNachfrage
@@ -1230,8 +1209,7 @@ function VersandModal({
                 )
               }
               startIcon={<Icon icon="tabler:eye" width={16} />}
-              sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}
-            >
+              sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}>
               PDF ansehen
             </Button>
           )}
@@ -1244,8 +1222,7 @@ function VersandModal({
                 }).catch((f) => setPaketFehler(`Entwurf nicht abrufbar: ${f.message}`))
               }
               startIcon={<Icon icon="tabler:mail-down" width={16} />}
-              sx={{ textTransform: 'none', bgcolor: KH24.primaer }}
-            >
+              sx={{ textTransform: 'none', bgcolor: KH24.primaer }}>
               Entwurf mit Anhängen öffnen (.eml)
             </Button>
           )}
@@ -1258,8 +1235,7 @@ function VersandModal({
               paket
                 ? { textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }
                 : { textTransform: 'none', bgcolor: KH24.primaer }
-            }
-          >
+            }>
             {paket ? 'Nur Text (ohne Anhänge)' : 'Im Mailprogramm öffnen'}
           </Button>
           {/* Unterschriften direkt aus dem Versanddialog (Martin 19.08.2026):
@@ -1269,8 +1245,7 @@ function VersandModal({
             variant="outlined"
             onClick={() => setSignaturOffen(true)}
             startIcon={<Icon icon="tabler:signature" width={16} />}
-            sx={{ textTransform: 'none', color: KH24.sekundaer, borderColor: KH24.sekundaer }}
-          >
+            sx={{ textTransform: 'none', color: KH24.sekundaer, borderColor: KH24.sekundaer }}>
             Selbstauskunft per SMS unterschreiben lassen
           </Button>
           <Button
@@ -1284,8 +1259,7 @@ function VersandModal({
               }
             }}
             startIcon={<Icon icon={kopiert ? 'tabler:check' : 'tabler:copy'} width={16} />}
-            sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}
-          >
+            sx={{ textTransform: 'none', color: KH24.dunkel, borderColor: KH24.rahmen }}>
             {kopiert ? 'Kopiert' : 'Entwurf kopieren'}
           </Button>
         </Stack>
@@ -1664,8 +1638,7 @@ export default function AngebotslisteProPanel({
           borderRadius: '6px 6px 0 0',
           px: 2,
           py: 1
-        }}
-      >
+        }}>
         <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={2} rowGap={0.5}>
           <Icon icon="tabler:list-details" width={20} color={FARBE.primaer} />
           <Typography fontSize={15} fontWeight={700} color={FARBE.primaerDunkel}>
@@ -1716,8 +1689,7 @@ export default function AngebotslisteProPanel({
           borderTop: 0,
           borderRadius: '0 0 6px 6px',
           p: 2
-        }}
-      >
+        }}>
         {/* KEINE eigene Poolauswahl mehr: Pools wählen und „Aktualisieren"
             passiert oberhalb in der Klassik-Ansicht (ApplicationOffers), deren
             Ergebnisliste als Prop `angebote` hier ankommt. Fehler meldet
@@ -1745,8 +1717,7 @@ export default function AngebotslisteProPanel({
               borderRadius: '6px',
               px: '14px',
               py: '10px'
-            }}
-          >
+            }}>
             <Typography fontSize={15} fontWeight={800} color={FARBE.primaerDunkel}>
               {zeilen.length === 1 ? '1 Angebot' : `${zeilen.length} Angebote`}
             </Typography>
@@ -1768,8 +1739,7 @@ export default function AngebotslisteProPanel({
                   borderRadius: '6px',
                   border: '1px solid ' + (antrag.vollGegengezeichnet ? '#2e7d32' : KH24.rahmen),
                   bgcolor: antrag.vollGegengezeichnet ? 'rgba(46,125,50,0.08)' : KH24.flaeche
-                }}
-              >
+                }}>
                 <Icon icon="tabler:file-certificate" width={14} color="#2e7d32" />
                 <Typography fontSize={14} fontWeight={700} sx={{ color: KH24.dunkel }}>
                   {'Antrag ' +
@@ -1821,8 +1791,7 @@ export default function AngebotslisteProPanel({
                       antrag.sachbearbeiter.name +
                       (antrag.sachbearbeiter.email ? ' · ' + antrag.sachbearbeiter.email : '') +
                       (antrag.sachbearbeiter.telefon ? ' · ' + antrag.sachbearbeiter.telefon : '')
-                    }
-                  >
+                    }>
                     <Icon icon="tabler:user-circle" width={14} color="#5a6a7a" />
                   </Tooltip>
                 )}
@@ -1831,8 +1800,7 @@ export default function AngebotslisteProPanel({
                     title={
                       (antrag.anbieterName || 'Der Anbieter') +
                       ' hat mehrere Angebote in der Liste — welches Angebot der Antrag ist, überliefert EP2 nicht; die Alternativen tragen deshalb keine Antrags-Flagge.'
-                    }
-                  >
+                    }>
                     <Icon icon="tabler:info-circle" width={14} color="#5a6a7a" />
                   </Tooltip>
                 )}
@@ -1844,8 +1812,7 @@ export default function AngebotslisteProPanel({
                 size="small"
                 variant="text"
                 onClick={() => setAuswahl([])}
-                sx={{ textTransform: 'none', fontSize: 14, color: KH24.dunkel }}
-              >
+                sx={{ textTransform: 'none', fontSize: 14, color: KH24.dunkel }}>
                 Auswahl aufheben
               </Button>
             )}
@@ -1854,8 +1821,7 @@ export default function AngebotslisteProPanel({
                 gewaehlteZeilen.length
                   ? 'Anschreiben, PDF-Präsentation und Anlagen für den Kunden zusammenstellen'
                   : 'Erst mindestens ein Angebot auswählen'
-              }
-            >
+              }>
               <span>
                 <Button
                   size="small"
@@ -1869,15 +1835,14 @@ export default function AngebotslisteProPanel({
                     fontWeight: 600,
                     bgcolor: KH24.primaer,
                     '&:hover': { bgcolor: FARBE.primaerDunkel }
-                  }}
-                >
+                  }}>
                   Angebotspräsentation
                 </Button>
               </span>
             </Tooltip>
           </Stack>
         )}
-
+        
         {!laedt && zeilen.length > 0 && (
           <Box sx={{ overflowX: 'auto' }}>
             <Table size="small" sx={{ minWidth: 960 }}>
@@ -1893,8 +1858,7 @@ export default function AngebotslisteProPanel({
                       color: KH24.dunkel,
                       borderBottom: `2px solid ${FARBE.primaer}`
                     }
-                  }}
-                >
+                  }}>
                   <TableCell sx={{ width: 34, p: 0.5 }} />
                   <TableCell padding="checkbox">
                     <Checkbox
@@ -1912,8 +1876,7 @@ export default function AngebotslisteProPanel({
                     <TableCell
                       key={s.key}
                       sortDirection={orderBy === s.key ? order : false}
-                      align={ZAHL_SPALTEN.has(s.key) ? 'right' : 'left'}
-                    >
+                      align={ZAHL_SPALTEN.has(s.key) ? 'right' : 'left'}>
                       {s.ohneSort ? (
                         s.label
                       ) : (
@@ -1923,8 +1886,9 @@ export default function AngebotslisteProPanel({
                           onClick={() => sortiere(s.key)}
                           // Sortierpfeil bei Zahlenspalten links, damit die
                           // Beschriftung bündig über den Zahlen steht.
-                          sx={ZAHL_SPALTEN.has(s.key) ? { flexDirection: 'row-reverse' } : undefined}
-                        >
+                          sx={
+                            ZAHL_SPALTEN.has(s.key) ? { flexDirection: 'row-reverse' } : undefined
+                          }>
                           {s.label}
                         </TableSortLabel>
                       )}
@@ -1952,8 +1916,7 @@ export default function AngebotslisteProPanel({
                         sx={{
                           ...(direkt ? { bgcolor: 'var(--ef-flaeche)' } : null),
                           cursor: hatDetail ? 'pointer' : 'default'
-                        }}
-                      >
+                        }}>
                         {/* EP2-Detailbausteine aufklappen (Martin 21.08.2026). */}
                         <TableCell sx={{ width: 34, p: 0.5 }} onClick={(e) => e.stopPropagation()}>
                           {bausteine.length > 0 && (
@@ -1962,8 +1925,7 @@ export default function AngebotslisteProPanel({
                               aria-label={aufgeklappt ? 'Details einklappen' : 'Details ausklappen'}
                               onClick={() =>
                                 setDetailsOffen((o) => ({ ...o, [z.zeilenKey]: !o[z.zeilenKey] }))
-                              }
-                            >
+                              }>
                               <Icon
                                 icon={aufgeklappt ? 'tabler:minus' : 'tabler:plus'}
                                 width={15}
@@ -2052,17 +2014,15 @@ export default function AngebotslisteProPanel({
                           {pz(z?.beleihung?.['0']?.auslauf ?? z?.beleihungsAuslauf)}
                         </TableCell>
                         <TableCell sx={ZAHL_SX}>{eur(z.darlehensSumme)}</TableCell>
-                        <TableCell sx={ZAHL_SX}>
-                          {zinsBindungText(z)}
-                        </TableCell>
+                        <TableCell sx={ZAHL_SX}>{zinsBindungText(z)}</TableCell>
                         {/* Provision nur in der Berateransicht — Direkt-/Blanko-
                           zeilen kennen keine EP2-Provision und zeigen „—". */}
                         {provisionState && (
-                          <TableCell sx={ZAHL_SX}>
-                            {pz(z.provisionKundenbetreuerRelativ)}
-                          </TableCell>
+                          <TableCell sx={ZAHL_SX}>{pz(z.provisionKundenbetreuerRelativ)}</TableCell>
                         )}
-                        <TableCell sx={{ whiteSpace: 'nowrap' }}>{deDatum(z.annahmeFrist)}</TableCell>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                          {deDatum(z.annahmeFrist)}
+                        </TableCell>
                         <TableCell>
                           <Chip
                             size="small"
@@ -2090,8 +2050,7 @@ export default function AngebotslisteProPanel({
                               <Tooltip
                                 title={`${z.produktName}${
                                   z.tarifCode ? ` · ${z.tarifCode}` : ''
-                                } — kein Einreichkontakt hinterlegt`}
-                              >
+                                } — kein Einreichkontakt hinterlegt`}>
                                 <Chip
                                   size="small"
                                   label="ohne Grundschuld"
@@ -2115,8 +2074,7 @@ export default function AngebotslisteProPanel({
                                   fontSize: 14,
                                   bgcolor: KH24.sekundaer,
                                   '&:hover': { bgcolor: FARBE.primaerDunkel }
-                                }}
-                              >
+                                }}>
                                 Einreichen
                               </Button>
                             )
@@ -2126,8 +2084,7 @@ export default function AngebotslisteProPanel({
                                 merken[z.zeilenKey] === 'ok'
                                   ? 'Merkung aufheben'
                                   : 'Angebot in EP2 merken'
-                              }
-                            >
+                              }>
                               <span>
                                 <Button
                                   size="small"
@@ -2157,8 +2114,7 @@ export default function AngebotslisteProPanel({
                                     fontSize: 14,
                                     color: KH24.primaer,
                                     borderColor: KH24.primaer
-                                  }}
-                                >
+                                  }}>
                                   {merken[z.zeilenKey] === 'ok' ? 'Gemerkt' : 'Merken'}
                                 </Button>
                               </span>
@@ -2178,8 +2134,7 @@ export default function AngebotslisteProPanel({
                                   border: '1px solid ' + KH24.rahmen,
                                   borderRadius: '6px',
                                   bgcolor: '#fff'
-                                }}
-                              >
+                                }}>
                                 <Stack direction="row" alignItems="baseline" gap={1} mb={0.5}>
                                   <Icon
                                     icon={
@@ -2202,8 +2157,7 @@ export default function AngebotslisteProPanel({
                                     gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
                                     columnGap: 2,
                                     rowGap: 0.5
-                                  }}
-                                >
+                                  }}>
                                   {b.zeilen.map((paar) => (
                                     <Box key={paar.label}>
                                       <Typography fontSize={13.5} color="text.secondary">
@@ -2211,8 +2165,7 @@ export default function AngebotslisteProPanel({
                                       </Typography>
                                       <Typography
                                         fontSize={13.5}
-                                        sx={{ fontVariantNumeric: 'tabular-nums' }}
-                                      >
+                                        sx={{ fontVariantNumeric: 'tabular-nums' }}>
                                         {paar.wert}
                                       </Typography>
                                     </Box>

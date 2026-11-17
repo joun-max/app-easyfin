@@ -1878,8 +1878,11 @@ function getFileNameFromDisposition(header) {
  * Quelle src/server/ep2/antraege.js.
  */
 export const getEp2AntraegeApi = (id) => {
+
+   const url = `${configs.api}/pro/ep2/antraege/${id}`;
+
   return api
-    .get(`${window.location.origin}/api/ep2/antraege/${id}`)
+    .get(url)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
