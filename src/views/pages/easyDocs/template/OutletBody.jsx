@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { categories } from '@/data/catalog';
 import { arrayMove } from '@dnd-kit/sortable';
 import configs from '@/configs/config';
@@ -19,6 +19,11 @@ import { Group, Panel, Separator } from 'react-resizable-panels';
 import Katalogs from '../molecules/Katalogs';
 import BankDocument from '../molecules/BankDocument';
 import DocumentList from '../molecules/DocumentList';
+import ChecklistePanel from '../molecules/ChecklistePanel';
+import CheckHinweiseSpalte from '../molecules/CheckHinweiseSpalte';
+import KiAuslesenButton from '../molecules/KiAuslesenButton';
+import KiScanButton from '../molecules/KiScanButton';
+import ClaudeOeffnenButton from '../molecules/ClaudeOeffnenButton';
 import { createPortal } from 'react-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -116,7 +121,25 @@ function OutletBody({
   const [activeDocument, setActiveDocument] = React.useState(null);
   const [overId, setOverId] = React.useState(null);
   const [overcategoryId, setOverCategoryId] = React.useState(null);
-
+  const [katalogOffen, setKatalogOffen] = useState(false);
+   const [checkDaten, setCheckDaten] = useState(null);
+   const [checkSpalteOffen, setCheckSpalteOffen] = useState(false);
+     const [listeSpalteOffen, setListeSpalteOffen] = useState(true);
+   useEffect(() => {
+     try {
+       setCheckSpalteOffen(localStorage.getItem('easydocs.checkHinweiseSpalte') === '1');
+     } catch {
+       // Anzeige-Komfort — ohne localStorage bleibt die Spalte einfach zu.
+     }
+   }, []);
+   const checkSpalteSetzen = useCallback((offen) => {
+     setCheckSpalteOffen(offen);
+     try {
+       localStorage.setItem('easydocs.checkHinweiseSpalte', offen ? '1' : '0');
+     } catch {
+       // s. o.
+     }
+   }, []);
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -661,6 +684,15 @@ function OutletBody({
     toast.success('Document list copied');
   };
 
+  const katalogSetzen = useCallback((offen) => {
+    setKatalogOffen(offen);
+    try {
+      localStorage.setItem('easydocs.katalogSpalte', offen ? '1' : '0');
+    } catch {
+      // s. o.
+    }
+  }, []);
+
   return (
     <DndContext
       // collisionDetection={closestCorners}
@@ -672,61 +704,113 @@ function OutletBody({
       <Group>
         {viewSwitch === 'easyDocs' && (
           <>
-            <Panel
-              defaultSize="15%"
-              className="border_right"
-              style={{ background: 'rgb(255,255,255)' }}>
-              <Stack direction={'column'} height={'92%'}>
-                <Box p={3}>
-                  <Box>
-                    <Typography as="p" variant="label3" mb="8px">
-                      Katalog
-                    </Typography>
-                  </Box>
-                  <Box>
-                    <FormControl fullWidth>
-                      <TextField
-                        size="small"
-                        placeholder="Suchen"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        sx={{
-                          height: '30px',
-                          '& .MuiInputBase-root': {
-                            height: '30px',
-                            fontSize: '13px'
-                          }
-                        }}
-                        InputProps={{
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={16}
-                                height={16}
-                                viewBox="0 0 24 24">
-                                <path
-                                  fill="currentColor"
-                                  d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14"></path>
-                              </svg>
-                            </InputAdornment>
-                          )
-                        }}
-                      />
-                    </FormControl>
-                  </Box>
-                </Box>
-                <Box
-                  borderTop={'1px solid #e0e0e0'}
+            {!katalogOffen && (
+              <Box
+                onClick={() => katalogSetzen(true)}
+                title="Katalog einblenden (für manuelles Hinzufügen)"
+                sx={{
+                  width: 30,
+                  flex: '0 0 30px',
+                  borderRight: '1px solid var(--ef-rahmen)',
+                  background: 'var(--ef-karte)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  pt: 3,
+                  gap: 2,
+                  '&:hover': { background: '#f5f7f9' }
+                }}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6z" />
+                </svg>
+                <Typography
                   sx={{
-                    overflowY: 'auto',
-                    flex: '1 1 0%'
+                    writingMode: 'vertical-rl',
+                    fontSize: '11px',
+                    color: 'var(--ef-text-leise)',
+                    letterSpacing: '0.5px'
                   }}>
-                  <Katalogs categories={filteredCategories} />
-                </Box>
-              </Stack>
-            </Panel>
-            <Separator className="seperator" />
+                  Katalog
+                </Typography>
+              </Box>
+            )}
+            {katalogOffen && (
+              <Panel
+                defaultSize="15%"
+                className="border_right"
+                style={{ background: 'rgb(255,255,255)' }}>
+                <Stack direction={'column'} height={'92%'}>
+                  <Box p={3}>
+                    <Box>
+                      <Stack direction="row" alignItems="center" justifyContent="space-between">
+                        <Typography as="p" variant="label3" mb="8px">
+                          Katalog
+                        </Typography>
+                        <Box
+                          onClick={() => katalogSetzen(false)}
+                          title="Katalog ausblenden"
+                          sx={{ cursor: 'pointer', color: 'var(--ef-text-leise)', lineHeight: 0 }}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={16}
+                            height={16}
+                            viewBox="0 0 24 24">
+                            <path
+                              fill="currentColor"
+                              d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6l6 6z"
+                            />
+                          </svg>
+                        </Box>
+                      </Stack>
+                    </Box>
+                    <Box>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          placeholder="Suchen"
+                          value={search}
+                          onChange={(e) => setSearch(e.target.value)}
+                          sx={{
+                            height: '30px',
+                            '& .MuiInputBase-root': {
+                              height: '30px',
+                              fontSize: '13px'
+                            }
+                          }}
+                          InputProps={{
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width={16}
+                                  height={16}
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="currentColor"
+                                    d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14"></path>
+                                </svg>
+                              </InputAdornment>
+                            )
+                          }}
+                        />
+                      </FormControl>
+                    </Box>
+                  </Box>
+                  <Box
+                    borderTop={'1px solid #e0e0e0'}
+                    sx={{
+                      overflowY: 'auto',
+                      flex: '1 1 0%'
+                    }}>
+                    <Katalogs categories={filteredCategories} />
+                  </Box>
+                </Stack>
+              </Panel>
+            )}
+
+            {katalogOffen && <Separator className="seperator" />}
+
             {activeOffer && (
               <>
                 <Panel
@@ -779,6 +863,53 @@ function OutletBody({
                 <Separator className="seperator" />
               </>
             )}
+
+            {/* Eigene Checkliste-Spalte (KI-/Wissens-Katalogabgleich) —
+                immer vorhanden (Interview-Einstieg auch ohne Angebot),
+                zuklappbar über das Icon im Checkliste-Kopf. */}
+            {/* {listeSpalteOffen && (
+              <>
+                <Panel
+                  defaultSize="16%"
+                  className="border_right"
+                  style={{ background: 'var(--ef-karte)' }}>
+                  <Box sx={{ height: '92%', minHeight: 0, overflow: 'hidden' }}>
+                    <ErrorBoundary>
+                      <ChecklistePanel
+                        fallId={params?.id}
+                        activeOffer={activeOffer}
+                        onCheckDaten={setCheckDaten}
+                        checkSpalteOffen={checkSpalteOffen}
+                        setCheckSpalteOffen={checkSpalteSetzen}
+                        onSpalteSchliessen={() => listeSpalteSetzen(false)}
+                      />
+                    </ErrorBoundary>
+                  </Box>
+                </Panel>
+                <Separator className="seperator" />
+              </>
+            )} */}
+
+            {/* Optionale Spalte „Check-Hinweise" zwischen „Benötigte
+                Unterlagen" und „Unterlagenliste" (Martin 06.08.2026) —
+                auf-/zuklappbar über die Auslöserzeile im ChecklistePanel
+                bzw. das Einklapp-Icon im Spaltenkopf. */}
+            {/* {checkSpalteOffen && (
+              <>
+                <Panel
+                  defaultSize="15%"
+                  className="border_right"
+                  style={{ background: 'var(--ef-karte)' }}>
+                  <ErrorBoundary>
+                    <CheckHinweiseSpalte
+                      checkDaten={checkDaten}
+                      onSchliessen={() => checkSpalteSetzen(false)}
+                    />
+                  </ErrorBoundary>
+                </Panel>
+                <Separator className="seperator" />
+              </>
+            )} */}
 
             <Panel
               minSize={'30%'}

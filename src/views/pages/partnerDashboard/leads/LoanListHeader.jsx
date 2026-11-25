@@ -201,13 +201,13 @@ const LoanListHeader = (props) => {
         direction="row"
         // alignItems="center"
         gap={4}
-        mb={5}
-        sx={{ flexDirection: { xs: 'column', sm: 'row', md: 'row' } }}>
-        <Box>
+        // mb={5}
+        sx={{ width: '100%', flexDirection: { xs: 'column', sm: 'row', md: 'row' } }}>
+        <Box sx={{ flex: '1 1 auto', minWidth: 220, mr: 1 }}>
           <TextField
             fullWidth
             size="small"
-            placeholder="Search"
+            placeholder="Suche: Fall-ID, Name, Adresse …"
             value={searchQuery}
             onChange={handleSearchFilter}
             onKeyDown={(e) => {

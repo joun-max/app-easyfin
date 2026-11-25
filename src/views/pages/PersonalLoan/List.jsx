@@ -83,6 +83,7 @@ import DateTimelineTooltip from '@/views/components/molecules/DateTimelineToolti
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import DuplicateCase from '../easybaufi/DuplicateCase';
 import CreditToBaufi from './CreditToBaufi';
+import ModulKopf from '@/moduleNativ/gemeinsam/ModulKopf';
 
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -354,7 +355,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
+      {/* <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
             <Translations text="MENU.PERSONAL_LOAN" />
@@ -379,7 +380,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         partners={partners}
         setCachedPages={setCachedPages}
         setPage={setPage}
-      />
+      /> */}
       {/* <LoanListHeader
         setEasyCreditFilters={setEasyCreditFilters}
         filters={filters}
@@ -392,6 +393,38 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         setCachedPages={setCachedPages}
         setPage={setPage}
       /> */}
+
+      <ModulKopf
+        modul="easykredit"
+        titel="EasyKredit"
+        untertitel="Ratenkredite, Umschuldung und Sofortzusagen"
+        aktionen={
+          <Button
+            size="small"
+            variant="contained"
+            onClick={newApplicantForm}
+            sx={{ textTransform: 'initial' }}>
+            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={22} />{' '}
+            <Translations text="COMMON.ADD_NEW" />
+          </Button>
+        }
+        werkzeuge={
+          <Box sx={{ flex: 1, minWidth: 320 }}>
+            <FilterHeader
+              setEasyCreditFilters={setEasyCreditFilters}
+              filters={easyCreditfilters}
+              reload={reload}
+              setReload={setReload}
+              loading={loading}
+              setLoading={setLoading}
+              customers={customers}
+              partners={partners}
+              setCachedPages={setCachedPages}
+              setPage={setPage}
+            />
+          </Box>
+        }
+      />
       {viewLoading && (
         <Stack direction="column" height={'60vh'} justifyContent={'center'} alignItems={'center'}>
           <CircularProgress />

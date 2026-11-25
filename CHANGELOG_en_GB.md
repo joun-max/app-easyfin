@@ -16,6 +16,16 @@ this file.
 
 -------
 
+## \[1.0.75\] - 2026-10-25
+
+### Changed
+
+- EasyDocs katalog changes
+- Customer UI updated
+
+
+-------
+
 ## \[1.0.74\] - 2026-10-23
 
 ### Changed

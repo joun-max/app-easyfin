@@ -9,6 +9,8 @@
 // Gleiche Bauart wie src/moduleNativ/antragsturbo/datenquelle.js.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import configs from "@/configs/config";
+
 const LOGIN_HINWEIS = 'Nicht angemeldet — bitte in der Suite einloggen.';
 
 /** Bearer-Token des eingeloggten Suite-Nutzers (nur im Browser vorhanden). */
@@ -69,7 +71,7 @@ async function ruf(pfad, { method = 'GET', body } = {}) {
  * @param {string} [bank] Angebots-Id, produktAnbieterId oder Bankname
  */
 export function checklisteLaden(fallId, bank) {
-  return ruf(`/api/easydocs/checkliste${qs({ fallId, bank })}`);
+  return ruf(`${configs.apiV}/api/easydocs/checkliste${qs({ fallId, bank })}`);
 }
 
 /**
@@ -78,7 +80,7 @@ export function checklisteLaden(fallId, bank) {
  * des Falls (PATCH /loan-applications/:id/save).
  */
 export function interviewAuswerten(fallId, interview) {
-  return ruf('/api/easydocs/checkliste', {
+  return ruf(`${configs.apiV}/api/easydocs/checkliste`, {
     method: 'POST',
     body: { fallId, aktion: 'interview', interview }
   });
@@ -216,7 +218,7 @@ export function immoUnterlagenAblegen(eintraege) {
 
 /** Produktanbieter-Kartei für die Freitextsuche in der Bank-Auswahl. */
 export async function bibiBankenLaden() {
-  const daten = await ruf('/api/bibi/banken');
+  const daten = await ruf(`${configs.api}/bibi/banken`);
 
   return Array.isArray(daten?.banken) ? daten.banken : [];
 }

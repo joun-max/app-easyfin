@@ -81,6 +81,7 @@ import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ExportToProhyp from '@/views/components/Intigrations/prohyp/export/ExportToProhyp';
 import DuplicateCase from '../../easybaufi/DuplicateCase';
 import BaufiToCredit from '../../easybaufi/BaufiToCredit';
+import ModulKopf from '@/moduleNativ/gemeinsam/ModulKopf';
 
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -432,9 +433,14 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     }
   }, [route]);
 
+    const geladeneFaelle = useMemo(
+      () => [...rows, ...Object.values(cachedPages).flat()],
+      [rows, cachedPages]
+    );
+
   return (
     <Box sx={{ width: '100%' }}>
-      <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
+      {/* <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
             <Translations text="MENU.LOAN_APPLICATION" />
@@ -516,8 +522,8 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             <Translations text="COMMON.ADD_NEW" />
           </Button>
         </Box>
-      </Stack>
-      <LoanListHeader
+      </Stack> */}
+      {/* <LoanListHeader
         setFilters={setFilters}
         filters={filters}
         reload={reload}
@@ -528,6 +534,116 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
         partners={partners}
         setCachedPages={setCachedPages}
         setPage={setPage}
+      /> */}
+      <ModulKopf
+        modul="easybaufi"
+        titel="EasyBaufi"
+        untertitel="Baufinanzierungs-Vorgänge, Pipeline und Europace-Abgleich"
+        aktionen={
+          <>
+            {/* <Button
+              size="small"
+              variant="outlined"
+              onClick={() => setEp2Abgleich(true)}
+              title="Stage-Vorschläge aus den Europace-Ereignissen — Vorschau, Übernahme erst auf Klick"
+              sx={{ textTransform: 'initial', mr: 0 }}>
+              <Icon icon="tabler:refresh-dot" style={{ marginRight: '6px' }} width={20} />
+              Mit Europace abgleichen
+            </Button> */}
+            {/* Einmaliger Nachziehlauf über den Altbestand (Martin 17.08.2026).
+              Getrennt vom Abgleich oben, weil er eine andere Größenordnung hat:
+              der Abgleich prüft die 40 jüngsten Fälle in einem Zug, dieser Lauf
+              geht in Runden durch den gesamten Bestand und ist unterbrechbar. */}
+            {/* <Button
+              size="small"
+              variant="text"
+              onClick={() => setEp2Nachzieher(true)}
+              title="Status aller Altfälle aus den Europace-Ereignissen nachziehen — in Runden, unterbrechbar"
+              sx={{ textTransform: 'initial', mr: 0 }}>
+              <Icon icon="tabler:history" style={{ marginRight: '6px' }} width={20} />
+              Altbestand nachziehen
+            </Button> */}
+            <Button variant="contained" onClick={openDrawer} sx={{ textTransform: 'initial' }}>
+              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+              <Translations text="COMMON.ADD_NEW" />
+            </Button>
+          </>
+        }
+        werkzeuge={
+          <>
+            <ToggleButtonGroup
+              color="primary"
+              value={alignment}
+              exclusive
+              onChange={handleChange}
+              aria-label="listView">
+              <ToggleButton value="listView" sx={{ textTransform: 'initial' }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  style={{ marginRight: '8px' }}
+                  viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    fillRule="evenodd"
+                    d="M20 4H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1M4 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm2 5h2v2H6zm5 0a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zm-3 4H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1m-2 3H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1"
+                    clipRule="evenodd"></path>
+                </svg>
+                List
+              </ToggleButton>
+              {/* „Pipeline" trägt die FEINE Phasenlogik aus EasyBaufi Pro:
+                Spalten sind die Stage-Gruppen der zentralen Registry, je Karte
+                die Meilenstein-Quote (src/utils/meilensteinKatalog.js).
+                Der frühere zweite Reiter „Phasen" zeigte dasselbe und ist
+                deshalb entfallen. */}
+              <ToggleButton
+                value="pipelineView"
+                title="Pipeline — Prozessphasen mit Meilenstein-Quote je Vorgang"
+                sx={{ textTransform: 'initial' }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  style={{ marginRight: '8px' }}
+                  viewBox="0 0 16 16">
+                  <g fill="currentColor">
+                    <path d="M13.5 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm-11-1a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"></path>
+                    <path d="M6.5 3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm-4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z"></path>
+                  </g>
+                </svg>
+                Pipeline
+              </ToggleButton>
+              {/* „Relevant" — nur die Vorgänge, bei denen der Broker heute etwas
+                tun muss (src/utils/fallRelevanz.js: ablaufende Fristen, offene
+                Leads, liegengebliebene Vorgänge). Abgeschlossenes und
+                Verlorenes bleibt draußen. Martin 06.08.2026: „nur die Fälle
+                angezeigt die aktuell für den Broker von relevanz sind". */}
+              {/* <ToggleButton
+                value="relevantView"
+                title="Aktive relevante Fälle — Fristen, offene Leads, liegengebliebene Vorgänge"
+                sx={{ textTransform: 'initial' }}>
+                <Icon icon="tabler:filter-check" width={18} style={{ marginRight: '8px' }} />
+                Relevant
+              </ToggleButton> */}
+            </ToggleButtonGroup>
+            <Box sx={{ flex: 1, minWidth: 320 }}>
+              <LoanListHeader
+                setFilters={setFilters}
+                filters={filters}
+                reload={reload}
+                setReload={setReload}
+                loading={loading}
+                setLoading={setLoading}
+                customers={customers}
+                partners={partners}
+                faelle={geladeneFaelle}
+                setCachedPages={setCachedPages}
+                setPage={setPage}
+              />
+            </Box>
+          </>
+        }
       />
       {viewLoading && (
         <Stack direction="column" height={'60vh'} justifyContent={'center'} alignItems={'center'}>

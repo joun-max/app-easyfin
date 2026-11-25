@@ -31,6 +31,20 @@ export const createCustomer = (data) => {
       return err;
     });
 };
+export const getCustomerSocialApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/customers/${id}/social`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const CustomerOverview = (id) => {
   const options = {
     headers: {

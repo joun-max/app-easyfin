@@ -9,7 +9,7 @@
 //
 // Kein localStorage für Fachdaten — die Persistenz ist vollständig serverseitig.
 // Gelesen wird nur der Suite-Bearer (Muster: moduleNativ/antragsturbo).
-// ─────────────────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────────────── // hr@dmaxos.com
 
 const BASIS = '/api/vertraege';
 

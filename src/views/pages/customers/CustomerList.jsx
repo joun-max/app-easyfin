@@ -74,6 +74,7 @@ import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { CustomeToolTip } from '@/@core/components/styledComponents';
 import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
+import ModulKopf from '@/moduleNativ/gemeinsam/ModulKopf';
 
 const options = [
   {
@@ -523,7 +524,7 @@ const CustomerList = () => {
 
   return (
     <>
-      <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} mb={5}>
+      {/* <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} mb={5}>
         <Box>
           <Typography as="h2" variant="h5">
             <Translations text="MENU.CUSTOMERS" />
@@ -730,7 +731,180 @@ const CustomerList = () => {
             </Box>
           </Stack>
         </Box>
-      </Stack>
+      </Stack> */}
+
+      <ModulKopf
+        modul="kunden"
+        titel="Kunden"
+        untertitel="Privat- und Firmenkunden, Anschriften und Betreuung"
+        aktionen={
+          <Button
+            size="small"
+            variant="contained"
+            onClick={newApplicantForm}
+            sx={{ textTransform: 'initial' }}>
+            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={22} />{' '}
+            <Translations text="COMMON.ADD_NEW" />
+          </Button>
+        }
+        werkzeuge={
+          <>
+            <Box>
+              <TextField
+                fullWidth
+                size="small"
+                placeholder="Suche: Name, Kunden-Nr., E-Mail …"
+                value={searchQuery}
+                onChange={handleSearchFilter}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault(); // kein Formular-Absenden
+                    clearTimeout(sucheTimer.current); // Debounce überspringen
+                    searchGlobal(e.target.value);
+                  } else if (e.key === 'Escape') {
+                    clearQueryFilter();
+                  }
+                }}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      {clearSearch ? (
+                        <IconButton size="small" onClick={clearQueryFilter}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1.2em"
+                            height="1.2em"
+                            viewBox="0 0 24 24">
+                            <g fill="none" fillRule="evenodd">
+                              <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                              <path
+                                fill="black"
+                                d="m12 14.122l5.303 5.303a1.5 1.5 0 0 0 2.122-2.122L14.12 12l5.304-5.303a1.5 1.5 0 1 0-2.122-2.121L12 9.879L6.697 4.576a1.5 1.5 0 1 0-2.122 2.12L9.88 12l-5.304 5.304a1.5 1.5 0 1 0 2.122 2.12z"></path>
+                            </g>
+                          </svg>
+                        </IconButton>
+                      ) : (
+                        <IconButton size="small" onClick={() => searchGlobal()}>
+                          <Icon icon="ion:search-outline" />
+                        </IconButton>
+                      )}
+                    </InputAdornment>
+                  )
+                }}
+              />
+            </Box>
+            <Box ml="auto">
+              <Stack direction={'row'} alignItems={'center'} gap={3}>
+                <Box>
+                  {Object.keys(filters).length > 0 && (
+                    <Stack direction="row" alignItems="center" gap={3}>
+                      <ShowFilters
+                        partners={partners}
+                        show={
+                          mediaUpLG
+                            ? 3
+                            : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                              ? 2
+                              : mediaBTWSmMd
+                                ? 0
+                                : 0
+                        }
+                        filters={filters}
+                        removeFilter={removeFilter}
+                      />
+                      {Object.keys(filters).length > 3 && (
+                        <>
+                          <Box
+                            onClick={handleFilterPoperClick}
+                            sx={{
+                              background: '#d1d1d1',
+                              borderRadius: '3px',
+                              padding: '0px 5px',
+                              width: '35px',
+                              height: '25px',
+                              display: 'flex',
+                              justifyContent: 'center',
+                              alignItems: 'center',
+                              cursor: 'pointer'
+                            }}>
+                            <Typography as="span" fontSize="12px">
+                              +
+                              {mediaUpLG
+                                ? Object.keys(filters).length - 3
+                                : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                                  ? Object.keys(filters).length - 2
+                                  : mediaBTWSmMd
+                                    ? Object.keys(filters).length - 0
+                                    : Object.keys(filters).length - 0}
+                            </Typography>
+                          </Box>
+                          <Popper
+                            id={id}
+                            open={openExtraFilter}
+                            anchorEl={anchorEl}
+                            transition
+                            placement="bottom-end"
+                            sx={{ zIndex: 999 }}>
+                            {({ TransitionProps }) => (
+                              <Fade {...TransitionProps} timeout={350}>
+                                <Stack direction="column" alignItems="center" gap={3}>
+                                  <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
+                                    <ShowFilters
+                                      partners={partners}
+                                      popup={true}
+                                      show={
+                                        mediaUpLG
+                                          ? Object.keys(filters).length - 3
+                                          : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                                            ? Object.keys(filters).length - 2
+                                            : mediaBTWSmMd
+                                              ? Object.keys(filters).length - 0
+                                              : Object.keys(filters).length - 0
+                                      }
+                                      filters={filters}
+                                      removeFilter={removeFilter}
+                                      mb={2}
+                                    />
+                                  </Box>
+                                </Stack>
+                              </Fade>
+                            )}
+                          </Popper>
+                        </>
+                      )}
+                    </Stack>
+                  )}
+                </Box>
+                <Box>
+                  <Button variant="outlined" onClick={openFilterSideBar}>
+                    <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+                    Filters{' '}
+                    {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
+                  </Button>
+                </Box>
+                <Box>
+                  <Button variant="outlined" onClick={handleopendSideBar}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={20}
+                      height={20}
+                      viewBox="0 0 16 16"
+                      style={{ marginRight: '5px' }}>
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinejoin="round"
+                        d="M13 11H7.5M9 9l-2 2l2 2m.5 1.5h-6v-13H9m0 0V5h3.5M9 1.5L12.5 5m0 0v2.5"
+                        strokeWidth={1}></path>
+                    </svg>
+                    <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+                  </Button>
+                </Box>
+              </Stack>
+            </Box>
+          </>
+        }
+      />
 
       <Paper sx={{ width: '100%', mb: 2, height: '60.5vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
@@ -1126,7 +1300,7 @@ const CustomerList = () => {
                                           ?.value
                                       }
                                     </Link>
-                                    
+
                                     <IconButton
                                       onClick={() =>
                                         handleCopy(

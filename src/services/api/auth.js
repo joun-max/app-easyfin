@@ -9,6 +9,7 @@ export const login = (data) => {
       'Content-Type': 'application/json'
     }
   };
+  api.post(`${configs.apiV}/v1/auth/signin`, data, options);
   return api
     .post(`${configs.api}/auth/signin`, data, options)
     .then((res) => res.data)

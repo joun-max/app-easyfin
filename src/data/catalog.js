@@ -363,6 +363,174 @@ export const categories = [
         id: 'Zustimmungserklaerung',
         name: 'Zustimmungserklärung',
         role: ''
+      },
+      // ── Rechteprüfung Abteilung II Grundbuch ──────────────────────────────
+      // Nachweise, die je erfasster Abt.-II-Rechtsart zu prüfen sind. Quelle
+      // der Zuordnung: ABT2_UNTERLAGEN in
+      // src/pro/nativ/module/dokumente-abschluss/objektunterlagenKatalog.js
+      // (Wortlaut aus dem easyhypo-Rechtekatalog ABT2_RECHTE_TYPEN), übersetzt
+      // in src/moduleNativ/easydocs/abt2DokumentBedarf.js.
+      //
+      // ID-Namensraum `Abt2_` wie `Biz_` bei den gewerblichen Unterlagen: die
+      // IDs sind kategorieübergreifend der Schlüssel des Katalogindex
+      // (baueKatalogIndex in checklisteMerge.js hat EINE Map, letzter gewinnt) —
+      // ein Präfix hält sie kollisionsfrei.
+      // Alle role '' = der Kunde liefert; Notar/Gemeinde-Unterlagen laufen in
+      // der Praxis über ihn.
+      {
+        id: 'Abt2_Eintragungsbewilligung',
+        name: 'Eintragungsbewilligung (Abt. II)',
+        role: ''
+      },
+      {
+        id: 'Abt2_ZustimmungBerechtigter',
+        name: 'Zustimmungserklärung Berechtigter (Abt. II)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Loeschungsbewilligung',
+        name: 'Löschungsbewilligung (Abt. II)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Rangruecktritt',
+        name: 'Rangrücktrittserklärung',
+        role: ''
+      },
+      {
+        id: 'Abt2_Dienstbarkeitsvertrag',
+        name: 'Dienstbarkeits-, Leitungsrechtsvertrag',
+        role: ''
+      },
+      {
+        id: 'Abt2_Rentenbarwert',
+        name: 'Rentenbarwert-Berechnung (Lebenserwartung)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Rentenhoehe',
+        name: 'Nachweis Rentenhöhe (Reallast, Altenteil)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Reallastvertrag',
+        name: 'Reallast-, Übertragungsvertrag',
+        role: ''
+      },
+      {
+        id: 'Abt2_Uebergabevertrag',
+        name: 'Übergabevertrag Altenteil',
+        role: ''
+      },
+      {
+        id: 'Abt2_PflegeVersicherung',
+        name: 'Versicherungsnachweis Pflegekomponente',
+        role: ''
+      },
+      {
+        id: 'Abt2_Schenkungsvertrag',
+        name: 'Schenkungsvertrag',
+        role: ''
+      },
+      {
+        id: 'Abt2_VerzichtVorkaufsrecht',
+        name: 'Verzichtserklärung Vorkaufsrecht',
+        role: ''
+      },
+      {
+        id: 'Abt2_Negativzeugnis',
+        name: 'Negativzeugnis der Gemeinde (§ 28 BauGB)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Kaufpreiszahlung',
+        name: 'Nachweis Kaufpreiszahlung',
+        role: ''
+      },
+      {
+        id: 'Abt2_Erbschein',
+        name: 'Erbschein, Testament',
+        role: ''
+      },
+      {
+        id: 'Abt2_TvZeugnis',
+        name: 'Testamentsvollstreckerzeugnis',
+        role: ''
+      },
+      {
+        id: 'Abt2_TvZustimmung',
+        name: 'Zustimmung Testamentsvollstrecker',
+        role: ''
+      },
+      {
+        id: 'Abt2_NacherbenZustimmung',
+        name: 'Zustimmung der Nacherben',
+        role: ''
+      },
+      {
+        id: 'Abt2_Vollmacht',
+        name: 'Vollmacht, Genehmigungsurkunde',
+        role: ''
+      },
+      {
+        id: 'Abt2_Insolvenznachweis',
+        name: 'Nachweise Insolvenzverfahren',
+        role: ''
+      },
+      {
+        id: 'Abt2_Einstellungsbeschluss',
+        name: 'Einstellungsbeschluss Vollstreckungsgericht',
+        role: ''
+      },
+      {
+        id: 'Abt2_GlaeubigerEinigung',
+        name: 'Nachweis Einigung mit Gläubiger',
+        role: ''
+      },
+      {
+        id: 'Abt2_Erbbauzins',
+        name: 'Erbbauzins-Nachweis',
+        role: ''
+      },
+      {
+        id: 'Abt2_Sanierungsgenehmigung',
+        name: 'Sanierungsgenehmigung (§ 144 BauGB)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Ausgleichsbetrag',
+        name: 'Ausgleichsbetragsbescheid der Gemeinde',
+        role: ''
+      },
+      {
+        id: 'Abt2_Umlegungsplan',
+        name: 'Umlegungsplan',
+        role: ''
+      },
+      {
+        id: 'Abt2_BaulastAufhebung',
+        name: 'Aufhebungserklärung Baulast',
+        role: ''
+      },
+      {
+        id: 'Abt2_Realgemeinde',
+        name: 'Satzung, Mitgliedsbescheinigung Realgemeinde',
+        role: ''
+      },
+      {
+        id: 'Abt2_RealgemeindeNachweise',
+        name: 'Beitrags-, Auszahlungsnachweise Realgemeinde',
+        role: ''
+      },
+      {
+        id: 'Abt2_Rechtsgutachten',
+        name: 'Rechtsgutachten Abt. II (Notar, Anwalt)',
+        role: ''
+      },
+      {
+        id: 'Abt2_Bankstellungnahme',
+        name: 'Stellungnahme der Bank zu Abt. II',
+        role: ''
       }
     ]
   },
@@ -549,6 +717,182 @@ export const categories = [
         id: 'Zustellungsvollmacht',
         name: 'Zustellungsvollmacht',
         role: ['NOTER']
+      }
+    ]
+  },
+  // ───────────────────────────────────────────────────────────────────────────
+  // Business (gewerbliche/selbständige Antragsteller).
+  //
+  // MARTINS AUFTRAG (wörtlich): „ergänze in easydocs den
+  // dokumentenforderungskatalog von easyhypo docs für die Gewerblichen Kunden.
+  // Sodass in der nachbeantragungslogik beim Steuerberater und Kunden die
+  // fehlenden Firmendokumente beantragt werden können."
+  //
+  // Wortlaut 1:1 aus dem easyhypo-Katalog (components/gesamtsoftware.jsx,
+  // CATS.Business) — damit die Interview-Positionen mit section 'business'
+  // (src/moduleNativ/easydocs/interviewRegeln.js: b-freiberufler, b-gewerbe,
+  // b-gmbh, b-jung-selbststaendig) über katalogTreffer() andocken und als Fach
+  // angefordert werden können. Vorher lief jede Business-Position als
+  // `imKatalog: false`.
+  //
+  // role: ['TAX_EDITOR'] markiert die Unterlagen, die der STEUERBERATER liefert
+  // — RequestDocumentsReview.generateDocuments() hakt genau diese in der
+  // Nachforderungs-Mail an den Steuerberater automatisch an. Alles Übrige
+  // liefert der Kunde selbst (role: '').
+  //
+  // Die Preset-IDs tragen bewusst den Präfix `Biz_`: die übrigen IDs sind
+  // EP2-Dokumentkategorien (src/data/ep2Document.js) und dürfen nicht
+  // überschrieben werden — der Katalog-Index in checklisteMerge.js führt die IDs
+  // in EINER Map (letzter Eintrag gewinnt).
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    type: 'business',
+    name: 'Business',
+    presets: [
+      {
+        id: 'Biz_Jahresabschluss',
+        name: 'Jahresabschluss',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_BWA',
+        name: 'Betriebswirtschaftliche Auswertung (BWA)',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_EUER',
+        name: 'Einnahmenüberschussrechnung (EÜR)',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Bilanz',
+        name: 'Bilanz',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Bankenspiegel',
+        name: 'Bankenspiegel',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Businessplan',
+        name: 'Business Plan',
+        role: ''
+      },
+      {
+        id: 'Biz_Creditreform',
+        name: 'Creditreformauskunft (ggf. Bürgel)',
+        role: ''
+      },
+      {
+        id: 'Biz_Disponachweis',
+        name: 'Disponachweis',
+        role: ''
+      },
+      {
+        id: 'Biz_Einkommensteuerbescheid',
+        name: 'Einkommensteuerbescheid',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Einkommensteuererklaerung',
+        name: 'Einkommensteuererklärung',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Gesellschaftsvertrag',
+        name: 'Gesellschaftsvertrag',
+        role: ''
+      },
+      {
+        id: 'Biz_Gesellschafterliste',
+        name: 'Gesellschafterliste',
+        role: ''
+      },
+      {
+        id: 'Biz_Gewerbeanmeldung',
+        name: 'Gewerbe- / Kammeranmeldung oder alternativer Nachweis',
+        role: ''
+      },
+      {
+        id: 'Biz_Handelsregisterauszug',
+        name: 'Handelsregisterauszug',
+        role: ''
+      },
+      {
+        id: 'Biz_Investitionsplanung',
+        name: 'Investitionsplanung',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Kontoauszuege_Geschaeftskonto',
+        name: 'Kontoauszüge (Geschäftskonto – mind. 90 Tage bis max. 6 Monate alt)',
+        role: ''
+      },
+      {
+        id: 'Biz_Kontoauszug_ESt_Vorauszahlung',
+        name: 'Kontoauszug über die Bezahlung der letzten Einkommensteuervorauszahlung',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_ESt_Vorauszahlungsbescheid',
+        name: '(ESt) Vorauszahlungsbescheid',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Lieferantenrechnung',
+        name: 'Lieferantenrechnung',
+        role: ''
+      },
+      {
+        id: 'Biz_Lieferantenangebot',
+        name: 'Lieferanten- oder Herstellerangebot',
+        role: ''
+      },
+      {
+        id: 'Biz_Liquiditaetsplanung',
+        name: 'Liquiditätsplanung',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Objektunterlagen',
+        name: 'Objektunterlagen Immobilie',
+        role: ''
+      },
+      {
+        id: 'Biz_Organigramm',
+        name: 'Organigramm',
+        role: ''
+      },
+      {
+        id: 'Biz_Personalausweis',
+        name: 'Personalausweis',
+        role: ''
+      },
+      {
+        id: 'Biz_Sonstige',
+        name: 'Sonstige',
+        role: ''
+      },
+      {
+        id: 'Biz_SuSa',
+        name: 'Summen- und Saldenliste (SuSa)',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Biz_Vermoegensnachweis',
+        name: 'Vermögensnachweis',
+        role: ''
+      },
+      {
+        id: 'Biz_Vertrauliche_Selbstauskunft',
+        name: 'Vertrauliche Selbstauskunft',
+        role: ''
+      },
+      {
+        id: 'Biz_Vorhabenbeschreibung',
+        name: 'Vorhabenbeschreibung',
+        role: ''
       }
     ]
   }

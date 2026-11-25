@@ -3,6 +3,7 @@ const env = process.env.NODE_ENV || 'development';
 const configs = {
   development: {
     api: 'http://localhost:7001/v1',
+    apiV: 'https://vorserie.d2seqaxea95n77.amplifyapp.com',
     // api: 'https://api.app.easyfin.io/v1',
     appURL: 'http://localhost:4000',
     publicURL: 'http://localhost:3000',

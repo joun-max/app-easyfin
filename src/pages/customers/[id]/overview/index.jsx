@@ -18,6 +18,11 @@ import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
 import NoRecord from '@/images/NoRecord.jpg';
+import ErtragsKarte from '@/views/components/customers/ErtragsKarte';
+import KontaktFunde from '@/views/components/customers/KontaktFunde';
+import KontaktLeiste from '@/views/components/customers/KontaktLeiste';
+import KundenBeziehungen from '@/views/components/customers/KundenBeziehungen';
+import VermoegensKarte from '@/views/components/customers/VermoegensKarte';
 import {
   Stack,
   Typography,
@@ -673,7 +678,14 @@ function Overview(props) {
                           ? 'unset'
                           : '1px solid #ccc'
                     }}>
-                    <Box sx={{ flexBasis: '30%' }}>
+                    <Box
+                      sx={{
+                        flexBasis: '30%',
+                        display: 'flex',
+                        flexDirection: 'row',
+                        gap: 2,
+                        alignItems: 'center'
+                      }}>
                       <Link href={`/customers/${relation?.relatedCustomerId}/overview`}>
                         <Typography
                           as="p"
@@ -682,6 +694,9 @@ function Overview(props) {
                           {relation?.relatedCustomerName}
                         </Typography>
                       </Link>
+                      <Typography as="p" variant="label4">
+                        Kd.-Nr. {relation?.profileId}
+                      </Typography>
                     </Box>
                     <Box>
                       <Chip
@@ -709,6 +724,23 @@ function Overview(props) {
           )}
         </Box>
       </CustomerLayout>
+
+      {/* Vermögensbilanz: unter Verträgen und Beziehungen (Martin 21.08.2026),
+          ein-/ausklappbar — die echte Pro-Ansicht, nur lesend. Bewusst AUSSERHALB
+          des CustomerLayout-Rasters (3/9): die Bilanz hat viele Zahlenspalten und
+          liest sich über die volle Seitenbreite deutlich besser (Martin 21.08.2026:
+          „kann ruhig bis links rübergehen"). */}
+      {/* <ErrorBoundary>
+        <VermoegensKarte kundeId={props.id} />
+      </ErrorBoundary> */}
+
+      {/* Ertragspotenzial des Kunden (Spec S7 § 1.11): alle Chancen aus der
+          zentralen Ablage (Engine, KI, Bestand-Chancen, Signale) mit Summe wie
+          im Kachelbrett. Eigene ErrorBoundary, damit ein Fehler der Karte die
+          Akte nicht mitreißt; ohne Chancen bleibt die Karte unsichtbar. */}
+      {/* <ErrorBoundary>
+        <ErtragsKarte kundeId={props.id} />
+      </ErrorBoundary> */}
 
       <Documnet
         onSubmit={uploadDocument}
